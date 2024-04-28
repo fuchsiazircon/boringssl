@@ -382,6 +382,7 @@ set(
   crypto/keccak/keccak.c
   crypto/kyber/kyber.c
   crypto/lhash/lhash.c
+  crypto/libcrux-mlkem/mlkem.c
   crypto/mem.c
   crypto/obj/obj.c
   crypto/obj/obj_xref.c
@@ -556,6 +557,7 @@ set(
   include/openssl/is_boringssl.h
   include/openssl/kdf.h
   include/openssl/lhash.h
+  include/openssl/libcrux-mlkem.h
   include/openssl/md4.h
   include/openssl/md5.h
   include/openssl/mem.h
@@ -663,6 +665,17 @@ set(
   third_party/fiat/p256_32.h
   third_party/fiat/p256_64.h
   third_party/fiat/p256_64_msvc.h
+  third_party/libcrux/eurydice_glue.h
+  third_party/libcrux/internal/libcrux_core.h
+  third_party/libcrux/intrinsics/libcrux_intrinsics_avx2.h
+  third_party/libcrux/karamel/lowstar_endianness.h
+  third_party/libcrux/karamel/target.h
+  third_party/libcrux/libcrux_core.h
+  third_party/libcrux/libcrux_mlkem768_avx2.h
+  third_party/libcrux/libcrux_mlkem768_portable.h
+  third_party/libcrux/libcrux_mlkem_portable.h
+  third_party/libcrux/libcrux_sha3_avx2.h
+  third_party/libcrux/libcrux_sha3_portable.h
 )
 
 set(
@@ -751,6 +764,7 @@ set(
   crypto/keccak/keccak_test.cc
   crypto/kyber/kyber_test.cc
   crypto/lhash/lhash_test.cc
+  crypto/libcrux-mlkem/mlkem_test.cc
   crypto/obj/obj_test.cc
   crypto/pem/pem_test.cc
   crypto/pkcs7/pkcs7_test.cc
