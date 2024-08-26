@@ -18,6 +18,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../bcm_interface.h"
 #include "internal.h"
 #include "../../test/abi_test.h"
 #include "../../test/test_util.h"
@@ -37,7 +38,7 @@ TEST(SHATest, FIPS1862PRF) {
   for (size_t len = 0; len <= sizeof(kExpected); len++) {
     SCOPED_TRACE(len);
     std::vector<uint8_t> out(len);
-    CRYPTO_fips_186_2_prf(out.data(), out.size(), kSeed);
+    BCM_fips_186_2_prf(out.data(), out.size(), kSeed);
     EXPECT_EQ(Bytes(out), Bytes(kExpected, len));
   }
 }
@@ -46,7 +47,7 @@ TEST(SHATest, FIPS1862PRF) {
 
 TEST(SHATest, SHA1ABI) {
   SHA_CTX ctx;
-  SHA1_Init(&ctx);
+  BCM_sha1_init(&ctx);
 
   static const uint8_t kBuf[SHA_CBLOCK * 8] = {0};
   for (size_t blocks : {1, 2, 4, 8}) {
