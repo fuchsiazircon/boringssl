@@ -344,6 +344,7 @@ set(
   crypto/dh_extra/dh_asn1.c
   crypto/dh_extra/params.c
   crypto/digest_extra/digest_extra.c
+  crypto/digest_extra/e_sha.c
   crypto/dilithium/dilithium.c
   crypto/dsa/dsa.c
   crypto/dsa/dsa_asn1.c
@@ -518,6 +519,7 @@ set(
   include/openssl/asn1t.h
   include/openssl/base.h
   include/openssl/base64.h
+  include/openssl/bcm_public.h
   include/openssl/bio.h
   include/openssl/blake2.h
   include/openssl/blowfish.h

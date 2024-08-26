@@ -124,15 +124,15 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_md5) {
 
 
 static void sha1_init(EVP_MD_CTX *ctx) {
-  CHECK(SHA1_Init(ctx->md_data));
+  BCM_sha1_init(ctx->md_data);
 }
 
 static void sha1_update(EVP_MD_CTX *ctx, const void *data, size_t count) {
-  CHECK(SHA1_Update(ctx->md_data, data, count));
+  BCM_sha1_update(ctx->md_data, data, count);
 }
 
 static void sha1_final(EVP_MD_CTX *ctx, uint8_t *md) {
-  CHECK(SHA1_Final(md, ctx->md_data));
+  BCM_sha1_final(md, ctx->md_data);
 }
 
 DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha1) {
@@ -274,20 +274,21 @@ typedef struct {
 
 static void md5_sha1_init(EVP_MD_CTX *md_ctx) {
   MD5_SHA1_CTX *ctx = md_ctx->md_data;
-  CHECK(MD5_Init(&ctx->md5) && SHA1_Init(&ctx->sha1));
+  CHECK(MD5_Init(&ctx->md5));
+  BCM_sha1_init(&ctx->sha1);
 }
 
 static void md5_sha1_update(EVP_MD_CTX *md_ctx, const void *data,
                             size_t count) {
   MD5_SHA1_CTX *ctx = md_ctx->md_data;
-  CHECK(MD5_Update(&ctx->md5, data, count) &&
-        SHA1_Update(&ctx->sha1, data, count));
+  CHECK(MD5_Update(&ctx->md5, data, count));
+  BCM_sha1_update(&ctx->sha1, data, count);
 }
 
 static void md5_sha1_final(EVP_MD_CTX *md_ctx, uint8_t *out) {
   MD5_SHA1_CTX *ctx = md_ctx->md_data;
-  CHECK(MD5_Final(out, &ctx->md5) &&
-        SHA1_Final(out + MD5_DIGEST_LENGTH, &ctx->sha1));
+  CHECK(MD5_Final(out, &ctx->md5));
+  BCM_sha1_final(out + MD5_DIGEST_LENGTH, &ctx->sha1);
 }
 
 DEFINE_METHOD_FUNCTION(EVP_MD, EVP_md5_sha1) {
