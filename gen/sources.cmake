@@ -324,6 +324,7 @@ set(
   crypto/cipher_extra/e_null.c
   crypto/cipher_extra/e_rc2.c
   crypto/cipher_extra/e_rc4.c
+  crypto/cipher_extra/e_sha.c
   crypto/cipher_extra/e_tls.c
   crypto/cipher_extra/tls_cbc.c
   crypto/conf/conf.c
@@ -768,6 +769,7 @@ set(
   crypto/pool/pool_test.cc
   crypto/rand_extra/fork_detect_test.cc
   crypto/rand_extra/getentropy_test.cc
+  crypto/rand_extra/rand_test.cc
   crypto/rand_extra/rand_test.cc
   crypto/refcount_test.cc
   crypto/rsa_extra/rsa_test.cc
