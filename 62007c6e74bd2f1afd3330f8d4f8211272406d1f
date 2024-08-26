@@ -649,6 +649,24 @@
       "parentUuid": "2e63da2d_782d07b3",
       "revId": "62007c6e74bd2f1afd3330f8d4f8211272406d1f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "256eb8ba_7c56d184",
+        "filename": "crypto/rand_extra/rand_extra.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-26T17:10:09Z",
+      "side": 1,
+      "message": "I think we\u0027re fine now that we\u0027re running on forks for the moment, and this will eventually catch up with fips validation.",
+      "parentUuid": "b8ec1523_9ccad849",
+      "revId": "62007c6e74bd2f1afd3330f8d4f8211272406d1f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
