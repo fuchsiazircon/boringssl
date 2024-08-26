@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7207209_cf45d566",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-26T21:40:43Z",
+      "side": 1,
+      "message": "Ah, forgot about the EC_SCALAR stuff. Good point. Done.",
+      "parentUuid": "f72144c3_2edd0c63",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 65
+      },
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d755a4a_625dccff",
@@ -64,6 +88,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87672994_ad7c18ab",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-26T21:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d755a4a_625dccff",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 36
+      },
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efbcfbd1_5c9bb6e2",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-08-26T20:23:48Z",
       "side": 1,
       "message": "If we get to the end here, we should probably put something on the error queue.",
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40537467_8e682615",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-26T21:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efbcfbd1_5c9bb6e2",
       "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
