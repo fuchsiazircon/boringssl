@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3637e2_48b7b9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T21:43:55Z",
+      "side": 1,
+      "message": "(still lgtm)",
+      "revId": "28ee5b985f6d4722d86ee229460e620e9a4043c3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b9ee6f_abd6f5fe",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T21:43:55Z",
+      "side": 1,
+      "message": "Maybe `EVP_R_DECODE_ERROR` or something. It\u0027s not actually a library-internal error.",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "28ee5b985f6d4722d86ee229460e620e9a4043c3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
