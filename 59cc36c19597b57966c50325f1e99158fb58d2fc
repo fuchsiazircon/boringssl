@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2d4bd0_503c98b6",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T20:23:48Z",
+      "side": 1,
+      "message": "We really should come up with a better ECDH API. Ah well.",
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72144c3_2edd0c63",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T20:23:48Z",
+      "side": 1,
+      "message": "If these two fail, probably should put something on the error queue.\n\n(Alternatively, if you write all this with the low-level `EC_SCALAR` stuff, `ec_scalar_from_bytes` takes care of all that. They\u0027d also avoid all allocations around here. Although it doesn\u0027t reject the all zero key.)",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 65
+      },
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d755a4a_625dccff",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T20:23:48Z",
+      "side": 1,
+      "message": "Nominally missing an error queue, but also actually impossible. 😊\n\nMaybe just `assert` or perhaps just replace `sizeof(dkp_prk)` with `dkp_prk_len` so we don\u0027t actually[0] care.\n\n[0] Well... *if* it were possible for the length to be wrong, which it isn\u0027t, neither using the other length nor the runtime check is sufficient because we might have gone out of bounds already. If we want to truly tolerate arbitrary values of `EVP_sha256()`, we\u0027d need to use `EVP_MAX_MD_SIZE` instead of 32. But this is all ridiculous because it\u0027s always going to be 32. 😊",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 36
+      },
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbcfbd1_5c9bb6e2",
+        "filename": "crypto/hpke/hpke.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-26T20:23:48Z",
+      "side": 1,
+      "message": "If we get to the end here, we should probably put something on the error queue.",
+      "revId": "59cc36c19597b57966c50325f1e99158fb58d2fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
