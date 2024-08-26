@@ -314,6 +314,7 @@
       "crypto/dh_extra/dh_asn1.c",
       "crypto/dh_extra/params.c",
       "crypto/digest_extra/digest_extra.c",
+      "crypto/digest_extra/e_sha.c",
       "crypto/dilithium/dilithium.c",
       "crypto/dsa/dsa.c",
       "crypto/dsa/dsa_asn1.c",
