@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe7d967_676ba1f2",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "Nit: Maybe let\u0027s omit this until we\u0027ve figured out what we actually need out of our BCM version. I suspect it\u0027ll ultimately be kinda goofy.",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8992cd1d_d34ebe2a",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we actually need these constants, or even to specify the values of the enumerators in the first place. I think we can just write this as:\n\n```\nenum bcm_infallible_t {\n  bcm_infallible_approved,\n  bcm_infallible_not_approved,\n};\n\nenum bcm_status_t {\n  bcm_status_approved,\n  bcm_status_not_approved,\n\n  // Failure codes\n  bcm_status_failure,  // Generic, does not map to an OpenSSL error.\n};\n\ntypedef enum bcm_status_t bcm_status;\ntypedef enum bcm_infallible_t bcm_infallible;\n\nOPENSSL_INLINE int bcm_success(bcm_status status) {\n  return status \u003d\u003d bcm_status_approved ||\n         status \u003d\u003d bcm_status_not_approved;\n}\n```\n\nThe compiler will still generate good code for this. It\u0027ll turn it into `status \u003c\u003d 1` because `status` is unsigned.",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f121a0_1374ddc7",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "`BCM_rand_load_entry` since this is a BCM API now.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d649169d_80de667c",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "Why was this exported?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6311d5f_bb282e4c",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "Nit: reflow text\n\n```suggestion\n\n// BCM_rand_bytes_hwrng attempts to fill |out| with |len| bytes of entropy from\n// the CPU hardware random number generator if one is present.\n// bcm_status_approved is returned on success, and a failure status is\n// returned otherwise.\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ed2678_a051460a",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "Probably this should also have a `bcm_infallible`.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298411c9_33527c0f",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:29:14Z",
+      "side": 1,
+      "message": "Probably keep this at `RAND_bytes` for now, until we\u0027ve figured out what we\u0027re doing with the tests. (Also this whole service indicator machinery will probably change anyway.)",
+      "range": {
+        "startLine": 2371,
+        "startChar": 16,
+        "endLine": 2371,
+        "endChar": 30
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
