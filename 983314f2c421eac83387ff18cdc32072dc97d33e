@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1895985_0c3eb2af",
+        "filename": "crypto/bcm_support.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:30:39Z",
+      "side": 1,
+      "message": "Not that it matters, but I\u0027d probably put the `extern \"C\"` first. We\u0027ve thus far tended to treat it as part of the header portion. That way we don\u0027t accidentally put a function decl outside it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fe7d967_676ba1f2",
         "filename": "crypto/fipsmodule/bcm_interface.h",
         "patchSetId": 42
