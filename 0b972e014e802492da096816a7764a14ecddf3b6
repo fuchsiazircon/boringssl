@@ -16,6 +16,24 @@
       "message": "Not sure what the old AMD PDF I found was, but I found the bit in the Intel manual that, yeah, says to do it this way. (Wonder where this came from... we did originally translate this code from OpenSSL assembly back to C, but I forget if this was our code or theirs.",
       "revId": "0b972e014e802492da096816a7764a14ecddf3b6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a547f42_de18b0e1",
+        "filename": "crypto/cpu_intel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-08-27T22:36:58Z",
+      "side": 1,
+      "message": "The only difference is that this CL makes `ext_model` be used when `base_family` is 6 or 15, instead of just 15 as it was before.  AMD\u0027s and Intel\u0027s documentation actually disagree in the `base_family \u003d\u003d 6` case (AMD says `ext_model` is reserved in that case, Intel says to use it) but it doesn\u0027t really matter because (a) probably the bits are zero anyway, and (b) AMD only used family 6 from 1999-2004 and there is no code here that looks at the model ID for that family anyway.\n\nIntel has been using family 6 since 1995 (they have only been updating the model, not the family), so following Intel\u0027s guidance for `base_family \u003d\u003d 6` is necessary anyway.",
+      "parentUuid": "8b5170d7_8edf0a74",
+      "revId": "0b972e014e802492da096816a7764a14ecddf3b6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
