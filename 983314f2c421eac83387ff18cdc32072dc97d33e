@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "666f6810_74cf5243",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-27T22:30:25Z",
+      "side": 1,
+      "message": "Lol.  I figured it might be kinda goofy, but I think we will want it eventually, happy to leave it out for now",
+      "parentUuid": "5fe7d967_676ba1f2",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8992cd1d_d34ebe2a",
         "filename": "crypto/fipsmodule/bcm_interface.h",
         "patchSetId": 42
@@ -94,6 +112,30 @@
       "writtenOn": "2024-08-27T21:29:14Z",
       "side": 1,
       "message": "Why was this exported?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e49803f_75aa6796",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-27T22:30:25Z",
+      "side": 1,
+      "message": "because dynamic linking blows up otherwise on the dynamically linked builds.  \n\nSame thing with the silly sha1 construction later too.",
+      "parentUuid": "d649169d_80de667c",
       "range": {
         "startLine": 76,
         "startChar": 0,
