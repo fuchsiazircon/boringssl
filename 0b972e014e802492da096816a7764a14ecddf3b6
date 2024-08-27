@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5170d7_8edf0a74",
+        "filename": "crypto/cpu_intel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:50:00Z",
+      "side": 1,
+      "message": "Not sure what the old AMD PDF I found was, but I found the bit in the Intel manual that, yeah, says to do it this way. (Wonder where this came from... we did originally translate this code from OpenSSL assembly back to C, but I forget if this was our code or theirs.",
+      "revId": "0b972e014e802492da096816a7764a14ecddf3b6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
