@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4620ee80_902b169a",
+        "filename": "crypto/cpu_intel.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T21:40:34Z",
+      "side": 1,
+      "message": "Oh fun. We are not super consistent about this one. We could either take the position that it\u0027s the caller\u0027s responsibility (if you check for VAES, you should also check for AVX) or that it\u0027s this machinery\u0027s responsibility.\n\nI tried to find another example of this. The most natural was AESNI\u0027s dependency on SSE2, which is irrelevant for x86_64 but is relevant for 32-bit. (But not actually because we assume SSE2 for assembly builds now.) Amusingly, the answer is... neither checks! Whoops.\n\nAnyway, I\u0027m fine doing this here. Just kinda silly all around.",
+      "revId": "6cb5f517237968da5e5e2094db7cda1b5b8452c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
