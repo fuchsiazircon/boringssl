@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e08d298_3574e03d",
+        "filename": "crypto/obj/obj_dat.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8786,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-27T17:04:55Z",
+      "side": 1,
+      "message": "Potentially silly nit: should this be MLKEM768X25519 to reflect the order of the outputs?\n\nLater: hmm, the draft calls it X25519MLKEM768 so this is probably a bad idea.",
+      "revId": "d51e2798e38f323ca39993684f884b986c4e0208",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffe927f_e71d7ca4",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-27T17:04:55Z",
+      "side": 1,
+      "message": "(And likewise here.)",
+      "revId": "d51e2798e38f323ca39993684f884b986c4e0208",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c301ef36_ee768a9e",
+        "filename": "ssl/ssl_key_share.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-08-27T17:04:55Z",
+      "side": 1,
+      "message": "It\u0027s kinda annoying that there\u0027s no easy way to lift a void function into the \"maybe monad\" of an `if (foo || bar || ...)` chain.",
+      "revId": "d51e2798e38f323ca39993684f884b986c4e0208",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
