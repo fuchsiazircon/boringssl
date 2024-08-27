@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a522c5_c86e0605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T22:19:57Z",
+      "side": 1,
+      "message": "(Haven\u0027t gotten to the actual meat of it, the assembler yet.)",
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18dc6dd3_7ff96cab",
+        "filename": "crypto/fipsmodule/modes/gcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-27T22:19:57Z",
+      "side": 1,
+      "message": "Oof, I forget if delocate breaks this. Function pointer equality is shockingly tricky of a thing, and delocate ends up rewriting some symbols into local aliases and redirectors.\n\nAt one point, we did conclude we\u0027d broken function pointer equality, but that was also a big delocate rewrite ago, so I\u0027m not sure if it\u0027s still a problem.\nhttps://boringssl-review.googlesource.com/c/boringssl/+/15064\n\nI spent much of today thinking about how we could avoid the need for delocate because it\u0027s really horrible. I think we can do it in a less broken way. Filed crbug.com/362530616 with some thoughts. But until we\u0027ve done that, it\u0027s probably best to not risk this. In the meantime... maybe we just have `CRYPTO_ghash_init` return that nice enum you\u0027ve put together?\n\n(delocate is seriously the worst.)",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
