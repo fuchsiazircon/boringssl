@@ -39,6 +39,30 @@
       },
       "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e65f8b_5302747d",
+        "filename": "crypto/fipsmodule/modes/gcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-08-27T22:53:41Z",
+      "side": 1,
+      "message": "Currently `CRYPTO_ghash_init()` is just for GHASH, not the entire AES-GCM.  It\u0027s also used by POLYVAL, and it doesn\u0027t check for AES support.  So it would need to be a separate enum for the GHASH implementation.  Would that make sense, or would you prefer to make `CRYPTO_ghash_init()` check for AES support and select an AES-GCM implementation too?",
+      "parentUuid": "18dc6dd3_7ff96cab",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
