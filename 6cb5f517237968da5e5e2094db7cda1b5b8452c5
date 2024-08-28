@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de365061_3c5d707e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-08-28T19:08:36Z",
+      "side": 1,
+      "message": "FYI, I don\u0027t have permission to set Commit-Queue +2, so someone else will need to do that.",
+      "revId": "6cb5f517237968da5e5e2094db7cda1b5b8452c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4620ee80_902b169a",
         "filename": "crypto/cpu_intel.c",
         "patchSetId": 7
