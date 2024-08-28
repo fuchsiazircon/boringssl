@@ -28,8 +28,8 @@
 #include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
-#include <openssl/md4.h>
 #include <openssl/md5.h>
+#include <openssl/md4.h>
 #include <openssl/rand.h> // TODO(bbe): only for RAND_bytes call below, replace with BCM call
 #include <openssl/rsa.h>
 #include <openssl/service_indicator.h>
@@ -1900,18 +1900,7 @@ TEST(ServiceIndicatorTest, SHA) {
 
   std::vector<uint8_t> digest;
 
-  digest.resize(MD4_DIGEST_LENGTH);
-  MD4_CTX md4_ctx;
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD4_Init(&md4_ctx)));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD4_Update(&md4_ctx, kPlaintext, sizeof(kPlaintext))));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD4_Final(digest.data(), &md4_ctx)));
-  EXPECT_EQ(Bytes(kOutput_md4), Bytes(digest));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-
+<<<<<<< HEAD
   digest.resize(MD5_DIGEST_LENGTH);
   MD5_CTX md5_ctx;
   ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD5_Init(&md5_ctx)));
@@ -1924,6 +1913,23 @@ TEST(ServiceIndicatorTest, SHA) {
   EXPECT_EQ(Bytes(kOutput_md5), Bytes(digest));
   EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
 
+||||||| parent of 958ead447 (derp)
+=======
+  // MD4 is no longer of FIPS - this is retained for now to mimic previous
+  // behavior.
+  digest.resize(MD4_DIGEST_LENGTH);
+  MD4_CTX md4_ctx;
+  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD4_Init(&md4_ctx)));
+  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
+  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
+     approved, MD4_Update(&md4_ctx, kPlaintext, sizeof(kPlaintext))));
+  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
+  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
+      approved, MD4_Final(digest.data(), &md4_ctx)));
+  EXPECT_EQ(Bytes(kOutput_md4), Bytes(digest));
+  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
+
+>>>>>>> 958ead447 (derp)
   digest.resize(SHA_DIGEST_LENGTH);
   SHA_CTX sha_ctx;
   ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, SHA1_Init(&sha_ctx)));
