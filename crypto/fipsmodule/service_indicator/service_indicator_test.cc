@@ -28,7 +28,6 @@
 #include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
-#include <openssl/md4.h>
 #include <openssl/md5.h>
 #include <openssl/rand.h> // TODO(bbe): only for RAND_bytes call below, replace with BCM call
 #include <openssl/rsa.h>
@@ -297,10 +296,6 @@ const uint8_t kDHOutput[2048 / 8] = {
     0x33, 0x07, 0x4e, 0x70, 0xee, 0x14, 0x4b, 0xa3, 0xf7, 0x4f, 0x8f, 0x1a,
     0xa2, 0xf6, 0xd1, 0xeb, 0x4d, 0x04, 0xf9, 0x4c, 0x07, 0x36, 0xb1, 0x46,
     0x53, 0x55, 0xb1, 0x23};
-
-static const uint8_t kOutput_md4[MD4_DIGEST_LENGTH] = {
-    0xab, 0x6b, 0xda, 0x84, 0xc0, 0x6b, 0xd0, 0x1d,
-    0x19, 0xc0, 0x08, 0x11, 0x07, 0x8d, 0xce, 0x0e};
 
 static const uint8_t kOutput_md5[MD5_DIGEST_LENGTH] = {
     0xe9, 0x70, 0xa2, 0xf7, 0x9c, 0x55, 0x57, 0xac,
@@ -858,14 +853,6 @@ static const struct DigestTestVector {
   // expected to be approved or not.
   const FIPSStatus expect_approved;
 } kDigestTestVectors[] = {
-    {
-        "MD4",
-        MD4_DIGEST_LENGTH,
-        &EVP_md4,
-        &MD4,
-        kOutput_md4,
-        FIPSStatus::NOT_APPROVED,
-    },
     {
         "MD5",
         MD5_DIGEST_LENGTH,
@@ -1899,18 +1886,6 @@ TEST(ServiceIndicatorTest, SHA) {
   FIPSStatus approved = FIPSStatus::NOT_APPROVED;
 
   std::vector<uint8_t> digest;
-
-  digest.resize(MD4_DIGEST_LENGTH);
-  MD4_CTX md4_ctx;
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD4_Init(&md4_ctx)));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD4_Update(&md4_ctx, kPlaintext, sizeof(kPlaintext))));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD4_Final(digest.data(), &md4_ctx)));
-  EXPECT_EQ(Bytes(kOutput_md4), Bytes(digest));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
 
   digest.resize(MD5_DIGEST_LENGTH);
   MD5_CTX md5_ctx;
