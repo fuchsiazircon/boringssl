@@ -75,7 +75,6 @@ set(
   crypto/fipsmodule/ecdsa/ecdsa.c
   crypto/fipsmodule/hkdf/hkdf.c
   crypto/fipsmodule/hmac/hmac.c
-  crypto/fipsmodule/md5/md5.c
   crypto/fipsmodule/modes/cbc.c
   crypto/fipsmodule/modes/cfb.c
   crypto/fipsmodule/modes/ctr.c
@@ -382,6 +381,7 @@ set(
   crypto/kyber/kyber.c
   crypto/lhash/lhash.c
   crypto/md4/md4.c
+  crypto/md5/md5.c
   crypto/mem.c
   crypto/mldsa/mldsa.c
   crypto/mlkem/mlkem.cc
@@ -630,7 +630,6 @@ set(
   crypto/fipsmodule/ec/p256-nistz.h
   crypto/fipsmodule/ec/p256_table.h
   crypto/fipsmodule/ecdsa/internal.h
-  crypto/fipsmodule/md5/internal.h
   crypto/fipsmodule/modes/internal.h
   crypto/fipsmodule/rand/fork_detect.h
   crypto/fipsmodule/rand/getrandom_fillin.h
@@ -644,6 +643,7 @@ set(
   crypto/keccak/internal.h
   crypto/kyber/internal.h
   crypto/lhash/internal.h
+  crypto/md5/internal.h
   crypto/mldsa/internal.h
   crypto/mlkem/internal.h
   crypto/obj/obj_dat.h
@@ -744,7 +744,6 @@ set(
   crypto/fipsmodule/ec/p256_test.cc
   crypto/fipsmodule/ecdsa/ecdsa_test.cc
   crypto/fipsmodule/hkdf/hkdf_test.cc
-  crypto/fipsmodule/md5/md5_test.cc
   crypto/fipsmodule/modes/gcm_test.cc
   crypto/fipsmodule/rand/ctrdrbg_test.cc
   crypto/fipsmodule/rand/fork_detect_test.cc
@@ -757,6 +756,7 @@ set(
   crypto/keccak/keccak_test.cc
   crypto/kyber/kyber_test.cc
   crypto/lhash/lhash_test.cc
+  crypto/md5/md5_test.cc
   crypto/mldsa/mldsa_test.cc
   crypto/mlkem/mlkem_test.cc
   crypto/obj/obj_test.cc
