@@ -423,12 +423,6 @@ static const uint8_t kTLSSeed2[16] = {
     0x31, 0x1e, 0x2b, 0x21, 0x41, 0x8d, 0x32, 0x81,
 };
 
-static const uint8_t kTLSOutput_md5_sha1[32] = {
-    0x36, 0xa9, 0x31, 0xb0, 0x43, 0xe3, 0x64, 0x72, 0xb9, 0x47, 0x54,
-    0x0d, 0x8a, 0xfc, 0xe3, 0x5c, 0x1c, 0x15, 0x67, 0x7e, 0xa3, 0x5d,
-    0xf2, 0x3a, 0x57, 0xfd, 0x50, 0x16, 0xe1, 0xa4, 0xa6, 0x37,
-};
-
 static const uint8_t kTLSOutput_sha224[32] = {
     0xdd, 0xaf, 0x6f, 0xaa, 0xd9, 0x2b, 0x3d, 0xb9, 0x46, 0x4c, 0x55,
     0x8a, 0xf7, 0xa6, 0x9b, 0x0b, 0x35, 0xcc, 0x07, 0xa7, 0x55, 0x5b,
@@ -1115,18 +1109,14 @@ static const struct RSATestVector kRSATestVectors[] = {
     // RSA test cases that are not approved in any case.
     {512, &EVP_sha1, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     // PSS with hashLen == saltLen is not possible for 512-bit modulus.
-    {1024, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     {1536, &EVP_sha256, false, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
     {1536, &EVP_sha512, true, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
-    {2048, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
-    {3071, &EVP_md5, true, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     {3071, &EVP_sha256, false, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
     {3071, &EVP_sha512, true, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
-    {4096, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
 
     // RSA 1024 is not approved under FIPS 186-5.
     {1024, &EVP_sha1, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
@@ -1773,7 +1763,6 @@ static const struct KDFTestVector {
   const uint8_t *expected_output;
   const FIPSStatus expect_approved;
 } kKDFTestVectors[] = {
-    {EVP_md5_sha1, kTLSOutput_md5_sha1, FIPSStatus::APPROVED},
     {EVP_sha224, kTLSOutput_sha224, FIPSStatus::NOT_APPROVED},
     {EVP_sha256, kTLSOutput_sha256, FIPSStatus::APPROVED},
     {EVP_sha384, kTLSOutput_sha384, FIPSStatus::APPROVED},
@@ -1914,6 +1903,8 @@ TEST(ServiceIndicatorTest, SHA) {
   EXPECT_EQ(Bytes(kOutput_md4), Bytes(digest));
   EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
 
+  // MD5 is no longer part of FIPS - this is retained for now to mimic previous
+  // behavior.
   digest.resize(MD5_DIGEST_LENGTH);
   MD5_CTX md5_ctx;
   ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD5_Init(&md5_ctx)));
