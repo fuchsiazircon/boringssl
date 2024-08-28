@@ -82,7 +82,6 @@
 #include "ec/wnaf.c"
 #include "hkdf/hkdf.c"
 #include "hmac/hmac.c"
-#include "md4/md4.c"
 #include "md5/md5.c"
 #include "modes/cbc.c"
 #include "modes/cfb.c"
