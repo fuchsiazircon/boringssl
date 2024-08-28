@@ -28,7 +28,6 @@
 #include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
-#include <openssl/md5.h>
 #include <openssl/rand.h> // TODO(bbe): only for RAND_bytes call below, replace with BCM call
 #include <openssl/rsa.h>
 #include <openssl/service_indicator.h>
@@ -297,10 +296,6 @@ const uint8_t kDHOutput[2048 / 8] = {
     0xa2, 0xf6, 0xd1, 0xeb, 0x4d, 0x04, 0xf9, 0x4c, 0x07, 0x36, 0xb1, 0x46,
     0x53, 0x55, 0xb1, 0x23};
 
-static const uint8_t kOutput_md5[MD5_DIGEST_LENGTH] = {
-    0xe9, 0x70, 0xa2, 0xf7, 0x9c, 0x55, 0x57, 0xac,
-    0x4e, 0x7f, 0x6b, 0xbc, 0xa3, 0xb9, 0xb7, 0xdb};
-
 static const uint8_t kOutput_sha1[SHA_DIGEST_LENGTH] = {
     0xaa, 0x18, 0x71, 0x34, 0x00, 0x71, 0x67, 0x9f, 0xa1, 0x6d,
     0x20, 0x82, 0x91, 0x0f, 0x53, 0x0a, 0xcd, 0x6e, 0xa4, 0x34};
@@ -416,12 +411,6 @@ static const uint8_t kTLSSeed1[16] = {
 static const uint8_t kTLSSeed2[16] = {
     0x7d, 0x24, 0x1a, 0x9d, 0x3c, 0x59, 0xbf, 0x3c,
     0x31, 0x1e, 0x2b, 0x21, 0x41, 0x8d, 0x32, 0x81,
-};
-
-static const uint8_t kTLSOutput_md5_sha1[32] = {
-    0x36, 0xa9, 0x31, 0xb0, 0x43, 0xe3, 0x64, 0x72, 0xb9, 0x47, 0x54,
-    0x0d, 0x8a, 0xfc, 0xe3, 0x5c, 0x1c, 0x15, 0x67, 0x7e, 0xa3, 0x5d,
-    0xf2, 0x3a, 0x57, 0xfd, 0x50, 0x16, 0xe1, 0xa4, 0xa6, 0x37,
 };
 
 static const uint8_t kTLSOutput_sha224[32] = {
@@ -854,14 +843,6 @@ static const struct DigestTestVector {
   const FIPSStatus expect_approved;
 } kDigestTestVectors[] = {
     {
-        "MD5",
-        MD5_DIGEST_LENGTH,
-        &EVP_md5,
-        &MD5,
-        kOutput_md5,
-        FIPSStatus::NOT_APPROVED,
-    },
-    {
         "SHA-1",
         SHA_DIGEST_LENGTH,
         &EVP_sha1,
@@ -1102,18 +1083,14 @@ static const struct RSATestVector kRSATestVectors[] = {
     // RSA test cases that are not approved in any case.
     {512, &EVP_sha1, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     // PSS with hashLen == saltLen is not possible for 512-bit modulus.
-    {1024, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     {1536, &EVP_sha256, false, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
     {1536, &EVP_sha512, true, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
-    {2048, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
-    {3071, &EVP_md5, true, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
     {3071, &EVP_sha256, false, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
     {3071, &EVP_sha512, true, FIPSStatus::NOT_APPROVED,
      FIPSStatus::NOT_APPROVED},
-    {4096, &EVP_md5, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
 
     // RSA 1024 is not approved under FIPS 186-5.
     {1024, &EVP_sha1, false, FIPSStatus::NOT_APPROVED, FIPSStatus::NOT_APPROVED},
@@ -1760,7 +1737,6 @@ static const struct KDFTestVector {
   const uint8_t *expected_output;
   const FIPSStatus expect_approved;
 } kKDFTestVectors[] = {
-    {EVP_md5_sha1, kTLSOutput_md5_sha1, FIPSStatus::APPROVED},
     {EVP_sha224, kTLSOutput_sha224, FIPSStatus::NOT_APPROVED},
     {EVP_sha256, kTLSOutput_sha256, FIPSStatus::APPROVED},
     {EVP_sha384, kTLSOutput_sha384, FIPSStatus::APPROVED},
@@ -1886,18 +1862,6 @@ TEST(ServiceIndicatorTest, SHA) {
   FIPSStatus approved = FIPSStatus::NOT_APPROVED;
 
   std::vector<uint8_t> digest;
-
-  digest.resize(MD5_DIGEST_LENGTH);
-  MD5_CTX md5_ctx;
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(approved, MD5_Init(&md5_ctx)));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD5_Update(&md5_ctx, kPlaintext, sizeof(kPlaintext))));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
-  ASSERT_TRUE(CALL_SERVICE_AND_CHECK_APPROVED(
-      approved, MD5_Final(digest.data(), &md5_ctx)));
-  EXPECT_EQ(Bytes(kOutput_md5), Bytes(digest));
-  EXPECT_EQ(approved, FIPSStatus::NOT_APPROVED);
 
   digest.resize(SHA_DIGEST_LENGTH);
   SHA_CTX sha_ctx;
