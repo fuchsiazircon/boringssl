@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef9bc2a_aebeb133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "l",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1895985_0c3eb2af",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-08-27T21:30:39Z",
       "side": 1,
       "message": "Not that it matters, but I\u0027d probably put the `extern \"C\"` first. We\u0027ve thus far tended to treat it as part of the header portion. That way we don\u0027t accidentally put a function decl outside it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb3cf20_5a5d2f27",
+        "filename": "crypto/bcm_support.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1895985_0c3eb2af",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -59,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c845332d_24cdee52",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666f6810_74cf5243",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8992cd1d_d34ebe2a",
@@ -76,6 +135,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d31433c_8abe1375",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8992cd1d_d34ebe2a",
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f121a0_1374ddc7",
@@ -89,6 +166,30 @@
       "writtenOn": "2024-08-27T21:29:14Z",
       "side": 1,
       "message": "`BCM_rand_load_entry` since this is a BCM API now.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d46b00e_ab764923",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f121a0_1374ddc7",
       "range": {
         "startLine": 71,
         "startChar": 5,
@@ -169,6 +270,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52698bbf_e7e38aa5",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6311d5f_bb282e4c",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ed2678_a051460a",
@@ -192,6 +317,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1973e7_e15a281b",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ed2678_a051460a",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "298411c9_33527c0f",
@@ -205,6 +354,30 @@
       "writtenOn": "2024-08-27T21:29:14Z",
       "side": 1,
       "message": "Probably keep this at `RAND_bytes` for now, until we\u0027ve figured out what we\u0027re doing with the tests. (Also this whole service indicator machinery will probably change anyway.)",
+      "range": {
+        "startLine": 2371,
+        "startChar": 16,
+        "endLine": 2371,
+        "endChar": 30
+      },
+      "revId": "983314f2c421eac83387ff18cdc32072dc97d33e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8999d831_b02e75b9",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-28T00:08:26Z",
+      "side": 1,
+      "message": "Ok, moved with comment at top where \u003copenssl/rand.h\u003e now has to be included again",
+      "parentUuid": "298411c9_33527c0f",
       "range": {
         "startLine": 2371,
         "startChar": 16,
