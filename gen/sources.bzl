@@ -745,7 +745,6 @@ crypto_test_sources = [
     "crypto/rand_extra/fork_detect_test.cc",
     "crypto/rand_extra/getentropy_test.cc",
     "crypto/rand_extra/rand_test.cc",
-    "crypto/rand_extra/rand_test.cc",
     "crypto/refcount_test.cc",
     "crypto/rsa_extra/rsa_test.cc",
     "crypto/self_test.cc",
