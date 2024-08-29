@@ -122,6 +122,24 @@
       "parentUuid": "bfe7ee1f_e6674cd6",
       "revId": "12280623cfab1799120f200bb16f5d7510835561",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c082f781_2ccde6cc",
+        "filename": "crypto/fipsmodule/rand/rand.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T16:48:10Z",
+      "side": 1,
+      "message": "Sounds like no, this one should be approved, so marking approved.",
+      "parentUuid": "bbfacd33_d3ab3130",
+      "revId": "12280623cfab1799120f200bb16f5d7510835561",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
