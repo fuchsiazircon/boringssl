@@ -645,7 +645,6 @@ set(
   crypto/kyber/internal.h
   crypto/lhash/internal.h
   crypto/mldsa/internal.h
-  crypto/mlkem/internal.h
   crypto/obj/obj_dat.h
   crypto/pkcs7/internal.h
   crypto/pkcs8/internal.h
