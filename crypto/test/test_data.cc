@@ -35,7 +35,7 @@ std::string GetTestData(const char *path) {
     abort();
   }
 
-  std::string full_path = runfiles->Rlocation(std::string("boringssl/") + path);
+  std::string full_path = runfiles->Rlocation(std::string("boringsslzzz/") + path);
   if (full_path.empty()) {
     fprintf(stderr, "Could not find runfile '%s'.\n", path);
     abort();
