@@ -16,6 +16,24 @@
       "message": "Ok these are kind of yuck, but didn\u0027t want to include \u003copenssl/sha.h\u003e here? \n\nMaybe we shouldn\u0027t care? define BCM versions of them? shrug?\n(the compiler will complain if they don\u0027t match).",
       "revId": "71b2b6322aadf14fe47d60860bbb9fbe02df6000",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e129de_025d1759",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T16:34:18Z",
+      "side": 1,
+      "message": "Or a reminder, let\u0027s figure out how we make SHA_CTX owned by bcm, and something we just agree to share out publicly in a reasonable manner.\n\nMaybe an include/openssl/bcm_public.h that is in turn included by sha1.h?",
+      "parentUuid": "4715bf36_6b7109c6",
+      "revId": "71b2b6322aadf14fe47d60860bbb9fbe02df6000",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
