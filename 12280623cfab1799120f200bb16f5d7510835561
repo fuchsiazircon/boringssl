@@ -16,6 +16,40 @@
       "message": "Addressed review but it removed the +2 - it\u0027ll need it again.",
       "revId": "12280623cfab1799120f200bb16f5d7510835561",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff9df07_da478589",
+        "filename": "crypto/fipsmodule/rand/rand.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-29T16:11:19Z",
+      "side": 1,
+      "message": "(Not sure which one this should be. Let\u0027s check with Adam.)",
+      "revId": "12280623cfab1799120f200bb16f5d7510835561",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997caa36_f73bcb95",
+        "filename": "crypto/fipsmodule/rand/rand.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-29T16:11:19Z",
+      "side": 1,
+      "message": "I think these want to be approved. Additional data is part of FIPS and all.",
+      "revId": "12280623cfab1799120f200bb16f5d7510835561",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
