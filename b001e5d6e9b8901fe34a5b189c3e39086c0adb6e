@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6426894_60317ec0",
+        "filename": "crypto/digest_extra/digest_extra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T00:07:52Z",
+      "side": 1,
+      "message": "This is almost certainly a no-go unless we are also presuming that tls 1.0 and tls 1.1 is out. \n\nOr this has to be split into a sha1 in bcm with md5 out, or just leave md5 in.",
+      "revId": "b001e5d6e9b8901fe34a5b189c3e39086c0adb6e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
