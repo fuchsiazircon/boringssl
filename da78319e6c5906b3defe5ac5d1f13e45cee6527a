@@ -16,6 +16,24 @@
       "message": "So this will conflict pretty good with the other BCM stuff, we should decide what lands first",
       "revId": "da78319e6c5906b3defe5ac5d1f13e45cee6527a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea57593b_8cbe4e8e",
+        "filename": "build.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-08-29T02:59:55Z",
+      "side": 1,
+      "message": "The build is currently broken, and reshuffling BCM risks other breakage. I think we need to unbreak the build first so the team that\u0027s waiting to update BoringSSL can do so.\n\n(Though git is actually pretty good about renames, so it\u0027s probably fine.)",
+      "parentUuid": "9b01d53c_74e1338e",
+      "revId": "da78319e6c5906b3defe5ac5d1f13e45cee6527a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
