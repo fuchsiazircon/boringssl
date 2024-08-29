@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8f7e21_bcfd8682",
+        "filename": "crypto/pem/pem_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T23:18:50Z",
+      "side": 1,
+      "message": "so before this treated NULL as 0 length, now it\u0027s an error?\n\noh wait, it was an error before because it treated 0 as error. \n\ngeez...",
+      "revId": "5118f979be30a71afa8e60724418fc337186fd67",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
