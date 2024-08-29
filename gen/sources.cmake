@@ -617,6 +617,7 @@ set(
   crypto/ec_extra/internal.h
   crypto/err/internal.h
   crypto/evp/internal.h
+  crypto/fipsmodule/aes/internal.h
   crypto/fipsmodule/bcm_interface.h
   crypto/fipsmodule/bn/internal.h
   crypto/fipsmodule/bn/rsaz_exp.h
