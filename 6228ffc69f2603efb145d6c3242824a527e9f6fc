@@ -16,6 +16,24 @@
       "message": "This really needs to go into digest_extra instead of here. derp.",
       "revId": "6228ffc69f2603efb145d6c3242824a527e9f6fc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc47190_bef7e426",
+        "filename": "crypto/cipher_extra/e_sha.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T00:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99ae971_0c2c1dae",
+      "revId": "6228ffc69f2603efb145d6c3242824a527e9f6fc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
