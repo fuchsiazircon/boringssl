@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42c7790_aecdbc99",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T20:30:42Z",
+      "side": 1,
+      "message": "I might not lose the comments here, just for future readers.",
+      "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cff9655_c9b0f1d8",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-29T20:30:42Z",
+      "side": 1,
+      "message": "So this ends up being a GenerateMask, with \"sample\" of the ciphertext. \n\nWe\u0027re supposed to be using a sample of size 16 bytes in both cases.\n\nThis appears to allow a larger sample than 16 bytes. It\u0027s guaranteed to\nbe at least that bug by checks againse AES_BLOCK_SIZE and/or a magic \"16\" number\nin the chacha version.  \n\nShould we just make sample a 16 byte span?\n\neither that or I\u0027m confused, but perhaps then something needs to be clearer here :)",
+      "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
