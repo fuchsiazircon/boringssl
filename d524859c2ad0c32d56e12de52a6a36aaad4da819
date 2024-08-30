@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf53afdd_29730e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-08-30T00:19:47Z",
+      "side": 1,
+      "message": "t",
+      "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42c7790_aecdbc99",
@@ -18,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac11f0b_e690e657",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-08-30T00:19:47Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "f42c7790_aecdbc99",
+      "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cff9655_c9b0f1d8",
@@ -31,6 +66,24 @@
       "writtenOn": "2024-08-29T20:30:42Z",
       "side": 1,
       "message": "So this ends up being a GenerateMask, with \"sample\" of the ciphertext. \n\nWe\u0027re supposed to be using a sample of size 16 bytes in both cases.\n\nThis appears to allow a larger sample than 16 bytes. It\u0027s guaranteed to\nbe at least that bug by checks againse AES_BLOCK_SIZE and/or a magic \"16\" number\nin the chacha version.  \n\nShould we just make sample a 16 byte span?\n\neither that or I\u0027m confused, but perhaps then something needs to be clearer here :)",
+      "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629350cf_5c7d7a03",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-08-30T00:19:47Z",
+      "side": 1,
+      "message": "On the encryption path, arguably the most correct thing to do would be to check what the sample length needed for RNE is and add padding if the plaintext length plus AEAD overhead is less than the sample length. However, with the cipher suites we currently support, that code would never be exercised.\n\nOn the decryption path, we pass in the whole ciphertext as the sample, and let GenerateRecordNumberMask fail if there\u0027s not enough. Here I\u0027m doing basically the same thing. I could add a check for ciphertext_len \u003e\u003d 16 and set that as the length for the span, but that seems like an unnecessary extra check.\n\nI\u0027ve added comments trying to clarify what I\u0027m doing. Let me know if this makes it clearer.",
+      "parentUuid": "5cff9655_c9b0f1d8",
       "revId": "d524859c2ad0c32d56e12de52a6a36aaad4da819",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
