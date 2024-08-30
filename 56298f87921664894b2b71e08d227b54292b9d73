@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2016a2d0_c7e2b783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10131
+      },
+      "writtenOn": "2024-08-30T23:02:48Z",
+      "side": 1,
+      "message": "Sorry for pinging and disappearing. By the way should I split this into 2: fix amd issue (clear fix) and 2)enable avx2 -requires thinking about asm/cfi.",
+      "revId": "56298f87921664894b2b71e08d227b54292b9d73",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95afc47b_1f8e4dcb",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Doesn\u0027t this still end up allocating stack in a loop at line 1695?",
       "parentUuid": "95afc47b_1f8e4dcb",
+      "revId": "56298f87921664894b2b71e08d227b54292b9d73",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cd9349_33bb0513",
+        "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 10131
+      },
+      "writtenOn": "2024-08-30T23:02:48Z",
+      "side": 1,
+      "message": "We allocate 1152 bytes at line 1506, use it in 128byte chunks, update chunk at line 1688 and restore rsp at line 1762. I don\u0027t think this counts as allocating in a loop? As an aside, why do we care about cfi enough to disable code?",
+      "parentUuid": "440834db_f791c2d9",
       "revId": "56298f87921664894b2b71e08d227b54292b9d73",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
