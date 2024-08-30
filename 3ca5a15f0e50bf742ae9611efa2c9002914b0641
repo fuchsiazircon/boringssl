@@ -51,6 +51,24 @@
       "message": "This in isolation is fine.",
       "revId": "3ca5a15f0e50bf742ae9611efa2c9002914b0641",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613978cc_db58af76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-30T16:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "834e6b67_ad1e408b",
+      "revId": "3ca5a15f0e50bf742ae9611efa2c9002914b0641",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
