@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87415e45_55e47c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-30T16:05:55Z",
+      "side": 1,
+      "message": "Hey adam, mostly for you to note the MD5",
+      "revId": "7a3826ec90c5a3de053f962ffd2a56fe41555906",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af73d77_d45fe0f5",
+        "filename": "crypto/fipsmodule/digest/digests.c.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-08-30T16:05:55Z",
+      "side": 1,
+      "message": "Hey adam, this is the part I\u0027m mostly unsure if we can get away with. \n\nI\u0027m not in a hurry to land this, I just am in here extracting and changing other things. \n\nIn a nutshell, we can probably only do this if we stop caring about FIPS for TLS 1.0 and 1.1 - It seems the older fips specs allowed for MD5 to be used only in this way and only for TLS. \n\nIf we still care the choices are really\n\n1) The heck with it, leave MD5 in bcm\n2) pull MD5 out and provide it externally to BCM for this case (keeping SHA1 in of course).\n\n2 probably isn\u0027t that terribly hard as it\u0027s kind of a hybrid of the other extractions and api changes I\u0027m doing, but which way we wanna go here?",
+      "revId": "7a3826ec90c5a3de053f962ffd2a56fe41555906",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
