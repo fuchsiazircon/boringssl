@@ -32,7 +32,7 @@
 #include "../bcm_support.h"
 #include "../internal.h"
 
-// TODO(crbug.com/362530616): When delocate is removed, build these files as
+// TODO(crbug.com/362530616): Now that delocate is removed, build these files as
 // separate compilation units again.
 #include "aes/aes.c.inc"
 #include "aes/aes_nohw.c.inc"
@@ -125,7 +125,6 @@ extern const uint8_t BORINGSSL_bcm_rodata_start[];
 extern const uint8_t BORINGSSL_bcm_rodata_end[];
 #endif
 
-#if defined(BORINGSSL_SHARED_LIBRARY)
 // BORINGSSL_bcm_text_hash is is default hash value for the FIPS integrity check
 // that must be replaced with the real value during the build process. This
 // value need only be distinct, i.e. so that we can safely search-and-replace it
@@ -136,7 +135,6 @@ const uint8_t BORINGSSL_bcm_text_hash[32] = {
     0xf6, 0x94, 0x9a, 0xfc, 0x83, 0x68, 0x27, 0xcb, 0xa0, 0xa0, 0x9f,
     0x6b, 0x6f, 0xde, 0x52, 0xcd, 0xe2, 0xcd, 0xff, 0x31, 0x80,
 };
-#endif  // SHARED_LIBRARY
 
 // assert_within is used to sanity check that certain symbols are within the
 // bounds of the integrity check. It checks that start <= symbol < end and

@@ -1,6 +1,6 @@
 module boringssl.googlesource.com/boringssl
 
-go 1.22
+go 1.23
 
 require (
 	golang.org/x/crypto v0.26.0
