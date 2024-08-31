@@ -22,9 +22,24 @@
 
 #if !defined(BORINGSSL_SHARED_LIBRARY) && defined(BORINGSSL_FIPS) && \
     !defined(OPENSSL_ASAN) && !defined(OPENSSL_MSAN)
-#define DEFINE_BSS_GET(type, name)        \
-  static type name __attribute__((used)); \
-  type *name##_bss_get(void) __attribute__((const));
+#define DEFINE_BSS_GET(type, name)                                           \
+  static type name;                                                          \
+  /* Define a getter function in a different section, so the linker script   \
+   * can move it outside the hashed region. */                               \
+  type *bcm_##name##_bss_get_impl(void);                                     \
+  __attribute__((section(".text.bcm_support")))                              \
+  type *bcm_##name##_bss_get_impl(void) {                                    \
+    return &name;                                                            \
+  }                                                                          \
+  /* The getter must not be inlined. However, clang does not respect         \
+   * noinline. See https://github.com/llvm/llvm-project/issues/45808. As a   \
+   * workaround, we define the function with the wrong name, and realign the \
+   * names as part of the objcopy pass. */                                   \
+  type *bcm_##name##_bss_get(void) __attribute__((const));                   \
+  /* The getter functions are exported, but static variables are usually     \
+   * named with short names. Define static wrapper function so the caller    \
+   * can use a short name, while the symbol itself is prefixed. */           \
+  static type *name##_bss_get(void) { return bcm_##name##_bss_get(); }
 // For FIPS builds we require that CRYPTO_ONCE_INIT be zero.
 #define DEFINE_STATIC_ONCE(name) DEFINE_BSS_GET(CRYPTO_once_t, name)
 // For FIPS builds we require that CRYPTO_MUTEX_INIT be zero.
