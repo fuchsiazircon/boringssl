@@ -17,6 +17,8 @@
 
 #include <openssl/bcm_public.h>
 
+#include "../internal.h"
+
 // This header will eventually become the interface between BCM and the
 // rest of libcrypto. More cleanly separating the two is still a work in
 // progress (see https://crbug.com/boringssl/722) so, at the moment, we

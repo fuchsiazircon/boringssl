@@ -1,6 +1,6 @@
 module boringssl.googlesource.com/boringssl
 
-go 1.22
+go 1.23
 
 require (
 	filippo.io/mlkem768 v0.0.0-20240821141156-859a9b3f2ff6
