@@ -31,10 +31,16 @@ import (
 	"strings"
 
 	"boringssl.googlesource.com/boringssl.git/util/ar"
-	"boringssl.googlesource.com/boringssl.git/util/fipstools/fipscommon"
 )
 
-func do(outPath, oInput string, arInput string) error {
+// uninitHashValue is the default hash value that we inject into the module.
+// This value need only be distinct, i.e. so that we can safely
+// search-and-replace it in an object file. It must match the value in bcm.c.
+var uninitHashValue = [32]byte{
+	0xae, 0x2c, 0xea, 0x2a, 0xbd, 0xa6, 0xf3, 0xec, 0x97, 0x7f, 0x9b, 0xf6, 0x94, 0x9a, 0xfc, 0x83, 0x68, 0x27, 0xcb, 0xa0, 0xa0, 0x9f, 0x6b, 0x6f, 0xde, 0x52, 0xcd, 0xe2, 0xcd, 0xff, 0x31, 0x80,
+}
+
+func do(outPath, oInput, arInput, rewriteInput string) error {
 	var objectBytes []byte
 	var isStatic bool
 	var perm os.FileMode
@@ -230,15 +236,22 @@ func do(outPath, oInput string, arInput string) error {
 	}
 	calculated := mac.Sum(nil)
 
+	// Use a different input object if specified.
+	if len(rewriteInput) > 0 {
+		objectBytes, err = os.ReadFile(rewriteInput)
+		if err != nil {
+			return err
+		}
+	}
+
 	// Replace the default hash value in the object with the calculated
 	// value and write it out.
-
-	offset := bytes.Index(objectBytes, fipscommon.UninitHashValue[:])
+	offset := bytes.Index(objectBytes, uninitHashValue[:])
 	if offset < 0 {
 		return errors.New("did not find uninitialised hash value in object file")
 	}
 
-	if bytes.Index(objectBytes[offset+1:], fipscommon.UninitHashValue[:]) >= 0 {
+	if bytes.Index(objectBytes[offset+1:], uninitHashValue[:]) >= 0 {
 		return errors.New("found two occurrences of uninitialised hash value in object file")
 	}
 
@@ -252,12 +265,13 @@ func do(outPath, oInput string, arInput string) error {
 
 func main() {
 	arInput := flag.String("in-archive", "", "Path to a .a file")
-	oInput := flag.String("in-object", "", "Path to a .o file")
+	oInput := flag.String("in-object", "", "Path to a .o or .so file")
+	rewriteInput := flag.String("in-rewrite", "", "An optional file to be rewritten instead of the input object")
 	outPath := flag.String("o", "", "Path to output object")
 
 	flag.Parse()
 
-	if err := do(*outPath, *oInput, *arInput); err != nil {
+	if err := do(*outPath, *oInput, *arInput, *rewriteInput); err != nil {
 		fmt.Fprintf(os.Stderr, "%s\n", err)
 		os.Exit(1)
 	}

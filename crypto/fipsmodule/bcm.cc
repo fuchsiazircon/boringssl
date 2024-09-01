@@ -32,7 +32,7 @@
 #include "../internal.h"
 #include "bcm_interface.h"
 
-// TODO(crbug.com/362530616): When delocate is removed, build these files as
+// TODO(crbug.com/362530616): Now that delocate is removed, build these files as
 // separate compilation units again.
 #include "aes/aes.cc.inc"
 #include "aes/aes_nohw.cc.inc"

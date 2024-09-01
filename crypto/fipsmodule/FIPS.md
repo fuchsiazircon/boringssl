@@ -89,7 +89,7 @@ There are two build configurations supported: static and shared. The shared buil
 
 ### Shared build
 
-First, all the C source files for the module are compiled as a single unit by compiling a single source file that `#include`s them all (this is `bcm.c`). This, along with some assembly sources, comprise the FIPS module.
+First, all the C and assembly source files for the module are compiled. These comprise the FIPS module.
 
 The object files resulting from compiling (or assembling) those files is linked in partial-linking mode with a linker script that causes the linker to insert symbols marking the beginning and end of the text and rodata sections. The linker script also discards other types of data sections to ensure that no unhashed data is used by the module.
 
@@ -101,48 +101,64 @@ Once the partially-linked result is linked again, with other parts of libcrypto,
 
 The static build cannot depend on the shared-object link to resolve relocations and thus must take another path.
 
-As with the shared build, all the C sources are build in a single compilation unit. The `-fPIC` flag is used to cause the compiler to use IP-relative addressing in many (but not all) cases. Also the `-S` flag is used to instruct the compiler to produce a textual assembly file rather than a binary object file.
+As with the shared build, all the sources are built, initially in the form of a normal static library, `bcm_library.a`. The `-fPIC` flag is used to cause the compiler to use IP-relative addressing in many (but not all) cases. The result is then further processed to eliminate the remaining sources of relocations.
 
-The textual assembly file is then processed by a script to merge in assembly implementations of some primitives and to eliminate the remaining sources of relocations.
+#### GOT Indirections
 
-##### Redirector functions
+In UNIX C toolchains, the compiler does not generally know whether an `extern` symbol will in the same shared object or a different one. This is not determined until link time. As a result, when taking the address of an `extern` function or data, the compiler must [conservatively emit code that uses the GOT](https://maskray.me/blog/2021-08-29-all-about-global-offset-table#undefined-symbols). While the linker [sometimes optimizes this](https://maskray.me/blog/2021-08-29-all-about-global-offset-table#got-indirection-to-pc-relative), it does not always do this. GOT references can still end up in the final link.
 
-The most obvious cause of relocations are out-calls from the module to non-cryptographic functions outside of the module. Most obviously these include `malloc`, `memcpy` and other libc functions, but also include calls to support code in BoringSSL such as functions for managing the error queue.
+The distance to the GOT is not known until the final link, so we avoid this output by making symbols have "hidden" shared library visibility. This tells the compiler the symbol will ultimately be defined in the same shared object, which avoids a GOT indirection.
 
-Offsets to these functions cannot be known until the final link because only the linker sees the object files containing them. Thus calls to these functions are rewritten into an IP-relative jump to a redirector function. The redirector functions contain a single jump instruction to the real function and are placed outside of the module and are thus not hashed (see diagram).
+#### Redirector functions
 
+The next cause of relocations are out-calls from the module to non-cryptographic functions outside of the module. Most obviously these include `malloc`, `memcpy` and other libc functions, but also include calls to support code in BoringSSL such as functions for managing the error queue.
+
+Offsets to the GOT and PLT entries for these functions cannot be known until the final link because only the linker sees the object files containing them. These references to these symbols are rewritten to call redirector functions. The redirector functions contain a single jump instruction to the real function. This is done with the help of `fix_fips_symbols.go` which inspects the FIPS module's referenced symbols, generates necessary redirector functions, and symbol renames.
+
+The generated symbol renames are passed to `objcopy` to rewrite `bcm_library.a`, and the generated redirector functions are assembled. This process is essentially the same as if we had simply written our code as follows:
+
+```
+// Support code:
+void *bcm_redirector_memcpy(void *dst, const void *src, size_t n) {
+  return memcpy(dst, src, n);
+}
+
+// Module code:
+void foo(void) {
+  // ...
+  bcm_redirector_memcpy(dst, src, n);  // Instead of memcpy(dst, src, n)
+  // ...
+}
+```
+
+However, the compiler will sometimes emit references to `memcpy` and other symbols on its own, so we must do this rewrite after the compile.
+
+Finally, the rewritten module and redirector functions are linked in partial-linking mode with a linker script that places the redirector functions just outside the module (see diagram). This ensures their offset from the module is consistent. As in the shared library build, the linker script inserts symbols marking the beginning and end of the module's text section.
+
+<!-- Source of diagram at go/boringssl-intcheck1. Download as PNG to export. -->
 ![module structure](./intcheck1.png)
 
-In this diagram, the integrity check hashes from `module_start` to `module_end`. Since this does not cover the jump to `memcpy`, it's fine that the linker will poke the final offset into that instruction.
+In this diagram, the integrity check hashes from `text_start` to `text_end`. Since this does not cover the jump to `memcpy`, it's fine that the linker will poke the final offset into that instruction.
 
-##### Read-only data
+#### Read-only data
 
-Normally read-only data is placed in an `.rodata` segment that doesn't get mapped into memory with execute permissions. However, the offset of the data segment from the text segment is another thing that isn't determined until the final link. In order to fix data offsets before the link, read-only data is simply placed in the module's `.text` segment. This might make building ROP chains easier for an attacker, but so it goes.
+Normally read-only data is placed in an `.rodata` segment that doesn't get mapped into memory with execute permissions. However, the offset of the data segment from the text segment is another thing that isn't determined until the final link. In order to fix data offsets before the link, the linker script moves read-only data to the module's `.text` segment. This might make building ROP chains easier for an attacker, but so it goes.
 
-Data containing function pointers remains an issue. The source-code changes described above for the shared build apply here too, but no direct references to a BSS section are possible because the offset to that section is not known at compile time. Instead, the script generates functions outside of the module that return pointers to these areas of memory—they effectively act like special-purpose malloc calls that cannot fail.
+Data containing function pointers remains an issue. The source-code changes described above for the shared build apply here too, but no direct references to a BSS section are possible because the offset to that section is not known at compile time. Instead, such references are indirected as described below.
 
-##### Read-write data
+#### Read-write data
 
 Mutable data is a problem. It cannot be in the text segment because the text segment is mapped read-only. If it's in a different segment then the code cannot reference it with a known, IP-relative offset because the segment layout is only fixed during the final link.
 
 In order to allow this we use a similar design to the redirector functions: the code references a symbol that's in the text segment, but out of the module and thus not hashed. A relocation record is emitted to instruct the linker to poke the final offset to the variable in that location. Thus the only change needed is an extra indirection when loading the value.
 
-##### Other transforms
-
-The script performs a number of other transformations which are worth noting but do not warrant their own discussions:
-
-1.  It duplicates each global symbol with a local symbol that has `_local_target` appended to the name. References to the global symbols are rewritten to use these duplicates instead. Otherwise, although the generated code uses IP-relative references, relocations are emitted for global symbols in case they are overridden by a different object file during the link.
-1.  Various sections, notably `.rodata`, are moved to the `.text` section, inside the module, so module code may reference it without relocations.
-1.  For each BSS symbol, it generates a function named after that symbol but with `_bss_get` appended, which returns its address.
-1.  It inserts the labels that delimit the module's code and data (called `module_start` and `module_end` in the diagram above).
-1.  It adds a 64-byte, read-only array outside of the module to contain the known-good HMAC value.
-
-##### Integrity testing
+#### Integrity testing
 
 In order to actually implement the integrity test, a constructor function within the module calculates an HMAC from `module_start` to `module_end` using a fixed, all-zero key. It compares the result with the known-good value added (by the script) to the unhashed portion of the text segment. If they don't match, it calls `exit` in an infinite loop.
 
-Initially the known-good value will be incorrect. Another script (`inject_hash.go`) calculates the correct value from the assembled object and injects it back into the object.
+Initially the known-good value will be incorrect. Another script (`inject_hash.go`) calculates the correct value from the assembled object and injects it back into the object. When we calculate the correct value, we link `bcm.o` into a sample shared library to evaluate relocations first. Although the above process ensures that the module's text segment is the same every it is linked, partial linking does not evaluate relocations. This means `bcm.o` still has relocations, but their results are independent of anything else we link with.
 
+<!-- Source of diagram at go/boringssl-intcheck2. Download as PNG to export. -->
 ![build process](./intcheck2.png)
 
 ### Comparison with OpenSSL's method
@@ -152,8 +168,8 @@ Initially the known-good value will be incorrect. Another script (`inject_hash.g
 OpenSSL's solution to this problem is very similar to our shared build, with just a few differences:
 
 1.  OpenSSL deals with run-time relocations by not hashing parts of the module's data.
-1.  OpenSSL uses `ld -r` (the partial linking mode) to merge a number of object files into their `fipscanister.o`. For BoringCrypto's static build, we merge all the C source files by building a single C file that #includes all the others, and we merge the assembly sources by appending them to the assembly output from the C compiler.
-1.  OpenSSL depends on the link order and inserts two object files, `fips_start.o` and `fips_end.o`, in order to establish the `module_start` and `module_end` values. BoringCrypto adds labels at the correct places in the assembly for the static build, or uses a linker script for the shared build.
+1.  OpenSSL uses `ld -r` (the partial linking mode) to merge a number of object files into their `fipscanister.o`. BoringCrypto also uses `ld -r`, but with a linker script to control section layout.
+1.  OpenSSL depends on the link order and inserts two object files, `fips_start.o` and `fips_end.o`, in order to establish the `module_start` and `module_end` values. BoringCrypto uses a linker script to define symbols at the correct places.
 1.  OpenSSL calculates the hash after the final link and either injects it into the binary or recompiles with the value of the hash passed in as a #define. BoringCrypto calculates it prior to the final link and injects it into the object file.
 1.  OpenSSL references read-write data directly, since it can know the offsets to it. BoringCrypto indirects these loads and stores.
 1.  OpenSSL doesn't run the power-on test until `FIPS_module_mode_set` is called. BoringCrypto does it in a constructor function. Failure of the test is non-fatal in OpenSSL, BoringCrypto will crash.

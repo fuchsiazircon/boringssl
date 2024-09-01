@@ -339,7 +339,7 @@ if(FIPS)
     if(BUILD_SHARED_LIBS)
       set(FIPS_SHARED "1")
     else()
-      set(FIPS_DELOCATE "1")
+      set(FIPS_STATIC "1")
     endif()
   endif()
   if(FIPS_SHARED)
@@ -368,7 +368,7 @@ if(OPENSSL_NO_ASM)
   add_definitions(-DOPENSSL_NO_ASM)
 endif()
 
-if(FIPS_DELOCATE OR NOT OPENSSL_NO_ASM)
+if(FIPS_STATIC OR NOT OPENSSL_NO_ASM)
   # On x86 and x86_64 Windows, we use the NASM output.
   if(WIN32 AND CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|x86_64|amd64|x86|i[3-6]86")
     enable_language(ASM_NASM)
@@ -514,8 +514,8 @@ elseif(OPENSSL_NASM)
   set(TEST_SUPPORT_SOURCES_ASM_USED ${TEST_SUPPORT_SOURCES_NASM})
 endif()
 
-if(FIPS_DELOCATE AND FIPS_SHARED)
-  message(FATAL_ERROR "Can't set both delocate and shared mode for FIPS build")
+if(FIPS_STATIC AND FIPS_SHARED)
+  message(FATAL_ERROR "Can't set both static and shared mode for FIPS build")
 endif()
 
 # OSS-Fuzz relies on BORINGSSL_ALLOW_CXX_RUNTIME because -fno-rtti and
@@ -527,52 +527,73 @@ if(NOT MSVC AND NOT BORINGSSL_ALLOW_CXX_RUNTIME)
   set(NO_CXX_RUNTIME_FLAGS -fno-exceptions -fno-rtti)
 endif()
 
-if(FIPS_DELOCATE)
-  add_library(bcm_c_generated_asm STATIC ${BCM_SOURCES})
+if(FIPS_STATIC)
+  add_library(bcm_library STATIC ${BCM_SOURCES} ${BCM_SOURCES_ASM_USED})
   # The C++ code in libcrypto shouldn't depend on libstdc++.
-  target_compile_options(bcm_c_generated_asm PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${NO_CXX_RUNTIME_FLAGS}> "-S")
-  add_dependencies(bcm_c_generated_asm boringssl_prefix_symbols)
-  target_include_directories(bcm_c_generated_asm PRIVATE ${PROJECT_SOURCE_DIR}/include)
-  set_target_properties(bcm_c_generated_asm PROPERTIES POSITION_INDEPENDENT_CODE ON)
-  if(CLANG)
-    # Clang warns when passing both -c (from CMake) and -S.
-    target_compile_options(bcm_c_generated_asm PRIVATE "-Wno-unused-command-line-argument")
-  endif()
+  target_compile_options(bcm_library PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${NO_CXX_RUNTIME_FLAGS}>)
+  add_dependencies(bcm_library boringssl_prefix_symbols)
+  target_compile_options(
+    bcm_library PRIVATE
+    $<$<COMPILE_LANGUAGE:CXX,C>:-include ${PROJECT_SOURCE_DIR}/crypto/fipsmodule/hidden_visibility.inc>)
+  target_include_directories(bcm_library PRIVATE ${PROJECT_SOURCE_DIR}/include)
 
-  set(TARGET_FLAG "")
-  if(CMAKE_ASM_COMPILER_TARGET)
-    set(TARGET_FLAG "--target=${CMAKE_ASM_COMPILER_TARGET}")
-  endif()
-
-  go_executable(delocate boringssl.googlesource.com/boringssl.git/util/fipstools/delocate)
+  # Determine the symbols that need redirectors.
+  go_executable(fix_fips_symbols boringssl.googlesource.com/boringssl.git/util/fipstools/fix_fips_symbols)
   add_custom_command(
-    OUTPUT bcm-delocated.S
-    COMMAND ${CMAKE_CURRENT_BINARY_DIR}/delocate
-            -a $<TARGET_FILE:bcm_c_generated_asm>
-            -o ${CMAKE_CURRENT_BINARY_DIR}/bcm-delocated.S
-            -cc ${CMAKE_ASM_COMPILER}
-            -cc-flags "${TARGET_FLAG} ${CMAKE_ASM_FLAGS}"
-            ${BCM_SOURCES_ASM_USED}
-            ${CRYPTO_HEADERS}
-    DEPENDS bcm_c_generated_asm
-            delocate
-            ${BCM_SOURCES_ASM_USED}
-            ${CRYPTO_HEADERS}
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    OUTPUT bcm_redirectors.S bcm_redefine_syms.txt
+    COMMAND ./fix_fips_symbols -out bcm_redirectors.S
+            -out-symbols bcm_redefine_syms.txt $<TARGET_FILE:bcm_library>
+    DEPENDS fix_fips_symbols bcm_library
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
   )
 
-  add_library(bcm_hashunset STATIC bcm-delocated.S)
-  set_target_properties(bcm_hashunset PROPERTIES POSITION_INDEPENDENT_CODE ON)
-  set_target_properties(bcm_hashunset PROPERTIES LINKER_LANGUAGE C)
+  # Build the redirectors and rewrite bcm_library to reference the redirectors
+  # instead of the original symbols.
+  add_library(bcm_redirectors OBJECT bcm_redirectors.S)
+  target_include_directories(bcm_redirectors PRIVATE ${PROJECT_SOURCE_DIR}/include)
+  add_custom_command(
+    OUTPUT bcm_library_rewrite.a
+    COMMAND ${CMAKE_OBJCOPY} --redefine-syms=bcm_redefine_syms.txt
+            $<TARGET_FILE:bcm_library> bcm_library_rewrite.a
+    DEPENDS bcm_library bcm_redefine_syms.txt
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+  )
 
+  # Partially link the rewritten library with the supporting code, to fix the
+  # offsets. The linker script orders the sections appropriately and brackets
+  # the hashed region. --force-group-allocation is needed to correctly resolve
+  # C++ inline functions. There is a corresponding FORCE_GROUP_ALLOCATION
+  # command for linker scripts, but lld does not support it.
+  add_custom_command(
+    OUTPUT bcm_hashunset.o
+    COMMAND ${CMAKE_LINKER} -r
+            --force-group-allocation
+            -T ${CMAKE_CURRENT_SOURCE_DIR}/crypto/fipsmodule/fips_static.lds
+            -o bcm_hashunset.o
+            $<TARGET_OBJECTS:bcm_redirectors>
+            --whole-archive bcm_library_rewrite.a
+    DEPENDS bcm_redirectors bcm_library_rewrite.a crypto/fipsmodule/fips_static.lds
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+  )
+
+  # Although the hashed region of bcm_hashunset.o should be independent of other
+  # code it is linked with, partial linking leaves the relocations unevaluated.
+  # Make a dummy shared object to apply the relocations.
+  add_library(bcm_relocated SHARED bcm_hashunset.o)
+  set_target_properties(bcm_relocated PROPERTIES LINKER_LANGUAGE CXX)
+  target_link_options(bcm_relocated PRIVATE "-Wl,--export-dynamic-symbol=BORINGSSL_bcm_text_*,-z,undefs")
+
+  # Compute the hash and write it in bcm_hashunset.o for the final bcm.o.
   go_executable(inject_hash
                 boringssl.googlesource.com/boringssl.git/util/fipstools/inject_hash)
   add_custom_command(
     OUTPUT bcm.o
-    COMMAND ./inject_hash -o bcm.o -in-archive $<TARGET_FILE:bcm_hashunset>
-    DEPENDS bcm_hashunset inject_hash
+    COMMAND ./inject_hash -o bcm.o
+            -in-object $<TARGET_FILE:bcm_relocated> -in-rewrite bcm_hashunset.o
+    DEPENDS bcm_hashunset.o bcm_relocated inject_hash
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
   )
+
   set(CRYPTO_FIPS_OBJECTS bcm.o)
 elseif(FIPS_SHARED)
   if(NOT BUILD_SHARED_LIBS)

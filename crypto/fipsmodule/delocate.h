@@ -23,11 +23,21 @@
 #if !defined(BORINGSSL_SHARED_LIBRARY) && defined(BORINGSSL_FIPS) && \
     !defined(OPENSSL_ASAN) && !defined(OPENSSL_MSAN)
 #define DEFINE_BSS_GET(type, name, init_value)                                 \
-  /* delocate needs C linkage and for |name| to be unique across BCM. */       \
+  static type bcm_##name = init_value;                                         \
+                                                                               \
+  /* Define an accessor for the symbol in a different section, so the linker   \
+   * script can move it outside the hashed region. The getter must not be      \
+   * inlined. However, clang does not respect noinline. See                    \
+   * https://github.com/llvm/llvm-project/issues/45808. As a workaround, we    \
+   * define the function with the wrong name, and realign the names as part of \
+   * the objcopy pass. To do so, the names must have C linkage. */             \
   extern "C" {                                                                 \
-  extern type bcm_##name;                                                      \
-  type bcm_##name = init_value;                                                \
   type *bcm_##name##_bss_get(void) __attribute__((const));                     \
+  type *bcm_##name##_bss_get_impl(void);                                       \
+  __attribute__((section(".text.bcm_support")))                                \
+  type *bcm_##name##_bss_get_impl(void) {                                      \
+    return &bcm_##name;                                                        \
+  }                                                                            \
   } /* extern "C" */                                                           \
                                                                                \
   /* The getter functions are exported, but static variables are usually named \
