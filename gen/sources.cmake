@@ -374,7 +374,6 @@ set(
   crypto/evp/scrypt.c
   crypto/evp/sign.c
   crypto/ex_data.c
-  crypto/fipsmodule/fips_shared_support.c
   crypto/hpke/hpke.c
   crypto/hrss/hrss.c
   crypto/keccak/keccak.c
