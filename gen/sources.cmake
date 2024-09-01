@@ -18,6 +18,7 @@ set(
   BCM_SOURCES
 
   crypto/fipsmodule/bcm.cc
+  crypto/fipsmodule/fips_support.cc
 )
 
 set(
@@ -387,7 +388,6 @@ set(
   crypto/evp/scrypt.cc
   crypto/evp/sign.cc
   crypto/ex_data.cc
-  crypto/fipsmodule/fips_shared_support.cc
   crypto/fuzzer_mode.cc
   crypto/hpke/hpke.cc
   crypto/hrss/hrss.cc
