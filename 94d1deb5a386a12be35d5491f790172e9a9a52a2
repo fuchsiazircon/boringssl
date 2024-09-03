@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395dec13_8e04b627",
+        "filename": "util/fipstools/fix_fips_symbols/fix_fips_symbols.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T23:28:30Z",
+      "side": 1,
+      "message": "Self-review: `AARCH64_VALID_CALL_TARGET`",
+      "revId": "94d1deb5a386a12be35d5491f790172e9a9a52a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4dd083c_d2ec0e6d",
+        "filename": "util/fipstools/fix_fips_symbols/fix_fips_symbols.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T23:28:30Z",
+      "side": 1,
+      "message": "Self-review: `_CET_ENDBR`",
+      "revId": "94d1deb5a386a12be35d5491f790172e9a9a52a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
