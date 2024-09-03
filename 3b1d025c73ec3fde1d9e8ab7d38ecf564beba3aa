@@ -16,6 +16,24 @@
       "message": "Hold briefly while I check some benchmarks",
       "revId": "3b1d025c73ec3fde1d9e8ab7d38ecf564beba3aa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff29f050_da06eecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T18:54:46Z",
+      "side": 1,
+      "message": "`attribute(const)` made all the difference.",
+      "parentUuid": "5c1be911_80295863",
+      "revId": "3b1d025c73ec3fde1d9e8ab7d38ecf564beba3aa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
