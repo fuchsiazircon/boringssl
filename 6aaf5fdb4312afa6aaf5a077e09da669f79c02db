@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfc0642_5736d3c8",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T22:41:23Z",
+      "side": 1,
+      "message": "Needed for OPENSSL_INLINE",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8895a892_8ae0a2b1",
+        "filename": "crypto/fipsmodule/delocate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T22:41:23Z",
+      "side": 1,
+      "message": "This is basically putting it in another compilation unit, but without the fuss of actually doing it. 😊",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f93b5df_72a7de46",
+        "filename": "crypto/fipsmodule/fips_static.lds",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T22:41:23Z",
+      "side": 1,
+      "message": "We don\u0027t really need all this. I just figured we may as well just mimic the real linker\u0027s behavior and be compatible with all this stuff if we have it.",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bf0cc0_15e9134f",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T22:41:23Z",
+      "side": 1,
+      "message": "Self-review: s/does/does not/",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
