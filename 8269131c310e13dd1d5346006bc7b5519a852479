@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756a989d_9f91c9c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-03T17:19:06Z",
+      "side": 1,
+      "message": "This is nicer just deleting all the goo.",
+      "revId": "8269131c310e13dd1d5346006bc7b5519a852479",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

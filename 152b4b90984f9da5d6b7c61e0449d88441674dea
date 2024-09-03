@@ -69,6 +69,24 @@
       "parentUuid": "8da10ec7_7d2171f1",
       "revId": "152b4b90984f9da5d6b7c61e0449d88441674dea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f0c464_dfa5f332",
+        "filename": "rust/bssl-crypto/deny.toml",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-03T17:19:06Z",
+      "side": 1,
+      "message": "yeah, this might be better if things could change their minds upstream and set a non-empty default, when we want this to be empty.",
+      "parentUuid": "6386948d_b047ddd5",
+      "revId": "152b4b90984f9da5d6b7c61e0449d88441674dea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
