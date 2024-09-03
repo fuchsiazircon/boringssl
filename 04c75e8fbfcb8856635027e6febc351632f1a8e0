@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6def7d1_31e0c853",
+        "filename": "crypto/fipsmodule/sha/sha_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-03T22:03:09Z",
+      "side": 1,
+      "message": "Should these public API tests just be moved out when the public API parts are moved out and tested *there* instead of *here* - with this test actually calling the in module versions?",
+      "parentUuid": "d4009ab8_d6b1eddd",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db227ca_2e40d2d4",
         "filename": "include/openssl/bcm_public.h",
         "patchSetId": 11
