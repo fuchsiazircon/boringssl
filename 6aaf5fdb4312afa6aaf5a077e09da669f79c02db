@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1edf8e5_70953312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T23:35:21Z",
+      "side": 1,
+      "message": "Okay, figured out the issue. This is horrible.\n\n`BORINGSSL_bcm_text_hash` being defined in `bcm.c` is a problem because now, when marked hidden and thus not redirectable, GCC is deciding to inline the value of the array into the code it generates!\n\nWill fix that...",
+      "parentUuid": "667bad12_8d86d983",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d140c5_5957906f",
         "filename": "crypto/fipsmodule/FIPS.md",
         "patchSetId": 7
