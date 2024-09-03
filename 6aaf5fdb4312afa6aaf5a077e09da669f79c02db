@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d140c5_5957906f",
+        "filename": "crypto/fipsmodule/FIPS.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-03T22:48:24Z",
+      "side": 1,
+      "message": "Self-review: the new diagram says `text_start` and `text_end` to match the actual symbols.",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7cfc0642_5736d3c8",
