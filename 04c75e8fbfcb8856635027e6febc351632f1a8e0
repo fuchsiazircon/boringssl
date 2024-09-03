@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cedb3bc_3b700f16",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-03T22:00:05Z",
+      "side": 1,
+      "message": "Yeah, I was thinking that - effectively the public SHA1 function can just become\ncalls to the BCM IUF api\u0027s with a SHA_ctx and an OpenSSL cleanse, with that funciton itself outside the module.  The quesion then is really, well, since that\nwas \"in\" the module before, where do we draw the line?",
+      "parentUuid": "e1320274_c568e355",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1887e48c_ec0a174d",
         "filename": "crypto/fipsmodule/bcm_interface.h",
         "patchSetId": 11
