@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6786779a_ec9f8d94",
+        "filename": "crypto/fipsmodule/ec/p256-nistz.c.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-03T20:48:29Z",
+      "side": 1,
+      "message": "Nit: It has always bugged me that this isn\u0027t called ecp_nistz256_mul_mont_bmi2_adx, or something indicting the features it is using.",
+      "revId": "4be39f3be3ab9079077d61f31a640019d09bd3f5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
