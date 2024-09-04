@@ -34,6 +34,24 @@
       "parentUuid": "79df39c2_128a371a",
       "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446998f9_d9d45295",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-04T17:54:48Z",
+      "side": 0,
+      "message": "or should that not be covered by the \"thou shalt only use the fipsy things\" and therefore this is not dealt with by approved/not approved but if you are doing md4 or sm2 or whatever you are most assuredly not in the realm of the blessed?",
+      "parentUuid": "f2c1e656_8b6e686c",
+      "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
