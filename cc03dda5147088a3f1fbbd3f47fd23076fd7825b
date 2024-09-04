@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd09a29_37128073",
+        "filename": "crypto/md4/md4.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T17:48:33Z",
+      "side": 1,
+      "message": "Nits:\n\nInclude order conventions come from https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nNo need to include `\u003copenssl/base.h\u003e`. That is implicitly pulled in by every other header.\n\nAlso unclear to me why we need to pull in `\u003copenssl/mem.h\u003e`. This file doesn\u0027t allocate anything.",
+      "revId": "cc03dda5147088a3f1fbbd3f47fd23076fd7825b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d3c4e4_f91390f4",
+        "filename": "crypto/md4/md4.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T17:48:33Z",
+      "side": 1,
+      "message": "This is an artifact of `#include`-ing everything together and is no longer needed.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "cc03dda5147088a3f1fbbd3f47fd23076fd7825b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
