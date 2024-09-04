@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t work. See https://boringssl-review.googlesource.com/c/boringssl/+/70849/comments/667bad12_8d86d983\n\nWill need to probably drop this patch from the chain and then reshuffle things a bit. This was a bit too clever. Easiest is probably to just put them in separate files, since the new delocate is perfectly fine with multiple files in a BCM.",
       "revId": "e227f86adf722154559e78a39957ba14f1cd9b36",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a013b7f6_1fb95184",
+        "filename": "crypto/fipsmodule/bcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-04T15:38:40Z",
+      "side": 1,
+      "message": "If you are fighting with trying to do this separately and still having the old delocate work with it so the patch can land separately, just do it the way you want and roll it into the big one. it\u0027s not going to aid review that much landing this separately and this is obvious what\u0027s going on ;)",
+      "parentUuid": "861f656a_968acf05",
+      "revId": "e227f86adf722154559e78a39957ba14f1cd9b36",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
