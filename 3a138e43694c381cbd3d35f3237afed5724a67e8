@@ -16,6 +16,24 @@
       "message": "Don\u0027t we still need to test that MD4 does not read as approved, by virtue of not being in the FIPS module? (Not sure. Adam?)",
       "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c1e656_8b6e686c",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-04T17:52:58Z",
+      "side": 0,
+      "message": "That is amusing but I can\u0027t see how you can draw approved/not approved conclusions for thigns that aren\u0027t part of FIPS.  i mean, if I have an sm2 function outside of the module and call it I am approved? not approved? indifferent?",
+      "parentUuid": "79df39c2_128a371a",
+      "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
