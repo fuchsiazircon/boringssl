@@ -52,6 +52,24 @@
       "parentUuid": "f2c1e656_8b6e686c",
       "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788ea349_17b9e52a",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-04T23:34:05Z",
+      "side": 0,
+      "message": "If it\u0027s harmless to keep the service indicator test as-is, I\u0027d go for that. It\u0027s testing a property that we still want to be true.",
+      "parentUuid": "446998f9_d9d45295",
+      "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
