@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf3ace12_534bb853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T18:32:11Z",
+      "side": 1,
+      "message": "TODO: Do not land this until we\u0027ve gotten it working in the internal Bazel build.",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "667bad12_8d86d983",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -72,6 +89,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b6888a_4ce49596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fbe2016_5c07214a",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d140c5_5957906f",
@@ -85,6 +120,24 @@
       "writtenOn": "2024-09-03T22:48:24Z",
       "side": 1,
       "message": "Self-review: the new diagram says `text_start` and `text_end` to match the actual symbols.",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b7c886_610a2432",
+        "filename": "crypto/fipsmodule/FIPS.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d140c5_5957906f",
       "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -153,6 +206,41 @@
       "writtenOn": "2024-09-03T22:41:23Z",
       "side": 1,
       "message": "Self-review: s/does/does not/",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a58ed3_f9fe85c4",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T18:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9bf0cc0_15e9134f",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1181d3c_eecc10ef",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-04T18:32:11Z",
+      "side": 1,
+      "message": "Leaving a comment so I don\u0027t forget: this strategy for making symbols as hidden *almost* works, but the FIPS module has public symbols poking out (fixing that will be a bit of effort). When static-BCM is destined to be built in libcrypto.a, this is fine. When it is destined to be built in libcrypto.so, this breaks.\n\nBazel does libcrypto.a for normal binaries and libcrypto.so for tests. So we need some way to differentiate it.\n\nAlternatively, we need some way to tell the compiler \"I don\u0027t care if this is visible or not, just don\u0027t indirect through the GOT\". I.e. \"if you were going to make it `hidden`, keep it `hidden`, if you were going to make it `default`, make it `protected`\".",
       "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
