@@ -16,6 +16,24 @@
       "message": "Might want a TODO or bug somewhere to test the server\u0027s behavior when it receives an EndOfEarlyData hs message, but otherwise looks good.",
       "revId": "360d7c14a49cc8597d401000a6493467ecb4f288",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fb8257_71f5c3f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-05T21:20:23Z",
+      "side": 1,
+      "message": "Oh huh. You know, I\u0027m not sure if we ever tested this in QUIC. I\u0027ll go add a QUIC test and that\u0027ll give us a nice place to stick the TODO for DTLS 1.3.",
+      "parentUuid": "7f1e0eb6_f9f8fc05",
+      "revId": "360d7c14a49cc8597d401000a6493467ecb4f288",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
