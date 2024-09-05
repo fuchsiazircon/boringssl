@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5867c7f4_a95a5a14",
+        "filename": "build.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-05T18:41:52Z",
+      "side": 1,
+      "message": "This and the x86_64 one should now be part of the \"crypto\" target rather than the \"bcm\" target. That avoids them running through delocate and everything.",
+      "revId": "51416f33b88bc68b69168962a7492b0881813d41",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f112b9ec_9a653eb4",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-05T18:41:52Z",
+      "side": 1,
+      "message": "Nit: It\u0027s not really about mimicking previous behavior. Both before and after the change, we did not want the MD4 and MD5 functions to report themselves as an approved operation being called. We\u0027re just continuing to test a property that continues to be true.\n\nI\u0027m sure we\u0027ll have to rethink this once we move to the service indicator being defined by the return value. But for now it\u0027s still the thread-local counter on the side, so I think we leave that alone for now.",
+      "revId": "51416f33b88bc68b69168962a7492b0881813d41",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
