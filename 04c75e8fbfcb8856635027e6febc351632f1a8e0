@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c4fac3_982fe901",
+        "filename": "crypto/digest_extra/e_sha.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e51e740_f8cb2f19",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "391dc95b_e338a174",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-09-03T18:28:51Z",
       "side": 1,
       "message": "```suggestion\n\n// SHA-1\n```\n\nBlank line between sections, no empty `//` lines at top and bottom.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bde30f9_878f4613",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391dc95b_e338a174",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -94,6 +136,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "271dd015_b3d17183",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "After discussion with adam, sounds like we are find drawing the line with the IUF functions and implementing this solely outside.",
+      "parentUuid": "5cedb3bc_3b700f16",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1887e48c_ec0a174d",
@@ -111,6 +171,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fb8fe1_3794aa50",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1887e48c_ec0a174d",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a18e7d_b4312f18",
@@ -124,6 +202,24 @@
       "writtenOn": "2024-09-03T18:28:51Z",
       "side": 1,
       "message": "Nit: reflow to 80 chars",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3963a84e_b703a387",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a18e7d_b4312f18",
       "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -158,6 +254,24 @@
       "writtenOn": "2024-09-03T18:28:51Z",
       "side": 1,
       "message": "I suspect this is not approved. Setting aside SHA-1\u0027s approval status, this is not actually SHA-1. It\u0027s old SHA-1-based PRF in some superceded FIPS document that still lives on in wifi somewhere, so we have to implement it.\n\n(I kinda wonder if it even needs to be in the FIPS module. I guess it needs to get at `sha1_output_state`. Meh, probably easier to have it in there than not.)",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddb129e_3f290ae4",
+        "filename": "crypto/fipsmodule/sha/sha1.c.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "changed to not_approved.",
+      "parentUuid": "36a6f9c3_e7d101c9",
       "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -197,6 +311,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6506467d_1e1abe4a",
+        "filename": "crypto/fipsmodule/sha/sha_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6def7d1_31e0c853",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9db227ca_2e40d2d4",
@@ -210,6 +342,30 @@
       "writtenOn": "2024-09-03T18:28:51Z",
       "side": 1,
       "message": "Style nit: We don\u0027t do the empty commented lines at the top and bottom of comment blocks thing. (See other files.)\n\nBCM does not sand for \"BoringSSL Cryptographic Module\" but \"BoringCrypto module\".\n\nI think this also warrants a sentence for what this is.\n\n```suggestion\n// Public types referenced by BoringCrypto\n//\n// This header contains public types referenced by BCM. Such types are difficult\n// to hide from the libcrypto interface, so we treat them as part of BCM.\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e373bff_55a7f36b",
+        "filename": "include/openssl/bcm_public.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db227ca_2e40d2d4",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -237,6 +393,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8f9c52_f4f557d2",
+        "filename": "include/openssl/bcm_public.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5237c53f_f3a9a5bb",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2224057_61d47526",
@@ -250,6 +424,24 @@
       "writtenOn": "2024-09-03T18:28:51Z",
       "side": 1,
       "message": "```suggestion\n#include \u003copenssl/bcm_public.h\u003e  // IWYU pragma: export\n```\n\nThis limits the impact of IWYU issues, though it won\u0027t totally eliminate it.\n\nWe\u0027ll probably also need to reshuffle this because, one day, we will need to be able to build with that include resolving to the BCM copy of this header, instead of the BoringSSL copy of this header. But we can sort that out later.",
+      "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ed04aa_26b3495a",
+        "filename": "include/openssl/sha.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T19:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2224057_61d47526",
       "revId": "04c75e8fbfcb8856635027e6febc351632f1a8e0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
