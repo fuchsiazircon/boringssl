@@ -70,6 +70,24 @@
       "parentUuid": "446998f9_d9d45295",
       "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b49a7c_2f65e5f8",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T17:25:53Z",
+      "side": 0,
+      "message": "Works for me, we just leave it all in there then. (and similarly with other removals). This may change once we change service indicator testing to test the return values of the BCM api (where external functions don\u0027t return such things) but that\u0027s a later problem.",
+      "parentUuid": "788ea349_17b9e52a",
+      "revId": "3a138e43694c381cbd3d35f3237afed5724a67e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
