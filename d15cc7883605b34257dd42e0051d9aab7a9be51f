@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd340b2_8c771765",
+        "filename": "crypto/fipsmodule/sha/sha256.c.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-05T22:30:18Z",
+      "side": 1,
+      "message": "Note - since it seems silly to make this fallible, I\u0027ve made it abort, that\nshould really eventually go away with the TODO below this.",
+      "revId": "d15cc7883605b34257dd42e0051d9aab7a9be51f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
