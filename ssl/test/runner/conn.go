@@ -2181,3 +2181,7 @@ func (c *Conn) sendFakeEarlyData(len int) error {
 	_, err := c.conn.Write(payload)
 	return err
 }
+
+func (c *Conn) usesEndOfEarlyData() bool {
+	return c.config.Bugs.MockQUICTransport == nil && !c.isDTLS
+}
