@@ -139,9 +139,11 @@ func NewWithIO(cmd *exec.Cmd, in io.WriteCloser, out io.ReadCloser) *Subprocess 
 		"RSA":               &rsa{},
 		"KAS-ECC-SSC":       &kas{},
 		"KAS-FFC-SSC":       &kasDH{},
+		"LMS":               &lmsPrimitive{"LMS", map[string]bool{"LMS_SHA256_M24_H5": true}},
+		"SLH-DSA":           &slhDsaPrimitive{"SLH-DSA", map[string]bool{"SLH-DSA-SHA2-128s": true}},
 	}
 	m.primitives["ECDSA"] = &ecdsa{"ECDSA", map[string]bool{"P-224": true, "P-256": true, "P-384": true, "P-521": true}, m.primitives}
-        m.primitives["EDDSA"] = &ecdsa{"ECDSA", map[string]bool{"ED-25519": true}, nil}
+	m.primitives["EDDSA"] = &ecdsa{"ECDSA", map[string]bool{"ED-25519": true}, nil}
 
 	go m.readerRoutine()
 	return m
