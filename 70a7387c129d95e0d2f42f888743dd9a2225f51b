@@ -46,6 +46,30 @@
       },
       "revId": "70a7387c129d95e0d2f42f888743dd9a2225f51b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3054073e_2246b1ed",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator.c.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-06T16:49:32Z",
+      "side": 0,
+      "message": "i.e. this change is correct - right :)",
+      "parentUuid": "3df640bd_2458ed05",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "70a7387c129d95e0d2f42f888743dd9a2225f51b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
