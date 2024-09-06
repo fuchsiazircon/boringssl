@@ -70,6 +70,30 @@
       },
       "revId": "70a7387c129d95e0d2f42f888743dd9a2225f51b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71d4d3a_b2e63ea5",
+        "filename": "crypto/fipsmodule/service_indicator/service_indicator.c.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-06T17:28:12Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "3054073e_2246b1ed",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 20
+      },
+      "revId": "70a7387c129d95e0d2f42f888743dd9a2225f51b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
