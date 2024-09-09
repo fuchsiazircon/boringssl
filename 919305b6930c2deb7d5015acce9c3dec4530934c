@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61872cf4_154546ad",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4016,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-09T22:17:56Z",
+      "side": 1,
+      "message": "(nit: lower-case \u0027f\u0027 per style.)",
+      "revId": "919305b6930c2deb7d5015acce9c3dec4530934c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
