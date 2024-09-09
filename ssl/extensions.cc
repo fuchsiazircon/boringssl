@@ -2525,6 +2525,7 @@ static bool ext_supported_groups_parse_serverhello(SSL_HANDSHAKE *hs,
                                                    CBS *contents) {
   // This extension is not expected to be echoed by servers in TLS 1.2, but some
   // BigIP servers send it nonetheless, so do not enforce this.
+  hs->ssl->F5_bug_seen = true;
   return true;
 }
 

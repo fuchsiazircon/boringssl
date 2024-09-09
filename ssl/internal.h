@@ -4010,6 +4010,10 @@ struct ssl_st {
 
   // If enable_early_data is true, early data can be sent and accepted.
   bool enable_early_data : 1;
+
+  // F5_bug_seen indicates if our server peer errnoeously sent the supported
+  // groups extension, which we parsed and ignored.
+  bool F5_bug_seen : 1;
 };
 
 struct ssl_session_st : public bssl::RefCounted<ssl_session_st> {
