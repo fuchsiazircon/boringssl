@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a9f61c_2529b78a",
+        "filename": "util/fipstools/break-kat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-10T22:10:05Z",
+      "side": 1,
+      "message": "Ah yes, thank you.",
+      "parentUuid": "ffdb6346_4fae2770",
+      "revId": "1ed433117cfe63d883ac58be981e3e4ab541cdbc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5162a2f_b5904693",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-10T22:05:16Z",
       "side": 1,
       "message": "Ditto.\n\n```suggestion\n\t\t\tfmt.Println(\"(task exec successful)\")\n```",
+      "revId": "1ed433117cfe63d883ac58be981e3e4ab541cdbc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db009143_6c973406",
+        "filename": "util/fipstools/break-kat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-10T22:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5162a2f_b5904693",
       "revId": "1ed433117cfe63d883ac58be981e3e4ab541cdbc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
