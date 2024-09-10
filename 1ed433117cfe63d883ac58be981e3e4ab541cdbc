@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdb6346_4fae2770",
+        "filename": "util/fipstools/break-kat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T22:05:16Z",
+      "side": 1,
+      "message": "Guessing you meant\n\n```suggestion\n\t\t\tfmt.Println(\"(task exec successful)\")\n```",
+      "revId": "1ed433117cfe63d883ac58be981e3e4ab541cdbc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5162a2f_b5904693",
+        "filename": "util/fipstools/break-kat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T22:05:16Z",
+      "side": 1,
+      "message": "Ditto.\n\n```suggestion\n\t\t\tfmt.Println(\"(task exec successful)\")\n```",
+      "revId": "1ed433117cfe63d883ac58be981e3e4ab541cdbc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
