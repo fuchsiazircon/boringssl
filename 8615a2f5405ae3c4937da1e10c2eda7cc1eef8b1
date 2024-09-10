@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cd9c0d_947c3001",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T16:22:58Z",
+      "side": 1,
+      "message": "Nit: Well, if we\u0027re sectioning may as well also...\n\n```suggestion\n\n// Random number generator.\n\n#if defined(BORINGSSL_FIPS)\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "8615a2f5405ae3c4937da1e10c2eda7cc1eef8b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c6d0d8_434e1d2b",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T16:22:58Z",
+      "side": 1,
+      "message": "Nit: Not that we run the doc generator here, but we usually put two blank lines between sections.",
+      "revId": "8615a2f5405ae3c4937da1e10c2eda7cc1eef8b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62d5faa_515fc088",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T16:22:58Z",
+      "side": 1,
+      "message": "Nit: We also usually have two blank lines separating the __cplusplus header and footers.",
+      "revId": "8615a2f5405ae3c4937da1e10c2eda7cc1eef8b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc8863a_8e29f77a",
+        "filename": "include/openssl/sha.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-10T16:22:58Z",
+      "side": 1,
+      "message": "Nit: Keep the two blank lines between sections (the doc generator treats double blank lines as section separators)",
+      "revId": "8615a2f5405ae3c4937da1e10c2eda7cc1eef8b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
