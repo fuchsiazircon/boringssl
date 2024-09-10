@@ -176,6 +176,7 @@
             "crypto/asn1/tasn_new.c",
             "crypto/asn1/tasn_typ.c",
             "crypto/asn1/tasn_utl.c",
+            "crypto/aes/aes.c",
             "crypto/base64/base64.c",
             "crypto/bio/bio.c",
             "crypto/bio/bio_mem.c",

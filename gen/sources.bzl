@@ -244,6 +244,7 @@ bssl_internal_headers = [
 ]
 
 crypto_sources = [
+    "crypto/aes/aes.c",
     "crypto/asn1/a_bitstr.c",
     "crypto/asn1/a_bool.c",
     "crypto/asn1/a_d2i_fp.c",
