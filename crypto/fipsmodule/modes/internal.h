@@ -57,6 +57,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "../bcm_interface.h"
 #include "../../internal.h"
 
 #if defined(__cplusplus)
@@ -73,8 +74,8 @@ extern "C" {
 // functions.
 //
 // These functions are called exclusively with AES, so we use the former.
-typedef void (*block128_f)(const uint8_t in[16], uint8_t out[16],
-                           const AES_KEY *key);
+typedef bcm_infallible (*block128_f)(const uint8_t in[16], uint8_t out[16],
+                                     const AES_KEY *key);
 
 OPENSSL_INLINE void CRYPTO_xor16(uint8_t out[16], const uint8_t a[16],
                                  const uint8_t b[16]) {

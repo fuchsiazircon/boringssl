@@ -45,6 +45,8 @@ enum bcm_status_t {
 
   // Failure codes, which must all be negative.
   bcm_status_failure,
+  bcm_status_passed_null_paramter,
+  bcm_status_key_size_unsupported,
 };
 typedef enum bcm_status_t bcm_status;
 typedef enum bcm_infallible_t bcm_infallible;

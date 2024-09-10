@@ -50,6 +50,7 @@
 
 #include <assert.h>
 
+#include "../bcm_interface.h"
 #include "internal.h"
 #include "../modes/internal.h"
 
@@ -59,7 +60,8 @@
 // value, or both. Therefore they cannot mix. Also, on AArch64, the plain-C
 // code, above, is incompatible with the |aes_hw_*| functions.
 
-void AES_encrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
+
+bcm_infallible BCM_aes_encrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
   if (hwaes_capable()) {
     aes_hw_encrypt(in, out, key);
   } else if (vpaes_capable()) {
@@ -67,9 +69,10 @@ void AES_encrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
   } else {
     aes_nohw_encrypt(in, out, key);
   }
+  return bcm_infallible_approved;
 }
 
-void AES_decrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
+bcm_infallible BCM_aes_decrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
   if (hwaes_capable()) {
     aes_hw_decrypt(in, out, key);
   } else if (vpaes_capable()) {
@@ -77,31 +80,52 @@ void AES_decrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
   } else {
     aes_nohw_decrypt(in, out, key);
   }
+  return bcm_infallible_approved;
 }
 
-int AES_set_encrypt_key(const uint8_t *key, unsigned bits, AES_KEY *aeskey) {
+bcm_status BCM_aes_set_encrypt_key(const uint8_t *key, unsigned bits, AES_KEY *aeskey) {
+  int ret;
   if (bits != 128 && bits != 192 && bits != 256) {
-    return -2;
-  }
-  if (hwaes_capable()) {
-    return aes_hw_set_encrypt_key(key, bits, aeskey);
+    ret = -2;
+  } else if  (hwaes_capable()) {
+    ret = aes_hw_set_encrypt_key(key, bits, aeskey);
   } else if (vpaes_capable()) {
-    return vpaes_set_encrypt_key(key, bits, aeskey);
+    ret =  vpaes_set_encrypt_key(key, bits, aeskey);
   } else {
-    return aes_nohw_set_encrypt_key(key, bits, aeskey);
+    ret =  aes_nohw_set_encrypt_key(key, bits, aeskey);
+  }
+  switch (ret) {
+    case 0:
+      return bcm_status_approved;
+    case -1:
+      return bcm_status_passed_null_parameter;
+    case -2:
+      return bcm_status_key_size_unsupported;
+    default:
+      return bcm_status_failure;
   }
 }
 
-int AES_set_decrypt_key(const uint8_t *key, unsigned bits, AES_KEY *aeskey) {
+bcm_status BCM_aes_set_decrypt_key(const uint8_t *key, unsigned bits, AES_KEY *aeskey) {
+  int ret;
   if (bits != 128 && bits != 192 && bits != 256) {
-    return -2;
-  }
-  if (hwaes_capable()) {
-    return aes_hw_set_decrypt_key(key, bits, aeskey);
+    ret = -2
+  } else if (hwaes_capable()) {
+    ret = aes_hw_set_decrypt_key(key, bits, aeskey);
   } else if (vpaes_capable()) {
-    return vpaes_set_decrypt_key(key, bits, aeskey);
+    ret = vpaes_set_decrypt_key(key, bits, aeskey);
   } else {
-    return aes_nohw_set_decrypt_key(key, bits, aeskey);
+    ret = aes_nohw_set_decrypt_key(key, bits, aeskey);
+  }
+  switch (ret) {
+    case 0:
+      return bcm_status_approved;
+    case -1:
+      return bcm_status_passed_null_parameter;
+    case -2:
+      return bcm_status_key_size_unsupported;
+    default:
+      return bcm_status_failure;
   }
 }
 
