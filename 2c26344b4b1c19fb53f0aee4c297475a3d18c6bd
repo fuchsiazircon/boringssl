@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "891bea48_80bc217b",
+        "filename": "crypto/slhdsa/address.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c78e655_41d042f0",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "460ae2e7_27c29394",
         "filename": "crypto/slhdsa/address.h",
         "patchSetId": 9
@@ -94,6 +112,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "187c971c_0e002256",
+        "filename": "crypto/slhdsa/fors.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690e6ea0_4efd38cc",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f128851f_35497c96",
         "filename": "crypto/slhdsa/fors.h",
         "patchSetId": 9
@@ -132,6 +174,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49528c03_5394673d",
+        "filename": "crypto/slhdsa/fors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e743d7_e5ea63b7",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5647f0c9_40c9d7e4",
@@ -145,6 +211,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cb72a2_daeb1897",
+        "filename": "crypto/slhdsa/fors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5647f0c9_40c9d7e4",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -166,6 +250,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6856628f_49823b9b",
+        "filename": "crypto/slhdsa/fors.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c845ee1c_2ee8dede",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eaf8213_b4c1ccf9",
@@ -179,6 +281,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "Ditto about filling in sizes from the declarations",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0717737f_66c4b884",
+        "filename": "crypto/slhdsa/merkle.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eaf8213_b4c1ccf9",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -223,6 +343,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed44c29_5861b75b",
+        "filename": "crypto/slhdsa/merkle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da2a033f_7e9ee2a3",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6425bb07_11cf9565",
@@ -246,6 +390,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cfbb5e_ba2a4839",
+        "filename": "crypto/slhdsa/merkle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6425bb07_11cf9565",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc64042_9c6b48fd",
@@ -259,6 +427,30 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077e7e2c_e642c6f5",
+        "filename": "crypto/slhdsa/merkle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc64042_9c6b48fd",
       "range": {
         "startLine": 52,
         "startChar": 20,
@@ -309,6 +501,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf821c72_b41e9cd3",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a784fa_68f1e737",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20a5604_5ab3a626",
@@ -322,6 +538,30 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "`uint8_t output[SLHDSA_128sSHA2_N]`",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0592e21_904f0d3b",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20a5604_5ab3a626",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -349,6 +589,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458a093e_5b3dd507",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8290e3c8_94dc61d2",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3407fa30_3add318f",
@@ -362,6 +620,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "```suggestion\nvoid slhdsa_thash_hmsg(uint8_t output[SLHDSA_128sSHA2_DIGEST_SIZE],\n                       const uint8_t r[SLHDSA_128sSHA2_N],\n```",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be7aae1_d7c960ef",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3407fa30_3add318f",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -383,6 +659,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20659e83_86b01f3c",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89fadf17_af4728f7",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a67c5a24_3098315c",
@@ -396,6 +690,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "```suggestion\nvoid slhdsa_thash_tl(uint8_t output[SLHDSA_128sSHA2_N],\n```",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9984fa5_5137a598",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a67c5a24_3098315c",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -417,6 +729,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8431ab0f_6635fe11",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f668722_8a5f789f",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "931f4774_c36ee5f7",
@@ -434,6 +764,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9252a81e_255c0a10",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931f4774_c36ee5f7",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fff6f34_de1ca5ca",
@@ -447,6 +795,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "```suggestion\n    uint8_t output[SLHDSA_128sSHA2_N],\n```",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8dff195_d47d7e51",
+        "filename": "crypto/slhdsa/thash.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fff6f34_de1ca5ca",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -474,6 +840,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4cf7f01_a9d1acdc",
+        "filename": "crypto/slhdsa/thash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5434ec83_485ccbee",
+      "range": {
+        "startLine": 28,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e85e8bb6_b0c02148",
@@ -487,6 +877,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "```suggestion\nvoid slhdsa_thash_hmsg(uint8_t output[SLHDSA_128sSHA2_DIGEST_SIZE],\n                       const uint8_t r[SLHDSA_128sSHA2_N],\n```",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6dcea2_5231302d",
+        "filename": "crypto/slhdsa/thash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e85e8bb6_b0c02148",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -508,6 +916,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef3e88a_3b8f4d65",
+        "filename": "crypto/slhdsa/thash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977c24b3_43675748",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d82e46_fa105e57",
@@ -521,6 +947,24 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "Had to stop before looking over this diff on this file, but same comment as elsewhere about including the sizes for all fixed-width parameters. (I\u0027m guessing they\u0027re all fixed-width given that there aren\u0027t any `size_t` parameters anywhere.)",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d97bb83_0a4137e2",
+        "filename": "crypto/slhdsa/wots.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d82e46_fa105e57",
       "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -542,6 +986,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b56525_06cb129e",
+        "filename": "crypto/slhdsa/wots.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9565cb_b9e709e8",
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ee21827_ce665b5a",
@@ -555,6 +1017,30 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "`SHA256128s` looks horrible, but I feel like we\u0027ll just spawn a ton of confusion if we flip these.\n\nWhat about `SLHDSA_SHA2_128S`? One more character but matches the actual name better.",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2827a8_f5c218e7",
+        "filename": "include/openssl/slhdsa.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee21827_ce665b5a",
       "range": {
         "startLine": 25,
         "startChar": 10,
@@ -588,6 +1074,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6631265_077699ad",
+        "filename": "tool/speed.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "45261d9f_f837ea74",
+      "range": {
+        "startLine": 1403,
+        "startChar": 8,
+        "endLine": 1403,
+        "endChar": 24
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd6ed10_ae7c794e",
@@ -601,6 +1111,30 @@
       "writtenOn": "2024-09-11T21:33:00Z",
       "side": 1,
       "message": "SLHDSA_128sSHA2_generate_key?",
+      "range": {
+        "startLine": 1413,
+        "startChar": 2,
+        "endLine": 1413,
+        "endChar": 18
+      },
+      "revId": "2c26344b4b1c19fb53f0aee4c297475a3d18c6bd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c8184e_1f889282",
+        "filename": "tool/speed.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-11T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cd6ed10_ae7c794e",
       "range": {
         "startLine": 1413,
         "startChar": 2,
