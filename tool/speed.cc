@@ -76,6 +76,8 @@ OPENSSL_MSVC_PRAGMA(warning(pop))
 #include "../crypto/trust_token/internal.h"
 #include "internal.h"
 
+#include "../crypto/mlkem/internal.h"
+
 // g_print_json is true if printed output is JSON formatted.
 static bool g_print_json = false;
 
@@ -1921,21 +1923,21 @@ bool Speed(const std::vector<std::string> &args) {
       !SpeedHash(EVP_sha256(), "SHA-256", selected) ||
       !SpeedHash(EVP_sha512(), "SHA-512", selected) ||
       !SpeedHash(EVP_blake2b256(), "BLAKE2b-256", selected) ||
-      !SpeedRandom(selected) ||       //
-      !SpeedECDH(selected) ||         //
-      !SpeedECDSA(selected) ||        //
-      !Speed25519(selected) ||        //
-      !SpeedSPAKE2(selected) ||       //
-      !SpeedScrypt(selected) ||       //
-      !SpeedRSAKeyGen(selected) ||    //
-      !SpeedHRSS(selected) ||         //
-      !SpeedKyber(selected) ||        //
-      !SpeedMLDSA(selected) ||        //
-      !SpeedMLKEM(selected) ||        //
-      !SpeedMLKEM1024(selected) ||    //
-      !SpeedSpx(selected) ||          //
-      !SpeedSLHDSA(selected) ||       //
-      !SpeedHashToCurve(selected) ||  //
+      !SpeedRandom(selected) ||        //
+      !SpeedECDH(selected) ||          //
+      !SpeedECDSA(selected) ||         //
+      !Speed25519(selected) ||         //
+      !SpeedSPAKE2(selected) ||        //
+      !SpeedScrypt(selected) ||        //
+      !SpeedRSAKeyGen(selected) ||     //
+      !SpeedHRSS(selected) ||          //
+      !SpeedKyber(selected) ||         //
+      !SpeedMLDSA(selected) ||         //
+      !SpeedMLKEM(selected) ||         //
+      !SpeedMLKEM1024(selected) ||     //
+      !SpeedSpx(selected) ||           //
+      !SpeedSLHDSA(selected) ||        //
+      !SpeedHashToCurve(selected) ||   //
       !SpeedTrustToken("TrustToken-Exp1-Batch1", TRUST_TOKEN_experiment_v1(), 1,
                        selected) ||
       !SpeedTrustToken("TrustToken-Exp1-Batch10", TRUST_TOKEN_experiment_v1(),
