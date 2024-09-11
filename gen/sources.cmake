@@ -376,6 +376,7 @@ set(
   crypto/md5/md5.cc
   crypto/mem.cc
   crypto/mldsa/mldsa.cc
+  crypto/mlkem/libcrux_mlkem.cc
   crypto/mlkem/mlkem.cc
   crypto/obj/obj.cc
   crypto/obj/obj_xref.cc
@@ -651,6 +652,7 @@ set(
   crypto/md5/internal.h
   crypto/mldsa/internal.h
   crypto/mlkem/internal.h
+  crypto/mlkem/libcrux_mlkem.h
   crypto/obj/obj_dat.h
   crypto/pkcs7/internal.h
   crypto/pkcs8/internal.h
@@ -683,6 +685,15 @@ set(
   third_party/fiat/p256_32.h
   third_party/fiat/p256_64.h
   third_party/fiat/p256_64_msvc.h
+  third_party/libcrux/eurydice_glue.h
+  third_party/libcrux/intrinsics/libcrux_intrinsics_avx2.h
+  third_party/libcrux/karamel/target.h
+  third_party/libcrux/libcrux_core.h
+  third_party/libcrux/libcrux_ct_ops.h
+  third_party/libcrux/libcrux_mlkem768_avx2.h
+  third_party/libcrux/libcrux_mlkem768_portable.h
+  third_party/libcrux/libcrux_sha3_avx2.h
+  third_party/libcrux/libcrux_sha3_portable.h
 )
 
 set(
@@ -777,6 +788,7 @@ set(
   crypto/lhash/lhash_test.cc
   crypto/md5/md5_test.cc
   crypto/mldsa/mldsa_test.cc
+  crypto/mlkem/libcrux_mlkem_test.cc
   crypto/mlkem/mlkem_test.cc
   crypto/obj/obj_test.cc
   crypto/pem/pem_test.cc
