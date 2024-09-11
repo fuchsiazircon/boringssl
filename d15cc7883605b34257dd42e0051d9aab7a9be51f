@@ -16,6 +16,24 @@
       "message": "Note - since it seems silly to make this fallible, I\u0027ve made it abort, that\nshould really eventually go away with the TODO below this.",
       "revId": "d15cc7883605b34257dd42e0051d9aab7a9be51f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6415682_7be59ab2",
+        "filename": "crypto/fipsmodule/sha/sha256.c.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-11T17:26:02Z",
+      "side": 1,
+      "message": "Moved this check to the public SHA256_Final function, preserving the TODO:\n\nwe should just tgp removing that once this makes it\u0027s way into google3 and then\nwe can remove it from the public function.",
+      "parentUuid": "9bd340b2_8c771765",
+      "revId": "d15cc7883605b34257dd42e0051d9aab7a9be51f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
