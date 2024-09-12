@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e57b2fe_98a431a5",
+        "filename": "main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:25:03Z",
+      "side": 1,
+      "message": "This is where the default comes from, BTW.",
+      "revId": "4ad272c77f418b6602273750696dda306d7d51f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
