@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11d2142_6d1d09b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T02:12:14Z",
+      "side": 1,
+      "message": "Oof. I definitely see where the prototype is missing, but it seems this would break for different reasons. `OPENSSL_get_armcap` and `OPENSSL_get_ia32cap` are not gated on `OPENSSL_NO_ASM` and need `OPENSSL_init_cpuid`, which needs `OPENSSL_cpuid_setup`.\n\nAnd it makes sense for those to not be gated on `OPENSSL_NO_ASM` because, e.g., `crypto/hrss/hrss.c` has NEON optimizations (and thus needs to probe NEON), but does it with intrinsics (and thus does not need assembly for it).\n\nHow is this not broken already? How is the fix working? (I guess because NEON is statically available most of the time, so the CPU check wasn\u0027t needed?) Are we missing some important config on our CI?\n\nI suspect the right fix is that the code that defines `NEED_CPUID` should run with or without assembly turned on.",
+      "revId": "8808b0a1933c65bdecf430bd4a003e75dd2e2f72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
