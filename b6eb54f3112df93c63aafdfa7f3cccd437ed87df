@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc187d8_37f15b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-12T17:37:39Z",
+      "side": 1,
+      "message": "If we move everything, fine, but for the moment give me a hint",
+      "revId": "b6eb54f3112df93c63aafdfa7f3cccd437ed87df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
