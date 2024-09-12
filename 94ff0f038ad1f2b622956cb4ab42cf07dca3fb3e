@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c30a0b0_9d15cb20",
+        "filename": "crypto/slhdsa/address.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "```suggestion\n  // here to avoid confusion.\n```",
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e1e2b_b8f910d3",
+        "filename": "crypto/slhdsa/merkle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "SLHDSA_SHA2_128S_XMSS_BYTES?",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 52
+      },
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebddd03a_37ce00ad",
+        "filename": "crypto/slhdsa/merkle.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "clang-format",
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2df6d66_cf4ef2b8",
+        "filename": "crypto/slhdsa/merkle.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "SLHDSA_SHA2_128S_XMSS_BYTES I think?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6157b5_dda44c4d",
+        "filename": "crypto/slhdsa/merkle.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "Looks like this needs a clang-format",
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1806278_2e98e031",
+        "filename": "crypto/slhdsa/wots.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "Missing size",
+      "range": {
+        "startLine": 39,
+        "startChar": 76,
+        "endLine": 39,
+        "endChar": 79
+      },
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010fbeb8_e16c055b",
+        "filename": "crypto/slhdsa/wots.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T21:29:03Z",
+      "side": 1,
+      "message": "Also missing size",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "94ff0f038ad1f2b622956cb4ab42cf07dca3fb3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
