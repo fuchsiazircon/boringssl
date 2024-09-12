@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa4984a_dc7b3e4c",
+        "filename": "main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-12T16:51:02Z",
+      "side": 1,
+      "message": "Nit: We\u0027ve usually used underscores here. Probably doesn\u0027t matter but whatever.",
+      "range": {
+        "startLine": 363,
+        "startChar": 32,
+        "endLine": 363,
+        "endChar": 33
+      },
+      "revId": "1c662b44c6faba4d33c616ab4332c28b8d4de93a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
