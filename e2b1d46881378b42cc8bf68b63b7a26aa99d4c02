@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee03efec_ffebbbc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "Please also update ACVP.md with the new commands.\n\nNote that LMS will never be tested in BoringSSL unless you want to write an implementation in the test modulewrapper. SLH-DSA support will be tested when we move our implementation into the FIPS module.",
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6261c4ee_00292fef",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/lms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "update comment.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9b516cdc_600beba3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/subprocess/lms.go",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "// lmsPrimitive implements an ACVP algorithm by making requests to the\n// subprocess to verify LMS signatures.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c10144_8f0e435c",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/lms.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "`group.Mode` should be included in the first argument, not the varargs. E.g. `l.algo+\"/sigVer/\"+group.Mode`.",
+      "fixSuggestions": [
+        {
+          "fixId": "6770dda1_294541ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/subprocess/lms.go",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tm.TransactAsync(l.algo+\"/sigVer/\"+group.Mode, 1, [][]byte{pubkey, msg, sig}, func(result [][]byte) error {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cae72c_832bdaed",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/slh_dsa.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "This is obviously incomplete but that\u0027s fine if it\u0027s all you\u0027ll need for now.",
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b6a8f1_b6d35c88",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/slh_dsa.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "The first argument should contain the full algorithm, rather than encoding it in the varargs. E.g. `s.algo+\"/sigVer/\"+group.ParameterSet`.",
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c904a0a6_93136b6d",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/slh_dsa.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-13T17:00:02Z",
+      "side": 1,
+      "message": "just \"0\" and \"1\", this is not hex.",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7a3e30d_39bfd6b8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/subprocess/slh_dsa.go",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tcase bytes.Equal(result[0], []byte{0}):\n"
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/subprocess/slh_dsa.go",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\tcase bytes.Equal(result[0], []byte{1}):\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e2b1d46881378b42cc8bf68b63b7a26aa99d4c02",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
