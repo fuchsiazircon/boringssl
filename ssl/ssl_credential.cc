@@ -213,6 +213,27 @@ void ssl_credential_st::ClearIntermediateCerts() {
   }
 }
 
+// TODO(bbe) This is used for matching a chain by CA name for the CA extension
+// if we require a chain to be present, we could remove any remaining parts of
+// the chain after the found issuer, on the assumption that the peer sending the
+// CA extension has the issuer in their trust store and does not need us to
+// waste bytes on the wire.
+bool ssl_credential_st::ChainContainsIssuer(const CRYPTO_BUFFER *dn) const {
+  if (dn != nullptr && UsesX509()) {
+    CBS dn_cbs;
+    CRYPTO_BUFFER_init_CBS(dn, &dn_cbs);
+    for (size_t i = 0; i < sk_CRYPTO_BUFFER_num(chain.get()); i++) {
+      const CRYPTO_BUFFER *cert = sk_CRYPTO_BUFFER_value(chain.get(), i);
+      CBS cert_cbs;
+      CRYPTO_BUFFER_init_CBS(cert, &cert_cbs);
+      if (ssl_cert_matches_issuer(&cert_cbs, &dn_cbs)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 bool ssl_credential_st::AppendIntermediateCert(UniquePtr<CRYPTO_BUFFER> cert) {
   if (!UsesX509()) {
     OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
