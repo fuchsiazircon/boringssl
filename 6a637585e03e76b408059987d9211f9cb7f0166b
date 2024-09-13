@@ -16,6 +16,24 @@
       "message": "Nit: I think we can reasonably just say \"It returns 1\" since functions in general can abort on programmer error.",
       "revId": "6a637585e03e76b408059987d9211f9cb7f0166b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51afb253_dcf99b18",
+        "filename": "include/openssl/sha.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-13T16:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07392a4a_f0a7bcea",
+      "revId": "6a637585e03e76b408059987d9211f9cb7f0166b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
