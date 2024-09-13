@@ -34,6 +34,24 @@
       "parentUuid": "d11d2142_6d1d09b1",
       "revId": "8808b0a1933c65bdecf430bd4a003e75dd2e2f72",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc12fa10_9852eb97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-13T15:40:38Z",
+      "side": 1,
+      "message": "Playing around it with, it looks like the reason this works is that we are actually effectively option 3 right now.\n\nI thought about option 1 but it seems poor to run inline asm in a no-asm build, even though it probably works. (no-asm can mean too many things from \"I don\u0027t have an assembler\" to \"my compiler is doing Weird Things and I would like nothing external to the compiler\").\n\nI tried option 2 but it is a real headache.\n\nSo I think probably just doing this as-is is the way to go, rather than continue to think about this. Either way, we really gotta unbreak the build. 😊",
+      "parentUuid": "75584a63_fc35a20f",
+      "revId": "8808b0a1933c65bdecf430bd4a003e75dd2e2f72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
