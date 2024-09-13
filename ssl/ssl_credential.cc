@@ -54,7 +54,7 @@ bool ssl_get_credential_list(SSL_HANDSHAKE *hs, Array<SSL_CREDENTIAL *> *out) {
 
   for (size_t i = 0; i < cert->credentials.size(); i++) {
     (*out)[i] = cert->credentials[i].get();
-  }
+ }
   if (include_default) {
     (*out)[num_creds - 1] = cert->default_credential.get();
   }
@@ -211,6 +211,22 @@ void ssl_credential_st::ClearIntermediateCerts() {
   while (sk_CRYPTO_BUFFER_num(chain.get()) > 1) {
     CRYPTO_BUFFER_free(sk_CRYPTO_BUFFER_pop(chain.get()));
   }
+}
+
+bool ssl_credential_st::ChainContainsIssuer(const CRYPTO_BUFFER *dn) const {
+  if (dn != nullptr && UsesX509()) {
+    CBS dn_cbs;
+    CRYPTO_BUFFER_init_CBS(dn, &dn_cbs);
+    for (size_t i = 0; i < sk_CRYPTO_BUFFER_num(chain.get()); i++) {
+      const CRYPTO_BUFFER *cert = sk_CRYPTO_BUFFER_value(chain.get(), i);
+      CBS cert_cbs;
+      CRYPTO_BUFFER_init_CBS(cert, &cert_cbs);
+      if (ssl_cert_matches_issuer(&cert_cbs, &dn_cbs)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 bool ssl_credential_st::AppendIntermediateCert(UniquePtr<CRYPTO_BUFFER> cert) {
