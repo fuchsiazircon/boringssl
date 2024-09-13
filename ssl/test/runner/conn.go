@@ -285,7 +285,9 @@ func (hc *halfConn) useTrafficSecret(version uint16, suite *cipherSuite, secret 
 // after 0-RTT data was rejected.
 func (hc *halfConn) resetCipher() {
 	hc.cipher = nil
-	hc.incEpoch()
+	if !hc.isDTLS {
+		hc.incEpoch()
+	}
 }
 
 // incSeq increments the sequence number.
