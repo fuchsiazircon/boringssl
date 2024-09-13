@@ -16,6 +16,24 @@
       "message": "Oof. I definitely see where the prototype is missing, but it seems this would break for different reasons. `OPENSSL_get_armcap` and `OPENSSL_get_ia32cap` are not gated on `OPENSSL_NO_ASM` and need `OPENSSL_init_cpuid`, which needs `OPENSSL_cpuid_setup`.\n\nAnd it makes sense for those to not be gated on `OPENSSL_NO_ASM` because, e.g., `crypto/hrss/hrss.c` has NEON optimizations (and thus needs to probe NEON), but does it with intrinsics (and thus does not need assembly for it).\n\nHow is this not broken already? How is the fix working? (I guess because NEON is statically available most of the time, so the CPU check wasn\u0027t needed?) Are we missing some important config on our CI?\n\nI suspect the right fix is that the code that defines `NEED_CPUID` should run with or without assembly turned on.",
       "revId": "8808b0a1933c65bdecf430bd4a003e75dd2e2f72",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75584a63_fc35a20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-13T01:22:18Z",
+      "side": 1,
+      "message": "Ah hmm, although that has the opposite problem, which is that `cpu_intel.c` is gated on `OPENSSL_NO_ASM`. It... technically has assembly, but just some inline asm blob.\n\nI think we don\u0027t currently have any intrinsics-based code that checks runtime features on x86, which is probably how we\u0027re getting by? I suspect we need to either:\n\n- Declare that CPU capabilities exist in `OPENSSL_NO_ASM` builds (even if that code may need a little asm to set up) and remove the `OPENSSL_NO_ASM` gate in `cpu_intel.c` too. Or,\n\n- Declare that `OPENSSL_NO_ASM` cannot probe CPU capabilities at all. Wrap the entirety of \"Runtime CPU feature support\" in `crypto/internal.h` in `OPENSSL_NO_ASM`, which will (I suspect) force us to wrap the HRSS code in `OPENSSL_NO_ASM`.\n\n- Same as above but declare that statically available CPU features are still OK and those functions secretly don\u0027t return anything at runtime. Doable but mildly weird.",
+      "parentUuid": "d11d2142_6d1d09b1",
+      "revId": "8808b0a1933c65bdecf430bd4a003e75dd2e2f72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
