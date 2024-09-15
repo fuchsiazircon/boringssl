@@ -325,10 +325,18 @@ func run(tag string) error {
 	}
 
 	if len(*moduleOverride) != 0 {
-		config.ModuleDotBazel = moduleOverride
+		override, err := filepath.Abs(*moduleOverride)
+		if err != nil {
+			return err
+		}
+		config.ModuleDotBazel = &override
 	}
 	if len(*presubmitOverride) != 0 {
-		config.PresubmitYml = presubmitOverride
+		override, err := filepath.Abs(*presubmitOverride)
+		if err != nil {
+			return err
+		}
+		config.PresubmitYml = &override
 	}
 
 	configJSON, err := json.Marshal(config)
