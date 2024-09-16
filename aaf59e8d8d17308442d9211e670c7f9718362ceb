@@ -34,6 +34,24 @@
       "parentUuid": "ffede366_a09b87bb",
       "revId": "aaf59e8d8d17308442d9211e670c7f9718362ceb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fede5edd_58da1d77",
+        "filename": "rust/bssl-crypto/deny.toml",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 15426
+      },
+      "writtenOn": "2024-09-16T16:55:20Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "363b0975_b8dd69d8",
+      "revId": "aaf59e8d8d17308442d9211e670c7f9718362ceb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
