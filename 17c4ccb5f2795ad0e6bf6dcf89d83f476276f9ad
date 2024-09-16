@@ -1,0 +1,423 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76bf6d6_7c5a6edc",
+        "filename": ".bcr/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "s/but/which/ (and drop \"it\")",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93937a0_9c5b8027",
+        "filename": ".bcr/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "Reading this, I feel that I\u0027m missing some context. Is it surprising that `presubmit.yml` exists because it\u0027s a file for Publish to BCR?",
+      "fixSuggestions": [
+        {
+          "fixId": "8fe620df_0dc75ae6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".bcr/README.md",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "However, `presubmit.yml` is used by [our own BCR tooling](../docs/releasing.md#presubmit-checks).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4cdeea_4565ad76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "\"is added\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab61fbef_d095a630",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "\"undocumented\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38804135_c9991ff6",
+        "filename": "docs/releasing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "inconsistent use of backticks for git. I would drop them.",
+      "range": {
+        "startLine": 4,
+        "startChar": 45,
+        "endLine": 4,
+        "endChar": 50
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f788f5a_bcf31080",
+        "filename": "util/prepare_bcr_module/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "%w for errors these days, I think? (Not sure.)",
+      "range": {
+        "startLine": 102,
+        "startChar": 53,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12159bd3_9a5551a8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/prepare_bcr_module/git.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error listing git tree %q: %w\\n%s\\n\", treeish, err, stderr.String())\n"
+            },
+            {
+              "path": "util/prepare_bcr_module/git.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error hashing git object %q: %w\\n%s\\n\", objectName, err, stderr.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7ca184_f4c72ad2",
+        "filename": "util/prepare_bcr_module/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "(nit: this is a switch.)",
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be24af17_12b983df",
+        "filename": "util/prepare_bcr_module/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "potentially %w again.",
+      "range": {
+        "startLine": 150,
+        "startChar": 55,
+        "endLine": 150,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "423ee214_72e734e0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/prepare_bcr_module/git.go",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error listing git tree %q: %w\\n%s\\n\", treeish, err, stderr.String())\n"
+            },
+            {
+              "path": "util/prepare_bcr_module/git.go",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn nil, fmt.Errorf(\"error hashing git object %q: %w\\n%s\\n\", objectName, err, stderr.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb65bbda_10bae77e",
+        "filename": "util/prepare_bcr_module/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "isn\u0027t zero sufficient? (Or perhaps numWorkers for a bit of buffering?)",
+      "range": {
+        "startLine": 170,
+        "startChar": 33,
+        "endLine": 170,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "37521748_29c42fa7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/prepare_bcr_module/git.go",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "\tjobs :\u003d make(chan gitTreeEntry, *numWorkers)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db05ccea_d667086b",
+        "filename": "util/prepare_bcr_module/git.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 171,
+        "startChar": 33,
+        "endLine": 171,
+        "endChar": 45
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5e94fd_6908d844",
+        "filename": "util/prepare_bcr_module/prepare_bcr_module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "highlighting for you.",
+      "fixSuggestions": [
+        {
+          "fixId": "d75be0b8_ef7aa723",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/prepare_bcr_module/prepare_bcr_module.go",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85f3f9c_cf90cabb",
+        "filename": "util/prepare_bcr_module/prepare_bcr_module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "ditto about %w (and below)",
+      "range": {
+        "startLine": 200,
+        "startChar": 53,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e6b257_f10b7d9d",
+        "filename": "util/prepare_bcr_module/prepare_bcr_module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "missing period at end.",
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a499209_8cd9ffa3",
+        "filename": "util/prepare_bcr_module/prepare_bcr_module.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "missing period at end.",
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ad9f76_4147ab19",
+        "filename": "util/prepare_bcr_module/progress.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-16T17:01:24Z",
+      "side": 1,
+      "message": "nit: swap these two lines.",
+      "revId": "17c4ccb5f2795ad0e6bf6dcf89d83f476276f9ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
