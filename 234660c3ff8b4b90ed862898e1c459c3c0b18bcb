@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe95fe1_3dfa6703",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-17T17:56:57Z",
+      "side": 1,
+      "message": "This is a huge pain, but you need to explicitly initialize it in the constructor (`handshake.cc`). It\u0027s because you can\u0027t write `bool foo : 1 \u003d false;` until C++20.\n\nThat\u0027s probably why the CQ is failing.\n\n(I wonder if we should just condition `: 1` on building with C++20. But it means libssl suddenly uses more memory if you don\u0027t build in C++20 mode, which is a little irksome.)",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d69438_a54608d8",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-17T17:56:57Z",
+      "side": 1,
+      "message": "(Does this even do anything in the TLS case?)\n\nProbably warrants a comment. Maybe also a TODO that we need get back to the previous epoch for 0-RTT?\n\nNote for this CL unless you feel inspired: I wonder if the easiest solution is to just move 0-RTT to a separate `halfConn`...",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d274545_a0bfceea",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-17T17:56:57Z",
+      "side": 1,
+      "message": "Hmm, that is kinda gross. I don\u0027t suppose we can just swap the order so that the server picks the version first, and then sends HelloVerifyRequest? (Didn\u0027t look closely to see if that would be a pain.)\n\nIf keeping as-is, probably worth a comment/TODO like \"We don\u0027t know the TLS version yet\".",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
