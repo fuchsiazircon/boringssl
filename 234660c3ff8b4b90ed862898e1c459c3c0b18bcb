@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2b1259_7a659c4b",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-17T21:34:30Z",
+      "side": 1,
+      "message": "Thanks for the pointer on where my uninitialized memory is. I was looking in the DTLSEpochState struct and forgot about this new member. Added code to initialize it.",
+      "parentUuid": "cfe95fe1_3dfa6703",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d69438_a54608d8",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4ad400_9f995650",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-17T21:34:30Z",
+      "side": 1,
+      "message": "The `hc.cipher \u003d nil` is needed on the client to reset the write state to send a second ClientHello unencrypted (otherwise it\u0027ll be sent under the early data keys).\n\nIf I entirely remove the `hc.incEpoch()`, all tests pass, so I don\u0027t think it\u0027s needed. incEpoch resets the seqnum and increments the epoch (DTLS only). Resetting the seqnum for TLS when there\u0027s no encryption doesn\u0027t have any effect, so this seems fine.\n\nI\u0027ve added comments/TODO.",
+      "parentUuid": "88d69438_a54608d8",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d274545_a0bfceea",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-09-17T17:56:57Z",
       "side": 1,
       "message": "Hmm, that is kinda gross. I don\u0027t suppose we can just swap the order so that the server picks the version first, and then sends HelloVerifyRequest? (Didn\u0027t look closely to see if that would be a pain.)\n\nIf keeping as-is, probably worth a comment/TODO like \"We don\u0027t know the TLS version yet\".",
+      "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb2ef81_c99cbfc8",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-17T21:34:30Z",
+      "side": 1,
+      "message": "By putting version selection before HVR, it was setting `c.haveVers \u003d true` before HVR, which then resulted in the record layer version check failing. Moving HVR to be after version selection but befor the `c.haveVers \u003d true` assignment fixes that issue. With that reordering, I\u0027m now directly checking `c.vers`.",
+      "parentUuid": "2d274545_a0bfceea",
       "revId": "234660c3ff8b4b90ed862898e1c459c3c0b18bcb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
