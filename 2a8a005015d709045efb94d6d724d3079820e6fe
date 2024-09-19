@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b76a80_133ddc45",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-19T18:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3351a6d3_be504d09",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 19
+      },
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "809b7375_9fc00705",
@@ -41,6 +65,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ec1da2_3841dfe8",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-19T18:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809b7375_9fc00705",
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4288ec_1b7e9e9a",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-09-19T16:58:38Z",
       "side": 1,
       "message": "Nit: Should we wrap these in `config.protocol \u003d\u003d dtls`?",
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40933b5d_4cac401f",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-09-19T18:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b4288ec_1b7e9e9a",
       "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
