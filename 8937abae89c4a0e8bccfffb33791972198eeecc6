@@ -52,6 +52,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be980be2_41cb45fd",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T17:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c64d7ce_b064eda9",
+      "revId": "8937abae89c4a0e8bccfffb33791972198eeecc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012f1087_549977a2",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-09-18T22:08:28Z",
       "side": 1,
       "message": "nit: record",
+      "revId": "8937abae89c4a0e8bccfffb33791972198eeecc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050a0486_cd197180",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T17:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012f1087_549977a2",
       "revId": "8937abae89c4a0e8bccfffb33791972198eeecc6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
