@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3351a6d3_be504d09",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:58:38Z",
+      "side": 1,
+      "message": "Nit: crbug.com/42290594 just so the link works for external folks",
+      "range": {
+        "startLine": 290,
+        "startChar": 9,
+        "endLine": 290,
+        "endChar": 19
+      },
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809b7375_9fc00705",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:58:38Z",
+      "side": 1,
+      "message": "Ooof, gross. I hadn\u0027t realized the record layer version interaction. 😞 I don\u0027t have a better suggestion, but can we add a comment about why we did it this way? It\u0027s very weird because `c.vers` and `c.haveVers` are basically two halves of an optional or something.\n\nLooking at the C++ code, our real stack only enforces the record-layer version in the encrypted epoch because the plaintext records can be reordered and it\u0027s all cursed.\n\nThe Go stack is stricter, which makes sense because it\u0027s trying to enforce that we use the right one even though a prod stack wouldn\u0027t check. But it has a special-case for alerts. The problem is we can\u0027t tell if it\u0027s the ClientHello.\n\nWhich maybe suggests this code should set a separate boolean, but that sounds very annoying, so just adding a comment sounds fine. 😊",
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4288ec_1b7e9e9a",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5042,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:58:38Z",
+      "side": 1,
+      "message": "Nit: Should we wrap these in `config.protocol \u003d\u003d dtls`?",
+      "revId": "2a8a005015d709045efb94d6d724d3079820e6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
