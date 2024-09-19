@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ed52b9_b777803d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-09-19T20:37:05Z",
+      "side": 1,
+      "message": "hlopko: adding you since this is unsafe Rust that will be imported into google3.",
+      "revId": "d91e2dfb1967e12eace5e2b9b95f0732bb4fb9e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
