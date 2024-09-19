@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cac3781_3ad43134",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:35:48Z",
+      "side": 1,
+      "message": "Nit: 80 chars. Probably just clang-format the whole file.",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2882c4_47ded39b",
+        "filename": "crypto/fipsmodule/ecdh/ecdh.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:35:48Z",
+      "side": 1,
+      "message": "```suggestion\n      OPENSSL_cleanse(\u0026ctx_512, sizeof(ctx_512));\n```\n\nOr we could just drop all these `OPENSSL_cleanse`s because honestly cleansing stack state is hopeless and we usually don\u0027t bother.",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d5b58c_804c8cfa",
+        "filename": "crypto/fipsmodule/ecdh/ecdh.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:35:48Z",
+      "side": 1,
+      "message": "```suggestion\n      OPENSSL_cleanse(\u0026ctx_512, sizeof(ctx_512));\n```",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c89150_081b10ff",
+        "filename": "crypto/fipsmodule/sha/sha512.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:35:48Z",
+      "side": 1,
+      "message": "Nit: clang-format the file",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7589ab_e118c7d1",
+        "filename": "crypto/fipsmodule/sha/sha512.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-19T16:35:48Z",
+      "side": 1,
+      "message": "Optional: Do we want to temporarily restore this in the caller? Although putting it back later if it breaks anyone would be easy enough. *shrug*",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
