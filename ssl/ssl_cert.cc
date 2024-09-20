@@ -559,11 +559,17 @@ bool ssl_has_CA_names(const SSL_CONFIG *cfg) {
 }
 
 bool ssl_add_client_CA_list(const SSL_HANDSHAKE *hs, CBB *cbb) {
-  return marshal_CA_names(hs->config->client_CA.get(), hs->ssl->ctx->client_CA.get(), cbb);
+  if (ssl_has_client_CAs(hs->config)) {
+    return marshal_CA_names(hs->config->client_CA.get(),
+                            hs->ssl->ctx->client_CA.get(), cbb);
+  }
+  return marshal_CA_names(hs->config->CA_names.get(),
+                          hs->ssl->ctx->CA_names.get(), cbb);
 }
 
 bool ssl_add_CA_names(const SSL_HANDSHAKE *hs, CBB *cbb) {
-  return marshal_CA_names(hs->config->CA_names.get(), hs->ssl->ctx->CA_names.get(), cbb);
+  return marshal_CA_names(hs->config->CA_names.get(),
+                          hs->ssl->ctx->CA_names.get(), cbb);
 }
 
 bool ssl_check_leaf_certificate(SSL_HANDSHAKE *hs, EVP_PKEY *pkey,

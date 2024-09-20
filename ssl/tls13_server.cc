@@ -895,7 +895,8 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
       return ssl_hs_error;
     }
 
-    if (ssl_has_client_CAs(hs->config)) {
+    // Add the Certificate Authorities extension.
+    if (ssl_has_client_CAs(hs->config) || ssl_has_CA_names(hs->config)) {
       CBB ca_contents;
       if (!CBB_add_u16(&cert_request_extensions,
                        TLSEXT_TYPE_certificate_authorities) ||
