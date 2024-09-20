@@ -16,6 +16,24 @@
       "message": "hlopko: adding you since this is unsafe Rust that will be imported into google3.",
       "revId": "d91e2dfb1967e12eace5e2b9b95f0732bb4fb9e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eecc6a6d_e17b9cec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3538968
+      },
+      "writtenOn": "2024-09-20T17:09:50Z",
+      "side": 1,
+      "message": "Thanks, forwarding to augie@ just like 71470.",
+      "parentUuid": "b7ed52b9_b777803d",
+      "revId": "d91e2dfb1967e12eace5e2b9b95f0732bb4fb9e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
