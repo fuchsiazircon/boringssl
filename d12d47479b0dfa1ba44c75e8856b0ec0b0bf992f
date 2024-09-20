@@ -54,6 +54,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4774aa67_202daaa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630930
+      },
+      "writtenOn": "2024-09-20T18:22:44Z",
+      "side": 1,
+      "message": "LG for unsafe",
+      "revId": "d12d47479b0dfa1ba44c75e8856b0ec0b0bf992f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13223478_1c59a67c",
