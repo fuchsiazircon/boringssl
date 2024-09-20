@@ -34,6 +34,57 @@
       "parentUuid": "cfe63528_b5138c04",
       "revId": "5a9517d27dc589ed56c5c388f4930fd87ba85806",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d0477d_ca6760a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630930
+      },
+      "writtenOn": "2024-09-20T18:26:55Z",
+      "side": 1,
+      "message": "I feel like it\u0027d be meritorious to structure the safety comment in the documentation for `unsafe` functions in the idiomatic way, but otherwise this is the usual looks-fine FFI",
+      "revId": "5a9517d27dc589ed56c5c388f4930fd87ba85806",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d9a7bf_02b1c1d1",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3630930
+      },
+      "writtenOn": "2024-09-20T18:26:55Z",
+      "side": 1,
+      "message": "This feels like it should be structured as a `# Safety` comment like it would have if it were in the rust standard lib",
+      "revId": "5a9517d27dc589ed56c5c388f4930fd87ba85806",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb1c6f8_6eb6dafa",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3630930
+      },
+      "writtenOn": "2024-09-20T18:26:55Z",
+      "side": 1,
+      "message": "as above",
+      "revId": "5a9517d27dc589ed56c5c388f4930fd87ba85806",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
