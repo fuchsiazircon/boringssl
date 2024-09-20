@@ -891,6 +891,10 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
       return ssl_hs_error;
     }
 
+    // Add the Certificate Authorities extension to the certificate request if
+    // we have a list of CA names configured.  We preferentially use the name
+    // list configured by the SSL_*_client_CA API if they are present, but if
+    // not we will use CA_names if configured.
     if (ssl_has_client_CAs(hs->config)) {
       CBB ca_contents;
       if (!CBB_add_u16(&cert_request_extensions,
@@ -898,6 +902,16 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
           !CBB_add_u16_length_prefixed(&cert_request_extensions,
                                        &ca_contents) ||
           !ssl_add_client_CA_list(hs, &ca_contents) ||
+          !CBB_flush(&cert_request_extensions)) {
+        return ssl_hs_error;
+      }
+    } else if (ssl_has_CA_names(hs->config)) {
+      CBB ca_contents;
+      if (!CBB_add_u16(&cert_request_extensions,
+                       TLSEXT_TYPE_certificate_authorities) ||
+          !CBB_add_u16_length_prefixed(&cert_request_extensions,
+                                       &ca_contents) ||
+          !ssl_add_CA_names(hs, &ca_contents) ||
           !CBB_flush(&cert_request_extensions)) {
         return ssl_hs_error;
       }
