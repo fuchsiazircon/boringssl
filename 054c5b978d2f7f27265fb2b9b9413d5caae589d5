@@ -16,6 +16,24 @@
       "message": "What a joyous bazel tribal knowledge sillyness to roll with.. It\u0027ll probably never change too..",
       "revId": "054c5b978d2f7f27265fb2b9b9413d5caae589d5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b254990_ec2b2f88",
+        "filename": "util/util.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-23T20:19:50Z",
+      "side": 1,
+      "message": "Yup. I think the right longterm fix is to get them to *finally* add the feature we need.",
+      "parentUuid": "e21547c2_5b12bd39",
+      "revId": "054c5b978d2f7f27265fb2b9b9413d5caae589d5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
