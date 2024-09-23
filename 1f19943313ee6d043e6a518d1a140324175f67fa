@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c91e501_5e5cdf34",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-23T16:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cac3781_3ad43134",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca2882c4_47ded39b",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-19T16:35:48Z",
       "side": 1,
       "message": "```suggestion\n      OPENSSL_cleanse(\u0026ctx_512, sizeof(ctx_512));\n```\n\nOr we could just drop all these `OPENSSL_cleanse`s because honestly cleansing stack state is hopeless and we usually don\u0027t bother.",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694d1299_198e0645",
+        "filename": "crypto/fipsmodule/ecdh/ecdh.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-23T16:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca2882c4_47ded39b",
       "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "178b886c_d516a2d2",
+        "filename": "crypto/fipsmodule/ecdh/ecdh.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-23T16:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d5b58c_804c8cfa",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c89150_081b10ff",
@@ -69,6 +123,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d854067c_1c6b42db",
+        "filename": "crypto/fipsmodule/sha/sha512.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-23T16:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c89150_081b10ff",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7589ab_e118c7d1",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-09-19T16:35:48Z",
       "side": 1,
       "message": "Optional: Do we want to temporarily restore this in the caller? Although putting it back later if it breaks anyone would be easy enough. *shrug*",
+      "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8793b456_e31c545d",
+        "filename": "crypto/fipsmodule/sha/sha512.c.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-23T16:25:19Z",
+      "side": 1,
+      "message": "Ok, I just moved the check into the caller and have kept it for now with a comment.",
+      "parentUuid": "bf7589ab_e118c7d1",
       "revId": "1f19943313ee6d043e6a518d1a140324175f67fa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
