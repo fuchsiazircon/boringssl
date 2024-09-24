@@ -1890,6 +1890,22 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
   // private key.
   bool UsesPrivateKey() const;
 
+  // SetMustMatchIssuer sets the flag that this credential should be considered
+  // only when it matches a peer request for a particular issuer via a
+  // negotiation mechanism (such as the certificate_authorities extension).
+  void SetMustMatchIssuer();
+
+  // ClearMustMatchIssuer clears the flag requiring issuer matching, indicating
+  // this credential should be considered regardless of peer issuer matching
+  // requests. (this is the default).
+  void ClearMustMatchIssuer();
+
+  // MustMatchIssuer returns the value of the flag indicating that this
+  // credential should be considered only when it matches a peer request for a
+  // particular issuer via a negotiation mechanism (such as the
+  // certificate_authorities extension).
+  bool MustMatchIssuer() const;
+
   // IsComplete returns whether all required fields in the credential have been
   // filled in.
   bool IsComplete() const;
@@ -1963,6 +1979,7 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
 
  private:
   friend RefCounted;
+  bool _must_match_issuer = false;
   ~ssl_credential_st();
 };
 
@@ -1976,6 +1993,10 @@ BSSL_NAMESPACE_BEGIN
 // The pointers in the result are only valid until |hs| is next mutated.
 bool ssl_get_credential_list(SSL_HANDSHAKE *hs, Array<SSL_CREDENTIAL *> *out);
 
+// ssl_credential_matches_requested_issuers returns true if |cred| is a
+// usable match for any requested issuers in |hs|.
+bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
+                                              const SSL_CREDENTIAL *cred);
 
 // Handshake functions.
 
