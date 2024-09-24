@@ -1690,7 +1690,7 @@ enum class SSLCredentialType {
 BSSL_NAMESPACE_END
 
 // SSL_CREDENTIAL is exported to C, so it must be defined outside the namespace.
-struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
+OPENSSL_EXPORT struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
   explicit ssl_credential_st(bssl::SSLCredentialType type);
   ssl_credential_st(const ssl_credential_st &) = delete;
   ssl_credential_st &operator=(const ssl_credential_st &) = delete;
