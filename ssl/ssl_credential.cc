@@ -52,12 +52,28 @@ bool ssl_get_credential_list(SSL_HANDSHAKE *hs, Array<SSL_CREDENTIAL *> *out) {
     return false;
   }
 
+  size_t candidate_creds = 0;
   for (size_t i = 0; i < cert->credentials.size(); i++) {
-    (*out)[i] = cert->credentials[i].get();
- }
-  if (include_default) {
-    (*out)[num_creds - 1] = cert->default_credential.get();
+    SSL_CREDENTIAL *candidate_cred = cert->credentials[i].get();
+    bool candidate_ok = candidate_cred->MustMatchIssuer() ? false : true;
+
+    if (hs->ca_names != nullptr) {
+      for (const CRYPTO_BUFFER *ca_name : hs->ca_names.get()) {
+        if (candidate_cred->ChainContainsIssuer(ca_name)) {
+          candidate_ok = true;
+          break;
+        }
+      }
+    }
+    if (candidate_ok) {
+      (*out)[candidate_creds++] = candidate_cred;
+    }
   }
+  if (include_default) {
+    (*out)[candidate_creds++] = cert->default_credential.get();
+  }
+
+  out->Shrink(candidate_creds);
   return true;
 }
 
@@ -149,6 +165,12 @@ bool ssl_credential_st::IsComplete() const {
   }
   return true;
 }
+
+bool ssl_credential_st::MustMatchIssuer() const { return _must_match_issuer; }
+
+void ssl_credential_st::SetMustMatchIssuer() { _must_match_issuer = true; }
+
+void ssl_credential_st::ClearMustMatchIssuer() { _must_match_issuer = false; }
 
 bool ssl_credential_st::SetLeafCert(UniquePtr<CRYPTO_BUFFER> leaf,
                                     bool discard_key_on_mismatch) {
