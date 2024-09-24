@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b23b5f_f2324eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3636558
+      },
+      "writtenOn": "2024-09-24T20:23:39Z",
+      "side": 1,
+      "message": "await chrome.notifications.create(id, options);",
+      "revId": "37b9e7cce8baa152d5d0f077b3bf74e18f0c2425",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
