@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b1e1a2_5059615f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-26T20:44:35Z",
+      "side": 1,
+      "message": "So this one is really optional, honestly I could just as easily leave it out but\nit seemed to me to violate the principles of least astonishment to not do this.",
+      "revId": "2be1925faec98676d59302e2c6154dd359f3afe4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
