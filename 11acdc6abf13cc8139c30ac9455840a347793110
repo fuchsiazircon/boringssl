@@ -16,6 +16,24 @@
       "message": "We *could* keep this if we wanted, we\u0027d need to use the long link, as the redirect doesn\u0027t directly work for this.  We never had a direct link to this before in monorail though, and it doesn\u0027t seem too bad to me to select \"security report from the drop down on the regular new page.. WDYT?",
       "revId": "11acdc6abf13cc8139c30ac9455840a347793110",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d67e88_e21a2949",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-27T15:39:52Z",
+      "side": 0,
+      "message": "Yean now that the short links work properly (they didn\u0027t at first) this makes sense.",
+      "parentUuid": "d2afec62_60f24cee",
+      "revId": "11acdc6abf13cc8139c30ac9455840a347793110",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
