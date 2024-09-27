@@ -34,6 +34,24 @@
       "parentUuid": "d2afec62_60f24cee",
       "revId": "11acdc6abf13cc8139c30ac9455840a347793110",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d4d0aa_7b74ebc8",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-27T15:47:47Z",
+      "side": 0,
+      "message": "Oh whoops, I forgot about this one when I did https://boringssl-review.googlesource.com/c/boringssl/+/70588. Though we ended up needing slightly different guidance after Chrome security told us how they wanted to handle security issues.",
+      "parentUuid": "e3d67e88_e21a2949",
+      "revId": "11acdc6abf13cc8139c30ac9455840a347793110",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
