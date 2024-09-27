@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "454d445d_894c3320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-27T21:27:24Z",
+      "side": 1,
+      "message": "Yeah, BoringSSL and NSS didn\u0027t agree when NSS went to adopt BoGo. EKR and I got together and tried to figure out when each of us used decode_error vs illegal_parameter and divined that rule based on what people were doing at the time.\n\nThe problem is we started from the premise that there had to be a reason for two alerts and ironed it out. We should have just declared this was pointless and burned one of the two alerts.",
+      "parentUuid": "0fce3e89_00cc83c9",
+      "revId": "32ea209f0bc88a15cf142ac38a0fb00d5f2c80f5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "90633481_68b787b1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
