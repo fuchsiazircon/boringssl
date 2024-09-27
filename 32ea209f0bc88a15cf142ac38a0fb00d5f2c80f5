@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fce3e89_00cc83c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-27T21:24:39Z",
+      "side": 1,
+      "message": "Oh, you\u0027re to blame? I did not know that.. lol",
+      "revId": "32ea209f0bc88a15cf142ac38a0fb00d5f2c80f5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90633481_68b787b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-09-27T21:24:39Z",
+      "side": 1,
+      "message": "You should assuage your conscience knowing how much joy this brings to TLS-fuzzer and related protocol compliance analyzer types.",
+      "revId": "32ea209f0bc88a15cf142ac38a0fb00d5f2c80f5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
