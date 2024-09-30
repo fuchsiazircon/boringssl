@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006b522e_7a897205",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-30T19:55:41Z",
+      "side": 1,
+      "message": "Do we need to export these? Doesn\u0027t look like the tests are calling them.",
+      "revId": "94bce618e6af1eee7bb2b87732437f2452794021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ad4ba2_933c465a",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-09-30T19:55:41Z",
+      "side": 1,
+      "message": "Is that actually the check we need? Seems we want to check if the *issuer* matches `dn`. Because you might not (and hopefully don\u0027t) have a self-signed copy of the trust anchor.\n\nAlso, do we want to be opinionated here and say \"if you turn on subject matching, you must have a complete path, not a cert bundle, and we\u0027ll only check the last one\"?\n\nI\u0027d also suggest taking `dn` has a `Span\u003cconst uint8_t\u003e`. Works either way, but that way the function can take the subject in whatever form. A `CRYPTO_BUFFER` forces it to be stored in a separate allocated buffer and everything.",
+      "revId": "94bce618e6af1eee7bb2b87732437f2452794021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
