@@ -263,6 +263,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8f729aa_8118811e",
+        "filename": "rust/bssl-crypto/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3538968
+      },
+      "writtenOn": "2024-09-30T13:10:34Z",
+      "side": 1,
+      "message": "Is this patch blocked on rules_rust#2787?",
+      "parentUuid": "e402cfec_41475e5e",
+      "revId": "ceac54e050ef86de18adac3da5f4f97605489436",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f03f5680_8617ed5f",
         "filename": "rust/bssl-sys/BUILD.bazel",
         "patchSetId": 7
