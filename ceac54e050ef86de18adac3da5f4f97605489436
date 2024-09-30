@@ -299,6 +299,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dcead68_7ba402a5",
+        "filename": "rust/bssl-crypto/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3514953
+      },
+      "writtenOn": "2024-09-30T20:07:07Z",
+      "side": 1,
+      "message": "Yes, there\u0027s a pending cl on rules_rust, I will update this cl once the fix has been merged",
+      "parentUuid": "b73ed0ea_936df924",
+      "revId": "ceac54e050ef86de18adac3da5f4f97605489436",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f03f5680_8617ed5f",
         "filename": "rust/bssl-sys/BUILD.bazel",
         "patchSetId": 7
