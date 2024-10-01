@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bcfe4e_d398c15b",
+        "filename": "docs/releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-01T23:00:04Z",
+      "side": 1,
+      "message": "Self-review: looks like it\u0027s set up to be every 10 minutes? Confirm this and update.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "9a781da7bc72bc2fe8793fdff2fc9226f6412f79",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
