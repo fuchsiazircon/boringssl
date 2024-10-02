@@ -19,6 +19,10 @@ extern "C" {
 
 #include "karamel/target.h"
 
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM64))
+#include "intrin0.h"
+#endif
+
 // SLICES, ARRAYS, ETC.
 
 // The MSVC C++ compiler does not support compound literals.
@@ -145,10 +149,12 @@ static inline uint32_t core_num__u32_8__from_le_bytes(uint8_t buf[4]) {
 }
 
 static inline uint32_t core_num__u8_6__count_ones(uint8_t x0) {
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && (defined(_M_IX86) || defined(_M_X64) || defined(_M_ARM64))
   return __popcnt(x0);
-#else
+#elif defined(__GNUC__)
   return __builtin_popcount(x0);
+#else
+#error "need popcnt"
 #endif
 }
 
