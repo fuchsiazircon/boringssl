@@ -372,11 +372,11 @@ set(
   crypto/keccak/keccak.c
   crypto/kyber/kyber.c
   crypto/lhash/lhash.c
-  crypto/libcrux-mlkem/libcrux_mlkem.c
   crypto/md4/md4.c
   crypto/md5/md5.c
   crypto/mem.c
   crypto/mldsa/mldsa.c
+  crypto/mlkem/libcrux_mlkem.c
   crypto/mlkem/mlkem.cc
   crypto/obj/obj.c
   crypto/obj/obj_xref.c
@@ -563,7 +563,6 @@ set(
   include/openssl/is_boringssl.h
   include/openssl/kdf.h
   include/openssl/lhash.h
-  include/openssl/libcrux-mlkem.h
   include/openssl/md4.h
   include/openssl/md5.h
   include/openssl/mem.h
@@ -788,9 +787,9 @@ set(
   crypto/keccak/keccak_test.cc
   crypto/kyber/kyber_test.cc
   crypto/lhash/lhash_test.cc
-  crypto/libcrux-mlkem/libcrux_mlkem_test.cc
   crypto/md5/md5_test.cc
   crypto/mldsa/mldsa_test.cc
+  crypto/mlkem/libcrux_mlkem_test.cc
   crypto/mlkem/mlkem_test.cc
   crypto/obj/obj_test.cc
   crypto/pem/pem_test.cc
