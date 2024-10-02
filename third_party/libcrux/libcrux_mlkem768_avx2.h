@@ -28,7 +28,7 @@ extern "C" {
 #include "libcrux_sha3_avx2.h"
 #include "libcrux_sha3_portable.h"
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_G(
     Eurydice_slice input, uint8_t ret[64U]) {
   uint8_t digest[64U] = {0U};
@@ -37,7 +37,7 @@ static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_G(
   memcpy(ret, digest, (size_t)64U * sizeof(uint8_t));
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_H(
     Eurydice_slice input, uint8_t ret[32U]) {
   uint8_t digest[32U] = {0U};
@@ -46,7 +46,7 @@ static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_H(
   memcpy(ret, digest, (size_t)32U * sizeof(uint8_t));
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_zero(void) {
   return libcrux_intrinsics_avx2_mm256_setzero_si256();
 }
@@ -55,12 +55,12 @@ static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_zero(void) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_ZERO_ea(void) {
   return libcrux_ml_kem_vector_avx2_zero();
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_from_i16_array(Eurydice_slice array) {
   return libcrux_intrinsics_avx2_mm256_loadu_si256_i16(array);
@@ -70,13 +70,13 @@ libcrux_ml_kem_vector_avx2_from_i16_array(Eurydice_slice array) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_from_i16_array_ea(
     Eurydice_slice array) {
   return libcrux_ml_kem_vector_avx2_from_i16_array(array);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_to_i16_array(
     __m256i v, int16_t ret[16U]) {
   int16_t output[16U] = {0U};
@@ -89,7 +89,7 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_to_i16_array(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_to_i16_array_ea(
     __m256i x, int16_t ret[16U]) {
   libcrux_ml_kem_vector_avx2_to_i16_array(x, ret);
@@ -99,7 +99,7 @@ static inline void libcrux_ml_kem_vector_avx2_to_i16_array_ea(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_to_bytes_ea(__m256i x,
                                                           Eurydice_slice out) {
   libcrux_intrinsics_avx2_mm256_storeu_si256_u8(out, x);
@@ -109,13 +109,13 @@ static inline void libcrux_ml_kem_vector_avx2_to_bytes_ea(__m256i x,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_from_bytes_ea(
     Eurydice_slice bytes) {
   return libcrux_intrinsics_avx2_mm256_loadu_si256_u8(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_add(__m256i lhs, __m256i rhs) {
   return libcrux_intrinsics_avx2_mm256_add_epi16(lhs, rhs);
@@ -125,13 +125,13 @@ libcrux_ml_kem_vector_avx2_arithmetic_add(__m256i lhs, __m256i rhs) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_add_ea(__m256i lhs,
                                                         __m256i *rhs) {
   return libcrux_ml_kem_vector_avx2_arithmetic_add(lhs, rhs[0U]);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_sub(__m256i lhs, __m256i rhs) {
   return libcrux_intrinsics_avx2_mm256_sub_epi16(lhs, rhs);
@@ -141,13 +141,13 @@ libcrux_ml_kem_vector_avx2_arithmetic_sub(__m256i lhs, __m256i rhs) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_sub_ea(__m256i lhs,
                                                         __m256i *rhs) {
   return libcrux_ml_kem_vector_avx2_arithmetic_sub(lhs, rhs[0U]);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_multiply_by_constant(__m256i vector,
                                                            int16_t constant) {
@@ -159,13 +159,13 @@ libcrux_ml_kem_vector_avx2_arithmetic_multiply_by_constant(__m256i vector,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_multiply_by_constant_ea(
     __m256i v, int16_t c) {
   return libcrux_ml_kem_vector_avx2_arithmetic_multiply_by_constant(v, c);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_bitwise_and_with_constant(
     __m256i vector, int16_t constant) {
@@ -177,14 +177,14 @@ libcrux_ml_kem_vector_avx2_arithmetic_bitwise_and_with_constant(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_bitwise_and_with_constant_ea(
     __m256i vector, int16_t constant) {
   return libcrux_ml_kem_vector_avx2_arithmetic_bitwise_and_with_constant(
       vector, constant);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_cond_subtract_3329(__m256i vector) {
   __m256i field_modulus = libcrux_intrinsics_avx2_mm256_set1_epi16(
@@ -203,7 +203,7 @@ libcrux_ml_kem_vector_avx2_arithmetic_cond_subtract_3329(__m256i vector) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_cond_subtract_3329_ea(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_arithmetic_cond_subtract_3329(vector);
@@ -216,7 +216,7 @@ static inline __m256i libcrux_ml_kem_vector_avx2_cond_subtract_3329_ea(
  See Section 3.2 of the implementation notes document for an explanation
  of this code.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_barrett_reduce(__m256i vector) {
   __m256i t = libcrux_intrinsics_avx2_mm256_mulhi_epi16(
@@ -238,13 +238,13 @@ libcrux_ml_kem_vector_avx2_arithmetic_barrett_reduce(__m256i vector) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_barrett_reduce_ea(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_arithmetic_barrett_reduce(vector);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_by_constant(
     __m256i vector, int16_t constant) {
@@ -268,7 +268,7 @@ libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_by_constant(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_avx2_montgomery_multiply_by_constant_ea(
     __m256i vector, int16_t constant) {
@@ -276,7 +276,7 @@ libcrux_ml_kem_vector_avx2_montgomery_multiply_by_constant_ea(
       vector, constant);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_compress_message_coefficient(
     __m256i vector) {
@@ -301,13 +301,13 @@ libcrux_ml_kem_vector_avx2_compress_compress_message_coefficient(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_compress_1_ea(__m256i vector) {
   return libcrux_ml_kem_vector_avx2_compress_compress_message_coefficient(
       vector);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_mulhi_mm256_epi32(__m256i lhs,
                                                       __m256i rhs) {
@@ -320,7 +320,7 @@ libcrux_ml_kem_vector_avx2_compress_mulhi_mm256_epi32(__m256i lhs,
       libcrux_intrinsics_avx2_mm256_unpackhi_epi32(prod02, prod13));
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_by_constants(
     __m256i v, __m256i c) {
@@ -337,7 +337,7 @@ libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_by_constants(
   return libcrux_intrinsics_avx2_mm256_sub_epi16(value_high, k_times_modulus);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_layer_1_step(
     __m256i vector, int16_t zeta0, int16_t zeta1, int16_t zeta2,
     int16_t zeta3) {
@@ -358,7 +358,7 @@ static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_layer_1_step(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_ntt_layer_1_step_ea(
     __m256i vector, int16_t zeta0, int16_t zeta1, int16_t zeta2,
     int16_t zeta3) {
@@ -366,7 +366,7 @@ static inline __m256i libcrux_ml_kem_vector_avx2_ntt_layer_1_step_ea(
                                                          zeta2, zeta3);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_layer_2_step(
     __m256i vector, int16_t zeta0, int16_t zeta1) {
   __m256i zetas = libcrux_intrinsics_avx2_mm256_set_epi16(
@@ -386,13 +386,13 @@ static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_layer_2_step(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_ntt_layer_2_step_ea(
     __m256i vector, int16_t zeta0, int16_t zeta1) {
   return libcrux_ml_kem_vector_avx2_ntt_ntt_layer_2_step(vector, zeta0, zeta1);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m128i
 libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_m128i_by_constants(
     __m128i v, __m128i c) {
@@ -409,7 +409,7 @@ libcrux_ml_kem_vector_avx2_arithmetic_montgomery_multiply_m128i_by_constants(
   return libcrux_intrinsics_avx2_mm_sub_epi16(value_high, k_times_modulus);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_ntt_ntt_layer_3_step(__m256i vector, int16_t zeta) {
   __m128i rhs = libcrux_intrinsics_avx2_mm256_extracti128_si256(
@@ -430,13 +430,13 @@ libcrux_ml_kem_vector_avx2_ntt_ntt_layer_3_step(__m256i vector, int16_t zeta) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_ntt_layer_3_step_ea(
     __m256i vector, int16_t zeta) {
   return libcrux_ml_kem_vector_avx2_ntt_ntt_layer_3_step(vector, zeta);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_1_step(__m256i vector,
                                                     int16_t zeta0,
@@ -469,7 +469,7 @@ libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_1_step(__m256i vector,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_inv_ntt_layer_1_step_ea(
     __m256i vector, int16_t zeta0, int16_t zeta1, int16_t zeta2,
     int16_t zeta3) {
@@ -477,7 +477,7 @@ static inline __m256i libcrux_ml_kem_vector_avx2_inv_ntt_layer_1_step_ea(
       vector, zeta0, zeta1, zeta2, zeta3);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_2_step(__m256i vector,
                                                     int16_t zeta0,
@@ -507,14 +507,14 @@ libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_2_step(__m256i vector,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_inv_ntt_layer_2_step_ea(
     __m256i vector, int16_t zeta0, int16_t zeta1) {
   return libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_2_step(vector, zeta0,
                                                              zeta1);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_3_step(__m256i vector,
                                                     int16_t zeta) {
@@ -536,13 +536,13 @@ libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_3_step(__m256i vector,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_inv_ntt_layer_3_step_ea(
     __m256i vector, int16_t zeta) {
   return libcrux_ml_kem_vector_avx2_ntt_inv_ntt_layer_3_step(vector, zeta);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_montgomery_reduce_i32s(__m256i v) {
   __m256i k = libcrux_intrinsics_avx2_mm256_mullo_epi16(
@@ -563,7 +563,7 @@ libcrux_ml_kem_vector_avx2_arithmetic_montgomery_reduce_i32s(__m256i v) {
                                                   __m256i);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_multiply(
     __m256i lhs, __m256i rhs, int16_t zeta0, int16_t zeta1, int16_t zeta2,
     int16_t zeta3) {
@@ -633,7 +633,7 @@ static KRML_MUSTINLINE __m256i libcrux_ml_kem_vector_avx2_ntt_ntt_multiply(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_ntt_multiply_ea(
     __m256i *lhs, __m256i *rhs, int16_t zeta0, int16_t zeta1, int16_t zeta2,
     int16_t zeta3) {
@@ -641,7 +641,7 @@ static inline __m256i libcrux_ml_kem_vector_avx2_ntt_multiply_ea(
                                                      zeta1, zeta2, zeta3);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_1(
     __m256i vector, uint8_t ret[2U]) {
   __m256i lsb_to_msb =
@@ -661,13 +661,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_1(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_1_ea(__m256i vector,
                                                              uint8_t ret[2U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_1(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_1(Eurydice_slice bytes) {
   __m256i coefficients = libcrux_intrinsics_avx2_mm256_set_epi16(
@@ -702,13 +702,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_1(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_1_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_1(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_4(
     __m256i vector, uint8_t ret[8U]) {
   uint8_t serialized[16U] = {0U};
@@ -748,13 +748,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_4(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_4_ea(__m256i vector,
                                                              uint8_t ret[8U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_4(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_4(Eurydice_slice bytes) {
   __m256i coefficients = libcrux_intrinsics_avx2_mm256_set_epi16(
@@ -792,13 +792,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_4(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_4_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_4(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_5(
     __m256i vector, uint8_t ret[10U]) {
   uint8_t serialized[32U] = {0U};
@@ -848,13 +848,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_5(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_5_ea(__m256i vector,
                                                              uint8_t ret[10U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_5(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_5(Eurydice_slice bytes) {
   __m128i coefficients = libcrux_intrinsics_avx2_mm_set_epi8(
@@ -903,13 +903,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_5(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_5_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_5(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_10(
     __m256i vector, uint8_t ret[20U]) {
   uint8_t serialized[32U] = {0U};
@@ -961,13 +961,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_10(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_10_ea(
     __m256i vector, uint8_t ret[20U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_10(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_10(Eurydice_slice bytes) {
   __m256i shift_lsbs_to_msbs = libcrux_intrinsics_avx2_mm256_set_epi16(
@@ -1004,13 +1004,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_10(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_10_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_10(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_11(
     __m256i vector, uint8_t ret[22U]) {
   int16_t array[16U] = {0U};
@@ -1028,13 +1028,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_11(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_11_ea(
     __m256i vector, uint8_t ret[22U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_11(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_11(Eurydice_slice bytes) {
   libcrux_ml_kem_vector_portable_vector_type_PortableVector output =
@@ -1049,13 +1049,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_11(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_11_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_11(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_12(
     __m256i vector, uint8_t ret[24U]) {
   uint8_t serialized[32U] = {0U};
@@ -1106,13 +1106,13 @@ static KRML_MUSTINLINE void libcrux_ml_kem_vector_avx2_serialize_serialize_12(
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_vector_avx2_serialize_12_ea(
     __m256i vector, uint8_t ret[24U]) {
   libcrux_ml_kem_vector_avx2_serialize_serialize_12(vector, ret);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_serialize_deserialize_12(Eurydice_slice bytes) {
   __m256i shift_lsbs_to_msbs = libcrux_intrinsics_avx2_mm256_set_epi16(
@@ -1149,13 +1149,13 @@ libcrux_ml_kem_vector_avx2_serialize_deserialize_12(Eurydice_slice bytes) {
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_deserialize_12_ea(
     Eurydice_slice bytes) {
   return libcrux_ml_kem_vector_avx2_serialize_deserialize_12(bytes);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE size_t
 libcrux_ml_kem_vector_avx2_sampling_rejection_sample(Eurydice_slice input,
                                                      Eurydice_slice output) {
@@ -1205,7 +1205,7 @@ libcrux_ml_kem_vector_avx2_sampling_rejection_sample(Eurydice_slice input,
 This function found in impl {(libcrux_ml_kem::vector::traits::Operations for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline size_t libcrux_ml_kem_vector_avx2_rej_sample_ea(
     Eurydice_slice input, Eurydice_slice output) {
   return libcrux_ml_kem_vector_avx2_sampling_rejection_sample(input, output);
@@ -1222,7 +1222,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_ZERO_d6_7d(void) {
   libcrux_ml_kem_polynomial_PolynomialRingElement_d2 lit;
@@ -1251,7 +1251,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_ind_cpa_deserialize_secret_key_closure_77(size_t _) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -1263,7 +1263,7 @@ libcrux_ml_kem.serialize.deserialize_to_uncompressed_ring_element with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_to_uncompressed_ring_element_2e(
     Eurydice_slice serialized) {
@@ -1288,7 +1288,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ind_cpa_deserialize_secret_key_9c(
     Eurydice_slice secret_key,
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 ret[3U]) {
@@ -1324,7 +1324,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - CIPHERTEXT_SIZE= 1088
 - U_COMPRESSION_FACTOR= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_ind_cpa_deserialize_then_decompress_u_closure_4b(size_t _) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -1336,7 +1336,7 @@ libcrux_ml_kem.vector.avx2.compress.decompress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_decompress_ciphertext_coefficient_21(
     __m256i vector) {
@@ -1388,7 +1388,7 @@ libcrux_ml_kem.vector.avx2.decompress_ciphertext_coefficient_ea with const
 generics
 - COEFFICIENT_BITS= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_avx2_decompress_ciphertext_coefficient_ea_be(
     __m256i vector) {
@@ -1402,7 +1402,7 @@ libcrux_ml_kem.serialize.deserialize_then_decompress_10 with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_10_a5(
     Eurydice_slice serialized) {
@@ -1427,7 +1427,7 @@ libcrux_ml_kem.vector.avx2.compress.decompress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 11
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_decompress_ciphertext_coefficient_210(
     __m256i vector) {
@@ -1479,7 +1479,7 @@ libcrux_ml_kem.vector.avx2.decompress_ciphertext_coefficient_ea with const
 generics
 - COEFFICIENT_BITS= 11
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_avx2_decompress_ciphertext_coefficient_ea_be0(
     __m256i vector) {
@@ -1493,7 +1493,7 @@ libcrux_ml_kem.serialize.deserialize_then_decompress_11 with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_11_83(
     Eurydice_slice serialized) {
@@ -1518,7 +1518,7 @@ libcrux_ml_kem.serialize.deserialize_then_decompress_ring_element_u with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - COMPRESSION_FACTOR= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_ring_element_u_31(
     Eurydice_slice serialized) {
@@ -1536,7 +1536,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_traits_montgomery_multiply_fe_71(
     __m256i v, int16_t fer) {
   return libcrux_ml_kem_vector_avx2_montgomery_multiply_by_constant_ea(v, fer);
@@ -1548,7 +1548,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_vector_avx2_SIMD256Vector_x2
 libcrux_ml_kem_ntt_ntt_layer_int_vec_step_24(__m256i a, __m256i b,
                                              int16_t zeta_r) {
@@ -1565,7 +1565,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_at_layer_4_plus_48(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t layer, size_t _initial_coefficient_bound) {
@@ -1596,7 +1596,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_at_layer_3_c0(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer, size_t _initial_coefficient_bound) {
@@ -1615,7 +1615,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_at_layer_2_9a(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer, size_t _initial_coefficient_bound) {
@@ -1637,7 +1637,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_at_layer_1_03(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer, size_t _initial_coefficient_bound) {
@@ -1668,7 +1668,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_polynomial_poly_barrett_reduce_d6_5c(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self) {
   for (size_t i = (size_t)0U;
@@ -1685,7 +1685,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - VECTOR_U_COMPRESSION_FACTOR= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_vector_u_7a(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re) {
   size_t zeta_i = (size_t)0U;
@@ -1715,7 +1715,7 @@ with const generics
 - CIPHERTEXT_SIZE= 1088
 - U_COMPRESSION_FACTOR= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_ind_cpa_deserialize_then_decompress_u_f2(
     uint8_t *ciphertext,
@@ -1757,7 +1757,7 @@ libcrux_ml_kem.vector.avx2.compress.decompress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_decompress_ciphertext_coefficient_211(
     __m256i vector) {
@@ -1809,7 +1809,7 @@ libcrux_ml_kem.vector.avx2.decompress_ciphertext_coefficient_ea with const
 generics
 - COEFFICIENT_BITS= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_avx2_decompress_ciphertext_coefficient_ea_be1(
     __m256i vector) {
@@ -1823,7 +1823,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_4_a9(
     Eurydice_slice serialized) {
@@ -1848,7 +1848,7 @@ libcrux_ml_kem.vector.avx2.compress.decompress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 5
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_decompress_ciphertext_coefficient_212(
     __m256i vector) {
@@ -1900,7 +1900,7 @@ libcrux_ml_kem.vector.avx2.decompress_ciphertext_coefficient_ea with const
 generics
 - COEFFICIENT_BITS= 5
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_avx2_decompress_ciphertext_coefficient_ea_be2(
     __m256i vector) {
@@ -1914,7 +1914,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_5_22(
     Eurydice_slice serialized) {
@@ -1939,7 +1939,7 @@ libcrux_ml_kem.serialize.deserialize_then_decompress_ring_element_v with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - COMPRESSION_FACTOR= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_ring_element_v_15(
     Eurydice_slice serialized) {
@@ -1984,7 +1984,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_ntt_multiply_d6_c4(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
@@ -2026,7 +2026,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_polynomial_add_to_ring_element_d6_86(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *rhs) {
@@ -2047,7 +2047,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_invert_ntt_invert_ntt_at_layer_1_2b(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer) {
@@ -2074,7 +2074,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_invert_ntt_invert_ntt_at_layer_2_08(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer) {
@@ -2097,7 +2097,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_invert_ntt_invert_ntt_at_layer_3_22(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
     size_t _layer) {
@@ -2117,7 +2117,7 @@ libcrux_ml_kem.invert_ntt.inv_ntt_layer_int_vec_step_reduce with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_vector_avx2_SIMD256Vector_x2
 libcrux_ml_kem_invert_ntt_inv_ntt_layer_int_vec_step_reduce_c7(__m256i a,
                                                                __m256i b,
@@ -2136,7 +2136,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_invert_ntt_invert_ntt_at_layer_4_plus_6d(
     size_t *zeta_i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re,
@@ -2170,7 +2170,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_invert_ntt_invert_ntt_montgomery_66(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re) {
   size_t zeta_i =
@@ -2200,7 +2200,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_subtract_reduce_d6_7f(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
@@ -2230,7 +2230,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_matrix_compute_message_ad(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *v,
@@ -2255,7 +2255,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.arithmetic.shift_right
 with const generics
 - SHIFT_BY= 15
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_arithmetic_shift_right_6e(__m256i vector) {
   return libcrux_intrinsics_avx2_mm256_srai_epi16((int32_t)15, vector, __m256i);
@@ -2270,7 +2270,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.shift_right_ea
 with const generics
 - SHIFT_BY= 15
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_shift_right_ea_32(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_arithmetic_shift_right_6e(vector);
@@ -2282,7 +2282,7 @@ libcrux_ml_kem.vector.traits.to_unsigned_representative with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i
 libcrux_ml_kem_vector_traits_to_unsigned_representative_09(__m256i a) {
   __m256i t = libcrux_ml_kem_vector_avx2_shift_right_ea_32(a);
@@ -2297,7 +2297,7 @@ libcrux_ml_kem.serialize.compress_then_serialize_message with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_message_38(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 re, uint8_t ret[32U]) {
@@ -2353,7 +2353,7 @@ with const generics
 - U_COMPRESSION_FACTOR= 10
 - V_COMPRESSION_FACTOR= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_decrypt_unpacked_f0(
     libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0 *secret_key,
     uint8_t *ciphertext, uint8_t ret[32U]) {
@@ -2381,7 +2381,7 @@ with const generics
 - U_COMPRESSION_FACTOR= 10
 - V_COMPRESSION_FACTOR= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_decrypt_5c(Eurydice_slice secret_key,
                                                      uint8_t *ciphertext,
                                                      uint8_t ret[32U]) {
@@ -2412,7 +2412,7 @@ A monomorphic instance of libcrux_ml_kem.hash_functions.avx2.G_a9
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_G_a9_67(
     Eurydice_slice input, uint8_t ret[64U]) {
   libcrux_ml_kem_hash_functions_avx2_G(input, ret);
@@ -2423,7 +2423,7 @@ A monomorphic instance of libcrux_ml_kem.hash_functions.avx2.PRF
 with const generics
 - LEN= 32
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRF_d1(
     Eurydice_slice input, uint8_t ret[32U]) {
   uint8_t digest[32U] = {0U};
@@ -2442,7 +2442,7 @@ with const generics
 - K= 3
 - LEN= 32
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRF_a9_42(
     Eurydice_slice input, uint8_t ret[32U]) {
   libcrux_ml_kem_hash_functions_avx2_PRF_d1(input, ret);
@@ -2459,14 +2459,18 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0
 libcrux_ml_kem_ind_cpa_unpacked_default_8d_20(void) {
   libcrux_ml_kem_polynomial_PolynomialRingElement_d2 uu____0[3U];
   for (size_t i = (size_t)0U; i < (size_t)3U; i++) {
     uu____0[i] = libcrux_ml_kem_polynomial_ZERO_d6_7d();
   }
-  uint8_t uu____1[32U] = {0U};
+
+  // uint8_t uu____1[32U] = {0U}; // spurious warning on gcc treated as error
+  uint8_t uu____1[32U];
+  memset(uu____1, 0, sizeof(uu____1));
+
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0 lit;
   memcpy(
       lit.t_as_ntt, uu____0,
@@ -2496,7 +2500,7 @@ libcrux_ml_kem.serialize.deserialize_to_reduced_ring_element with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_to_reduced_ring_element_f6(
     Eurydice_slice serialized) {
@@ -2524,7 +2528,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - PUBLIC_KEY_SIZE= 1152
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_deserialize_ring_elements_reduced_6d(
     Eurydice_slice public_key,
@@ -2554,7 +2558,7 @@ A monomorphic instance of
 libcrux_ml_kem.hash_functions.avx2.shake128_init_absorb with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_sha3_avx2_x4_incremental_KeccakState
 libcrux_ml_kem_hash_functions_avx2_shake128_init_absorb_2a(
     uint8_t input[3U][34U]) {
@@ -2577,7 +2581,7 @@ A monomorphic instance of
 libcrux_ml_kem.hash_functions.avx2.shake128_init_absorb_a9 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_sha3_avx2_x4_incremental_KeccakState
 libcrux_ml_kem_hash_functions_avx2_shake128_init_absorb_a9_1c(
     uint8_t input[3U][34U]) {
@@ -2594,7 +2598,7 @@ libcrux_ml_kem.hash_functions.avx2.shake128_squeeze_three_blocks with const
 generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_hash_functions_avx2_shake128_squeeze_three_blocks_0c(
     libcrux_sha3_avx2_x4_incremental_KeccakState *st, uint8_t ret[3U][504U]) {
@@ -2630,7 +2634,7 @@ libcrux_ml_kem.hash_functions.avx2.shake128_squeeze_three_blocks_a9 with const
 generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_hash_functions_avx2_shake128_squeeze_three_blocks_a9_2e(
     libcrux_sha3_avx2_x4_incremental_KeccakState *self, uint8_t ret[3U][504U]) {
@@ -2686,7 +2690,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - K= 3
 - N= 504
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool
 libcrux_ml_kem_sampling_sample_from_uniform_distribution_next_b8(
     uint8_t randomness[3U][504U], size_t *sampled_coefficients,
@@ -2728,7 +2732,7 @@ A monomorphic instance of
 libcrux_ml_kem.hash_functions.avx2.shake128_squeeze_block with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_hash_functions_avx2_shake128_squeeze_block_4a(
     libcrux_sha3_avx2_x4_incremental_KeccakState *st, uint8_t ret[3U][168U]) {
@@ -2763,7 +2767,7 @@ A monomorphic instance of
 libcrux_ml_kem.hash_functions.avx2.shake128_squeeze_block_a9 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_hash_functions_avx2_shake128_squeeze_block_a9_1d(
     libcrux_sha3_avx2_x4_incremental_KeccakState *self, uint8_t ret[3U][168U]) {
@@ -2818,7 +2822,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - K= 3
 - N= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool
 libcrux_ml_kem_sampling_sample_from_uniform_distribution_next_b80(
     uint8_t randomness[3U][168U], size_t *sampled_coefficients,
@@ -2866,7 +2870,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_from_i16_array_d6_df(Eurydice_slice a) {
   libcrux_ml_kem_polynomial_PolynomialRingElement_d2 result =
@@ -2887,7 +2891,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector,
 libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_sampling_sample_from_xof_closure_f9(int16_t s[272U]) {
   return libcrux_ml_kem_polynomial_from_i16_array_d6_df(
@@ -2900,7 +2904,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector,
 libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_sampling_sample_from_xof_a3(
     uint8_t seeds[3U][34U],
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 ret[3U]) {
@@ -2954,7 +2958,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector,
 libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_matrix_sample_matrix_A_8e(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 (*A_transpose)[3U],
     uint8_t seed[34U], bool transpose) {
@@ -3015,7 +3019,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA= 2
 - ETA_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_ind_cpa_sample_vector_cbd_then_ntt_out_closure_36(size_t _i) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -3027,7 +3031,7 @@ with const generics
 - K= 3
 - LEN= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRFxN_08(
     uint8_t (*input)[33U], uint8_t ret[3U][128U]) {
   uint8_t out[3U][128U] = {{0U}};
@@ -3066,7 +3070,7 @@ with const generics
 - K= 3
 - LEN= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRFxN_a9_16(
     uint8_t (*input)[33U], uint8_t ret[3U][128U]) {
   libcrux_ml_kem_hash_functions_avx2_PRFxN_08(input, ret);
@@ -3127,7 +3131,7 @@ libcrux_ml_kem.sampling.sample_from_binomial_distribution_2 with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_sampling_sample_from_binomial_distribution_2_43(
     Eurydice_slice randomness) {
@@ -3174,7 +3178,7 @@ libcrux_ml_kem.sampling.sample_from_binomial_distribution_3 with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_sampling_sample_from_binomial_distribution_3_a0(
     Eurydice_slice randomness) {
@@ -3220,7 +3224,7 @@ libcrux_ml_kem.sampling.sample_from_binomial_distribution with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - ETA= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_sampling_sample_from_binomial_distribution_29(
     Eurydice_slice randomness) {
@@ -3234,7 +3238,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ntt_ntt_at_layer_7_c8(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re) {
   size_t step = LIBCRUX_ML_KEM_POLYNOMIAL_VECTORS_IN_RING_ELEMENT / (size_t)2U;
@@ -3255,7 +3259,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_ntt_ntt_binomially_sampled_ring_element_7b(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re) {
@@ -3285,7 +3289,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA= 2
 - ETA_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE uint8_t
 libcrux_ml_kem_ind_cpa_sample_vector_cbd_then_ntt_5f(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re_as_ntt,
@@ -3322,7 +3326,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA= 2
 - ETA_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE tuple_b00
 libcrux_ml_kem_ind_cpa_sample_vector_cbd_then_ntt_out_35(
     uint8_t prf_input[33U], uint8_t domain_separator) {
@@ -3356,7 +3360,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - ETA2= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_ind_cpa_sample_ring_element_cbd_closure_eb(size_t _i) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -3373,7 +3377,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - ETA2= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE tuple_b00
 libcrux_ml_kem_ind_cpa_sample_ring_element_cbd_ef(uint8_t prf_input[33U],
                                                   uint8_t domain_separator) {
@@ -3420,7 +3424,7 @@ A monomorphic instance of libcrux_ml_kem.hash_functions.avx2.PRF
 with const generics
 - LEN= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRF_d10(
     Eurydice_slice input, uint8_t ret[128U]) {
   uint8_t digest[128U] = {0U};
@@ -3439,7 +3443,7 @@ with const generics
 - K= 3
 - LEN= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_PRF_a9_420(
     Eurydice_slice input, uint8_t ret[128U]) {
   libcrux_ml_kem_hash_functions_avx2_PRF_d10(input, ret);
@@ -3451,7 +3455,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_matrix_compute_vector_u_closure_77(size_t _i) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -3468,7 +3472,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_polynomial_add_error_reduce_d6_7f(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *error) {
@@ -3493,7 +3497,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_matrix_compute_vector_u_2b(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 (*a_as_ntt)[3U],
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *r_as_ntt,
@@ -3540,7 +3544,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_traits_decompress_1_68(__m256i v) {
   return libcrux_ml_kem_vector_avx2_bitwise_and_with_constant_ea(
       libcrux_ml_kem_vector_avx2_sub_ea(libcrux_ml_kem_vector_avx2_ZERO_ea(),
@@ -3554,7 +3558,7 @@ libcrux_ml_kem.serialize.deserialize_then_decompress_message with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_then_decompress_message_84(
     uint8_t serialized[32U]) {
@@ -3583,7 +3587,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_add_message_error_reduce_d6_93(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
@@ -3614,7 +3618,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_matrix_compute_ring_element_v_3c(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *t_as_ntt,
@@ -3642,7 +3646,7 @@ libcrux_ml_kem.vector.avx2.compress.compress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_03(
     __m256i vector) {
@@ -3698,7 +3702,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.compress_ea
 with const generics
 - COEFFICIENT_BITS= 10
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_compress_ea_09(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_03(
@@ -3711,7 +3715,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - OUT_LEN= 320
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_10_1b(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re, uint8_t ret[320U]) {
@@ -3738,7 +3742,7 @@ libcrux_ml_kem.vector.avx2.compress.compress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 11
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_030(
     __m256i vector) {
@@ -3794,7 +3798,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.compress_ea
 with const generics
 - COEFFICIENT_BITS= 11
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_compress_ea_090(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_030(
@@ -3807,7 +3811,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - OUT_LEN= 320
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_11_72(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re, uint8_t ret[320U]) {
@@ -3835,7 +3839,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - COMPRESSION_FACTOR= 10
 - OUT_LEN= 320
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_ring_element_u_75(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re, uint8_t ret[320U]) {
@@ -3856,7 +3860,7 @@ with const generics
 - COMPRESSION_FACTOR= 10
 - BLOCK_LEN= 320
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_compress_then_serialize_u_df(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 input[3U],
     Eurydice_slice out) {
@@ -3886,7 +3890,7 @@ libcrux_ml_kem.vector.avx2.compress.compress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_031(
     __m256i vector) {
@@ -3942,7 +3946,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.compress_ea
 with const generics
 - COEFFICIENT_BITS= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_compress_ea_091(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_031(
@@ -3955,7 +3959,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_4_c3(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 re,
@@ -3981,7 +3985,7 @@ libcrux_ml_kem.vector.avx2.compress.compress_ciphertext_coefficient with const
 generics
 - COEFFICIENT_BITS= 5
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_032(
     __m256i vector) {
@@ -4037,7 +4041,7 @@ A monomorphic instance of libcrux_ml_kem.vector.avx2.compress_ea
 with const generics
 - COEFFICIENT_BITS= 5
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_compress_ea_092(
     __m256i vector) {
   return libcrux_ml_kem_vector_avx2_compress_compress_ciphertext_coefficient_032(
@@ -4050,7 +4054,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_5_49(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 re,
@@ -4077,7 +4081,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - COMPRESSION_FACTOR= 4
 - OUT_LEN= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_compress_then_serialize_ring_element_v_94(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 re, Eurydice_slice out) {
@@ -4142,7 +4146,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_encrypt_unpacked_c1(
     libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0 *public_key,
     uint8_t message[32U], Eurydice_slice randomness, uint8_t ret[1088U]) {
@@ -4219,7 +4223,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_encrypt_e2(Eurydice_slice public_key,
                                                      uint8_t message[32U],
                                                      Eurydice_slice randomness,
@@ -4258,7 +4262,7 @@ with const generics
 - K= 3
 - CIPHERTEXT_SIZE= 1088
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_kdf_d8_eb(
     Eurydice_slice shared_secret, libcrux_ml_kem_mlkem768_MlKem768Ciphertext *_,
     uint8_t ret[32U]) {
@@ -4290,7 +4294,7 @@ with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_decapsulate_22(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -4387,7 +4391,7 @@ with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_instantiations_avx2_decapsulate_17(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -4401,7 +4405,7 @@ static inline void libcrux_ml_kem_ind_cca_instantiations_avx2_decapsulate_17(
  The input is a reference to an [`MlKem768PrivateKey`] and an
  [`MlKem768Ciphertext`].
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_decapsulate(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -4419,7 +4423,7 @@ with types libcrux_ml_kem_hash_functions_avx2_Simd256Hash
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_entropy_preprocess_d8_0a(
     Eurydice_slice randomness, uint8_t ret[32U]) {
   uint8_t out[32U] = {0U};
@@ -4437,7 +4441,7 @@ A monomorphic instance of libcrux_ml_kem.hash_functions.avx2.H_a9
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_hash_functions_avx2_H_a9_16(
     Eurydice_slice input, uint8_t ret[32U]) {
   libcrux_ml_kem_hash_functions_avx2_H(input, ret);
@@ -4462,7 +4466,7 @@ with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_ind_cca_encapsulate_25(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
     uint8_t randomness[32U]) {
@@ -4536,7 +4540,7 @@ with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c
 libcrux_ml_kem_ind_cca_instantiations_avx2_encapsulate_9b(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
@@ -4555,7 +4559,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_encapsulate_9b(
  The input is a reference to an [`MlKem768PublicKey`] and [`SHARED_SECRET_SIZE`]
  bytes of `randomness`.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_mlkem768_avx2_encapsulate(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
     uint8_t randomness[32U]) {
@@ -4578,7 +4582,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0
 libcrux_ml_kem_ind_cpa_unpacked_default_1a_bf(void) {
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0 lit;
@@ -4598,7 +4602,7 @@ with types libcrux_ml_kem_hash_functions_avx2_Simd256Hash
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_cpa_keygen_seed_d8_48(
     Eurydice_slice key_generation_seed, uint8_t ret[64U]) {
   uint8_t seed[33U] = {0U};
@@ -4621,7 +4625,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_traits_to_standard_domain_ba(
     __m256i v) {
   return libcrux_ml_kem_vector_avx2_montgomery_multiply_by_constant_ea(
@@ -4639,7 +4643,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_polynomial_add_standard_error_reduce_d6_4e(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self,
@@ -4665,7 +4669,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_matrix_compute_As_plus_e_91(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *t_as_ntt,
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 (*matrix_A)[3U],
@@ -4754,7 +4758,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_generate_keypair_unpacked_35(
     Eurydice_slice key_generation_seed,
     libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0 *private_key,
@@ -4808,7 +4812,7 @@ libcrux_ml_kem.serialize.serialize_uncompressed_ring_element with types
 libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_serialize_uncompressed_ring_element_a3(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *re, uint8_t ret[384U]) {
@@ -4839,7 +4843,7 @@ with const generics
 - K= 3
 - OUT_LEN= 1152
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ind_cpa_serialize_secret_key_17(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *key,
     uint8_t ret[1152U]) {
@@ -4876,7 +4880,7 @@ with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ind_cpa_serialize_public_key_mut_34(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *t_as_ntt,
     Eurydice_slice seed_for_a, uint8_t *serialized) {
@@ -4903,7 +4907,7 @@ with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ind_cpa_serialize_public_key_3b(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *t_as_ntt,
     Eurydice_slice seed_for_a, uint8_t ret[1184U]) {
@@ -4925,7 +4929,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_utils_extraction_helper_Keypair768
 libcrux_ml_kem_ind_cpa_generate_keypair_31(Eurydice_slice key_generation_seed) {
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0 private_key =
@@ -4968,7 +4972,7 @@ with const generics
 - K= 3
 - SERIALIZED_KEY_LEN= 2400
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_ind_cca_serialize_kem_secret_key_7a(
     Eurydice_slice private_key, Eurydice_slice public_key,
     Eurydice_slice implicit_rejection_value, uint8_t ret[2400U]) {
@@ -5032,7 +5036,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_ind_cca_generate_keypair_cb(uint8_t randomness[64U]) {
   Eurydice_slice ind_cpa_keypair_randomness = Eurydice_array_to_subslice2(
@@ -5081,7 +5085,7 @@ libcrux_ml_kem.ind_cca.instantiations.avx2.generate_keypair with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_ind_cca_instantiations_avx2_generate_keypair_83(
     uint8_t randomness[64U]) {
@@ -5094,7 +5098,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_generate_keypair_83(
 /**
  Generate ML-KEM 768 Key Pair
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_mlkem768_avx2_generate_key_pair(uint8_t randomness[64U]) {
   /* Passing arrays by value in Rust generates a copy in C */
@@ -5115,7 +5119,7 @@ with const generics
 - K= 3
 - CIPHERTEXT_SIZE= 1088
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_kdf_33_9d(
     Eurydice_slice shared_secret,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -5160,7 +5164,7 @@ with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_decapsulate_220(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -5257,7 +5261,7 @@ libcrux_ml_kem.ind_cca.instantiations.avx2.kyber_decapsulate with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void
 libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_decapsulate_7f(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
@@ -5272,7 +5276,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_decapsulate_7f(
  The input is a reference to an [`MlKem768PrivateKey`] and an
  [`MlKem768Ciphertext`].
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_kyber_decapsulate(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -5290,7 +5294,7 @@ with types libcrux_ml_kem_hash_functions_avx2_Simd256Hash
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_entropy_preprocess_33_4e(
     Eurydice_slice randomness, uint8_t ret[32U]) {
   libcrux_ml_kem_hash_functions_avx2_H_a9_16(randomness, ret);
@@ -5315,7 +5319,7 @@ with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_ind_cca_encapsulate_250(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
     uint8_t randomness[32U]) {
@@ -5392,7 +5396,7 @@ libcrux_ml_kem.ind_cca.instantiations.avx2.kyber_encapsulate with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c
 libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_encapsulate_21(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
@@ -5411,7 +5415,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_encapsulate_21(
  The input is a reference to an [`MlKem768PublicKey`] and [`SHARED_SECRET_SIZE`]
  bytes of `randomness`.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_mlkem768_avx2_kyber_encapsulate(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
     uint8_t randomness[32U]) {
@@ -5433,7 +5437,7 @@ with types libcrux_ml_kem_hash_functions_avx2_Simd256Hash
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_ml_kem_variant_cpa_keygen_seed_33_50(
     Eurydice_slice key_generation_seed, uint8_t ret[64U]) {
   libcrux_ml_kem_hash_functions_avx2_G_a9_67(key_generation_seed, ret);
@@ -5489,7 +5493,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cpa_generate_keypair_unpacked_350(
     Eurydice_slice key_generation_seed,
     libcrux_ml_kem_ind_cpa_unpacked_IndCpaPrivateKeyUnpacked_a0 *private_key,
@@ -5549,7 +5553,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_utils_extraction_helper_Keypair768
 libcrux_ml_kem_ind_cpa_generate_keypair_310(
     Eurydice_slice key_generation_seed) {
@@ -5604,7 +5608,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_ind_cca_generate_keypair_cb0(uint8_t randomness[64U]) {
   Eurydice_slice ind_cpa_keypair_randomness = Eurydice_array_to_subslice2(
@@ -5651,7 +5655,7 @@ generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_generate_keypair_d8(
     uint8_t randomness[64U]) {
@@ -5664,7 +5668,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_kyber_generate_keypair_d8(
 /**
  Generate Kyber 768 Key Pair
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_MlKem768KeyPair
 libcrux_ml_kem_mlkem768_avx2_kyber_generate_key_pair(uint8_t randomness[64U]) {
   /* Passing arrays by value in Rust generates a copy in C */
@@ -5689,7 +5693,7 @@ with const generics
 - SECRET_KEY_SIZE= 2400
 - CIPHERTEXT_SIZE= 1088
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool libcrux_ml_kem_ind_cca_validate_private_key_ce(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *_ciphertext) {
@@ -5717,7 +5721,7 @@ generics
 - SECRET_KEY_SIZE= 2400
 - CIPHERTEXT_SIZE= 1088
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool
 libcrux_ml_kem_ind_cca_instantiations_avx2_validate_private_key_00(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
@@ -5731,7 +5735,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_validate_private_key_00(
 
  Returns `true` if valid, and `false` otherwise.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline bool libcrux_ml_kem_mlkem768_avx2_validate_private_key(
     libcrux_ml_kem_types_MlKemPrivateKey_55 *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext) {
@@ -5746,7 +5750,7 @@ types libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - PUBLIC_KEY_SIZE= 1184
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_serialize_deserialize_ring_elements_reduced_out_closure_01(
     size_t _i) {
@@ -5763,7 +5767,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - PUBLIC_KEY_SIZE= 1184
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_deserialize_ring_elements_reduced_6d0(
     Eurydice_slice public_key,
@@ -5798,7 +5802,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - PUBLIC_KEY_SIZE= 1184
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_serialize_deserialize_ring_elements_reduced_out_c5(
     Eurydice_slice public_key,
@@ -5829,7 +5833,7 @@ with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool libcrux_ml_kem_ind_cca_validate_public_key_8f(
     uint8_t *public_key) {
   libcrux_ml_kem_polynomial_PolynomialRingElement_d2 deserialized_pk[3U];
@@ -5859,7 +5863,7 @@ generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE bool
 libcrux_ml_kem_ind_cca_instantiations_avx2_validate_public_key_7c(
     uint8_t *public_key) {
@@ -5871,7 +5875,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_validate_public_key_7c(
 
  Returns `true` if valid, and `false` otherwise.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline bool libcrux_ml_kem_mlkem768_avx2_validate_public_key(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key) {
   return libcrux_ml_kem_ind_cca_instantiations_avx2_validate_public_key_7c(
@@ -5899,7 +5903,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_unpacked_decapsulate_1c(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -5985,7 +5989,7 @@ generics
 - ETA2_RANDOMNESS_SIZE= 128
 - IMPLICIT_REJECTION_HASH_INPUT_SIZE= 1120
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void
 libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_decapsulate_87(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
@@ -6000,7 +6004,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_decapsulate_87(
  The input is a reference to an unpacked key pair of type
  [`MlKem768KeyPairUnpacked`] and an [`MlKem768Ciphertext`].
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_decapsulate(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *private_key,
     libcrux_ml_kem_mlkem768_MlKem768Ciphertext *ciphertext, uint8_t ret[32U]) {
@@ -6026,7 +6030,7 @@ libcrux_ml_kem_hash_functions_avx2_Simd256Hash with const generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_ind_cca_unpacked_encapsulate_5f(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *public_key,
     uint8_t randomness[32U]) {
@@ -6097,7 +6101,7 @@ generics
 - ETA2= 2
 - ETA2_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c
 libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_encapsulate_f7(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *public_key,
@@ -6119,7 +6123,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_encapsulate_f7(
  [`MlKem768PublicKeyUnpacked`], the SHA3-256 hash of this public key, and
  [`SHARED_SECRET_SIZE`] bytes of `randomness`.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline tuple_3c libcrux_ml_kem_mlkem768_avx2_unpacked_encapsulate(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *public_key,
     uint8_t randomness[32U]) {
@@ -6146,7 +6150,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
 libcrux_ml_kem_ind_cca_unpacked_from_bytes_dd_96(Eurydice_slice bytes) {
   size_t p = (size_t)0U;
@@ -6241,7 +6245,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
 libcrux_ml_kem_ind_cca_unpacked_from_bytes_f8_c2(Eurydice_slice bytes) {
   size_t p = (size_t)0U;
@@ -6297,7 +6301,7 @@ libcrux_ml_kem_ind_cca_unpacked_from_bytes_f8_c2(Eurydice_slice bytes) {
 
  `bytes` has to point to at least 7776 bytes.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
 libcrux_ml_kem_mlkem768_avx2_unpacked_from_bytes(Eurydice_slice bytes) {
   return libcrux_ml_kem_ind_cca_unpacked_from_bytes_f8_c2(bytes);
@@ -6317,7 +6321,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_ind_cca_unpacked_generate_keypair_closure_closure_0c(size_t _j) {
   return libcrux_ml_kem_polynomial_ZERO_d6_7d();
@@ -6337,7 +6341,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_unpacked_generate_keypair_closure_0d(
     size_t _i, libcrux_ml_kem_polynomial_PolynomialRingElement_d2 ret[3U]) {
   for (size_t i = (size_t)0U; i < (size_t)3U; i++) {
@@ -6356,7 +6360,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_polynomial_PolynomialRingElement_d2
 libcrux_ml_kem_polynomial_clone_17_e6(
     libcrux_ml_kem_polynomial_PolynomialRingElement_d2 *self) {
@@ -6384,7 +6388,7 @@ with const generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_unpacked_generate_keypair_a0(
     uint8_t randomness[64U],
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *out) {
@@ -6454,7 +6458,7 @@ generics
 - ETA1= 2
 - ETA1_RANDOMNESS_SIZE= 128
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void
 libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_generate_keypair_8b(
     uint8_t randomness[64U],
@@ -6468,7 +6472,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_generate_keypair_8b(
 /**
  Generate ML-KEM 768 Key Pair in "unpacked" form.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_generate_key_pair(
     uint8_t randomness[64U],
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair) {
@@ -6490,7 +6494,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
 libcrux_ml_kem_ind_cca_unpacked_default_82_aa(void) {
   libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 lit;
@@ -6541,7 +6545,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
     libcrux_ml_kem_ind_cca_unpacked_default_ec_f0(void) {
@@ -6588,7 +6592,7 @@ static KRML_MUSTINLINE
 /**
  Create a new, empty unpacked key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
 libcrux_ml_kem_mlkem768_avx2_unpacked_init_key_pair(void) {
   return libcrux_ml_kem_ind_cca_unpacked_default_ec_f0();
@@ -6597,7 +6601,7 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_init_key_pair(void) {
 /**
  Create a new, empty unpacked public key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
 libcrux_ml_kem_mlkem768_avx2_unpacked_init_public_key(void) {
   return libcrux_ml_kem_ind_cca_unpacked_default_82_aa();
@@ -6608,7 +6612,7 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_init_public_key(void) {
 
  `bytes` has to point to at least 7776 bytes.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked
 libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_from_bytes(
     Eurydice_slice bytes) {
@@ -6631,7 +6635,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_ind_cca_unpacked_serialized_public_key_mut_ba_74(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *self,
@@ -6659,7 +6663,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_ind_cca_unpacked_serialized_public_key_mut_fc_09(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *self,
@@ -6671,7 +6675,7 @@ libcrux_ml_kem_ind_cca_unpacked_serialized_public_key_mut_fc_09(
 /**
  Get the serialized public key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void
 libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_serialized_public_key(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
@@ -6694,7 +6698,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_unpacked_to_bytes_dd_75(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *self,
     Eurydice_slice out) {
@@ -6779,7 +6783,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_ind_cca_unpacked_to_bytes_f8_b1(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *self,
     Eurydice_slice out) {
@@ -6824,7 +6828,7 @@ static inline void libcrux_ml_kem_ind_cca_unpacked_to_bytes_f8_b1(
 
  `out` has to point to at least 7776 bytes.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_key_pair_to_bytes(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
     Eurydice_slice out) {
@@ -6842,7 +6846,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0
 libcrux_ml_kem_ind_cpa_unpacked_clone_ef_f5(
     libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0 *self) {
@@ -6879,7 +6883,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
 libcrux_ml_kem_ind_cca_unpacked_clone_d2_d7(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *self) {
@@ -6907,7 +6911,7 @@ with types libcrux_ml_kem_vector_avx2_SIMD256Vector
 with const generics
 - K= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *
 libcrux_ml_kem_ind_cca_unpacked_public_key_fc_13(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *self) {
@@ -6917,7 +6921,7 @@ libcrux_ml_kem_ind_cca_unpacked_public_key_fc_13(
 /**
  Get the unpacked public key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_public_key(
     libcrux_ml_kem_mlkem768_avx2_unpacked_MlKem768KeyPairUnpacked *key_pair,
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *pk) {
@@ -6932,7 +6936,7 @@ static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_public_key(
 
  `bytes` has to point to at least 6208 bytes.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
 libcrux_ml_kem_mlkem768_avx2_unpacked_public_key_from_bytes(
     Eurydice_slice bytes) {
@@ -6944,7 +6948,7 @@ libcrux_ml_kem_mlkem768_avx2_unpacked_public_key_from_bytes(
 
  `out` has to point to at least 6208 bytes.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_public_key_to_bytes(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *key,
     Eurydice_slice out) {
@@ -6954,7 +6958,7 @@ static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_public_key_to_bytes(
 /**
  Get the serialized public key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_serialized_public_key(
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0 *public_key,
     libcrux_ml_kem_types_MlKemPublicKey_15 *serialized) {
@@ -6974,7 +6978,7 @@ libcrux_ml_kem_vector_avx2_SIMD256Vector with const generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_ml_kem_ind_cca_unpacked_unpack_public_key_22(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
@@ -7021,7 +7025,7 @@ generics
 - RANKED_BYTES_PER_RING_ELEMENT= 1152
 - PUBLIC_KEY_SIZE= 1184
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void
 libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_unpack_public_key_2e(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
@@ -7034,7 +7038,7 @@ libcrux_ml_kem_ind_cca_instantiations_avx2_unpacked_unpack_public_key_2e(
 /**
  Get the unpacked public key.
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_unpacked_public_key(
     libcrux_ml_kem_types_MlKemPublicKey_15 *public_key,
     libcrux_ml_kem_ind_cca_unpacked_MlKemPublicKeyUnpacked_a0
@@ -7047,7 +7051,7 @@ static inline void libcrux_ml_kem_mlkem768_avx2_unpacked_unpacked_public_key(
 This function found in impl {(core::clone::Clone for
 libcrux_ml_kem::vector::avx2::SIMD256Vector)#1}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static inline __m256i libcrux_ml_kem_vector_avx2_clone_3a(__m256i *self) {
   return self[0U];
 }
