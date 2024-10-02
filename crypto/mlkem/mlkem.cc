@@ -631,17 +631,6 @@ struct public_key {
   matrix<RANK> m;
 };
 
-static struct public_key<RANK768> *public_key_768_from_external(
-    const struct MLKEM768_public_key *external) {
-  static_assert(sizeof(struct MLKEM768_public_key) >=
-                    sizeof(struct public_key<RANK768>),
-                "MLKEM public key is too small");
-  static_assert(alignof(struct MLKEM768_public_key) >=
-                    alignof(struct public_key<RANK768>),
-                "MLKEM public key alignment incorrect");
-  return (struct public_key<RANK768> *)external;
-}
-
 static struct public_key<RANK1024> *
 public_key_1024_from_external(const struct MLKEM1024_public_key *external) {
   static_assert(sizeof(struct MLKEM1024_public_key) >=
@@ -660,17 +649,6 @@ struct private_key {
   uint8_t fo_failure_secret[32];
 };
 
-static struct private_key<RANK768> *private_key_768_from_external(
-    const struct MLKEM768_private_key *external) {
-  static_assert(sizeof(struct MLKEM768_private_key) >=
-                    sizeof(struct private_key<RANK768>),
-                "MLKEM private key too small");
-  static_assert(alignof(struct MLKEM768_private_key) >=
-                    alignof(struct private_key<RANK768>),
-                "MLKEM private key alignment incorrect");
-  return (struct private_key<RANK768> *)external;
-}
-
 static struct private_key<RANK1024> *
 private_key_1024_from_external(const struct MLKEM1024_private_key *external) {
   static_assert(sizeof(struct MLKEM1024_private_key) >=
@@ -680,28 +658,6 @@ private_key_1024_from_external(const struct MLKEM1024_private_key *external) {
                     alignof(struct private_key<RANK1024>),
                 "MLKEM1024 private key alignment incorrect");
   return (struct private_key<RANK1024> *)external;
-}
-
-void MLKEM768_generate_key(uint8_t out_encoded_public_key[MLKEM768_PUBLIC_KEY_BYTES],
-                           uint8_t optional_out_seed[MLKEM_SEED_BYTES],
-                           struct MLKEM768_private_key *out_private_key) {
-  uint8_t seed[MLKEM_SEED_BYTES];
-  RAND_bytes(seed, sizeof(seed));
-  if (optional_out_seed) {
-    OPENSSL_memcpy(optional_out_seed, seed, sizeof(seed));
-  }
-  MLKEM768_generate_key_external_seed(out_encoded_public_key, out_private_key,
-                                      seed);
-}
-
-int MLKEM768_private_key_from_seed(struct MLKEM768_private_key *out_private_key,
-                                   const uint8_t *seed, size_t seed_len) {
-  if (seed_len != MLKEM_SEED_BYTES) {
-    return 0;
-  }
-  uint8_t public_key_bytes[MLKEM768_PUBLIC_KEY_BYTES];
-  MLKEM768_generate_key_external_seed(public_key_bytes, out_private_key, seed);
-  return 1;
 }
 
 void MLKEM1024_generate_key(
@@ -776,30 +732,12 @@ void mlkem_generate_key_external_seed(uint8_t *out_encoded_public_key,
   OPENSSL_memcpy(priv->fo_failure_secret, seed + 32, 32);
 }
 
-void MLKEM768_generate_key_external_seed(
-    uint8_t out_encoded_public_key[MLKEM768_PUBLIC_KEY_BYTES],
-    struct MLKEM768_private_key *out_private_key,
-    const uint8_t seed[MLKEM_SEED_BYTES]) {
-  private_key<RANK768> *priv = private_key_768_from_external(out_private_key);
-  mlkem_generate_key_external_seed(out_encoded_public_key, priv, seed);
-}
-
 void MLKEM1024_generate_key_external_seed(
     uint8_t out_encoded_public_key[MLKEM1024_PUBLIC_KEY_BYTES],
     struct MLKEM1024_private_key *out_private_key,
     const uint8_t seed[MLKEM_SEED_BYTES]) {
   private_key<RANK1024> *priv = private_key_1024_from_external(out_private_key);
   mlkem_generate_key_external_seed(out_encoded_public_key, priv, seed);
-}
-
-void MLKEM768_public_from_private(
-    struct MLKEM768_public_key *out_public_key,
-    const struct MLKEM768_private_key *private_key) {
-  struct public_key<RANK768> *const pub =
-      public_key_768_from_external(out_public_key);
-  const struct ::private_key<RANK768> *const priv =
-      private_key_768_from_external(private_key);
-  *pub = priv->pub;
 }
 
 void MLKEM1024_public_from_private(
@@ -852,16 +790,6 @@ static void encrypt_cpa(uint8_t *out, const struct public_key<RANK> *pub,
   scalar_encode(out + compressed_vector_size(RANK), &v, dv);
 }
 
-// Calls |MLKEM768_encap_external_entropy| with random bytes from |RAND_bytes|
-void MLKEM768_encap(uint8_t out_ciphertext[MLKEM768_CIPHERTEXT_BYTES],
-                    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
-                    const struct MLKEM768_public_key *public_key) {
-  uint8_t entropy[MLKEM_ENCAP_ENTROPY];
-  RAND_bytes(entropy, MLKEM_ENCAP_ENTROPY);
-  MLKEM768_encap_external_entropy(out_ciphertext, out_shared_secret, public_key,
-                                  entropy);
-}
-
 void MLKEM1024_encap(uint8_t out_ciphertext[MLKEM1024_CIPHERTEXT_BYTES],
                      uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
                      const struct MLKEM1024_public_key *public_key) {
@@ -887,16 +815,6 @@ static void mlkem_encap_external_entropy(
   encrypt_cpa(out_ciphertext, pub, entropy, key_and_randomness + 32);
   static_assert(MLKEM_SHARED_SECRET_BYTES == 32, "");
   memcpy(out_shared_secret, key_and_randomness, 32);
-}
-
-void MLKEM768_encap_external_entropy(
-    uint8_t out_ciphertext[MLKEM768_CIPHERTEXT_BYTES],
-    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
-    const struct MLKEM768_public_key *public_key,
-    const uint8_t entropy[MLKEM_ENCAP_ENTROPY]) {
-  const struct ::public_key<RANK768> *pub =
-      public_key_768_from_external(public_key);
-  mlkem_encap_external_entropy(out_ciphertext, out_shared_secret, pub, entropy);
 }
 
 void MLKEM1024_encap_external_entropy(
@@ -958,19 +876,6 @@ static void mlkem_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
   }
 }
 
-int MLKEM768_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
-                   const uint8_t *ciphertext, size_t ciphertext_len,
-                   const struct MLKEM768_private_key *private_key) {
-  if (ciphertext_len != MLKEM768_CIPHERTEXT_BYTES) {
-    RAND_bytes(out_shared_secret, MLKEM_SHARED_SECRET_BYTES);
-    return 0;
-  }
-  const struct ::private_key<RANK768> *priv =
-      private_key_768_from_external(private_key);
-  mlkem_decap(out_shared_secret, ciphertext, priv);
-  return 1;
-}
-
 int MLKEM1024_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
                     const uint8_t *ciphertext, size_t ciphertext_len,
                     const struct MLKEM1024_private_key *private_key) {
@@ -982,12 +887,6 @@ int MLKEM1024_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
       private_key_1024_from_external(private_key);
   mlkem_decap(out_shared_secret, ciphertext, priv);
   return 1;
-}
-
-int MLKEM768_marshal_public_key(CBB *out,
-                                const struct MLKEM768_public_key *public_key) {
-  return mlkem_marshal_public_key(out,
-                                  public_key_768_from_external(public_key));
 }
 
 int MLKEM1024_marshal_public_key(
@@ -1022,11 +921,6 @@ static int mlkem_parse_public_key(struct public_key<RANK> *pub, CBS *in) {
   return 1;
 }
 
-int MLKEM768_parse_public_key(struct MLKEM768_public_key *public_key, CBS *in) {
-  struct ::public_key<RANK768> *pub = public_key_768_from_external(public_key);
-  return mlkem_parse_public_key(pub, in);
-}
-
 int MLKEM1024_parse_public_key(struct MLKEM1024_public_key *public_key,
                                CBS *in) {
   struct ::public_key<RANK1024> *pub =
@@ -1052,13 +946,6 @@ static int mlkem_marshal_private_key(CBB *out,
   return 1;
 }
 
-int MLKEM768_marshal_private_key(
-    CBB *out, const struct MLKEM768_private_key *private_key) {
-  const struct ::private_key<RANK768> *const priv =
-      private_key_768_from_external(private_key);
-  return mlkem_marshal_private_key(out, priv);
-}
-
 int MLKEM1024_marshal_private_key(
     CBB *out, const struct MLKEM1024_private_key *private_key) {
   const struct ::private_key<RANK1024> *const priv =
@@ -1080,13 +967,6 @@ static int mlkem_parse_private_key(struct private_key<RANK> *priv, CBS *in) {
     return 0;
   }
   return 1;
-}
-
-int MLKEM768_parse_private_key(struct MLKEM768_private_key *out_private_key,
-                               CBS *in) {
-  struct private_key<RANK768> *const priv =
-      private_key_768_from_external(out_private_key);
-  return mlkem_parse_private_key(priv, in);
 }
 
 int MLKEM1024_parse_private_key(struct MLKEM1024_private_key *out_private_key,
