@@ -45,7 +45,7 @@
 #endif
 
 #ifndef KRML_ATTRIBUTE_TARGET
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(__clang__)
 #define KRML_ATTRIBUTE_TARGET(x) __attribute__((target(x)))
 #else
 #define KRML_ATTRIBUTE_TARGET(x)
