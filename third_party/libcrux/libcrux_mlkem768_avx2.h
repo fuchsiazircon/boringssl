@@ -2466,7 +2466,11 @@ libcrux_ml_kem_ind_cpa_unpacked_default_8d_20(void) {
   for (size_t i = (size_t)0U; i < (size_t)3U; i++) {
     uu____0[i] = libcrux_ml_kem_polynomial_ZERO_d6_7d();
   }
-  uint8_t uu____1[32U] = {0U};
+
+  // uint8_t uu____1[32U] = {0U}; // spurious warning on gcc treated as error
+  uint8_t uu____1[32U];
+  memset(uu____1, 0, sizeof(uu____1));
+
   libcrux_ml_kem_ind_cpa_unpacked_IndCpaPublicKeyUnpacked_a0 lit;
   memcpy(
       lit.t_as_ntt, uu____0,
