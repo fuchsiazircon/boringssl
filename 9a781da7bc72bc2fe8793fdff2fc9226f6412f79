@@ -46,6 +46,30 @@
       },
       "revId": "9a781da7bc72bc2fe8793fdff2fc9226f6412f79",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf782d7_241f0b33",
+        "filename": "docs/releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-02T19:46:48Z",
+      "side": 1,
+      "message": "Eh, we can add manually wait instructions later I guess.",
+      "parentUuid": "a9a618ed_37a448cf",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "9a781da7bc72bc2fe8793fdff2fc9226f6412f79",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
