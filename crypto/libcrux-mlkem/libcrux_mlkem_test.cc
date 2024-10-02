@@ -4,6 +4,7 @@
 #include <openssl/bytestring.h>
 #include <openssl/libcrux-mlkem.h>
 
+#include "../libcrux-mlkem/internal.h"
 #include "../keccak/internal.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"
@@ -13,96 +14,48 @@ using namespace std;
 typedef vector<uint8_t> bytes;
 
 static inline void ctwrap_decaps(
-    uint8_t out_shared_secret[MLKEM768_SHAREDSECRETBYTES],
-    const uint8_t ciphertext[MLKEM768_CIPHERTEXTBYTES],
-    const uint8_t secret_key[MLKEM768_SECRETKEYBYTES]) {
-  uint8_t ct[MLKEM768_CIPHERTEXTBYTES], sk[MLKEM768_SECRETKEYBYTES];
+    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+    const uint8_t ciphertext[MLKEM768_CIPHERTEXT_BYTES],
+    MLKEM768_private_key *secret_key) {
+  uint8_t ct[MLKEM768_CIPHERTEXT_BYTES];
+  MLKEM768_private_key sk;
 
   // Copy all the secrets into a temporary buffer, so we can run constant-time
   // validation on them.
-  OPENSSL_memcpy(ct, ciphertext, MLKEM768_CIPHERTEXTBYTES);
-  OPENSSL_memcpy(sk, secret_key, MLKEM768_SECRETKEYBYTES);
+  OPENSSL_memcpy(ct, ciphertext, MLKEM768_CIPHERTEXT_BYTES);
+  OPENSSL_memcpy(&sk, secret_key, sizeof(sk));
 
   // ML-KEM should not leak the private key or the shared secret.
-  CONSTTIME_SECRET(sk, MLKEM768_SECRETKEYBYTES);
-  CONSTTIME_SECRET(out_shared_secret, MLKEM768_SHAREDSECRETBYTES);
+  CONSTTIME_SECRET(&sk, sizeof(sk));
+  CONSTTIME_SECRET(out_shared_secret, MLKEM_SHARED_SECRET_BYTES);
 
   // Mark everything as secret.
-  CONSTTIME_SECRET(ct, MLKEM768_CIPHERTEXTBYTES);
+  CONSTTIME_SECRET(ct, MLKEM768_CIPHERTEXT_BYTES);
 
-  Mlkem768_Decapsulate(out_shared_secret, &ct, &sk);
+  LCX_MLKEM768_decap(out_shared_secret, ct, sizeof(ct), &sk);
 
-  CONSTTIME_DECLASSIFY(out_shared_secret, MLKEM768_SHAREDSECRETBYTES);
+  CONSTTIME_DECLASSIFY(out_shared_secret, MLKEM_SHARED_SECRET_BYTES);
 }
 
 TEST(MLKEM768Test, ConsistencyTest) {
-  uint8_t randomness[64] = {0x37};
-  uint8_t publicKey[MLKEM768_PUBLICKEYBYTES];
-  uint8_t secretKey[MLKEM768_SECRETKEYBYTES];
+  uint8_t randomness[MLKEM_SEED_BYTES] = {0x37};
+  struct MLKEM768_public_key publicKey;
+  uint8_t publicKeyEncoded[MLKEM768_PUBLIC_KEY_BYTES];
+  struct MLKEM768_private_key secretKey;
 
-  Mlkem768_GenerateKeyPair(publicKey, secretKey, randomness);
+  LCX_MLKEM768_generate_key_external_seed(publicKeyEncoded, &secretKey, randomness);
+  LCX_MLKEM768_public_from_private(&publicKey, &secretKey);
 
-  uint8_t ciphertext[MLKEM768_CIPHERTEXTBYTES];
-  uint8_t sharedSecret[MLKEM768_SHAREDSECRETBYTES];
+  uint8_t ciphertext[MLKEM768_CIPHERTEXT_BYTES];
+  uint8_t sharedSecret[MLKEM_SHARED_SECRET_BYTES];
 
-  uint8_t encap_randomness[64] = {0x38};
-  Mlkem768_Encapsulate(ciphertext, sharedSecret, &publicKey, encap_randomness);
+  uint8_t encap_randomness[MLKEM_SEED_BYTES] = {0x38};
+  LCX_MLKEM768_encap_external_entropy(ciphertext, sharedSecret, &publicKey, encap_randomness);
 
-  uint8_t sharedSecret2[MLKEM768_SHAREDSECRETBYTES];
-  ctwrap_decaps(sharedSecret2, ciphertext, secretKey);
+  uint8_t sharedSecret2[MLKEM_SHARED_SECRET_BYTES];
+  ctwrap_decaps(sharedSecret2, ciphertext, &secretKey);
 
-  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret2, MLKEM768_SHAREDSECRETBYTES));
-}
-
-TEST(MLKEM768Test, ConsistencyTestUnpacked) {
-  MlKem768_KeyPairUnpacked key_pair = {.opaque = {.bytes = {0}}};
-  uint8_t encoded_public_key[MLKEM768_PUBLICKEYBYTES];
-  uint8_t seed[MLKEM768_KEY_GENERATION_RANDOMNESS];
-
-  Mlkem768_GenerateKeyPairUnpacked(encoded_public_key, seed, &key_pair);
-
-  MlKem768_KeyPairUnpacked key_pair2;
-  ASSERT_TRUE(Mlkem768_GenerateKeyPairUnpacked_FromSeed(&key_pair2, seed,
-                                                        sizeof(seed)));
-
-  CBS encoded_public_key_cbs;
-  CBS_init(&encoded_public_key_cbs, encoded_public_key,
-           sizeof(encoded_public_key));
-  MlKem768_PublicKeyUnpacked public_key;
-  ASSERT_TRUE(Mlkem768_ParsePublicKey(&public_key, &encoded_public_key_cbs));
-
-  CBB serialized_pk;
-  CBB_init(&serialized_pk, MLKEM768_PUBLICKEYBYTES);
-  ASSERT_TRUE(Mlkem768_MarshalPublicKey(&serialized_pk, &public_key));
-  uint8_t *serialized_public_key;
-  size_t encoded_len;
-  CBB_finish(&serialized_pk, &serialized_public_key, &encoded_len);
-
-  ASSERT_EQ((size_t)MLKEM768_PUBLICKEYBYTES, encoded_len);
-  ASSERT_EQ(0, memcmp(serialized_public_key, encoded_public_key, encoded_len));
-
-  CBB serialized_pk2;
-  CBB_init(&serialized_pk2, MLKEM768_PUBLICKEYBYTES);
-  MlKem768_PublicKey(&public_key, &key_pair);
-  ASSERT_TRUE(Mlkem768_MarshalPublicKey(&serialized_pk2, &public_key));
-  CBB_finish(&serialized_pk2, &serialized_public_key, &encoded_len);
-
-  ASSERT_EQ((size_t)MLKEM768_PUBLICKEYBYTES, encoded_len);
-  ASSERT_EQ(0, memcmp(serialized_public_key, encoded_public_key, encoded_len));
-
-
-  OPENSSL_free(serialized_public_key);
-
-  uint8_t ciphertext[MLKEM768_CIPHERTEXTBYTES] = {0};
-  uint8_t sharedSecret[MLKEM768_SHAREDSECRETBYTES] = {0};
-
-  MlKem768_Encapsulate(ciphertext, sharedSecret, &public_key);
-
-  uint8_t sharedSecret2[MLKEM768_SHAREDSECRETBYTES];
-  ASSERT_TRUE(MlKem768_Decapsulate(sharedSecret2, ciphertext,
-                                   MLKEM768_CIPHERTEXTBYTES, &key_pair));
-
-  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret2, MLKEM768_SHAREDSECRETBYTES));
+  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret2, MLKEM_SHARED_SECRET_BYTES));
 }
 
 static void MlkemKatFileTest(FileTest *t) {
@@ -120,63 +73,67 @@ static void MlkemKatFileTest(FileTest *t) {
       t->GetBytes(&sha3_256_hash_of_ciphertext, "sha3_256_hash_of_ciphertext"));
   ASSERT_TRUE(t->GetBytes(&shared_secret, "shared_secret"));
 
-  uint8_t publicKey[MLKEM768_PUBLICKEYBYTES];
-  uint8_t secretKey[MLKEM768_SECRETKEYBYTES];
+  struct MLKEM768_public_key publicKey;
+  struct MLKEM768_private_key secretKey;
+  uint8_t publicKeyEncoded[MLKEM768_PUBLIC_KEY_BYTES];
 
-  Mlkem768_GenerateKeyPair(publicKey, secretKey, key_generation_seed.data());
+  LCX_MLKEM768_generate_key_external_seed(publicKeyEncoded, &secretKey, key_generation_seed.data());
+  LCX_MLKEM768_public_from_private(&publicKey, &secretKey);
 
-  MlKem768_KeyPairUnpacked key_pair;
-  ASSERT_TRUE(Mlkem768_GenerateKeyPairUnpacked_FromSeed(
+  MLKEM768_private_key key_pair;
+  ASSERT_TRUE(LCX_MLKEM768_private_key_from_seed(
       &key_pair, key_generation_seed.data(),
-      MLKEM768_KEY_GENERATION_RANDOMNESS));
+      key_generation_seed.size()));
 
   // Serialize the PK to compare with the other one.
   CBB serialized_pk;
-  CBB_init(&serialized_pk, MLKEM768_PUBLICKEYBYTES);
-  MlKem768_PublicKeyUnpacked unpacked_pk;
-  MlKem768_PublicKey(&unpacked_pk, &key_pair);
-  ASSERT_TRUE(Mlkem768_MarshalPublicKey(&serialized_pk, &unpacked_pk));
+  CBB_init(&serialized_pk, MLKEM768_PUBLIC_KEY_BYTES);
+  MLKEM768_public_key unpacked_pk;
+  LCX_MLKEM768_public_from_private(&unpacked_pk, &key_pair);
+  ASSERT_TRUE(LCX_MLKEM768_marshal_public_key(&serialized_pk, &unpacked_pk));
   uint8_t *serialized_public_key;
   size_t encoded_len;
   CBB_finish(&serialized_pk, &serialized_public_key, &encoded_len);
 
-  ASSERT_EQ((size_t)MLKEM768_PUBLICKEYBYTES, encoded_len);
-  ASSERT_EQ(0, memcmp(serialized_public_key, publicKey, encoded_len));
+  ASSERT_EQ((size_t)MLKEM768_PUBLIC_KEY_BYTES, encoded_len);
+  EXPECT_EQ(Bytes(serialized_public_key, encoded_len), Bytes(publicKeyEncoded));
 
   OPENSSL_free(serialized_public_key);
 
   uint8_t pk_hash[32];
-  BORINGSSL_keccak(pk_hash, sizeof(pk_hash), publicKey, sizeof(publicKey),
+  BORINGSSL_keccak(pk_hash, sizeof(pk_hash), publicKeyEncoded, sizeof(publicKeyEncoded),
                    boringssl_sha3_256);
   EXPECT_EQ(0, memcmp(pk_hash, sha3_256_hash_of_public_key.data(), 32));
 
+#if 0 // FIXME: MLKEM768_marshal_private_key
   uint8_t sk_hash[32];
   BORINGSSL_keccak(sk_hash, sizeof(sk_hash), secretKey, sizeof(secretKey),
                    boringssl_sha3_256);
   EXPECT_EQ(0, memcmp(sk_hash, sha3_256_hash_of_secret_key.data(), 32));
+#endif
 
-  uint8_t ciphertext[MLKEM768_CIPHERTEXTBYTES];
-  uint8_t sharedSecret[MLKEM768_SHAREDSECRETBYTES];
-  Mlkem768_Encapsulate(ciphertext, sharedSecret, &publicKey,
+  uint8_t ciphertext[MLKEM768_CIPHERTEXT_BYTES];
+  uint8_t sharedSecret[MLKEM_SHARED_SECRET_BYTES];
+  LCX_MLKEM768_encap_external_entropy(ciphertext, sharedSecret, &publicKey,
                        encapsulation_seed.data());
   uint8_t ct_hash[32];
   BORINGSSL_keccak(ct_hash, sizeof(ct_hash), ciphertext, sizeof(ciphertext),
                    boringssl_sha3_256);
   EXPECT_EQ(0, memcmp(ct_hash, sha3_256_hash_of_ciphertext.data(), 32));
   EXPECT_EQ(0, memcmp(sharedSecret, shared_secret.data(),
-                      MLKEM768_SHAREDSECRETBYTES));
+                      MLKEM_SHARED_SECRET_BYTES));
 
   // Unpacked encaps
-  uint8_t UnpackedCiphertext[MLKEM768_CIPHERTEXTBYTES] = {0};
-  uint8_t UnpackedSharedSecret[MLKEM768_SHAREDSECRETBYTES] = {0};
+  uint8_t UnpackedCiphertext[MLKEM768_CIPHERTEXT_BYTES] = {0};
+  uint8_t UnpackedSharedSecret[MLKEM_SHARED_SECRET_BYTES] = {0};
 
   CBS encoded_public_key_cbs;
-  CBS_init(&encoded_public_key_cbs, publicKey, sizeof(publicKey));
-  MlKem768_PublicKeyUnpacked unpacked_public_key;
+  CBS_init(&encoded_public_key_cbs, publicKeyEncoded, sizeof(publicKeyEncoded));
+  MLKEM768_public_key unpacked_public_key;
   ASSERT_TRUE(
-      Mlkem768_ParsePublicKey(&unpacked_public_key, &encoded_public_key_cbs));
+      LCX_MLKEM768_parse_public_key(&unpacked_public_key, &encoded_public_key_cbs));
 
-  MlKem768_Encapsulate_ExternalEntropy(UnpackedCiphertext, UnpackedSharedSecret,
+  LCX_MLKEM768_encap_external_entropy(UnpackedCiphertext, UnpackedSharedSecret,
                                        &unpacked_public_key,
                                        encapsulation_seed.data());
 
@@ -184,18 +141,12 @@ static void MlkemKatFileTest(FileTest *t) {
                    sizeof(UnpackedCiphertext), boringssl_sha3_256);
   EXPECT_EQ(0, memcmp(ct_hash, sha3_256_hash_of_ciphertext.data(), 32));
   EXPECT_EQ(0, memcmp(UnpackedSharedSecret, shared_secret.data(),
-                      MLKEM768_SHAREDSECRETBYTES));
+                      MLKEM_SHARED_SECRET_BYTES));
 
-  uint8_t sharedSecret2[MLKEM768_SHAREDSECRETBYTES];
-  ctwrap_decaps(sharedSecret2, ciphertext, secretKey);
+  uint8_t sharedSecret2[MLKEM_SHARED_SECRET_BYTES];
+  ctwrap_decaps(sharedSecret2, ciphertext, &secretKey);
 
-  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret2, MLKEM768_SHAREDSECRETBYTES));
-
-  uint8_t sharedSecret3[MLKEM768_SHAREDSECRETBYTES];
-  ASSERT_TRUE(MlKem768_Decapsulate(sharedSecret3, UnpackedCiphertext,
-                                   MLKEM768_CIPHERTEXTBYTES, &key_pair));
-
-  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret3, MLKEM768_SHAREDSECRETBYTES));
+  EXPECT_EQ(0, memcmp(sharedSecret, sharedSecret2, MLKEM_SHARED_SECRET_BYTES));
 }
 
 TEST(MLKEM768TestKats, TestVectors) {
@@ -210,15 +161,15 @@ TEST(MLKEM768TestKats, TestVectors) {
 //   ASSERT_TRUE(t->GetBytes(&expected_public_key, "expected_public_key"));
 //   ASSERT_TRUE(t->GetBytes(&expected_private_key, "expected_private_key"));
 
-//   uint8_t publicKey[MLKEM768_PUBLICKEYBYTES];
-//   uint8_t secretKey[MLKEM768_SECRETKEYBYTES];
+//   uint8_t publicKey[MLKEM768_PUBLIC_KEY_BYTES];
+//   uint8_t secretKey[MLKEM768_PRIVATE_KEY_BYTES];
 
-//   Mlkem768_GenerateKeyPair(publicKey, secretKey, entropy.data());
+//   LCX_MLKEM768_generate_key_external_seed(publicKey, secretKey, entropy.data());
 
 //   EXPECT_EQ(0, memcmp(publicKey, expected_public_key.data(),
-//                       MLKEM768_PUBLICKEYBYTES));
+//                       MLKEM768_PUBLIC_KEY_BYTES));
 //   EXPECT_EQ(0, memcmp(secretKey, expected_private_key.data(),
-//                       MLKEM768_SECRETKEYBYTES));
+//                       MLKEM768_PRIVATE_KEY_BYTES));
 // }
 
 // // TEST(MLKEM768WycheproofKeygen, TestVectors) {
@@ -238,21 +189,21 @@ TEST(MLKEM768TestKats, TestVectors) {
 //   ASSERT_TRUE(t->GetBytes(&expected_shared_secret,
 //   "expected_shared_secret"));
 
-//   uint8_t ciphertext[MLKEM768_CIPHERTEXTBYTES];
-//   uint8_t sharedSecret[MLKEM768_SHAREDSECRETBYTES];
+//   uint8_t ciphertext[MLKEM768_CIPHERTEXT_BYTES];
+//   uint8_t sharedSecret[MLKEM_SHARED_SECRET_BYTES];
 //   auto ret = Mlkem768_Encapsulate(
 //       ciphertext, sharedSecret,
-//       reinterpret_cast<uint8_t(*)[MLKEM768_PUBLICKEYBYTES]>(public_key.data()),
+//       reinterpret_cast<uint8_t[MLKEM768_PUBLIC_KEY_BYTES]>(public_key.data()),
 //       entropy.data());
 
 //   if (expected_result.compare("pass") == 0) {
 //     EXPECT_EQ(1, ret);
 //     EXPECT_EQ(0, memcmp(ciphertext, expected_ciphertext.data(),
-//                         MLKEM768_CIPHERTEXTBYTES));
+//                         MLKEM768_CIPHERTEXT_BYTES));
 //     EXPECT_EQ(0, memcmp(sharedSecret, expected_shared_secret.data(),
-//                         MLKEM768_SHAREDSECRETBYTES));
+//                         MLKEM_SHARED_SECRET_BYTES));
 //   } else {
-//     EXPECT_TRUE(ret == 0 || public_key.size() != MLKEM768_PUBLICKEYBYTES);
+//     EXPECT_TRUE(ret == 0 || public_key.size() != MLKEM768_PUBLIC_KEY_BYTES);
 //   }
 // }
 
@@ -275,11 +226,11 @@ TEST(MLKEM768TestKats, TestVectors) {
 
 //   if (expected_result.compare("pass") == 0) {
 //     // Only passing tests here.
-//     uint8_t sharedSecret[MLKEM768_SHAREDSECRETBYTES];
+//     uint8_t sharedSecret[MLKEM_SHARED_SECRET_BYTES];
 //     ctwrap_decaps(sharedSecret, ciphertext.data(), private_key.data());
 
 //     EXPECT_EQ(0, memcmp(sharedSecret, expected_shared_secret.data(),
-//                         MLKEM768_SHAREDSECRETBYTES));
+//                         MLKEM_SHARED_SECRET_BYTES));
 //   } else {
 //     // We don't check private keys.
 //   }
