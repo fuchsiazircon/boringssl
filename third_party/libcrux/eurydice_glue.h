@@ -145,7 +145,7 @@ static inline uint32_t core_num__u32_8__from_le_bytes(uint8_t buf[4]) {
 }
 
 static inline uint32_t core_num__u8_6__count_ones(uint8_t x0) {
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(__clang__)
   return __popcnt(x0);
 #else
   return __builtin_popcount(x0);
