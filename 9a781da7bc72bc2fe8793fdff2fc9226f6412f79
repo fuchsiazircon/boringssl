@@ -22,6 +22,30 @@
       },
       "revId": "9a781da7bc72bc2fe8793fdff2fc9226f6412f79",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a618ed_37a448cf",
+        "filename": "docs/releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-02T02:56:18Z",
+      "side": 1,
+      "message": "I got bored waiting so I\u0027m not sure how long it took. Seemed to be longer than 10 minutes, though it did eventually get through. Possibly we need to update this with instructions to manually push the tag.",
+      "parentUuid": "58bcfe4e_d398c15b",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "9a781da7bc72bc2fe8793fdff2fc9226f6412f79",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
