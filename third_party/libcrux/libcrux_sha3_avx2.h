@@ -27,12 +27,10 @@ extern "C" {
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
-static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2_zero_ef(void) {
-  return libcrux_intrinsics_avx2_mm256_set1_epi64x((int64_t)0);
+KRML_ATTRIBUTE_TARGET("avx,avx2") static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2_zero_ef(void) { return libcrux_intrinsics_avx2_mm256_set1_epi64x((int64_t)0);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__veor5q_u64(
     __m256i a, __m256i b, __m256i c, __m256i d, __m256i e) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -45,7 +43,7 @@ static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__veor5q_u64(
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2_xor5_ef(
     __m256i a, __m256i b, __m256i c, __m256i d, __m256i e) {
   return libcrux_sha3_simd_avx2__veor5q_u64(a, b, c, d, e);
@@ -57,7 +55,7 @@ with const generics
 - LEFT= 1
 - RIGHT= 63
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_21(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -65,7 +63,7 @@ libcrux_sha3_simd_avx2_rotate_left_21(__m256i x) {
       libcrux_intrinsics_avx2_mm256_srli_epi64((int32_t)63, x, __m256i));
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__vrax1q_u64(__m256i a,
                                                                   __m256i b) {
   __m256i uu____0 = a;
@@ -77,13 +75,13 @@ static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__vrax1q_u64(__m256i a,
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left1_and_xor_ef(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vrax1q_u64(a, b);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__vbcaxq_u64(__m256i a,
                                                                   __m256i b,
                                                                   __m256i c) {
@@ -95,13 +93,13 @@ static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__vbcaxq_u64(__m256i a,
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_and_not_xor_ef(__m256i a, __m256i b, __m256i c) {
   return libcrux_sha3_simd_avx2__vbcaxq_u64(a, b, c);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__veorq_n_u64(__m256i a,
                                                                    uint64_t c) {
   __m256i c0 = libcrux_intrinsics_avx2_mm256_set1_epi64x((int64_t)c);
@@ -112,7 +110,7 @@ static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__veorq_n_u64(__m256i a,
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_constant_ef(__m256i a, uint64_t c) {
   return libcrux_sha3_simd_avx2__veorq_n_u64(a, c);
@@ -122,13 +120,13 @@ libcrux_sha3_simd_avx2_xor_constant_ef(__m256i a, uint64_t c) {
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2_xor_ef(__m256i a,
                                                              __m256i b) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_slice_4(
     Eurydice_slice a[4U], size_t start, size_t len, Eurydice_slice ret[4U]) {
   ret[0U] = Eurydice_slice_subslice2(a[0U], start, start + len, uint8_t);
@@ -141,7 +139,7 @@ static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_slice_4(
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_slice_n_ef(
     Eurydice_slice a[4U], size_t start, size_t len, Eurydice_slice ret[4U]) {
   /* Passing arrays by value in Rust generates a copy in C */
@@ -152,7 +150,7 @@ static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_slice_n_ef(
   memcpy(ret, ret0, (size_t)4U * sizeof(Eurydice_slice));
 }
 
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE Eurydice_slice_uint8_t_4size_t__x2
 libcrux_sha3_simd_avx2_split_at_mut_4(Eurydice_slice out[4U], size_t mid) {
   Eurydice_slice out0 = out[0U];
@@ -191,7 +189,7 @@ libcrux_sha3_simd_avx2_split_at_mut_4(Eurydice_slice out[4U], size_t mid) {
 This function found in impl {(libcrux_sha3::traits::internal::KeccakItem<4:
 usize> for core::core_arch::x86::__m256i)}
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE Eurydice_slice_uint8_t_4size_t__x2
 libcrux_sha3_simd_avx2_split_at_mut_n_ef(Eurydice_slice a[4U], size_t mid) {
   return libcrux_sha3_simd_avx2_split_at_mut_4(a, mid);
@@ -220,7 +218,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_sha3_generic_keccak_KeccakState_29
 libcrux_sha3_generic_keccak_new_89_71(void) {
   libcrux_sha3_generic_keccak_KeccakState_29 lit;
@@ -257,7 +255,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_fe(
     __m256i (*s)[5U], Eurydice_slice blocks[4U]) {
   for (size_t i = (size_t)0U; i < (size_t)136U / (size_t)32U; i++) {
@@ -387,7 +385,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block_ef
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_ef_d4(
     __m256i (*a)[5U], Eurydice_slice b[4U]) {
   __m256i(*uu____0)[5U] = a;
@@ -403,7 +401,7 @@ with const generics
 - LEFT= 36
 - RIGHT= 28
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_210(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -417,7 +415,7 @@ with const generics
 - LEFT= 36
 - RIGHT= 28
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i libcrux_sha3_simd_avx2__vxarq_u64_13(__m256i a,
                                                                     __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -434,7 +432,7 @@ with const generics
 - LEFT= 36
 - RIGHT= 28
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_13(a, b);
@@ -446,7 +444,7 @@ with const generics
 - LEFT= 3
 - RIGHT= 61
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_211(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -460,7 +458,7 @@ with const generics
 - LEFT= 3
 - RIGHT= 61
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_130(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -477,7 +475,7 @@ with const generics
 - LEFT= 3
 - RIGHT= 61
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c0(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_130(a, b);
@@ -489,7 +487,7 @@ with const generics
 - LEFT= 41
 - RIGHT= 23
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_212(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -503,7 +501,7 @@ with const generics
 - LEFT= 41
 - RIGHT= 23
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_131(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -520,7 +518,7 @@ with const generics
 - LEFT= 41
 - RIGHT= 23
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c1(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_131(a, b);
@@ -532,7 +530,7 @@ with const generics
 - LEFT= 18
 - RIGHT= 46
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_213(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -546,7 +544,7 @@ with const generics
 - LEFT= 18
 - RIGHT= 46
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_132(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -563,7 +561,7 @@ with const generics
 - LEFT= 18
 - RIGHT= 46
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c2(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_132(a, b);
@@ -575,7 +573,7 @@ with const generics
 - LEFT= 1
 - RIGHT= 63
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_133(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -592,7 +590,7 @@ with const generics
 - LEFT= 1
 - RIGHT= 63
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c3(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_133(a, b);
@@ -604,7 +602,7 @@ with const generics
 - LEFT= 44
 - RIGHT= 20
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_214(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -618,7 +616,7 @@ with const generics
 - LEFT= 44
 - RIGHT= 20
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_134(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -635,7 +633,7 @@ with const generics
 - LEFT= 44
 - RIGHT= 20
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c4(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_134(a, b);
@@ -647,7 +645,7 @@ with const generics
 - LEFT= 10
 - RIGHT= 54
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_215(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -661,7 +659,7 @@ with const generics
 - LEFT= 10
 - RIGHT= 54
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_135(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -678,7 +676,7 @@ with const generics
 - LEFT= 10
 - RIGHT= 54
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c5(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_135(a, b);
@@ -690,7 +688,7 @@ with const generics
 - LEFT= 45
 - RIGHT= 19
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_216(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -704,7 +702,7 @@ with const generics
 - LEFT= 45
 - RIGHT= 19
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_136(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -721,7 +719,7 @@ with const generics
 - LEFT= 45
 - RIGHT= 19
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c6(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_136(a, b);
@@ -733,7 +731,7 @@ with const generics
 - LEFT= 2
 - RIGHT= 62
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_217(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -747,7 +745,7 @@ with const generics
 - LEFT= 2
 - RIGHT= 62
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_137(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -764,7 +762,7 @@ with const generics
 - LEFT= 2
 - RIGHT= 62
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c7(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_137(a, b);
@@ -776,7 +774,7 @@ with const generics
 - LEFT= 62
 - RIGHT= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_218(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -790,7 +788,7 @@ with const generics
 - LEFT= 62
 - RIGHT= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_138(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -807,7 +805,7 @@ with const generics
 - LEFT= 62
 - RIGHT= 2
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c8(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_138(a, b);
@@ -819,7 +817,7 @@ with const generics
 - LEFT= 6
 - RIGHT= 58
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_219(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -833,7 +831,7 @@ with const generics
 - LEFT= 6
 - RIGHT= 58
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_139(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -850,7 +848,7 @@ with const generics
 - LEFT= 6
 - RIGHT= 58
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c9(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_139(a, b);
@@ -862,7 +860,7 @@ with const generics
 - LEFT= 43
 - RIGHT= 21
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2110(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -876,7 +874,7 @@ with const generics
 - LEFT= 43
 - RIGHT= 21
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1310(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -893,7 +891,7 @@ with const generics
 - LEFT= 43
 - RIGHT= 21
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c10(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1310(a, b);
@@ -905,7 +903,7 @@ with const generics
 - LEFT= 15
 - RIGHT= 49
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2111(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -919,7 +917,7 @@ with const generics
 - LEFT= 15
 - RIGHT= 49
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1311(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -936,7 +934,7 @@ with const generics
 - LEFT= 15
 - RIGHT= 49
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c11(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1311(a, b);
@@ -948,7 +946,7 @@ with const generics
 - LEFT= 61
 - RIGHT= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2112(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -962,7 +960,7 @@ with const generics
 - LEFT= 61
 - RIGHT= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1312(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -979,7 +977,7 @@ with const generics
 - LEFT= 61
 - RIGHT= 3
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c12(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1312(a, b);
@@ -991,7 +989,7 @@ with const generics
 - LEFT= 28
 - RIGHT= 36
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2113(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1005,7 +1003,7 @@ with const generics
 - LEFT= 28
 - RIGHT= 36
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1313(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1022,7 +1020,7 @@ with const generics
 - LEFT= 28
 - RIGHT= 36
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c13(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1313(a, b);
@@ -1034,7 +1032,7 @@ with const generics
 - LEFT= 55
 - RIGHT= 9
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2114(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1048,7 +1046,7 @@ with const generics
 - LEFT= 55
 - RIGHT= 9
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1314(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1065,7 +1063,7 @@ with const generics
 - LEFT= 55
 - RIGHT= 9
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c14(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1314(a, b);
@@ -1077,7 +1075,7 @@ with const generics
 - LEFT= 25
 - RIGHT= 39
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2115(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1091,7 +1089,7 @@ with const generics
 - LEFT= 25
 - RIGHT= 39
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1315(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1108,7 +1106,7 @@ with const generics
 - LEFT= 25
 - RIGHT= 39
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c15(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1315(a, b);
@@ -1120,7 +1118,7 @@ with const generics
 - LEFT= 21
 - RIGHT= 43
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2116(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1134,7 +1132,7 @@ with const generics
 - LEFT= 21
 - RIGHT= 43
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1316(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1151,7 +1149,7 @@ with const generics
 - LEFT= 21
 - RIGHT= 43
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c16(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1316(a, b);
@@ -1163,7 +1161,7 @@ with const generics
 - LEFT= 56
 - RIGHT= 8
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2117(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1177,7 +1175,7 @@ with const generics
 - LEFT= 56
 - RIGHT= 8
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1317(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1194,7 +1192,7 @@ with const generics
 - LEFT= 56
 - RIGHT= 8
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c17(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1317(a, b);
@@ -1206,7 +1204,7 @@ with const generics
 - LEFT= 27
 - RIGHT= 37
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2118(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1220,7 +1218,7 @@ with const generics
 - LEFT= 27
 - RIGHT= 37
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1318(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1237,7 +1235,7 @@ with const generics
 - LEFT= 27
 - RIGHT= 37
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c18(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1318(a, b);
@@ -1249,7 +1247,7 @@ with const generics
 - LEFT= 20
 - RIGHT= 44
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2119(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1263,7 +1261,7 @@ with const generics
 - LEFT= 20
 - RIGHT= 44
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1319(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1280,7 +1278,7 @@ with const generics
 - LEFT= 20
 - RIGHT= 44
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c19(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1319(a, b);
@@ -1292,7 +1290,7 @@ with const generics
 - LEFT= 39
 - RIGHT= 25
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2120(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1306,7 +1304,7 @@ with const generics
 - LEFT= 39
 - RIGHT= 25
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1320(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1323,7 +1321,7 @@ with const generics
 - LEFT= 39
 - RIGHT= 25
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c20(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1320(a, b);
@@ -1335,7 +1333,7 @@ with const generics
 - LEFT= 8
 - RIGHT= 56
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2121(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1349,7 +1347,7 @@ with const generics
 - LEFT= 8
 - RIGHT= 56
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1321(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1366,7 +1364,7 @@ with const generics
 - LEFT= 8
 - RIGHT= 56
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c21(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1321(a, b);
@@ -1378,7 +1376,7 @@ with const generics
 - LEFT= 14
 - RIGHT= 50
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_rotate_left_2122(__m256i x) {
   return libcrux_intrinsics_avx2_mm256_xor_si256(
@@ -1392,7 +1390,7 @@ with const generics
 - LEFT= 14
 - RIGHT= 50
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2__vxarq_u64_1322(__m256i a, __m256i b) {
   __m256i ab = libcrux_intrinsics_avx2_mm256_xor_si256(a, b);
@@ -1409,7 +1407,7 @@ with const generics
 - LEFT= 14
 - RIGHT= 50
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE __m256i
 libcrux_sha3_simd_avx2_xor_and_rotate_ef_5c22(__m256i a, __m256i b) {
   return libcrux_sha3_simd_avx2__vxarq_u64_1322(a, b);
@@ -1421,7 +1419,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_theta_rho_1b(
     libcrux_sha3_generic_keccak_KeccakState_29 *s) {
   __m256i c[5U] = {libcrux_sha3_simd_avx2_xor5_ef(s->st[0U][0U], s->st[1U][0U],
@@ -1513,7 +1511,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_pi_70(
     libcrux_sha3_generic_keccak_KeccakState_29 *s) {
   __m256i old[5U][5U];
@@ -1550,7 +1548,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_chi_12(
     libcrux_sha3_generic_keccak_KeccakState_29 *s) {
   __m256i old[5U][5U];
@@ -1572,7 +1570,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_iota_fe(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, size_t i) {
   s->st[0U][0U] = libcrux_sha3_simd_avx2_xor_constant_ef(
@@ -1585,7 +1583,7 @@ with types core_core_arch_x86___m256i
 with const generics
 - N= 4
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_keccakf1600_cd(
     libcrux_sha3_generic_keccak_KeccakState_29 *s) {
   for (size_t i = (size_t)0U; i < (size_t)24U; i++) {
@@ -1604,7 +1602,7 @@ with const generics
 - N= 4
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_absorb_block_32(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice blocks[4U]) {
   __m256i(*uu____0)[5U] = s->st;
@@ -1619,7 +1617,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block_full
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_full_1d(
     __m256i (*s)[5U], uint8_t blocks[4U][200U]) {
   Eurydice_slice buf[4U] = {
@@ -1639,7 +1637,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block_full_ef
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_full_ef_e6(
     __m256i (*a)[5U], uint8_t b[4U][200U]) {
   __m256i(*uu____0)[5U] = a;
@@ -1657,7 +1655,7 @@ with const generics
 - RATE= 136
 - DELIM= 31
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_absorb_final_7f(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice last[4U]) {
   size_t last_len = Eurydice_slice_len(last[0U], uint8_t);
@@ -1686,7 +1684,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_78(
     __m256i (*s)[5U], Eurydice_slice out[4U]) {
   for (size_t i = (size_t)0U; i < (size_t)136U / (size_t)32U; i++) {
@@ -1809,7 +1807,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block_full
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_full_61(
     __m256i (*s)[5U], uint8_t ret[4U][200U]) {
   uint8_t out0[200U] = {0U};
@@ -1848,7 +1846,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block_full_ef
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_full_ef_d1(
     __m256i (*a)[5U], uint8_t ret[4U][200U]) {
   libcrux_sha3_simd_avx2_store_block_full_61(a, ret);
@@ -1861,7 +1859,7 @@ with const generics
 - N= 4
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_generic_keccak_squeeze_first_and_last_a8(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
@@ -1891,7 +1889,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block_ef
 with const generics
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_ef_e3(
     __m256i (*a)[5U], Eurydice_slice b[4U]) {
   libcrux_sha3_simd_avx2_store_block_78(a, b);
@@ -1904,7 +1902,7 @@ with const generics
 - N= 4
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_first_block_ca(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
   libcrux_sha3_simd_avx2_store_block_ef_e3(s->st, out);
@@ -1917,7 +1915,7 @@ with const generics
 - N= 4
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_next_block_66(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
   libcrux_sha3_generic_keccak_keccakf1600_cd(s);
@@ -1931,7 +1929,7 @@ with const generics
 - N= 4
 - RATE= 136
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_last_fe(
     libcrux_sha3_generic_keccak_KeccakState_29 s, Eurydice_slice out[4U]) {
   libcrux_sha3_generic_keccak_keccakf1600_cd(&s);
@@ -1960,7 +1958,7 @@ with const generics
 - RATE= 136
 - DELIM= 31
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_keccak_b9(
     Eurydice_slice data[4U], Eurydice_slice out[4U]) {
   libcrux_sha3_generic_keccak_KeccakState_29 s =
@@ -2029,7 +2027,7 @@ static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_keccak_b9(
 /**
  Perform 4 SHAKE256 operations in parallel
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_avx2_x4_shake256(
     Eurydice_slice input0, Eurydice_slice input1, Eurydice_slice input2,
     Eurydice_slice input3, Eurydice_slice out0, Eurydice_slice out1,
@@ -2045,7 +2043,7 @@ typedef libcrux_sha3_generic_keccak_KeccakState_29
 /**
  Initialise the [`KeccakState`].
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE libcrux_sha3_generic_keccak_KeccakState_29
 libcrux_sha3_avx2_x4_incremental_init(void) {
   return libcrux_sha3_generic_keccak_new_89_71();
@@ -2056,7 +2054,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block
 with const generics
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_fe0(
     __m256i (*s)[5U], Eurydice_slice blocks[4U]) {
   for (size_t i = (size_t)0U; i < (size_t)168U / (size_t)32U; i++) {
@@ -2182,7 +2180,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block_full
 with const generics
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_full_1d0(
     __m256i (*s)[5U], uint8_t blocks[4U][200U]) {
   Eurydice_slice buf[4U] = {
@@ -2202,7 +2200,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.load_block_full_ef
 with const generics
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_load_block_full_ef_e60(
     __m256i (*a)[5U], uint8_t b[4U][200U]) {
   __m256i(*uu____0)[5U] = a;
@@ -2220,7 +2218,7 @@ with const generics
 - RATE= 168
 - DELIM= 31
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_absorb_final_7f0(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice last[4U]) {
   size_t last_len = Eurydice_slice_len(last[0U], uint8_t);
@@ -2247,7 +2245,7 @@ static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_absorb_final_7f0(
 /**
  Absorb
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake128_absorb_final(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice data0,
@@ -2261,7 +2259,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block
 with const generics
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_780(
     __m256i (*s)[5U], Eurydice_slice out[4U]) {
   for (size_t i = (size_t)0U; i < (size_t)168U / (size_t)32U; i++) {
@@ -2388,7 +2386,7 @@ A monomorphic instance of libcrux_sha3.simd.avx2.store_block_ef
 with const generics
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_simd_avx2_store_block_ef_e30(
     __m256i (*a)[5U], Eurydice_slice b[4U]) {
   libcrux_sha3_simd_avx2_store_block_780(a, b);
@@ -2401,7 +2399,7 @@ with const generics
 - N= 4
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_next_block_660(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
   libcrux_sha3_generic_keccak_keccakf1600_cd(s);
@@ -2411,7 +2409,7 @@ static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_next_block_660(
 /**
  Squeeze another block
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake128_squeeze_next_block(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out0,
@@ -2427,7 +2425,7 @@ with const generics
 - N= 4
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void libcrux_sha3_generic_keccak_squeeze_first_block_ca0(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
   libcrux_sha3_simd_avx2_store_block_ef_e30(s->st, out);
@@ -2440,7 +2438,7 @@ with const generics
 - N= 4
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_generic_keccak_squeeze_first_three_blocks_ed(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
@@ -2464,7 +2462,7 @@ libcrux_sha3_generic_keccak_squeeze_first_three_blocks_ed(
 /**
  Squeeze three blocks
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake128_squeeze_first_three_blocks(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out0,
@@ -2480,7 +2478,7 @@ with const generics
 - N= 4
 - RATE= 168
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_generic_keccak_squeeze_first_five_blocks_0b(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out[4U]) {
@@ -2518,7 +2516,7 @@ libcrux_sha3_generic_keccak_squeeze_first_five_blocks_0b(
 /**
  Squeeze five blocks
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake128_squeeze_first_five_blocks(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out0,
@@ -2530,7 +2528,7 @@ libcrux_sha3_avx2_x4_incremental_shake128_squeeze_first_five_blocks(
 /**
  Absorb
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake256_absorb_final(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice data0,
@@ -2542,7 +2540,7 @@ libcrux_sha3_avx2_x4_incremental_shake256_absorb_final(
 /**
  Squeeze block
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake256_squeeze_first_block(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out0,
@@ -2554,7 +2552,7 @@ libcrux_sha3_avx2_x4_incremental_shake256_squeeze_first_block(
 /**
  Squeeze next block
 */
-KRML_ATTRIBUTE_TARGET("avx2")
+KRML_ATTRIBUTE_TARGET("avx,avx2")
 static KRML_MUSTINLINE void
 libcrux_sha3_avx2_x4_incremental_shake256_squeeze_next_block(
     libcrux_sha3_generic_keccak_KeccakState_29 *s, Eurydice_slice out0,
