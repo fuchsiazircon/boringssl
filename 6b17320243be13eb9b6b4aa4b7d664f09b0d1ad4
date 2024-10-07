@@ -90,6 +90,23 @@
       "message": "similar comment to resize.",
       "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc1d382_37f186c7",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-07T22:14:29Z",
+      "side": 1,
+      "message": "You can\u0027t just compare the two InPlaceVectors without the MakeConstSpan here?",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
