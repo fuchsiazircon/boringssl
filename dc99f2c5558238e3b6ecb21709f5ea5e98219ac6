@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e3e54a_067a3638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-07T19:58:14Z",
+      "side": 1,
+      "message": "The explicit cases are much easier on the reader to reason about.",
+      "revId": "dc99f2c5558238e3b6ecb21709f5ea5e98219ac6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
