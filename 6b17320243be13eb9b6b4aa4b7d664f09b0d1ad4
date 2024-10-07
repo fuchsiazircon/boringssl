@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50b7a21_0fd45a0e",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-07T21:56:11Z",
+      "side": 1,
+      "message": "Self-review: this might be a little too simplistic. I\u0027m playing with an `InplaceVector` of epochs and it would be kinda nice if the ones off the end were actually erased.\n\nWe could also fill the new ones with the default-constructed one, but it would mean zeroing stuff that will just get filled in anyway. Maybe we should have a `ResizeUninitialized` and `Resize` that takes a value to fill with.\n\nThat would also match `std::vector`.",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
