@@ -323,6 +323,13 @@ TEST(MLDSATest, WycheproofSignTests65) {
                               MLDSA65_SIGNATURE_BYTES, MLDSA65_sign_internal>);
 }
 
+TEST(MLDSATest, WycheproofSignTests87) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_87_standard_sign_test.txt",
+      MLDSAWycheproofSignTest<MLDSA87_private_key, MLDSA87_parse_private_key,
+                              MLDSA87_SIGNATURE_BYTES, MLDSA87_sign_internal>);
+}
+
 template <typename PUBLIC_KEY, int (*PARSE_PUBLIC_KEY)(PUBLIC_KEY *, CBS *),
           int (*VERIFY)(const PUBLIC_KEY *, const uint8_t *, size_t,
                         const uint8_t *, size_t, const uint8_t *, size_t)>
@@ -364,6 +371,13 @@ TEST(MLDSATest, WycheproofVerifyTests65) {
       "third_party/wycheproof_testvectors/mldsa_65_standard_verify_test.txt",
       MLDSAWycheproofVerifyTest<MLDSA65_public_key, MLDSA65_parse_public_key,
                                 MLDSA65_verify>);
+}
+
+TEST(MLDSATest, WycheproofVerifyTests87) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_87_standard_verify_test.txt",
+      MLDSAWycheproofVerifyTest<MLDSA87_public_key, MLDSA87_parse_public_key,
+                                MLDSA87_verify>);
 }
 
 }  // namespace
