@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7220d87a_959f9a79",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50b7a21_0fd45a0e",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5728eae_f466f7d4",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-07T22:04:28Z",
       "side": 1,
       "message": "// Resize resizes the vector to |size|, or aborts the program if |size| is too\n// large. The caller is responsible for initializing any added elements.",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfbc6c3_5e5d4189",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5728eae_f466f7d4",
       "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "858f7788_623a4f43",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t malloc, and the whole class is private.",
+      "parentUuid": "326cde26_df0f5450",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 28
+      },
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d954e305_109e93f4",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-10-07T22:04:28Z",
       "side": 1,
       "message": "similar comment to tryresize.",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284e5c9f_6001cdf9",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "d954e305_109e93f4",
       "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -92,6 +170,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0e82a0_077606eb",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "7200647d_ef2454c7",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc1d382_37f186c7",
@@ -105,6 +201,24 @@
       "writtenOn": "2024-10-07T22:14:29Z",
       "side": 1,
       "message": "You can\u0027t just compare the two InPlaceVectors without the MakeConstSpan here?",
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c685d8_ad054cb3",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T18:27:39Z",
+      "side": 1,
+      "message": "No, it\u0027s just spans that have `operator\u003d\u003d` and the language don\u0027t convert both sides. (The standard C++ opinion is that spans *don\u0027t* have `operator\u003d\u003d` and you\u0027re supposed to use `std::ranges::equal`, but that requires a lot more machinery than we have access to right now.)",
+      "parentUuid": "1dc1d382_37f186c7",
       "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
