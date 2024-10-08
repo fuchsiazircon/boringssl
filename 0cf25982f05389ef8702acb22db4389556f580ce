@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7476aaf6_df8bfbda",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T19:01:26Z",
+      "side": 1,
+      "message": "These go funky if one tries to assign an InplaceVector to itself. That\u0027s dumb if done directly, but could happen indirectly, perhaps?",
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1c7b64_c74671a3",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T19:01:26Z",
+      "side": 1,
+      "message": "(likewise goes funky if copying from itself. Maybe that\u0027s fine.)",
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bcf1af_407ae07b",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T19:01:26Z",
+      "side": 1,
+      "message": "\"like\"",
+      "range": {
+        "startLine": 605,
+        "startChar": 33,
+        "endLine": 605,
+        "endChar": 34
+      },
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
