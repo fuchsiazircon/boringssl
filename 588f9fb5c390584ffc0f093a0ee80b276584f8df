@@ -16,6 +16,24 @@
       "message": "Naming bikeshed... should these be `TryResize` and `Resize` or `try_resize` and `resize`?\n\nThis is... increasingly becoming a clone of the C++26 type. I\u0027m probably going to add a `push_back` and `try_push_back` soon. And `resize` is in the official one. However:\n\n* C++26 does not have `CopyFrom`. It has `assign_range` which is more general, but takes a ton more machinery\n* It doesn\u0027t have `try_assign_range`. Though it does have `clear(); try_append_range()` which I guess works?\n* It doesn\u0027t have `try_resize`. Mildly annoying.\n* It doesn\u0027t have `resize_maybe_uinit`. I don\u0027t think there\u0027s a way to enlarge a `vector` or `inplace_vector` without filling it with *something*. I\u0027m not terribly torn up about that one.\n* It\u0027s currently `InplaceVector` instead of `inplace_vector`, though that\u0027s not the end of the world.\n* Mimicking the STL spelling would make it inconsistent with `bssl::Array` and `bssl::Vector`, which are a bit less STL-like\n* Honestly we\u0027re just all over the place with our C/C++ naming conventions anyway. My original theory years ago was that C++ naming would signal a \"C++-like\" type that could be assumed to define ctors and dtors and methods and stuff. That... hasn\u0027t really worked out. So we could also just abandon Google C++ UpperCamelCase altogether if we want.\n\nI\u0027ve noticed that Chromium //base has started to shift to STL naming when the type is \"STL-like\" but that has gotten more and more fuzzy over time.",
       "revId": "588f9fb5c390584ffc0f093a0ee80b276584f8df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c92b3ad_8dec3b26",
+        "filename": "ssl/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-08T20:55:18Z",
+      "side": 1,
+      "message": "We already have plenty of CopyFrom, Push MaybeGrow, etc in the boringssl specific stuff in internal/ \n\nso at the moment I think what you have is more self-consistent, and if we want to move toward being more STL like we can choose to do that all around later",
+      "parentUuid": "e1ea8bcf_f27e4f4a",
+      "revId": "588f9fb5c390584ffc0f093a0ee80b276584f8df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
