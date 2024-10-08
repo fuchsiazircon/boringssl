@@ -16,6 +16,24 @@
       "message": "Guessing this is failing because it\u0027s getting added to C flags, instead of just `CMAKE_CXX_FLAGS`.\n\n\n\n```suggestion\n  set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -fno-exceptions -fno-rtti\")\n```",
       "revId": "98690c844c00cebf42f8e913a51df4116d5617b6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50055699_932b540b",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T17:22:46Z",
+      "side": 1,
+      "message": "Ah, good point. Thanks.",
+      "parentUuid": "cdc8a011_7d086d90",
+      "revId": "98690c844c00cebf42f8e913a51df4116d5617b6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
