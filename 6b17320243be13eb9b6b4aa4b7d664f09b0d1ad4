@@ -118,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd47d46_4a937d89",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-08T20:51:37Z",
+      "side": 1,
+      "message": "nvm, I see this is only ever static.",
+      "parentUuid": "326cde26_df0f5450",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 28
+      },
+      "revId": "6b17320243be13eb9b6b4aa4b7d664f09b0d1ad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d954e305_109e93f4",
