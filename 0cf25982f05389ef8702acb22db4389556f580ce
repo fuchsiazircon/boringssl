@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "204c254d_7b3b09ea",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T19:51:50Z",
+      "side": 1,
+      "message": "Ah yeah. I found this, but that\u0027s just about self-move. I think we do pass that (pretty low) bar for self-moves.\nhttps://stackoverflow.com/questions/13127455/what-does-the-standard-library-guarantee-about-self-move-assignment\n\nLooks like libc++ guards against self-assigments in std::vector\u0027s copy-assignment, so I infer that one is meant to work. Done and added tests.",
+      "parentUuid": "7476aaf6_df8bfbda",
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1c7b64_c74671a3",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c49220a_ddede690",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T19:51:50Z",
+      "side": 1,
+      "message": "I think trying to detect self-copies in this method is probably a lost cause. I mean, it would also break if you tried to copy from a subspan of yourself.",
+      "parentUuid": "bf1c7b64_c74671a3",
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bcf1af_407ae07b",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-10-08T19:01:26Z",
       "side": 1,
       "message": "\"like\"",
+      "range": {
+        "startLine": 605,
+        "startChar": 33,
+        "endLine": 605,
+        "endChar": 34
+      },
+      "revId": "0cf25982f05389ef8702acb22db4389556f580ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0388f3d1_9726146a",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T19:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bcf1af_407ae07b",
       "range": {
         "startLine": 605,
         "startChar": 33,
