@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d59c314_41cdecd2",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T19:26:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "217e6a3d_2273743b",
+      "revId": "d7d76b03640c8b6191b0bc4124206b4f82a66a91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c484eae1_6533e14c",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-10-08T18:49:59Z",
       "side": 1,
       "message": "reset `data_` and `capacity_` too?",
+      "revId": "d7d76b03640c8b6191b0bc4124206b4f82a66a91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78071169_e387749d",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T19:26:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c484eae1_6533e14c",
       "revId": "d7d76b03640c8b6191b0bc4124206b4f82a66a91",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
