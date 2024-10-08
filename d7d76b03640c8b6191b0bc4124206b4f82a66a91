@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60431d1_55af192d",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T18:49:59Z",
+      "side": 1,
+      "message": "What if `data_` was pointing to allocated memory?",
+      "revId": "d7d76b03640c8b6191b0bc4124206b4f82a66a91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c484eae1_6533e14c",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-08T18:49:59Z",
+      "side": 1,
+      "message": "reset `data_` and `capacity_` too?",
+      "revId": "d7d76b03640c8b6191b0bc4124206b4f82a66a91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
