@@ -34,6 +34,24 @@
       "parentUuid": "e1ea8bcf_f27e4f4a",
       "revId": "588f9fb5c390584ffc0f093a0ee80b276584f8df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7666eb_8f0d9af9",
+        "filename": "ssl/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-08T22:09:59Z",
+      "side": 1,
+      "message": "Alright, I\u0027ll leave it as-is then.",
+      "parentUuid": "1c92b3ad_8dec3b26",
+      "revId": "588f9fb5c390584ffc0f093a0ee80b276584f8df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
