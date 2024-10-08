@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512a31c3_b8bb13af",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-08T18:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fee1ebf_062e3fc3",
+      "revId": "94bce618e6af1eee7bb2b87732437f2452794021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ad4ba2_933c465a",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "But if we\u0027re using the same API, we have to have the same opinion on the sender side. Like imagine how the API will look like:\n\n```\n// SSL_CREDENTIAL_set_trust_anchor_match configures |cred| to match\n// against the client\u0027s supported trust anchors. blah blah blah We will\n// use either certificate_authorities or trust_anchors extension blah\n// blah blah.\n//\n// If configured, the |cred|\u0027s certificate chain is assumed to satisfy\n// such-and-such property so that we can use it for either extension.\nSSL_CREDENTIAL_set_trust_anchor_match(SSL_CREDENTIAL *cred);\n```\n\nUnless we use separate APIs for the two extensions, which seems pointless, we have to have the same policy for both.\n\nIt also seems a good thing to have the same policy for both, no? If you\u0027re talking about a credential that is only sent when you know what trust anchor the client wants (no matter which extension you used to determine this), *why are you sending an unordered certificate bundle*? You know exactly where you\u0027re looking to end the chain.\n\nI could imagine adding a feature to automatically chop off the chain if it ends somewhere, though then we should also skip sending those intermediates. If we do that, we might also want to build in some way to configure the trust anchor IDs of the intermediates, I dunno. (Or maybe we use the X.509 we defined and pick it up automatically?)\n\n\n\u003e However were this \"ChainContainsIssuer\" I think we could presume that \"ok if you pass a cert bundle and you have something with an issuer of XXX it\u0027s on you that it works\"\n\nI don\u0027t follow. ChainContainsIssuer is a deeper problem that has nothing to do with what opinion we have on the chain structure. Callers do not pass in a copy of the self-signed root here. But the name the relying party will send will be that of the root.",
       "parentUuid": "af84668a_0c03fe9b",
+      "revId": "94bce618e6af1eee7bb2b87732437f2452794021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e1db29_a65a93a8",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-08T18:29:55Z",
+      "side": 1,
+      "message": "As per conversation on this subject, this probably will be what we want, but we\u0027ll be requiring a chain be used for things we apply trust anchor matching of any kind to. This means we could actually chop the chain off when returning it at the point we match the issuer, and save the bytes on the wire.  I\u0027ve left a todo here for this.",
+      "parentUuid": "27292df4_672df093",
       "revId": "94bce618e6af1eee7bb2b87732437f2452794021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
