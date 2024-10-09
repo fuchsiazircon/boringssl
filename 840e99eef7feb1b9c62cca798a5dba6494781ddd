@@ -34,6 +34,24 @@
       "parentUuid": "c4f0b7da_1f69a881",
       "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb596f3_f4ae3a13",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T17:23:07Z",
+      "side": 1,
+      "message": "I did this then noticed that I ran crypto_tests, which is useless here. (Thus not catching the dumb error.)\n\nssl_tests makes it clear that you intended for the source not to be emptied. (And I guess the objects should be destructed even after moving from them.) So, on consideration, I think this is fine, just a little surprising. But the answer is probably that I shouldn\u0027t consider a moved-from object to be in any particular state.",
+      "parentUuid": "79d7da39_7abf5516",
+      "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
