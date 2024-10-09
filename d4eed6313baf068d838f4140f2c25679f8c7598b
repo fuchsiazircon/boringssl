@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f9590f_ac615aed",
+        "filename": "ssl/internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T21:08:54Z",
+      "side": 1,
+      "message": "Optional: I would consider just having a public `bool` member rather than three accessor functions.",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d2eb24_4eaf9fb9",
+        "filename": "ssl/internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T21:08:54Z",
+      "side": 1,
+      "message": "underscore should be at the end for private members.",
+      "range": {
+        "startLine": 1982,
+        "startChar": 7,
+        "endLine": 1982,
+        "endChar": 25
+      },
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024af2df_60e8f4ac",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T21:08:54Z",
+      "side": 1,
+      "message": "I would structure this as:\n\nif (!tls1_choose_sig...) {\n  return false;\n}\n\nreturn ssl_credential_matches...",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bcee74_f9029f79",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T21:08:54Z",
+      "side": 1,
+      "message": "(ditto.)",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
