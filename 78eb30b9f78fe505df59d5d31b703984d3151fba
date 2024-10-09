@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7b4005_2db85e9f",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T20:55:45Z",
+      "side": 1,
+      "message": "The level of duplication here is sufficient that I would either do an:\n\nif (a || b) {\n  // common\n  if (a) {\n  } else {\n  }\n  // common\n}\n\nOr perhaps use a function pointer variable.",
+      "revId": "78eb30b9f78fe505df59d5d31b703984d3151fba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
