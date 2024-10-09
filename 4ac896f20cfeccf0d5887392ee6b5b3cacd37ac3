@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf94de66_393807ea",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T16:30:03Z",
+      "side": 1,
+      "message": "This comment is a little odd here now.",
+      "revId": "4ac896f20cfeccf0d5887392ee6b5b3cacd37ac3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
