@@ -16,6 +16,24 @@
       "message": "I think we actually *don\u0027t* want to empty it. Or, at least, if we want to empty it, we need to `other.clear()`. The elements of `other` are in a moved-from state, but they still exist and thus need the destructors called.\n\n(I\u0027ll see if the real `std::inplace_vector` says anything about this.)",
       "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d7da39_7abf5516",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T17:20:20Z",
+      "side": 1,
+      "message": "\u003e (I\u0027ll see if the real std::inplace_vector says anything about this.)\n\nLooks like they don\u0027t say anything, so it\u0027s probably the usual \"valid but indeterminite\" state so anything is fine. I don\u0027t feel very strongly whether we clear it now or leave it to the destructor.\n\nI see they also say that if `is_trivially_move_constructible_v\u003cT\u003e`, then the vector is also supposed to be. I guess the STL is meant to specialize it and skip providing a custom move at all? I\u0027m... going to ignore that. I don\u0027t think we care about language-level trivial moves vs the compiler figuring it out. :)",
+      "parentUuid": "c4f0b7da_1f69a881",
+      "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
