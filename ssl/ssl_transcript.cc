@@ -144,7 +144,7 @@
 
 BSSL_NAMESPACE_BEGIN
 
-SSLTranscript::SSLTranscript() {}
+SSLTranscript::SSLTranscript(bool is_dtls) : is_dtls_(is_dtls) {}
 
 SSLTranscript::~SSLTranscript() {}
 
@@ -159,13 +159,55 @@ bool SSLTranscript::Init() {
 }
 
 bool SSLTranscript::InitHash(uint16_t version, const SSL_CIPHER *cipher) {
+  version_ = version;
   const EVP_MD *md = ssl_get_handshake_digest(version, cipher);
   if (Digest() == md) {
     // No need to re-hash the buffer.
     return true;
   }
-  return EVP_DigestInit_ex(hash_.get(), md, nullptr) &&
-         EVP_DigestUpdate(hash_.get(), buffer_->data, buffer_->length);
+  return HashBuffer(hash_.get(), md);
+}
+
+bool SSLTranscript::HashBuffer(EVP_MD_CTX *ctx, const EVP_MD *digest) const {
+  if (!EVP_DigestInit_ex(ctx, digest, nullptr)) {
+    return false;
+  }
+  if (!is_dtls_ || version_ < TLS1_3_VERSION) {
+    return EVP_DigestUpdate(ctx, buffer_->data, buffer_->length);
+  }
+  // If the version is DTLS 1.3, we need to skip the message_seq,
+  // fragment_offset, and fragment_length fields from the DTLSHandshake messages
+  // that have been written to |buffer_|. The structure of a DTLSHandshake
+  // message is as follows (RFC 9147, section 5.2):
+  //
+  //   struct {
+  //       HandshakeType msg_type;    /* handshake type */
+  //       uint24 length;             /* bytes in message */
+  //       uint16 message_seq;        /* DTLS-required field */
+  //       uint24 fragment_offset;    /* DTLS-required field */
+  //       uint24 fragment_length;    /* DTLS-required field */
+  //       select (msg_type) {
+  //         /* omitted for brevity */
+  //       } body;
+  //   } DTLSHandshake;
+  CBS buf, body;
+  CBS_init(&buf, reinterpret_cast<uint8_t *>(buffer_->data), buffer_->length);
+  while (CBS_len(&buf) > 0) {
+    const uint8_t *header = CBS_data(&buf);
+    uint8_t msg_type;
+    uint32_t length;
+    if (!CBS_get_u8(&buf, &msg_type) ||  //
+        !CBS_get_u24(&buf, &length) ||   //
+        !CBS_skip(&buf, 8) ||            //
+        !CBS_get_bytes(&buf, &body, length)) {
+      return false;
+    }
+    if (!EVP_DigestUpdate(ctx, header, 4) ||
+        !EVP_DigestUpdate(ctx, CBS_data(&body), CBS_len(&body))) {
+      return false;
+    }
+  }
+  return true;
 }
 
 void SSLTranscript::FreeBuffer() {
@@ -193,8 +235,8 @@ bool SSLTranscript::UpdateForHelloRetryRequest() {
   const uint8_t header[4] = {SSL3_MT_MESSAGE_HASH, 0, 0,
                              static_cast<uint8_t>(hash_len)};
   if (!EVP_DigestInit_ex(hash_.get(), Digest(), nullptr) ||
-      !Update(header) ||
-      !Update(MakeConstSpan(old_hash, hash_len))) {
+      !AddToBufferOrHash(header) ||
+      !AddToBufferOrHash(MakeConstSpan(old_hash, hash_len))) {
     return false;
   }
   return true;
@@ -209,8 +251,7 @@ bool SSLTranscript::CopyToHashContext(EVP_MD_CTX *ctx,
   }
 
   if (buffer_) {
-    return EVP_DigestInit_ex(ctx, digest, nullptr) &&
-           EVP_DigestUpdate(ctx, buffer_->data, buffer_->length);
+    return HashBuffer(ctx, digest);
   }
 
   OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
@@ -218,6 +259,27 @@ bool SSLTranscript::CopyToHashContext(EVP_MD_CTX *ctx,
 }
 
 bool SSLTranscript::Update(Span<const uint8_t> in) {
+  if (!is_dtls_ || version_ < TLS1_3_VERSION) {
+    return AddToBufferOrHash(in);
+  }
+  if (in.size() < DTLS1_HM_HEADER_LENGTH) {
+    return false;
+  }
+  // The message passed into Update is the whole Handshake or DTLSHandshake
+  // message, including the msg_type and length. In DTLS, the DTLSHandshake
+  // message also has message_seq, fragment_offset, and fragment_length
+  // fields. In DTLS 1.3, those fields are omitted so that the same
+  // transcript format as TLS 1.3 is used. This means we write the 1-byte
+  // msg_type, 3-byte length, then skip 2+3+3 bytes for the DTLS-specific
+  // fields that get omitted.
+  if (!AddToBufferOrHash(in.subspan(0, 4)) ||
+      !AddToBufferOrHash(in.subspan(12))) {
+    return false;
+  }
+  return true;
+}
+
+bool SSLTranscript::AddToBufferOrHash(Span<const uint8_t> in) {
   // Depending on the state of the handshake, either the handshake buffer may be
   // active, the rolling hash, or both.
   if (buffer_ &&
