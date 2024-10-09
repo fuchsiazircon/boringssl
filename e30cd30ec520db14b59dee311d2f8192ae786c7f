@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "047eb32b_5103e5cc",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f20f090_ae0bc3bd",
+      "range": {
+        "startLine": 1441,
+        "startChar": 27,
+        "endLine": 1441,
+        "endChar": 28
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b5289a3_55f586b7",
@@ -47,6 +71,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7dd094_956c79ad",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b5289a3_55f586b7",
+      "range": {
+        "startLine": 1444,
+        "startChar": 3,
+        "endLine": 1444,
+        "endChar": 24
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909e4bf1_fb60762b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-09T03:33:11Z",
       "side": 1,
       "message": "nullptr",
+      "range": {
+        "startLine": 538,
+        "startChar": 15,
+        "endLine": 538,
+        "endChar": 19
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe9fba2_8a055846",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909e4bf1_fb60762b",
       "range": {
         "startLine": 538,
         "startChar": 15,
