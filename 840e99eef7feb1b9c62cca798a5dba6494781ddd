@@ -52,6 +52,24 @@
       "parentUuid": "79d7da39_7abf5516",
       "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd1e34b_ac131ed2",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T19:03:59Z",
+      "side": 1,
+      "message": "\"Intended\" is perhaps a bit strong. Mostly I didn\u0027t think about it and this felt more natural at the time. 😊\n\nI suspect preserving the size is right because, (although we don\u0027t) it makes sense to want `inplace_vector\u003cTriviallyMovable\u003e` to be itself trivially movable. But that means the moved-from object will be left alone and thus retain its size. Having the moved-from object\u0027s size vary by `T` seems not great, so probably we should just retain it across the board.\n\nBut yeah the Official(TM) answer is that C++ rarely says anything useful about the state of a moved-from object because it\u0027s just cursed. It\u0027s in some valid state that you can assign over or destroy but otherwise kind of a mess.",
+      "parentUuid": "9eb596f3_f4ae3a13",
+      "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
