@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f26f4b6_f37f2083",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:25:22Z",
+      "side": 1,
+      "message": "nit: wrong name.",
+      "range": {
+        "startLine": 1409,
+        "startChar": 3,
+        "endLine": 1409,
+        "endChar": 27
+      },
+      "revId": "36221241c28e1f9f47dd7d115560d53725e7dd95",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ee6dda_e42bac6f",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:25:22Z",
+      "side": 1,
+      "message": "encoded",
+      "range": {
+        "startLine": 1410,
+        "startChar": 66,
+        "endLine": 1410,
+        "endChar": 73
+      },
+      "revId": "36221241c28e1f9f47dd7d115560d53725e7dd95",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd23827_c5789da5",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:25:22Z",
+      "side": 1,
+      "message": "extracts",
+      "range": {
+        "startLine": 1410,
+        "startChar": 7,
+        "endLine": 1410,
+        "endChar": 14
+      },
+      "revId": "36221241c28e1f9f47dd7d115560d53725e7dd95",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c6e76b_6411db64",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:25:22Z",
+      "side": 1,
+      "message": "other way around :)",
+      "range": {
+        "startLine": 1414,
+        "startChar": 3,
+        "endLine": 1414,
+        "endChar": 22
+      },
+      "revId": "36221241c28e1f9f47dd7d115560d53725e7dd95",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89563d14_af007b93",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:25:22Z",
+      "side": 1,
+      "message": "`issuer`?",
+      "range": {
+        "startLine": 353,
+        "startChar": 6,
+        "endLine": 353,
+        "endChar": 13
+      },
+      "revId": "36221241c28e1f9f47dd7d115560d53725e7dd95",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
