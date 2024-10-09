@@ -536,6 +536,7 @@ class InplaceVector {
     clear();
     cxx17_uninitialized_move(other.begin(), other.end(), data());
     size_ = other.size();
+    other.size() = 0;
     return *this;
   }
 
