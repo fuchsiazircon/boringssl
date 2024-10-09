@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d826a1_693642f0",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "It\u0027s almost certainly all getting inlined, but we are stomping all over the global namespace here. We can avoid that by either sticking `static` everywhere or wrapping the whole lot of it in an anonymous namespace. (Constants, functions, everything. Arguably also types but if they aren\u0027t emitting any ctors and dtors that\u0027s probably fine...)",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77545490_e9b767a6",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "Optional: another way we could do this is...\n\n```\nstruct MLDSA65Params {\n  static constexpr size_t kPublicKeyBytes \u003d MLDSA65_PUBLIC_KEY_BYTES;\n  static constexpr size_t kSignatureBytes \u003d MLDSA65_SIGNATURE_BYTES;\n  static constexpr int kK \u003d 6;\n  static constexpr int kL \u003d 5;\n  static constexpr int kTau \u003d 49;\n  ...\n};\n```\n\n(Gotta admit the `k` thing is pretty silly here...)\n\nAnd then all the templates take not `K` but just `typename Params` and constants are referenced as `Params::kTau` and whatnot.\n\nMight be a bit tidier? Dunno.",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7aa7245_da26b155",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "```suggestion\n// the ML-DSA sizes. (At the time of writing, `if constexpr` was not available.)\n//\n// TODO(crbug.com/42290600): Switch this to `if constexpr` when C++17 is\n// available.\n```",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76d8bc7_aa73dc44",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "Should this be `scalar_decode_signed_4_4` now that we might have other etas?",
+      "range": {
+        "startLine": 764,
+        "startChar": 11,
+        "endLine": 764,
+        "endChar": 37
+      },
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a0e293_2e2ef195",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "Style nit: `PrivateKey`, `ParsePrivateKey`, `SignatureBytes`, and `SignInternal` is probably more in keeping with the usual style. *shrug*",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6433e085_a3c9c42a",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T21:09:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
