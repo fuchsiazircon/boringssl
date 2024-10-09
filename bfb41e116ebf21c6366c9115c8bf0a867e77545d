@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69c4f4a_ae0897ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:35:05Z",
+      "side": 1,
+      "message": "Certificate",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "bfb41e116ebf21c6366c9115c8bf0a867e77545d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e31e76b_40d5a5d9",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:35:05Z",
+      "side": 1,
+      "message": "duplicate \"the\"",
+      "range": {
+        "startLine": 895,
+        "startChar": 69,
+        "endLine": 895,
+        "endChar": 72
+      },
+      "revId": "bfb41e116ebf21c6366c9115c8bf0a867e77545d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
