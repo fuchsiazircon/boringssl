@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f20f090_ae0bc3bd",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:33:11Z",
+      "side": 1,
+      "message": "... whether ...",
+      "range": {
+        "startLine": 1441,
+        "startChar": 27,
+        "endLine": 1441,
+        "endChar": 28
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5289a3_55f586b7",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:33:11Z",
+      "side": 1,
+      "message": "extra `_list`.",
+      "range": {
+        "startLine": 1444,
+        "startChar": 3,
+        "endLine": 1444,
+        "endChar": 24
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909e4bf1_fb60762b",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2024-10-09T03:33:11Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 538,
+        "startChar": 15,
+        "endLine": 538,
+        "endChar": 19
+      },
+      "revId": "e30cd30ec520db14b59dee311d2f8192ae786c7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
