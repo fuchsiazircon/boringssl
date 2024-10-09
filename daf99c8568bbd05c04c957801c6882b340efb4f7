@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2086b4b7_3385dd8a",
+        "filename": "ssl/internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-09T20:26:12Z",
+      "side": 1,
+      "message": "\"SSL\"",
+      "range": {
+        "startLine": 1623,
+        "startChar": 3,
+        "endLine": 1623,
+        "endChar": 6
+      },
+      "revId": "daf99c8568bbd05c04c957801c6882b340efb4f7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
