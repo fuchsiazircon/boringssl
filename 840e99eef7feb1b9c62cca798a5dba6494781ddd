@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f0b7da_1f69a881",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-09T17:15:55Z",
+      "side": 1,
+      "message": "I think we actually *don\u0027t* want to empty it. Or, at least, if we want to empty it, we need to `other.clear()`. The elements of `other` are in a moved-from state, but they still exist and thus need the destructors called.\n\n(I\u0027ll see if the real `std::inplace_vector` says anything about this.)",
+      "revId": "840e99eef7feb1b9c62cca798a5dba6494781ddd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
