@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ec51c1_62036cd1",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17986c1_e0f8f660",
+      "range": {
+        "startLine": 1514,
+        "startChar": 58,
+        "endLine": 1514,
+        "endChar": 68
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2563d215_4cab77f3",
@@ -47,6 +71,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "806a9837_191095e0",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2563d215_4cab77f3",
+      "range": {
+        "startLine": 1516,
+        "startChar": 10,
+        "endLine": 1516,
+        "endChar": 17
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168a0069_08f7d28c",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-09T03:46:22Z",
       "side": 1,
       "message": "indicating",
+      "range": {
+        "startLine": 1520,
+        "startChar": 58,
+        "endLine": 1520,
+        "endChar": 67
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28d8310_7b58a8ef",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168a0069_08f7d28c",
       "range": {
         "startLine": 1520,
         "startChar": 58,
@@ -116,6 +188,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2936cea_920df3d1",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2471d8_475d3ce6",
+      "range": {
+        "startLine": 1521,
+        "startChar": 8,
+        "endLine": 1521,
+        "endChar": 18
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2e5ca3_a68d0001",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6871414e_89860b81",
+      "range": {
+        "startLine": 1521,
+        "startChar": 40,
+        "endLine": 1521,
+        "endChar": 45
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d29c1f13_832fd0ea",
@@ -129,6 +249,24 @@
       "writtenOn": "2024-10-09T03:48:35Z",
       "side": 1,
       "message": "also check if `CA_names` was nullptr?",
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5f6fd4_8ff0c23f",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "Owch, good catch.",
+      "parentUuid": "d29c1f13_832fd0ea",
       "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -156,6 +294,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5433ab4a_ba104a53",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5107,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "No, it\u0027s very unhappy with that.",
+      "parentUuid": "b8a18aed_16346951",
+      "range": {
+        "startLine": 5107,
+        "startChar": 34,
+        "endLine": 5107,
+        "endChar": 54
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e57d141a_d6ce8ef5",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-10-09T03:48:35Z",
       "side": 1,
       "message": "test? (Not sure, but this doesn\u0027t seem to match the last argument on the next line.)",
+      "range": {
+        "startLine": 5142,
+        "startChar": 23,
+        "endLine": 5142,
+        "endChar": 28
+      },
+      "revId": "499d27f24c0a846270f60ce25dadd1d425054538",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603ec4ec_b8c00a59",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-09T17:05:06Z",
+      "side": 1,
+      "message": "yeah, that\u0027s correct, pasto from the earlier case and missed when modified.",
+      "parentUuid": "e57d141a_d6ce8ef5",
       "range": {
         "startLine": 5142,
         "startChar": 23,
