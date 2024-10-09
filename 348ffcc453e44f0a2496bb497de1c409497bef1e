@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f121db_56f0f7fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-09T20:00:54Z",
+      "side": 1,
+      "message": "acvptool is very helpful, thank you \u003c3\n\nI\u0027m not sure if SHA2-512/224 and HMAC-SHA2-512/224 was omitted intentionally or not but since it\u0027s one of the algorithms we\u0027re considering in-scope for the Go FIPS 140-3 validation it would be helpful to land this patch to mark it as a known primitive in the tooling.",
+      "revId": "348ffcc453e44f0a2496bb497de1c409497bef1e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
