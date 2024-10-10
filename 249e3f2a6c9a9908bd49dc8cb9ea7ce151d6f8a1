@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d27fbcff_91a08be5",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-10T18:09:26Z",
+      "side": 1,
+      "message": "Optional: FWIW, I believe it\u0027s the case that the buffer contains at most one message at this point. If we\u0027re the client, we\u0027ll buffer the ClientHello and learn the version as soon as we get ServerHello. If we\u0027re the server, we\u0027ll learn the hash first.\n\nOn the other hand, being sure of that is hard and any assert we do will mean writing code to the silly header anyway. *shrug*",
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15873fb8_4eced094",
         "filename": "ssl/ssl_transcript.cc",
         "patchSetId": 2
@@ -42,6 +59,53 @@
         "startChar": 31,
         "endLine": 202,
         "endChar": 38
+      },
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3178442_18c36ca2",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-10T18:09:26Z",
+      "side": 1,
+      "message": "I guess we could just call `FreeBuffer` and throw the buffer away, because we\u0027ll never look at the buffer again.\n\nReally we could do that implicitly for TLS 1.3 too, but the annoying split handshakes feature gets in our way here. 😞 Fortunately we don\u0027t support that for TLS 1.3. Hopefully that can get replaced with handshake hints and make all this moot.\n\nAnother option could be to say that the buffer always contains the full messages and the hash just hashes it funny in DTLS 1.3. Probably that would look like:\n\n1. Assume `InitHash` has at most one message to deal with.\n2. Have an `AddToHash` function that does the (0, 4), (12) thing you\u0027re doing in `Update`.\n3. Both `Update` and `InitHash` call `AddToHash` to pickle the bytes in.\n\n(That last bit is what assumes there\u0027s only one message in here.)",
+      "parentUuid": "f9a1e75f_5a9af40f",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049f17b4_7e4f8cbc",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-10T18:09:26Z",
+      "side": 1,
+      "message": "Oh, actually using `buffer_-\u003edata` here means you\u0027re implicitly assuming the buffer has only one message anyway. Otherwise you\u0027re only ever copying the first message\u0027s header.",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 44
       },
       "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
