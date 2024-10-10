@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70c3ebe_8758524a",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2574,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51395d45_9fe18e3f",
+      "range": {
+        "startLine": 2574,
+        "startChar": 46,
+        "endLine": 2574,
+        "endChar": 47
+      },
+      "revId": "5d095f3c023012b1e105175bcde4d3c0b4902fc2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20c78634_125d0d2a",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-10-09T21:02:06Z",
       "side": 1,
       "message": "// ca_names contains the list of CAs received in a CertificateRequest message, if this is a client. Otherwise, for a server, it contains the list received in a client\u0027s Certificate Authorities extension.\n  \n  \n(Assuming that\u0027s true.)",
+      "revId": "5d095f3c023012b1e105175bcde4d3c0b4902fc2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec64cdf_9d2e0885",
+        "filename": "ssl/internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:01Z",
+      "side": 1,
+      "message": "That\u0027s not actually true, in both cases it is in a Certificate Authorities extension. for a client the extension is provided in the ClientHello message and a server it is provided in Certificate Request message.\n\nHave reworded to indicate this.",
+      "parentUuid": "20c78634_125d0d2a",
       "revId": "5d095f3c023012b1e105175bcde4d3c0b4902fc2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
