@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6515b46_00385e8b",
+        "filename": "ssl/internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:06Z",
+      "side": 1,
+      "message": "yeah, too much of the kool-aid.. done.",
+      "parentUuid": "e6f9590f_ac615aed",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d2eb24_4eaf9fb9",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-09T21:08:54Z",
       "side": 1,
       "message": "underscore should be at the end for private members.",
+      "range": {
+        "startLine": 1982,
+        "startChar": 7,
+        "endLine": 1982,
+        "endChar": 25
+      },
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43038832_09abaeb1",
+        "filename": "ssl/internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d2eb24_4eaf9fb9",
       "range": {
         "startLine": 1982,
         "startChar": 7,
@@ -58,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cb065e_5c0be55d",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024af2df_60e8f4ac",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21bcee74_f9029f79",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-10-09T21:08:54Z",
       "side": 1,
       "message": "(ditto.)",
+      "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fa7a9e_b6e34a27",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T22:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21bcee74_f9029f79",
       "revId": "d4eed6313baf068d838f4140f2c25679f8c7598b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
