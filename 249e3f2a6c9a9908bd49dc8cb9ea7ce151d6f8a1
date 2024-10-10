@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ed6e68_40195213",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-10T22:05:36Z",
+      "side": 1,
+      "message": "I added a comment explaining why there should only be one message, and changed it to only skip the bytes from one message.",
+      "parentUuid": "d27fbcff_91a08be5",
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15873fb8_4eced094",
@@ -202,6 +220,30 @@
         "startChar": 31,
         "endLine": 202,
         "endChar": 44
+      },
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3e656b_288ee69a",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-10T22:05:36Z",
+      "side": 1,
+      "message": "Added a call to `FreeBuffer` in `InitHash` for DTLS 1.3, so we don\u0027t have inconsistent state in the SSLTranscript object.",
+      "parentUuid": "138c3da3_c3176395",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 38
       },
       "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
