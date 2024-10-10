@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15873fb8_4eced094",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-10T14:47:16Z",
+      "side": 1,
+      "message": "Generally put \"//\" at the end of the line to prevent clang-format from merging lines.",
+      "range": {
+        "startLine": 198,
+        "startChar": 39,
+        "endLine": 198,
+        "endChar": 40
+      },
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a1e75f_5a9af40f",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-10T14:47:16Z",
+      "side": 1,
+      "message": "it\u0027s odd that `buffer_` is added repeatedly to the hash while not obviously being updated. Worth a comment?",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "249e3f2a6c9a9908bd49dc8cb9ea7ce151d6f8a1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
