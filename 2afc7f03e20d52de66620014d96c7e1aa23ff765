@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be515fea_b845b88a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b23c6a_86ca4079",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc6bd15_bbc0cce4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-09T20:22:07Z",
       "side": 1,
       "message": "issuer",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3863a47_96cecca6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc6bd15_bbc0cce4",
       "range": {
         "startLine": 10,
         "startChar": 34,
@@ -88,6 +136,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e3c4af_ecc33d46",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a541dbb8_57c623f3",
+      "range": {
+        "startLine": 333,
+        "startChar": 57,
+        "endLine": 333,
+        "endChar": 59
+      },
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73075ec_73018c26",
@@ -129,6 +201,24 @@
           ]
         }
       ],
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a33d448_abb0f327",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73075ec_73018c26",
       "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -178,6 +268,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06ee0db_14bbf641",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4332d73c_786880ff",
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88ccd1e3_c4c567a6",
@@ -191,6 +299,30 @@
       "writtenOn": "2024-10-09T20:22:07Z",
       "side": 1,
       "message": "\". We\", I think.",
+      "range": {
+        "startLine": 217,
+        "startChar": 38,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "2afc7f03e20d52de66620014d96c7e1aa23ff765",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6cf61f_e7b9c289",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-10T17:53:10Z",
+      "side": 1,
+      "message": "ahh, not quite, but needs a different sentence break.",
+      "parentUuid": "88ccd1e3_c4c567a6",
       "range": {
         "startLine": 217,
         "startChar": 38,
