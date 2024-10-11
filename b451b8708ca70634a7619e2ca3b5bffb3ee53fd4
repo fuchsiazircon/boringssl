@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5487a36b_40a66dc5",
+        "filename": "ssl/internal.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-11T16:30:51Z",
+      "side": 1,
+      "message": "stray",
+      "revId": "b451b8708ca70634a7619e2ca3b5bffb3ee53fd4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
