@@ -16,6 +16,24 @@
       "message": "(Can this be a bssl::UniquePtr so that values can just be `std::move`d into place below?",
       "revId": "bcb33d5bee12dc7f45ef35b9e08bb5892eb8b341",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbd1902_7c838901",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-11T22:35:16Z",
+      "side": 1,
+      "message": "Not without exploding, or there\u0027s perhaps a more clever way than I\u0027ve tried?",
+      "parentUuid": "dcbaac89_b8c6a05c",
+      "revId": "bcb33d5bee12dc7f45ef35b9e08bb5892eb8b341",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
