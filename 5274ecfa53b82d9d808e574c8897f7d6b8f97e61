@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4aed87_3cff846f",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-11T19:53:09Z",
+      "side": 1,
+      "message": "I hit compiler errors from the move constructor (`SSLTranscript \u0026operator\u003d(SSLTranscript \u0026\u0026other) \u003d default`) when I make this const, so I\u0027m leaving that off.",
+      "parentUuid": "2780695c_3178142f",
+      "range": {
+        "startLine": 1017,
+        "startChar": 2,
+        "endLine": 1017,
+        "endChar": 6
+      },
+      "revId": "5274ecfa53b82d9d808e574c8897f7d6b8f97e61",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "553cea7a_907165c4",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-10-11T17:52:22Z",
       "side": 1,
       "message": "Might be worth a brief comment here.",
+      "revId": "5274ecfa53b82d9d808e574c8897f7d6b8f97e61",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e2e12f_79d27e88",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-11T19:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553cea7a_907165c4",
       "revId": "5274ecfa53b82d9d808e574c8897f7d6b8f97e61",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
