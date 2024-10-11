@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbaac89_b8c6a05c",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-11T16:33:07Z",
+      "side": 1,
+      "message": "(Can this be a bssl::UniquePtr so that values can just be `std::move`d into place below?",
+      "revId": "bcb33d5bee12dc7f45ef35b9e08bb5892eb8b341",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
