@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc6df88_ab405aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-11T16:27:38Z",
+      "side": 1,
+      "message": "I don\u0027t know how much of this it\u0027s reasonable to subject you to, but is the Go stdlib such that it would be plausible to add an implementation in testmodulewrapper? If so, then the testing framework could exercise this code.",
+      "revId": "5400595a3e94420eb0ac4859d9d3adb5c011fa13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076633fa_fe6349d6",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/pbkdf.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-11T16:27:38Z",
+      "side": 1,
+      "message": "Is `hmacs` doing a useful job? It\u0027s just there to sanity-check that the ACVP tests aren\u0027t requesting an unknown hash ahead of the modulewrapper discovering that. Even then, there\u0027s no check that the modulewrapper advertised support for any particular hash in its regcap (and nor would I suggest that.)\n\nCould go either way, but I\u0027m leaning towards just dropping it and passing the hash on, opaquely.",
+      "revId": "5400595a3e94420eb0ac4859d9d3adb5c011fa13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
