@@ -39,6 +39,23 @@
       },
       "revId": "5274ecfa53b82d9d808e574c8897f7d6b8f97e61",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553cea7a_907165c4",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-11T17:52:22Z",
+      "side": 1,
+      "message": "Might be worth a brief comment here.",
+      "revId": "5274ecfa53b82d9d808e574c8897f7d6b8f97e61",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
