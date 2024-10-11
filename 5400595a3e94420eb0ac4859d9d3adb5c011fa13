@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af2027c0_e4cde19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-11T16:56:51Z",
+      "side": 1,
+      "message": "\u003e is the Go stdlib such that it would be plausible to add an implementation in testmodulewrapper?\n\nI added an impl using a few new x/crypto/ imports. Is the diff I pushed close to what you were thinking?\n\n(Side-quest: is there a way to get trybot access for this project similar to how Go handles it so I can vet CI passes before bugging reviewers?)",
+      "parentUuid": "bcc6df88_ab405aca",
+      "revId": "5400595a3e94420eb0ac4859d9d3adb5c011fa13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "076633fa_fe6349d6",
         "filename": "util/fipstools/acvp/acvptool/subprocess/pbkdf.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-11T16:27:38Z",
       "side": 1,
       "message": "Is `hmacs` doing a useful job? It\u0027s just there to sanity-check that the ACVP tests aren\u0027t requesting an unknown hash ahead of the modulewrapper discovering that. Even then, there\u0027s no check that the modulewrapper advertised support for any particular hash in its regcap (and nor would I suggest that.)\n\nCould go either way, but I\u0027m leaning towards just dropping it and passing the hash on, opaquely.",
+      "revId": "5400595a3e94420eb0ac4859d9d3adb5c011fa13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5c6705_65250e13",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/pbkdf.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-11T16:56:51Z",
+      "side": 1,
+      "message": "\u003e I\u0027m leaning towards just dropping it and passing the hash on, opaquely\n\nSGTM - the rev I just pushed simplifies this away.",
+      "parentUuid": "076633fa_fe6349d6",
       "revId": "5400595a3e94420eb0ac4859d9d3adb5c011fa13",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
