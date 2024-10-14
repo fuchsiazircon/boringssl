@@ -165,10 +165,11 @@ bool SSLTranscript::InitHash(uint16_t version, const SSL_CIPHER *cipher) {
     // No need to re-hash the buffer.
     return true;
   }
-  if (!HashBuffer(hash_.get(), md)) {
+  bool is_dtls13 = is_dtls_ && version_ >= TLS1_3_VERSION;
+  if (!HashBuffer(hash_.get(), md, is_dtls13)) {
     return false;
   }
-  if (is_dtls_ && version_ >= TLS1_3_VERSION) {
+  if (is_dtls13) {
     // In DTLS 1.3, prior to the call to InitHash, the message (if present) in
     // the buffer has the DTLS 1.2 header. After the call to InitHash, the TLS
     // 1.3 header is written by SSLTranscript::Update. If the buffer isn't freed
@@ -181,11 +182,12 @@ bool SSLTranscript::InitHash(uint16_t version, const SSL_CIPHER *cipher) {
   return true;
 }
 
-bool SSLTranscript::HashBuffer(EVP_MD_CTX *ctx, const EVP_MD *digest) const {
+bool SSLTranscript::HashBuffer(EVP_MD_CTX *ctx, const EVP_MD *digest,
+                               bool is_dtls13) const {
   if (!EVP_DigestInit_ex(ctx, digest, nullptr)) {
     return false;
   }
-  if (!is_dtls_ || version_ < TLS1_3_VERSION) {
+  if (!is_dtls13) {
     return EVP_DigestUpdate(ctx, buffer_->data, buffer_->length);
   }
 
@@ -260,8 +262,8 @@ bool SSLTranscript::UpdateForHelloRetryRequest() {
   return true;
 }
 
-bool SSLTranscript::CopyToHashContext(EVP_MD_CTX *ctx,
-                                      const EVP_MD *digest) const {
+bool SSLTranscript::CopyToHashContext(EVP_MD_CTX *ctx, const EVP_MD *digest,
+                                      bool is_dtls13) const {
   const EVP_MD *transcript_digest = Digest();
   if (transcript_digest != nullptr &&
       EVP_MD_type(transcript_digest) == EVP_MD_type(digest)) {
@@ -269,7 +271,7 @@ bool SSLTranscript::CopyToHashContext(EVP_MD_CTX *ctx,
   }
 
   if (buffer_) {
-    return HashBuffer(ctx, digest);
+    return HashBuffer(ctx, digest, is_dtls13);
   }
 
   OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
