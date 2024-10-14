@@ -965,7 +965,8 @@ class SSLTranscript {
   // the transcript. It returns true on success and false on failure. If the
   // handshake buffer is still present, |digest| may be any supported digest.
   // Otherwise, |digest| must match the transcript hash.
-  bool CopyToHashContext(EVP_MD_CTX *ctx, const EVP_MD *digest) const;
+  bool CopyToHashContext(EVP_MD_CTX *ctx, const EVP_MD *digest,
+                         bool is_dtls13) const;
 
   Span<const uint8_t> buffer() const {
     return MakeConstSpan(reinterpret_cast<const uint8_t *>(buffer_->data),
@@ -1003,7 +1004,7 @@ class SSLTranscript {
   // HashBuffer initializes |ctx| to use |digest| and writes the contents of
   // |buffer_| to |ctx|. If this SSLTranscript is for DTLS 1.3, the appropriate
   // bytes in |buffer_| will be skipped when hashing the buffer.
-  bool HashBuffer(EVP_MD_CTX *ctx, const EVP_MD *digest) const;
+  bool HashBuffer(EVP_MD_CTX *ctx, const EVP_MD *digest, bool is_dtls13) const;
 
   // AddToBufferOrHash directly adds the contents of |in| to |buffer_| and/or
   // |hash_|.
