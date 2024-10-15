@@ -16,6 +16,97 @@
       "message": "https://fusion2.corp.google.com/presubmit/685895152/OCL:685895152:BASE:686069811:1728996438073:d89fc0c0/targets",
       "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89524a0_755f825c",
+        "filename": "include/openssl/bio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-15T23:01:30Z",
+      "side": 1,
+      "message": "I don\u0027t think this sentence is quite right anymore. \"That can be called for most BIO operations\" actually refers to the old `BIO_set_callback` thing which is now gone.\n\nI suspect we either leave it undocumented or just soemthing dumb like \"it\u0027s the type of parameter for `BIO_callback_ctrl`.",
+      "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0108d8b8_8f15af83",
+        "filename": "include/openssl/bio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-15T23:01:30Z",
+      "side": 1,
+      "message": "Let\u0027s move this into deprecated and then replace BoringSSL\u0027s references to it with the new preferred name.",
+      "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0612a2_961cb219",
+        "filename": "include/openssl/bio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-15T23:01:30Z",
+      "side": 1,
+      "message": "If we\u0027re actually making it do nothing, probably should deprecate it. But this CL doesn\u0027t make it do nothing. E.g. you might have a custom BIO or something.",
+      "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c3d94b_b921f1c1",
+        "filename": "include/openssl/bio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-15T23:01:30Z",
+      "side": 1,
+      "message": "Similarly, this and |BIO_CTRL_GET_CALLBACK| don\u0027t actually do nothing if used in a custom BIO.",
+      "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495de9da_c1b7964c",
+        "filename": "include/openssl/bio.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-15T23:01:30Z",
+      "side": 1,
+      "message": "This is now a function rather than a function pointer, so I think this needs to be `bio_info_cb*`. That will then break the `callback_ctrl` implementations inside the library.\n\nTBH, we might be able to just remove all or most the implementations inside the library, I dunno.",
+      "range": {
+        "startLine": 898,
+        "startChar": 36,
+        "endLine": 898,
+        "endChar": 47
+      },
+      "revId": "9bbe3a696c406bf19658a2e80f35f3af67434ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
