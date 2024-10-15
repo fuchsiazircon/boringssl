@@ -226,29 +226,12 @@ OPENSSL_EXPORT void BIO_clear_retry_flags(BIO *bio);
 // values.
 OPENSSL_EXPORT int BIO_method_type(const BIO *bio);
 
-// These are passed to the BIO callback
-#define BIO_CB_FREE 0x01
-#define BIO_CB_READ 0x02
-#define BIO_CB_WRITE 0x03
-#define BIO_CB_PUTS 0x04
-#define BIO_CB_GETS 0x05
-#define BIO_CB_CTRL 0x06
+// BIO_info_cb is the type of a callback function that can be called for most
+// BIO operations.
+typedef int BIO_info_cb(BIO *, int, int);
+typedef BIO_info_cb bio_info_cb;  /* backward compatibility */
 
-// The callback is called before and after the underling operation,
-// The BIO_CB_RETURN flag indicates if it is after the call
-#define BIO_CB_RETURN 0x80
-
-// bio_info_cb is the type of a callback function that can be called for most
-// BIO operations. The |event| argument is one of |BIO_CB_*| and can be ORed
-// with |BIO_CB_RETURN| if the callback is being made after the operation in
-// question. In that case, |return_value| will contain the return value from
-// the operation.
-typedef long (*bio_info_cb)(BIO *bio, int event, const char *parg, int cmd,
-                            long larg, long return_value);
-
-// BIO_callback_ctrl allows the callback function to be manipulated. The |cmd|
-// arg will generally be |BIO_CTRL_SET_CALLBACK| but arbitrary command values
-// can be interpreted by the |BIO|.
+// BIO_callback_ctrl does nothing and returns 0.
 OPENSSL_EXPORT long BIO_callback_ctrl(BIO *bio, int cmd, bio_info_cb fp);
 
 // BIO_pending returns the number of bytes pending to be read.
@@ -796,11 +779,10 @@ OPENSSL_EXPORT int BIO_get_init(BIO *bio);
 // BIO_CTRL_WPENDING implements |BIO_wpending|. The arguments are unused.
 #define BIO_CTRL_WPENDING 13
 
-// BIO_CTRL_SET_CALLBACK sets an informational callback of type
-// int cb(BIO *bio, int state, int ret)
+// BIO_CTRL_SET_CALLBACK always fails. The arguments are unused.
 #define BIO_CTRL_SET_CALLBACK 14
 
-// BIO_CTRL_GET_CALLBACK returns the callback set by |BIO_CTRL_SET_CALLBACK|.
+// BIO_CTRL_GET_CALLBACK always fails. The arguments are unused.
 #define BIO_CTRL_GET_CALLBACK 15
 
 // The following are never used, but are defined to aid porting existing code.
