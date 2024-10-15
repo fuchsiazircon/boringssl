@@ -16,6 +16,23 @@
       "message": "Daniel is not Adam!",
       "revId": "37e65542c491070d1ade62fd94bee8399e4c8916",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d654aa_d477c6c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-15T14:45:04Z",
+      "side": 1,
+      "message": "Thanks for the reviews :-) Could this be submitted or is it blocked on an action from my side?",
+      "revId": "37e65542c491070d1ade62fd94bee8399e4c8916",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
