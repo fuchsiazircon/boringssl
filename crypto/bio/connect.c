@@ -463,10 +463,9 @@ static long conn_ctrl(BIO *bio, int cmd, long num, void *ptr) {
       break;
     case BIO_CTRL_FLUSH:
       break;
-    case BIO_CTRL_GET_CALLBACK: {
-      int (**fptr)(const BIO *bio, int state, int xret) = ptr;
-      *fptr = data->info_callback;
-    } break;
+    case BIO_CTRL_GET_CALLBACK:
+      ret = 0;
+      break;
     default:
       ret = 0;
       break;
@@ -475,30 +474,7 @@ static long conn_ctrl(BIO *bio, int cmd, long num, void *ptr) {
 }
 
 static long conn_callback_ctrl(BIO *bio, int cmd, bio_info_cb fp) {
-  long ret = 1;
-  BIO_CONNECT *data;
-
-  data = (BIO_CONNECT *)bio->ptr;
-
-  switch (cmd) {
-    case BIO_CTRL_SET_CALLBACK:
-      // This is the actual type signature of |fp|. The caller is expected to
-      // cast it to |bio_info_cb| due to the |BIO_callback_ctrl| calling
-      // convention.
-      OPENSSL_MSVC_PRAGMA(warning(push))
-      OPENSSL_MSVC_PRAGMA(warning(disable : 4191))
-      OPENSSL_CLANG_PRAGMA("clang diagnostic push")
-      OPENSSL_CLANG_PRAGMA("clang diagnostic ignored \"-Wunknown-warning-option\"")
-      OPENSSL_CLANG_PRAGMA("clang diagnostic ignored \"-Wcast-function-type\"")
-      data->info_callback = (int (*)(const struct bio_st *, int, int))fp;
-      OPENSSL_CLANG_PRAGMA("clang diagnostic pop")
-      OPENSSL_MSVC_PRAGMA(warning(pop))
-      break;
-    default:
-      ret = 0;
-      break;
-  }
-  return ret;
+  return 0; /* We don't support BIO_CTRL_SET_CALLBACK */
 }
 
 BIO *BIO_new_connect(const char *hostname) {
