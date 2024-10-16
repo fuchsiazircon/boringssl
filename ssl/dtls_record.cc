@@ -253,9 +253,9 @@ static bool parse_dtls13_record(SSL *ssl, CBS *in, ParsedDTLSRecord *out) {
 
     // Decrypt and reconstruct the sequence number:
     uint8_t mask[AES_BLOCK_SIZE];
-    if (!out->read_epoch->aead->GenerateRecordNumberMask(mask, out->body)) {
-      // GenerateRecordNumberMask most likely failed because the record body was
-      // not long enough.
+    if (!out->read_epoch->rn_encrypter->GenerateMask(mask, out->body)) {
+      // GenerateMask most likely failed because the record body was not long
+      // enough.
       return false;
     }
     // Apply the mask to the sequence number in-place. The header (with the
@@ -576,7 +576,7 @@ bool dtls_seal_record(SSL *ssl, uint8_t *out, size_t *out_len, size_t max_out,
     // cipher suites have no requirements on the mask size. We only need the
     // first two bytes from the mask.
     uint8_t mask[AES_BLOCK_SIZE];
-    if (!write_epoch->aead->GenerateRecordNumberMask(mask, sample)) {
+    if (!write_epoch->rn_encrypter->GenerateMask(mask, sample)) {
       return false;
     }
     out[1] ^= mask[0];
