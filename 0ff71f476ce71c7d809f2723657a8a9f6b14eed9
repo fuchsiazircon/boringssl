@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8dce9c_ca6af0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "(Haven\u0027t looked at the Go bits yet.)",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14298612_43c5ef2d",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "Given the other comments, are the changes to this file and the extra parameter still needed?",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65944101_521cdd7b",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "Maybe just move this inside `msg.type \u003d\u003d SSL3_MT_KEY_UPDATE`? If it\u0027s an unknown post-handshake message, we\u0027ll want to send `unexpected_message` and all.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf90e9f5_dea9187f",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "There\u0027s `ssl_session_protocol_version`, but I think you don\u0027t need this at all. There are no binders in DTLS 1.2 in the first place, so I think `is_dtls` suffices.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedeb017_ece21a30",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "Probably worth a comment here for what\u0027s going on.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c73b55d_703e2e7d",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T06:43:17Z",
+      "side": 1,
+      "message": "This will never be called when we negotiate TLS 1.2 anyway.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
