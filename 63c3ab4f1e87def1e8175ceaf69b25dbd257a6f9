@@ -16,6 +16,24 @@
       "message": "SGTM. I would go further and see we should just put it in the `ssl_add_client_CA_list` function so it also applies to TLS 1.2. Then we can just say \"you should use the new API and it works across the board\". 😊",
       "revId": "63c3ab4f1e87def1e8175ceaf69b25dbd257a6f9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f19c4b_a9100d3b",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-16T23:00:27Z",
+      "side": 1,
+      "message": "(Also whatever we do we should update the docs with guidance for callers.)",
+      "parentUuid": "aa96d3ab_42b4e6bb",
+      "revId": "63c3ab4f1e87def1e8175ceaf69b25dbd257a6f9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
