@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c433adbf_52af6825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9619
+      },
+      "writtenOn": "2024-10-17T14:53:01Z",
+      "side": 1,
+      "message": "Miscommunication, sorry, this was intended for AOSP directly.",
+      "revId": "b8161ba3151865f4056a3b0c9503c21cf952f3fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
