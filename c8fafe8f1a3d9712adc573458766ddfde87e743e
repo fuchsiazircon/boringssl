@@ -16,6 +16,24 @@
       "message": "Are we missing an API to set this?",
       "revId": "c8fafe8f1a3d9712adc573458766ddfde87e743e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c94aaa_d795e8a2",
+        "filename": "ssl/internal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-17T16:30:25Z",
+      "side": 1,
+      "message": "No, it\u0027s public - I had setters and getters before and adam requested it just be a public bool on review.",
+      "parentUuid": "316ce0c4_823c5113",
+      "revId": "c8fafe8f1a3d9712adc573458766ddfde87e743e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
