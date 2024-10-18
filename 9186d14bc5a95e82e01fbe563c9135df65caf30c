@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7229121a_55616c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-18T23:34:59Z",
+      "side": 1,
+      "message": "Thanks for the initial pass. No rush, it\u0027s EOD for me and I won\u0027t be able to push more revs until later.",
+      "revId": "9186d14bc5a95e82e01fbe563c9135df65caf30c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
