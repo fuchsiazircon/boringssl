@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f72b00_31cd5138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-18T22:57:29Z",
+      "side": 1,
+      "message": "Another bit of acvptool functionality. Thanks in advance for your reviews :-)\n\nLike before I\u0027ve used this \u0026 the WIP Go std crypto module wrapper to successfully complete an ACVTS demo server session for all supported capabilities.",
+      "revId": "936018a82862430d28447786201ddc42b25e4362",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
