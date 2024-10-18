@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5bbf09_10479d8e",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-18T21:55:53Z",
+      "side": 1,
+      "message": "From looking at dtls1_set_write_state, it\u0027s not clear to me whether its call to this function will result in a behavior change for DTLS 1.2 (either clearing the formerly last_epoch_state too soon or keeping state for more than one previous epoch).",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623721e1_e4cb7eaf",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-18T21:55:53Z",
+      "side": 1,
+      "message": "this is kind of icky, but the places its used are with buffers that we were previously doing the same thing, so I guess it\u0027s fine",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d591ce96_1ef83307",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-18T21:55:53Z",
+      "side": 1,
+      "message": "In the new code, it looks like we\u0027re missing some checks - specifically around whether we\u0027re doing DTLS 1.3 and have epoch \u003e 0 (if that\u0027s true, the parse_dtls12_record case should be rejected; if false the parse_dtls13_record case should be rejected).",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcade50_0e125ef8",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-18T21:55:53Z",
+      "side": 1,
+      "message": "nit: GenerateRecordNumberMask hasn\u0027t been renamed yet",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f1c5b9_e00fb2b5",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-18T21:55:53Z",
+      "side": 1,
+      "message": "What\u0027s the reason for putting an aead here instead of using the existing one in the s3 struct?",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
