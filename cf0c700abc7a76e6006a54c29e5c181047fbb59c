@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ce6e06_20c5b758",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:19:44Z",
+      "side": 1,
+      "message": "Why we\u0027ll never keep more than one epoch in DTLS 1.2:\n\n- I mean, DTLS 1.2 never makes more than two epochs total, because we don\u0027t renegotiation, so we\u0027ll definitely not have more than one previous epoch! 😄\n\nWhy we won\u0027t clear the old epoch too soon:\n- If there is currently an outgoing message at that epoch, we\u0027ll retain it\n- If there isn\u0027t an outgoing message at that epoch, we\u0027ll never create a new one\n- If we did clear it too soon, trying to seal at that epoch will fail because `get_write_epoch` will return null and the tests seem to still pass...\n\nWhy we won\u0027t clear the old epoch too late:\n- Actually I don\u0027t think the old code _ever_ cleared the old epoch. Oops.\n- We want to clear it by the time the handshake is done, and `dtls1_on_handshake_complete` calls this when we speak second-to-last...\n- ...when we speak second-to-last, actually, we currently never call `dtls_clear_outgoing_messages`. We\u0027d be able to clear it once we know the peer has definitely received our final flight. I\u0027m actually not sure if we ever can know that in DTLS 1.2. App data in theory, but maybe the peer is doing False Start??\n\n(Leaving unresolved to confirm that seems reasonable to you.)",
+      "parentUuid": "bb5bbf09_10479d8e",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "623721e1_e4cb7eaf",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d67e0af6_cbec4b06",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:19:44Z",
+      "side": 1,
+      "message": "Oh yeah, the reason I rearranged that is because it was kinda weird to have a circular dependency:\n\n- We don\u0027t know what epoch we\u0027re looking at until we\u0027ve decoded the record header\n- The epoch number might even be reconstructed based on epoch state in the 1.3 case.\n- We don\u0027t know which record headers are allowed until we know what epoch we\u0027re looking at\n\nAnd so I instead put this in the \"Look up the corresponding epoch\" steps. The thinking was that we would just unconditionally decode both headers, but they would be treated as an unknown epoch if the header was inconsistent with the epoch number.\n\nThis *does* mean a small behavior change in DTLS 1.2: if we see a 1.3 record header for epoch 1, rather than silently tossing the whole packet, we\u0027ll silently toss just that record and then keep parsing. I think that\u0027s fine, but added an Update-Note.\n\nI made it call `use_dtls13_record_header` so hopefully that\u0027s a bit clearer.\n\n(Leaving unresolved to confirm that seems reasonable to you.)",
+      "parentUuid": "d591ce96_1ef83307",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbcade50_0e125ef8",
         "filename": "ssl/dtls_record.cc",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2024-10-18T21:55:53Z",
       "side": 1,
       "message": "nit: GenerateRecordNumberMask hasn\u0027t been renamed yet",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4844f67_036d4cdb",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbcade50_0e125ef8",
       "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2024-10-18T21:55:53Z",
       "side": 1,
       "message": "What\u0027s the reason for putting an aead here instead of using the existing one in the s3 struct?",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873e64b4_c93e2f4e",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:19:44Z",
+      "side": 1,
+      "message": "Because we\u0027ll need to store multiple read epochs in DTLS 1.3. (I didn\u0027t store multiple in this CL because other stuff needs to be rearranged in preparation for that.)\n\nIdeally d1 and s3 would be replaced with something like:\n\n```\nclass SSLTransportBase { ...common fields... };\nclass TLSTransport : public SSLTransportBase { ...TLS-specific fields... };\nclass DTLSTransport : public SSLTransportBase { ...DTLS-specific fields... };\n```\n\nAnd then the s3 copy won\u0027t even exist in DTLS. But for now it\u0027s just there but null.",
+      "parentUuid": "54f1c5b9_e00fb2b5",
       "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
