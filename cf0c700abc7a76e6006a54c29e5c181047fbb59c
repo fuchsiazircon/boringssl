@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6da2f614_4189b164",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T20:50:12Z",
+      "side": 1,
+      "message": "Between your explanation and (re)reading code, I\u0027m not worried about a DTLS 1.2 behavior change here.",
+      "parentUuid": "54ce6e06_20c5b758",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "623721e1_e4cb7eaf",
         "filename": "ssl/dtls_record.cc",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Oh yeah, the reason I rearranged that is because it was kinda weird to have a circular dependency:\n\n- We don\u0027t know what epoch we\u0027re looking at until we\u0027ve decoded the record header\n- The epoch number might even be reconstructed based on epoch state in the 1.3 case.\n- We don\u0027t know which record headers are allowed until we know what epoch we\u0027re looking at\n\nAnd so I instead put this in the \"Look up the corresponding epoch\" steps. The thinking was that we would just unconditionally decode both headers, but they would be treated as an unknown epoch if the header was inconsistent with the epoch number.\n\nThis *does* mean a small behavior change in DTLS 1.2: if we see a 1.3 record header for epoch 1, rather than silently tossing the whole packet, we\u0027ll silently toss just that record and then keep parsing. I think that\u0027s fine, but added an Update-Note.\n\nI made it call `use_dtls13_record_header` so hopefully that\u0027s a bit clearer.\n\n(Leaving unresolved to confirm that seems reasonable to you.)",
       "parentUuid": "d591ce96_1ef83307",
+      "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "897ddbda_aad0e702",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T20:50:12Z",
+      "side": 1,
+      "message": "Fair point about the circular dependency. I see the calls to `use_dtls13_record_header`, so this looks good.",
+      "parentUuid": "d67e0af6_cbec4b06",
       "revId": "cf0c700abc7a76e6006a54c29e5c181047fbb59c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
