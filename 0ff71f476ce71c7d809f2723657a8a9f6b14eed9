@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b893667_aacc5d48",
+        "filename": "ssl/ssl_transcript.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "I thought that these changes were needed because |version_| isn\u0027t set when computing the binder, but there are no failing tests when I remove it, so that might have been an incorrect assumption while writing/debugging this change. (With the changes to this file removed, tests still pass, so it appears they aren\u0027t needed.)",
+      "parentUuid": "14298612_43c5ef2d",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0bcbe8_c978ad8a",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-10-21T19:26:10Z",
       "side": 1,
       "message": "I would argue that text excludes extensions, but I\u0027ll start a thread on the list. I think it\u0027s reasonable to fix our tests to say changing PSK bindings is OK. (No opinions whether you do that here or we do it separately.)",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759359e1_1240c78d",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9107,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "I agree that it\u0027s reasonable to change PSK bindings. I changed the comment wording and I\u0027ll follow up in another CL.",
+      "parentUuid": "fa0bcbe8_c978ad8a",
       "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -87,6 +123,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5295377_01d509d9",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65944101_521cdd7b",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf90e9f5_dea9187f",
@@ -100,6 +154,24 @@
       "writtenOn": "2024-10-16T06:43:17Z",
       "side": 1,
       "message": "There\u0027s `ssl_session_protocol_version`, but I think you don\u0027t need this at all. There are no binders in DTLS 1.2 in the first place, so I think `is_dtls` suffices.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc1ec9b_146fb1fa",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "Removed this.",
+      "parentUuid": "bf90e9f5_dea9187f",
       "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -121,6 +193,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96131fbf_58776e55",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "Added comment.",
+      "parentUuid": "bedeb017_ece21a30",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c73b55d_703e2e7d",
@@ -134,6 +224,24 @@
       "writtenOn": "2024-10-16T06:43:17Z",
       "side": 1,
       "message": "This will never be called when we negotiate TLS 1.2 anyway.",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0047f9_54c96f3d",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c73b55d_703e2e7d",
       "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
