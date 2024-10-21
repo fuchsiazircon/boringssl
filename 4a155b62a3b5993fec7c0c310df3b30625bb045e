@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfaa6eb_d2d30089",
+        "filename": "ssl/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-21T21:01:12Z",
+      "side": 1,
+      "message": "This could instead be a factory function on the RecordNumberEncrypter class. (Happy to keep as-is if factory functions aren\u0027t something we do in boring.)",
+      "revId": "4a155b62a3b5993fec7c0c310df3b30625bb045e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
