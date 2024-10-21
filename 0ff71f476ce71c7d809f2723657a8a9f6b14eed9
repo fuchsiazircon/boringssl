@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8df081a_18588146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8dce9c_ca6af0d7",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14298612_43c5ef2d",
@@ -31,6 +49,23 @@
       "writtenOn": "2024-10-16T06:43:17Z",
       "side": 1,
       "message": "Given the other comments, are the changes to this file and the extra parameter still needed?",
+      "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0bcbe8_c978ad8a",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9107,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-21T19:26:10Z",
+      "side": 1,
+      "message": "I would argue that text excludes extensions, but I\u0027ll start a thread on the list. I think it\u0027s reasonable to fix our tests to say changing PSK bindings is OK. (No opinions whether you do that here or we do it separately.)",
       "revId": "0ff71f476ce71c7d809f2723657a8a9f6b14eed9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
