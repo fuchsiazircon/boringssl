@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9b0f35_a1b1b124",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/eddsa.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `subprocess.go` be updated to point to this file?",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a57050_718cbeef",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/eddsa.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "If there are two (or more) `sigGen` test groups, does this go wrong? The seed is reused, but `q` is never set?",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4624e7cf_a10dbf65",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/eddsa.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "Is appears that `context` is unused when verifying signatures? (Bizarre by NIST, no?) If so, can you check that `Context` is empty so that, if they start using it in the future, the error is obvious?",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917e9262_876b5ab6",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "No action needed but crumbs: NIST capitalise it \"EdDSA\" in their own documents, but \"EDDSA\" here. And \"ED-25519\" as nobody else has ever written it 😞",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f35b65c_09f1260e",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "context :\u003d args[4]",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c3fcf5_cdf128bf",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "(and use it here.)",
+      "range": {
+        "startLine": 633,
+        "startChar": 24,
+        "endLine": 633,
+        "endChar": 31
+      },
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf75655_3240de3d",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "Please add comment that context is only used with prehashing by NIST.",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a20675e_32c0f6de",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-21T22:29:38Z",
+      "side": 1,
+      "message": "Please add comment to note that the context isn\u0027t used during verification by NIST.",
+      "revId": "2d94a37398b7c99f32d3bc8565eddc62e60abc91",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
