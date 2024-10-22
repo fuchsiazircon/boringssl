@@ -176,6 +176,7 @@ func (c *Conn) dtlsDoReadRecord(want recordType) (recordType, []byte, error) {
 			return 0, nil, fmt.Errorf("dtls: exceeded maximum packet length")
 		}
 		c.rawInput.Write(buf[:n])
+		c.lastSameEpochRecordInPacket = 0
 		newPacket = true
 	}
 
@@ -215,6 +216,13 @@ func (c *Conn) dtlsDoReadRecord(want recordType) (recordType, []byte, error) {
 		return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: ChangeCipherSpec not packed together with Finished"))
 	}
 
+	// Two handshake records in a two from the same epoch should have been
+	// sent as one combined record.
+	if typ == c.lastSameEpochRecordInPacket && typ == recordTypeHandshake {
+		return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: two handshake records in a row from the same epoch"))
+	}
+
+	c.lastSameEpochRecordInPacket = typ
 	return typ, data, nil
 }
 
@@ -606,6 +614,11 @@ func (c *Conn) dtlsDoReadHandshake() ([]byte, error) {
 		}
 		if fragOff+fragLen > c.handMsgLen {
 			return nil, errors.New("dtls: bad fragment length")
+		}
+		// If the handshake isn't complete and the peer fit another fragment
+		// into this one, the peer should have packed it into one fragment.
+		if fragOff+fragLen < c.handMsgLen && c.hand.Len() != 0 {
+			return nil, errors.New("dtls: handshake fragment did not complete message, but there was more room in the record")
 		}
 		c.handMsg = append(c.handMsg, fragment...)
 	}
