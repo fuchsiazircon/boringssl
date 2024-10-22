@@ -124,6 +124,16 @@ type Conn struct {
 	// handshake data may be received until the next flight or epoch change.
 	seenHandshakePackEnd bool
 
+	// lastSameEpochRecordInPacket is the record type of the previous record
+	// from the current packet, if it is of the same epoch, or zero if there was
+	// none.
+	lastSameEpochRecordInPacket recordType
+
+	// packetAvailable is the number of bytes that were still available in
+	// the current DTLS packet, up to a budget of MaxPacketLength. It is
+	// reset when we write a record or simulate a timeout.
+	packetAvailable int
+
 	// echAccepted indicates whether ECH was accepted for this connection.
 	echAccepted bool
 
@@ -798,6 +808,7 @@ func (c *Conn) useInTrafficSecret(level encryptionLevel, version uint16, suite *
 	}
 	c.in.useTrafficSecret(version, suite, secret, side, level)
 	c.seenHandshakePackEnd = false
+	c.lastSameEpochRecordInPacket = 0
 	return nil
 }
 
@@ -1161,6 +1172,7 @@ func (c *Conn) writeV2Record(data []byte) (n int, err error) {
 // c.out.Mutex <= L.
 func (c *Conn) writeRecord(typ recordType, data []byte) (n int, err error) {
 	c.seenHandshakePackEnd = false
+	c.packetAvailable = 0
 	if typ == recordTypeHandshake {
 		msgType := data[0]
 		if c.config.Bugs.SendWrongMessageType != 0 && msgType == c.config.Bugs.SendWrongMessageType {
@@ -1489,6 +1501,7 @@ func (c *Conn) simulatePacketLoss(resendFunc func()) error {
 		return errors.New("tls: TimeoutSchedule set without PacketAdapter")
 	}
 	for _, timeout := range c.config.Bugs.TimeoutSchedule {
+		c.packetAvailable = 0
 		// Simulate a timeout.
 		packets, err := c.config.Bugs.PacketAdaptor.SendReadTimeout(timeout)
 		if err != nil {
