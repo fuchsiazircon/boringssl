@@ -12,10 +12,11 @@
  * OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
 
+#include <inttypes.h>
 #include <stdio.h>
-#include <string>
 #include <string.h>
 #include <unistd.h>
+#include <string>
 
 #include <openssl/crypto.h>
 #include <openssl/span.h>
@@ -26,6 +27,17 @@
 static bool EqString(bssl::Span<const uint8_t> cmd, const char *str) {
   return cmd.size() == strlen(str) && memcmp(str, cmd.data(), cmd.size()) == 0;
 }
+
+#if defined(BORINGSSL_FIPS)
+static void hexdump(const void *a, size_t len) {
+  const unsigned char *in = (const unsigned char *)a;
+  for (size_t i = 0; i < len; i++) {
+    printf("%02x", in[i]);
+  }
+
+  printf("\n");
+}
+#endif
 
 int main(int argc, char **argv) {
   if (argc == 2 && strcmp(argv[1], "--version") == 0) {
@@ -41,6 +53,32 @@ int main(int argc, char **argv) {
 #error "FIPS build not supported on this architecture"
 #endif
 
+    if (!FIPS_mode()) {
+      printf("Module not in FIPS mode\n");
+      abort();
+    }
+    printf("Module is in FIPS mode\n");
+
+    const uint32_t module_version = FIPS_version();
+    if (module_version == 0) {
+      printf("No module version set\n");
+      abort();
+    }
+    printf("Module: '%s', version: %" PRIu32 " hash:\n", FIPS_module_name(),
+           module_version);
+
+#if !defined(BORINGSSL_FIPS)
+    // |module_version| will be zero, so the non-FIPS build will never get
+    // this far.
+    printf("Non zero module version in non-FIPS build - should not happen!\n");
+    abort();
+#else
+#if defined(OPENSSL_ASAN)
+    printf("(not available when compiled for ASAN)");
+#else
+    hexdump(FIPS_module_hash(), SHA256_DIGEST_LENGTH);
+#endif
+#endif
     printf("Hardware acceleration enabled: %s\n",
            CRYPTO_has_asm() ? "yes" : "no");
 
