@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145c88dd_54545089",
+        "filename": "ssl/ssl_internal_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-22T21:17:13Z",
+      "side": 1,
+      "message": "Depending on allocator details, if the contents of array are default-initialized, they could still be 0 (e.g. the buffer is on a new page of memory from the os). This test could be more robust by making the type of the array something that value-initializes to a non-zero value. (InitForOverwrite could be tested in a similar method, but by having the constructor panic.)",
+      "revId": "b01c5fe2da965d182e1450ff2ff5657a8a5c0f96",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
