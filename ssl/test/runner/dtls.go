@@ -164,6 +164,7 @@ func (c *Conn) writeACKs(seqnums []uint64) {
 func (c *Conn) dtlsDoReadRecord(want recordType) (recordType, []byte, error) {
 	// Read a new packet only if the current one is empty.
 	var newPacket bool
+	prevPacketAvailable := c.packetAvailable
 	if c.rawInput.Len() == 0 {
 		// Pick some absurdly large buffer size.
 		c.rawInput.Grow(maxCiphertext + dtlsMaxRecordHeaderLen)
@@ -172,10 +173,14 @@ func (c *Conn) dtlsDoReadRecord(want recordType) (recordType, []byte, error) {
 		if err != nil {
 			return 0, nil, err
 		}
-		if c.config.Bugs.MaxPacketLength != 0 && n > c.config.Bugs.MaxPacketLength {
-			return 0, nil, fmt.Errorf("dtls: exceeded maximum packet length")
+		if maxPacket := c.config.Bugs.MaxPacketLength; maxPacket != 0 {
+			if n > maxPacket {
+				return 0, nil, fmt.Errorf("dtls: exceeded maximum packet length")
+			}
+			c.packetAvailable = maxPacket - n
 		}
 		c.rawInput.Write(buf[:n])
+		c.lastSameEpochRecordInPacket = 0
 		newPacket = true
 	}
 
@@ -209,12 +214,43 @@ func (c *Conn) dtlsDoReadRecord(want recordType) (recordType, []byte, error) {
 		typ = encTyp
 	}
 
-	// Require that ChangeCipherSpec always share a packet with either the
-	// previous or next handshake message.
-	if newPacket && typ == recordTypeChangeCipherSpec && c.rawInput.Len() == 0 {
-		return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: ChangeCipherSpec not packed together with Finished"))
+	// If there was room in the previous packet for part of this record, it
+	// should have been packed more tightly.
+	if newPacket {
+		var bytesNeeded int
+		if typ == recordTypeChangeCipherSpec {
+			bytesNeeded = 1
+		} else if typ == recordTypeHandshake {
+			// 12-byte header + 1-byte fragment is the minimum to make progress.
+			bytesNeeded = 13
+		}
+		if bytesNeeded != 0 {
+			bytesNeeded += recordHeaderLen + c.in.maxEncryptOverhead(bytesNeeded)
+			// CBC ciphers have variable overhead, and BoringSSL currently
+			// conservatively assumes the maximum overhead. We give the shim
+			// room to be inexact in this calculation.
+			if cbc, ok := c.in.cipher.(cbcMode); ok {
+				bytesNeeded += cbc.BlockSize()
+			}
+			if bytesNeeded < prevPacketAvailable {
+				return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: previous packet had %d bytes available, but shim did not fit record of type %d into it", prevPacketAvailable, typ))
+			}
+		}
+
+		// Require that ChangeCipherSpec always share a packet with either the
+		// previous or next handshake message.
+		if typ == recordTypeChangeCipherSpec && c.rawInput.Len() == 0 {
+			return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: ChangeCipherSpec not packed together with Finished"))
+		}
 	}
 
+	// Two handshake records in the same packet and from the same epoch should
+	// have been sent as one combined record.
+	if typ == c.lastSameEpochRecordInPacket && typ == recordTypeHandshake {
+		return 0, nil, c.in.setErrorLocked(fmt.Errorf("dtls: two handshake records in a row from the same epoch"))
+	}
+
+	c.lastSameEpochRecordInPacket = typ
 	return typ, data, nil
 }
 
@@ -606,6 +642,12 @@ func (c *Conn) dtlsDoReadHandshake() ([]byte, error) {
 		}
 		if fragOff+fragLen > c.handMsgLen {
 			return nil, errors.New("dtls: bad fragment length")
+		}
+		// If the message isn't complete and the peer fit another fragment
+		// into this record, the peer should have combined them into one
+		// fragment.
+		if fragOff+fragLen < c.handMsgLen && c.hand.Len() != 0 {
+			return nil, errors.New("dtls: handshake fragment did not complete message, but there was more room in the record")
 		}
 		c.handMsg = append(c.handMsg, fragment...)
 	}
