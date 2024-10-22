@@ -124,6 +124,11 @@ type Conn struct {
 	// handshake data may be received until the next flight or epoch change.
 	seenHandshakePackEnd bool
 
+	// lastSameEpochRecordInPacket is the record type of the previous record
+	// from the current packet, if it is of the same epoch, or zero if there was
+	// none.
+	lastSameEpochRecordInPacket recordType
+
 	// echAccepted indicates whether ECH was accepted for this connection.
 	echAccepted bool
 
@@ -798,6 +803,7 @@ func (c *Conn) useInTrafficSecret(level encryptionLevel, version uint16, suite *
 	}
 	c.in.useTrafficSecret(version, suite, secret, side, level)
 	c.seenHandshakePackEnd = false
+	c.lastSameEpochRecordInPacket = 0
 	return nil
 }
 
