@@ -3491,6 +3491,89 @@ OPENSSL_EXPORT int SSL_CREDENTIAL_set1_delegated_credential(
     SSL_CREDENTIAL *cred, CRYPTO_BUFFER *dc);
 
 
+// Password Authenticated Key Exchange (PAKE).
+//
+// Password Authenticated Key Exchange protocols allow client and server to
+// mutually authenticate one another using knowledge of a password or other
+// low-entropy secret. TLS 1.3 itself provides a mechanism for authentication
+// with pre-shared keys (PSKs). However, PSKs used with this protocol need to be
+// high entropy, because the binder values used for authentication can be used
+// to mount a dictionary attack on the PSK. So while the TLS 1.3 PSK mechanism
+// is suitable for the session resumption cases for which it is specified, it
+// cannot be used when the client and server share only a low-entropy secret.
+//
+// See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html
+//
+// Currently, only the SPAKE2PLUS_V1 named PAKE algorithm is implemented; see
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html#section-8.1.
+
+// TLS1_3_NAMED_PAKE_SPAKE2PLUSV1 is the codepoint for the SPAKE2PLUS_V1 named
+// PAKE. See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html#name-named-pake-registry.
+#define TLS1_3_NAMED_PAKE_SPAKE2PLUSV1 0xFFFF
+
+// SSL_CREDENTIAL_new_SPAKE2PLUSV1_client creates a new |SSL_CREDENTIAL| that
+// authenticates using SPAKE2+. It is to be used with a TLS client.
+//
+// The |context|, |client_identity|, and |server_identity| fields serve to
+// identity the SPAKE2+ settings and both sides of a connection must agree on
+// these values. If |context| is |NULL|, a default value will be used.
+//
+// The |attempts| counter is the number of times that this credential can be
+// used. Ideally this value is set to 1. Be aware that setting it to a higher
+// value allows an attacker to have that many attempts at guessing the password
+// using this |SSL_CREDENTIAL|. (Assuming that multiple TLS connections are
+// allowed.)
+//
+// The |w0| and |w1| arguments come from calling
+// |SSL_CREDENTIAL_SPAKE2PLUSV_register|.
+OPENSSL_EXPORT SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1_client(
+    const uint8_t *context, size_t context_len, const uint8_t *client_identity,
+    size_t client_identity_len, const uint8_t *server_identity,
+    size_t server_identity_len, unsigned attempts, const uint8_t *w0,
+    size_t w0_len, const uint8_t *w1, size_t w1_len);
+
+// SSL_CREDENTIAL_new_SPAKE2PLUSV1_client creates a new |SSL_CREDENTIAL| that
+// authenticates using SPAKE2+. It is to be used with a TLS server.
+//
+// The |context|, |client_identity|, and |server_identity| fields serve to
+// identity the SPAKE2+ settings and both sides of a connection must agree on
+// these values. If |context| is |NULL|, a default value will be used.
+//
+// The |attempts| counter is the number of times that this credential can be
+// used. Ideally this value is set to 1. Be aware that setting it to a higher
+// value allows an attacker to have that many attempts at guessing the password
+// using this |SSL_CREDENTIAL|. (Assuming that multiple TLS connections are
+// allowed.)
+//
+// The |w0| and |w1| arguments come from calling
+// |SSL_CREDENTIAL_SPAKE2PLUSV_register|.
+OPENSSL_EXPORT SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1_server(
+    const uint8_t *context, size_t context_len, const uint8_t *client_identity,
+    size_t client_identity_len, const uint8_t *server_identity,
+    size_t server_identity_len, unsigned attempts, const uint8_t *w0,
+    size_t w0_len, const uint8_t *registration_record,
+    size_t registration_record_len);
+
+// SSL_CTX_set_pake_selection_cb configures a callback |cb| to be invoked on the
+// server upon receipt of a ClientHello that wishes to negotiate use of a named
+// PAKE. The callback is invoked with the codepoint identifying the named PAKE,
+// the identity information the client expressed on the wire (carried in
+// |client_identity| and |server_identity|, respectively), and an arbitrary
+// argument |arg| that the calling application can configure.
+OPENSSL_EXPORT void SSL_CTX_set_pake_selection_cb(
+    SSL_CTX *ctx,
+    int (*cb)(SSL *ssl, uint16_t named_pake, const uint8_t *client_identity,
+              size_t client_identity_len, const uint8_t *server_identity,
+              size_t server_identity_len, void *arg),
+    void *arg);
+
+// SSL_negotiated_pake returns the negotiated PAKE algorithm, or zero if one was
+// not negotiated.
+OPENSSL_EXPORT uint16_t SSL_negotiated_pake(const SSL *ssl);
+
+
 // QUIC integration.
 //
 // QUIC acts as an underlying transport for the TLS 1.3 handshake. The following
@@ -6066,6 +6149,11 @@ BSSL_NAMESPACE_END
 #define SSL_R_INVALID_OUTER_EXTENSION 320
 #define SSL_R_INCONSISTENT_ECH_NEGOTIATION 321
 #define SSL_R_INVALID_ALPS_CODEPOINT 322
+#define SSL_R_PASSWORD_VERIFIER_WRONG_SIZE 323
+#define SSL_R_NO_PAKE_MATCH 324
+#define SSL_R_INVALID_SPAKE2PLUSV1_VALUE 325
+#define SSL_R_PAKE_EXHAUSTED 326
+#define SSL_R_SERVER_NOT_CONFIGURED_WITH_PAKE 327
 #define SSL_R_SSLV3_ALERT_CLOSE_NOTIFY 1000
 #define SSL_R_SSLV3_ALERT_UNEXPECTED_MESSAGE 1010
 #define SSL_R_SSLV3_ALERT_BAD_RECORD_MAC 1020
@@ -6100,5 +6188,6 @@ BSSL_NAMESPACE_END
 #define SSL_R_TLSV1_ALERT_CERTIFICATE_REQUIRED 1116
 #define SSL_R_TLSV1_ALERT_NO_APPLICATION_PROTOCOL 1120
 #define SSL_R_TLSV1_ALERT_ECH_REQUIRED 1121
+#define SSL_R_PAKE_AND_KEY_SHARE_NOT_ALLOWED 1122
 
 #endif  // OPENSSL_HEADER_SSL_H

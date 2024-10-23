@@ -40,6 +40,8 @@
 #include "../internal.h"
 #include "handshake_util.h"
 #include "mock_quic_transport.h"
+#include "openssl/base.h"
+#include "openssl/x509.h"
 #include "test_state.h"
 
 namespace {
@@ -515,6 +517,7 @@ const Flag<TestConfig> *FindFlag(const char *name) {
             Base64Flag("-signed-cert-timestamps",
                        &CredentialConfig::signed_cert_timestamps)),
         IntFlag("-private-key-delay-ms", &TestConfig::private_key_delay_ms),
+        BoolFlag("-pake", &TestConfig::pake),
     };
     std::sort(ret.begin(), ret.end(), FlagNameComparator{});
     return ret;
@@ -541,10 +544,8 @@ bool RemovePrefix(const char **str, const char *prefix) {
 
 }  // namespace
 
-bool ParseConfig(int argc, char **argv, bool is_shim,
-                 TestConfig *out_initial,
-                 TestConfig *out_resume,
-                 TestConfig *out_retry) {
+bool ParseConfig(int argc, char **argv, bool is_shim, TestConfig *out_initial,
+                 TestConfig *out_resume, TestConfig *out_retry) {
   for (int i = 0; i < argc; i++) {
     bool skip = false;
     const char *arg = argv[i];
@@ -658,7 +659,7 @@ struct CredentialInfo {
 static void CredentialInfoExDataFree(void *parent, void *ptr,
                                      CRYPTO_EX_DATA *ad, int index, long argl,
                                      void *argp) {
-  delete static_cast<CredentialInfo*>(ptr);
+  delete static_cast<CredentialInfo *>(ptr);
 }
 
 static int CredentialInfoExDataIndex() {
@@ -962,8 +963,7 @@ static int AlpnSelectCallback(SSL *ssl, const uint8_t **out, uint8_t *outlen,
 
   if (!config->expect_advertised_alpn.empty() &&
       (config->expect_advertised_alpn.size() != inlen ||
-       OPENSSL_memcmp(config->expect_advertised_alpn.data(), in, inlen) !=
-           0)) {
+       OPENSSL_memcmp(config->expect_advertised_alpn.data(), in, inlen) != 0)) {
     fprintf(stderr, "bad ALPN select callback inputs.\n");
     exit(1);
   }
@@ -1691,16 +1691,13 @@ static enum ssl_select_cert_result_t SelectCertificateCallback(
   // Invoke the rewind before we sanity check SNI because we will
   // end up calling the select_cert_cb twice with two different SNIs.
   if (SSL_ech_accepted(ssl) && config->fail_early_callback_ech_rewind) {
-      return ssl_select_cert_disable_ech;
+    return ssl_select_cert_disable_ech;
   }
 
-  const char *server_name =
-      SSL_get_servername(ssl, TLSEXT_NAMETYPE_host_name);
+  const char *server_name = SSL_get_servername(ssl, TLSEXT_NAMETYPE_host_name);
 
   if (config->expect_no_server_name && server_name != nullptr) {
-    fprintf(stderr,
-            "Expected no server name but got %s.\n",
-            server_name);
+    fprintf(stderr, "Expected no server name but got %s.\n", server_name);
     return ssl_select_cert_error;
   }
 
@@ -1788,11 +1785,8 @@ static int SendQuicAlert(SSL *ssl, enum ssl_encryption_level_t level,
 }
 
 static const SSL_QUIC_METHOD g_quic_method = {
-    SetQuicReadSecret,
-    SetQuicWriteSecret,
-    AddQuicHandshakeData,
-    FlushQuicFlight,
-    SendQuicAlert,
+    SetQuicReadSecret, SetQuicWriteSecret, AddQuicHandshakeData,
+    FlushQuicFlight,   SendQuicAlert,
 };
 
 static bool MaybeInstallCertCompressionAlg(
@@ -2210,7 +2204,7 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
     return nullptr;
   }
   if (wpa_202304 && !SSL_set_compliance_policy(
-                         ssl.get(), ssl_compliance_policy_wpa3_192_202304)) {
+                        ssl.get(), ssl_compliance_policy_wpa3_192_202304)) {
     fprintf(stderr, "SSL_set_compliance_policy failed\n");
     return nullptr;
   }
@@ -2310,8 +2304,7 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
           ssl.get(), SSL_is_dtls(ssl.get()) ? DTLS1_VERSION : TLS1_VERSION)) {
     return nullptr;
   }
-  if (min_version != 0 &&
-      !SSL_set_min_proto_version(ssl.get(), min_version)) {
+  if (min_version != 0 && !SSL_set_min_proto_version(ssl.get(), min_version)) {
     return nullptr;
   }
   // TODO(crbug.com/42290594): Remove this once DTLS 1.3 is enabled by default.
@@ -2319,8 +2312,7 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
       !SSL_set_max_proto_version(ssl.get(), DTLS1_3_VERSION)) {
     return nullptr;
   }
-  if (max_version != 0 &&
-      !SSL_set_max_proto_version(ssl.get(), max_version)) {
+  if (max_version != 0 && !SSL_set_max_proto_version(ssl.get(), max_version)) {
     return nullptr;
   }
   if (mtu != 0) {
@@ -2379,6 +2371,39 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
   }
   if (jdk11_workaround) {
     SSL_set_jdk11_workaround(ssl.get(), 1);
+  }
+  if (pake) {
+    uint8_t pw_verifier_w0[bssl::spake2plus::kVerifierSize];
+    uint8_t pw_verifier_w1[bssl::spake2plus::kVerifierSize];
+    uint8_t registration_record[bssl::spake2plus::kRegistrationRecordSize];
+    std::string pw = "password";
+    std::string client_identity = "client";
+    std::string server_identity = "server";
+    BSSL_CHECK(bssl::spake2plus::Register(
+        pw_verifier_w0, pw_verifier_w1, registration_record,
+        bssl::StringAsBytes(pw), bssl::StringAsBytes(client_identity),
+        bssl::StringAsBytes(server_identity)));
+
+    bssl::UniquePtr<SSL_CREDENTIAL> cred;
+    if (is_server) {
+      cred.reset(SSL_CREDENTIAL_new_SPAKE2PLUSV1_server(
+          nullptr, 0, reinterpret_cast<const uint8_t *>(client_identity.data()),
+          client_identity.size(),
+          reinterpret_cast<const uint8_t *>(server_identity.data()),
+          server_identity.size(), /*attempts=*/1, pw_verifier_w0,
+          sizeof(pw_verifier_w0), registration_record,
+          sizeof(registration_record)));
+    } else {
+      cred.reset(SSL_CREDENTIAL_new_SPAKE2PLUSV1_client(
+          nullptr, 0, reinterpret_cast<const uint8_t *>(client_identity.data()),
+          client_identity.size(),
+          reinterpret_cast<const uint8_t *>(server_identity.data()),
+          server_identity.size(), /*attempts=*/1, pw_verifier_w0,
+          sizeof(pw_verifier_w0), pw_verifier_w1, sizeof(pw_verifier_w1)));
+    }
+    BSSL_CHECK(cred);
+
+    SSL_add1_credential(ssl.get(), cred.get());
   }
 
   if (session != NULL) {

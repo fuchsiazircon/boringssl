@@ -232,6 +232,14 @@ static enum ssl_hs_wait_t do_read_hello_retry_request(SSL_HANDSHAKE *hs) {
       return ssl_hs_error;
     }
   }
+  if (is_hrr && hs->pake_prover) {
+    // A server cannot HRR a PAKE connection. We won't negotiate a
+    // key_share-based connection if we were configured with a PAKE so either
+    // the server accepts the ClientHello, or the connection has failed.
+    OPENSSL_PUT_ERROR(SSL, SSL_R_SERVER_NOT_CONFIGURED_WITH_PAKE);
+    ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_ILLEGAL_PARAMETER);
+    return ssl_hs_error;
+  }
 
   // Determine which ClientHello the server is responding to. Run
   // |check_ech_confirmation| unconditionally, so we validate the extension
@@ -285,6 +293,9 @@ static enum ssl_hs_wait_t do_read_hello_retry_request(SSL_HANDSHAKE *hs) {
   }
 
   if (key_share.present) {
+    // This is processing an HRR, and HRR+PAKE is rejected above.
+    assert(!hs->pake_prover);
+
     uint16_t group_id;
     if (!CBS_get_u16(&key_share.data, &group_id) ||
         CBS_len(&key_share.data) != 0) {
@@ -424,10 +435,12 @@ static enum ssl_hs_wait_t do_read_server_hello(SSL_HANDSHAKE *hs) {
       ssl->s3->ech_status != ssl_ech_rejected;
   SSLExtension key_share(TLSEXT_TYPE_key_share),
       pre_shared_key(TLSEXT_TYPE_pre_shared_key, pre_shared_key_allowed),
-      supported_versions(TLSEXT_TYPE_supported_versions);
-  if (!ssl_parse_extensions(&server_hello.extensions, &alert,
-                            {&key_share, &pre_shared_key, &supported_versions},
-                            /*ignore_unknown=*/false)) {
+      supported_versions(TLSEXT_TYPE_supported_versions),
+      pake_share(TLSEXT_TYPE_pake);
+  if (!ssl_parse_extensions(
+          &server_hello.extensions, &alert,
+          {&key_share, &pre_shared_key, &supported_versions, &pake_share},
+          /*ignore_unknown=*/false)) {
     ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
     return ssl_hs_error;
   }
@@ -501,24 +514,41 @@ static enum ssl_hs_wait_t do_read_server_hello(SSL_HANDSHAKE *hs) {
     return ssl_hs_error;
   }
 
-  if (!key_share.present) {
-    // We do not support psk_ke and thus always require a key share.
+  if (!key_share.present && !pake_share.present) {
+    // We do not support psk_ke and thus always require a key share or PAKE
+    // share.
     OPENSSL_PUT_ERROR(SSL, SSL_R_MISSING_KEY_SHARE);
     ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_MISSING_EXTENSION);
     return ssl_hs_error;
   }
-
-  // Resolve ECDHE and incorporate it into the secret.
-  Array<uint8_t> dhe_secret;
-  alert = SSL_AD_DECODE_ERROR;
-  if (!ssl_ext_key_share_parse_serverhello(hs, &dhe_secret, &alert,
-                                           &key_share.data)) {
-    ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
+  if (key_share.present && pake_share.present) {
+    // It is not permitted to send both the key share and PAKE share extension.
+    OPENSSL_PUT_ERROR(SSL, SSL_R_PAKE_AND_KEY_SHARE_NOT_ALLOWED);
+    ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_HANDSHAKE_FAILURE);
     return ssl_hs_error;
   }
 
-  if (!tls13_advance_key_schedule(hs, dhe_secret) ||  //
-      !ssl_hash_message(hs, msg) ||                   //
+  // Resolve ECDHE or PAKE and incorporate it into the secret.
+  Array<uint8_t> shared_secret;
+  alert = SSL_AD_DECODE_ERROR;
+  if (key_share.present) {
+    if (!ssl_ext_key_share_parse_serverhello(hs, &shared_secret, &alert,
+                                             &key_share.data)) {
+      ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
+      return ssl_hs_error;
+    }
+  } else {
+    uint16_t negotiated_pake = 0;
+    if (!ssl_ext_pake_parse_serverhello(hs, &negotiated_pake, &shared_secret,
+                                        &alert, &pake_share.data)) {
+      ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
+      return ssl_hs_error;
+    }
+    ssl->s3->negotiated_pake = negotiated_pake;
+  }
+
+  if (!tls13_advance_key_schedule(hs, shared_secret) ||  //
+      !ssl_hash_message(hs, msg) ||                      //
       !tls13_derive_handshake_secrets(hs)) {
     return ssl_hs_error;
   }
@@ -645,12 +675,22 @@ static enum ssl_hs_wait_t do_read_certificate_request(SSL_HANDSHAKE *hs) {
     return ssl_hs_read_message;
   }
 
+  // If we negotiated a PAKE, then we expect to read a Finished message
+  if (ssl->s3->negotiated_pake > 0) {
+    if (msg.type == SSL3_MT_FINISHED) {
+      hs->tls13_state = state_read_server_finished;
+      return ssl_hs_ok;
+    } else {
+      OPENSSL_PUT_ERROR(SSL, SSL_R_UNEXPECTED_MESSAGE);
+      ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_HANDSHAKE_FAILURE);
+      return ssl_hs_error;
+    }
+  }
   // CertificateRequest is optional.
   if (msg.type != SSL3_MT_CERTIFICATE_REQUEST) {
     hs->tls13_state = state_read_server_certificate;
     return ssl_hs_ok;
   }
-
 
   SSLExtension sigalgs(TLSEXT_TYPE_signature_algorithms),
       ca(TLSEXT_TYPE_certificate_authorities);
@@ -971,6 +1011,12 @@ static enum ssl_hs_wait_t do_complete_second_flight(SSL_HANDSHAKE *hs) {
                              hs->server_traffic_secret_0) ||
       !tls13_derive_resumption_secret(hs)) {
     return ssl_hs_error;
+  }
+
+  if (hs->credential && hs->credential->type == SSLCredentialType::kPAKE) {
+    // We claimed an attempt for this PAKE. The server has now confirmed that it
+    // does, indeed, know the correct password.
+    hs->credential->pake_attempts.fetch_add(1);
   }
 
   hs->tls13_state = state_done;
