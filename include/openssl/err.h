@@ -175,7 +175,8 @@ typedef int (*ERR_print_errors_callback_t)(const char *str, size_t len,
 // The string will have the following format (which differs from
 // |ERR_error_string|):
 //
-//   [thread id]:error:[error code]:[library name]:OPENSSL_internal:[reason string]:[file]:[line number]:[optional string data]
+//   [thread id]:error:[error code]:[library name]:OPENSSL_internal:[reason
+//   string]:[file]:[line number]:[optional string data]
 //
 // The callback can return one to continue the iteration or zero to stop it.
 // The |ctx| argument is an opaque value that is passed through to the
@@ -390,7 +391,7 @@ OPENSSL_EXPORT void ERR_set_error_data(char *data, int flags);
 // queue.
 #define ERR_NUM_ERRORS 16
 
-#define ERR_PACK(lib, reason)                                              \
+#define ERR_PACK(lib, reason) \
   (((((uint32_t)(lib)) & 0xff) << 24) | ((((uint32_t)(reason)) & 0xfff)))
 
 // OPENSSL_DECLARE_ERROR_REASON is used by util/make_errors.h (which generates

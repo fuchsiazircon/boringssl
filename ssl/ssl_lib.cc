@@ -2753,6 +2753,20 @@ void SSL_CTX_set_select_certificate_cb(
   ctx->select_certificate_cb = cb;
 }
 
+void SSL_CTX_set_pake_selection_cb(
+    SSL_CTX *ctx,
+    int (*cb)(SSL *ssl, uint16_t named_pake, const uint8_t *client_identity,
+              size_t client_identity_len, const uint8_t *server_identity,
+              size_t server_identity_len, void *arg),
+    void *arg) {
+  ctx->select_pake_cb = cb;
+  ctx->select_pake_cb_arg = arg;
+}
+
+uint16_t SSL_negotiated_pake(const SSL *ssl) {
+  return ssl->s3->negotiated_pake;
+}
+
 void SSL_CTX_set_dos_protection_cb(SSL_CTX *ctx,
                                    int (*cb)(const SSL_CLIENT_HELLO *)) {
   ctx->dos_protection_cb = cb;
