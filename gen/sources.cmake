@@ -332,6 +332,7 @@ set(
   crypto/curve25519/curve25519.c
   crypto/curve25519/curve25519_64_adx.c
   crypto/curve25519/spake25519.c
+  crypto/spake2plus/spake2plus.c
   crypto/des/des.c
   crypto/dh_extra/dh_asn1.c
   crypto/dh_extra/params.c
@@ -591,6 +592,7 @@ set(
   include/openssl/siphash.h
   include/openssl/slhdsa.h
   include/openssl/span.h
+  include/openssl/spake2plus.h
   include/openssl/stack.h
   include/openssl/target.h
   include/openssl/thread.h
@@ -745,6 +747,7 @@ set(
   crypto/crypto_test.cc
   crypto/curve25519/ed25519_test.cc
   crypto/curve25519/spake25519_test.cc
+  crypto/spake2plus/spake2plus_test.cc
   crypto/curve25519/x25519_test.cc
   crypto/dh_extra/dh_test.cc
   crypto/digest_extra/digest_test.cc
