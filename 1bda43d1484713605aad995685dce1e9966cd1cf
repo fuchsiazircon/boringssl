@@ -34,6 +34,23 @@
       "parentUuid": "aa89b8a9_d523778b",
       "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032c55e9_b54737cc",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-23T21:44:34Z",
+      "side": 1,
+      "message": "For posterity: This is the same as the original version. Previously we checked for `frag_off + frag_len` overflow (which is actually impossible because they\u0027re 24-bit), but since we know that `frag_off \u003c\u003d msg_len`, we can write `frag_off + frag_len \u003e msg_len` as `frag_len \u003e msg_len - frag_off` and make it moot.",
+      "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
