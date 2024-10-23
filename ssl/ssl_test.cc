@@ -18,8 +18,8 @@
 #include <time.h>
 
 #include <algorithm>
-#include <limits>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -39,6 +39,7 @@
 #include <openssl/pem.h>
 #include <openssl/rand.h>
 #include <openssl/sha.h>
+#include <openssl/spake2plus.h>
 #include <openssl/ssl.h>
 #include <openssl/x509.h>
 
@@ -3784,7 +3785,6 @@ TEST_P(SSLVersionTest, DefaultTicketKeyRotation) {
                                      true /* changed */));
 
   // Verify ticket resumption actually works.
-  bssl::UniquePtr<SSL> client, server;
   bssl::UniquePtr<SSL_SESSION> session =
       CreateClientSession(client_ctx_.get(), server_ctx_.get());
   ASSERT_TRUE(session);
@@ -9780,6 +9780,322 @@ TEST(SSLTest, IDOnlyTLS13Session) {
   session->ticket.Reset();
   session->session_id.Resize(32);
   EXPECT_FALSE(SSL_SESSION_is_resumable(session.get()));
+}
+
+TEST(SSLTest, SPAKE2PLUS) {
+  uint8_t pw_representative_w0[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t pw_representative_w1[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t registration_record[SPAKE2PLUS_REGISTRATION_RECORD_SIZE];
+
+  std::string context = "test context";
+  std::string pw = "password";
+  std::string client_identity = "client";
+  std::string server_identity = "server";
+
+  int result = SPAKE2PLUS_register(
+      reinterpret_cast<const uint8_t *>(pw.data()), pw.size(),
+      reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size(), pw_representative_w0, pw_representative_w1,
+      registration_record);
+  ASSERT_TRUE(result);
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(client_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      client_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  uint8_t *password_verifier = (uint8_t *)OPENSSL_malloc(
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1));
+  ASSERT_TRUE(password_verifier != NULL);
+  memcpy(password_verifier, pw_representative_w0, sizeof(pw_representative_w0));
+  memcpy(password_verifier + sizeof(pw_representative_w0), pw_representative_w1,
+         sizeof(pw_representative_w1));
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_client_password_record(
+      client_cred.get(), password_verifier,
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1)));
+
+  bssl::UniquePtr<SSL_CREDENTIAL> server_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(server_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      server_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_server_password_record(
+      server_cred.get(), pw_representative_w0, sizeof(pw_representative_w0),
+      registration_record, sizeof(registration_record)));
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+  ASSERT_TRUE(SSL_CTX_add1_credential(server_ctx.get(), server_cred.get()));
+
+  bssl::UniquePtr<SSL> client, server;
+  ASSERT_TRUE(ConnectClientAndServer(&client, &server, client_ctx.get(),
+                                     server_ctx.get()));
+  OPENSSL_free(password_verifier);
+}
+
+TEST(SSLTest, SPAKE2PLUSServerCallback) {
+  uint8_t pw_representative_w0[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t pw_representative_w1[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t registration_record[SPAKE2PLUS_REGISTRATION_RECORD_SIZE];
+
+  std::string context = "test context";
+  std::string pw = "password";
+  std::string client_identity = "client";
+  std::string server_identity = "server";
+
+  int result = SPAKE2PLUS_register(
+      reinterpret_cast<const uint8_t *>(pw.data()), pw.size(),
+      reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size(), pw_representative_w0, pw_representative_w1,
+      registration_record);
+  ASSERT_TRUE(result);
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(client_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      client_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  uint8_t *password_verifier = (uint8_t *)OPENSSL_malloc(
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1));
+  ASSERT_TRUE(password_verifier != NULL);
+  memcpy(password_verifier, pw_representative_w0, sizeof(pw_representative_w0));
+  memcpy(password_verifier + sizeof(pw_representative_w0), pw_representative_w1,
+         sizeof(pw_representative_w1));
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_client_password_record(
+      client_cred.get(), password_verifier,
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1)));
+
+  bssl::UniquePtr<SSL_CREDENTIAL> server_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(server_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      server_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_server_password_record(
+      server_cred.get(), pw_representative_w0, sizeof(pw_representative_w0),
+      registration_record, sizeof(registration_record)));
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+
+  std::tuple<std::string, std::string, SSL_CREDENTIAL *> callback_state(
+      client_identity, server_identity, server_cred.get());
+  auto pake_selection_cb =
+      [](SSL *ssl, uint16_t named_pake, const uint8_t *input_client_identity,
+         size_t input_client_identity_len, const uint8_t *input_server_identity,
+         size_t input_server_identity_len, void *arg) -> int {
+    auto state = reinterpret_cast<
+        std::tuple<std::string, std::string, SSL_CREDENTIAL *> *>(arg);
+    if (named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
+      if (memcmp(input_client_identity, std::get<0>(*state).data(),
+                 std::get<0>(*state).size()) == 0) {
+        if (memcmp(input_server_identity, std::get<1>(*state).data(),
+                   std::get<1>(*state).size()) == 0) {
+          SSL_add1_credential(ssl, std::get<2>(*state));
+          return 1;
+        }
+      }
+    }
+    return 0;
+  };
+
+  SSL_CTX_set_pake_selection_cb(server_ctx.get(), pake_selection_cb,
+                                &callback_state);
+
+  bssl::UniquePtr<SSL> client, server;
+  ASSERT_TRUE(ConnectClientAndServer(&client, &server, client_ctx.get(),
+                                     server_ctx.get()));
+  OPENSSL_free(password_verifier);
+}
+
+TEST(SSLTest, SPAKE2PLUSNoRecordFound) {
+  uint8_t pw_representative_w0[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t pw_representative_w1[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t registration_record[SPAKE2PLUS_REGISTRATION_RECORD_SIZE];
+
+  std::string context = "test context";
+  std::string pw = "password";
+  std::string client_identity = "client";
+  std::string server_identity = "server";
+
+  int result = SPAKE2PLUS_register(
+      reinterpret_cast<const uint8_t *>(pw.data()), pw.size(),
+      reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size(), pw_representative_w0, pw_representative_w1,
+      registration_record);
+  ASSERT_TRUE(result);
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(client_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      client_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  uint8_t *password_verifier = (uint8_t *)OPENSSL_malloc(
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1));
+  ASSERT_TRUE(password_verifier != NULL);
+  memcpy(password_verifier, pw_representative_w0, sizeof(pw_representative_w0));
+  memcpy(password_verifier + sizeof(pw_representative_w0), pw_representative_w1,
+         sizeof(pw_representative_w1));
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_client_password_record(
+      client_cred.get(), password_verifier,
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1)));
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+
+  auto pake_selection_cb =
+      [](SSL *ssl, uint16_t named_pake, const uint8_t *input_client_identity,
+         size_t input_client_identity_len, const uint8_t *input_server_identity,
+         size_t input_server_identity_len, void *arg) -> int {
+    // Insist that we don't have the corresponding registration record
+    return 0;
+  };
+
+  SSL_CTX_set_pake_selection_cb(server_ctx.get(), pake_selection_cb, NULL);
+
+  bssl::UniquePtr<SSL> client, server;
+  ASSERT_FALSE(ConnectClientAndServer(&client, &server, client_ctx.get(),
+                                      server_ctx.get()));
+  OPENSSL_free(password_verifier);
+}
+
+TEST(SSLTest, SPAKE2PLUSResumption) {
+  uint8_t pw_representative_w0[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t pw_representative_w1[SPAKE2PLUS_VERIFIER_SIZE];
+  uint8_t registration_record[SPAKE2PLUS_REGISTRATION_RECORD_SIZE];
+
+  std::string context = "test context";
+  std::string pw = "password";
+  std::string client_identity = "client";
+  std::string server_identity = "server";
+
+  int result = SPAKE2PLUS_register(
+      reinterpret_cast<const uint8_t *>(pw.data()), pw.size(),
+      reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size(), pw_representative_w0, pw_representative_w1,
+      registration_record);
+  ASSERT_TRUE(result);
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(client_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      client_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  uint8_t *password_verifier = (uint8_t *)OPENSSL_malloc(
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1));
+  ASSERT_TRUE(password_verifier != NULL);
+  memcpy(password_verifier, pw_representative_w0, sizeof(pw_representative_w0));
+  memcpy(password_verifier + sizeof(pw_representative_w0), pw_representative_w1,
+         sizeof(pw_representative_w1));
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_client_password_record(
+      client_cred.get(), password_verifier,
+      sizeof(pw_representative_w0) + sizeof(pw_representative_w1)));
+
+  bssl::UniquePtr<SSL_CREDENTIAL> server_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1());
+  ASSERT_TRUE(server_cred);
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_identities(
+      server_cred.get(), reinterpret_cast<const uint8_t *>(context.data()),
+      context.size(), reinterpret_cast<const uint8_t *>(client_identity.data()),
+      client_identity.size(),
+      reinterpret_cast<const uint8_t *>(server_identity.data()),
+      server_identity.size()));
+
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_PAKE_server_password_record(
+      server_cred.get(), pw_representative_w0, sizeof(pw_representative_w0),
+      registration_record, sizeof(registration_record)));
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+  ASSERT_TRUE(SSL_CTX_add1_credential(server_ctx.get(), server_cred.get()));
+
+  static const time_t kStartTime = 1001;
+  g_current_time.tv_sec = kStartTime;
+
+  SSL_CTX_set_timeout(server_ctx.get(), std::numeric_limits<uint32_t>::max());
+  SSL_CTX_set_session_psk_dhe_timeout(server_ctx.get(),
+                                      std::numeric_limits<uint32_t>::max());
+
+  SSL_CTX_set_current_time_cb(client_ctx.get(), FrozenTimeCallback);
+  SSL_CTX_set_current_time_cb(server_ctx.get(), CurrentTimeCallback);
+
+  SSL_CTX_set_session_cache_mode(client_ctx.get(), SSL_SESS_CACHE_BOTH);
+  SSL_CTX_set_session_cache_mode(server_ctx.get(), SSL_SESS_CACHE_OFF);
+
+  // Initialize ticket_key with the current key and check that it was
+  // initialized to something, not all zeros.
+  uint8_t ticket_key[kTicketKeyLen] = {0};
+  TRACED_CALL(
+      ExpectTicketKeyChanged(server_ctx.get(), ticket_key, true /* changed */));
+
+  // Verify resumption after a SPAKE2+ handshake works
+  bssl::UniquePtr<SSL> client, server;
+  bssl::UniquePtr<SSL_SESSION> session =
+      CreateClientSession(client_ctx.get(), server_ctx.get());
+  ASSERT_TRUE(session);
+  TRACED_CALL(ExpectSessionReused(client_ctx.get(), server_ctx.get(),
+                                  session.get(), true /* reused */));
+  OPENSSL_free(password_verifier);
 }
 
 }  // namespace
