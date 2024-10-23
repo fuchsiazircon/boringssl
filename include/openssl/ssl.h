@@ -3621,6 +3621,81 @@ OPENSSL_EXPORT int SSL_CREDENTIAL_set1_delegated_credential(
     SSL_CREDENTIAL *cred, CRYPTO_BUFFER *dc);
 
 
+// Password Authenticated Key Exchange (PAKE).
+//
+// Password Authenticated Key Exchange protocols allow client and server to
+// mutually authenticate one another using knowledge of a password or other
+// low-entropy secret. TLS 1.3 itself provides a mechanism for authentication
+// with pre-shared keys (PSKs). However, PSKs used with this protocol need to be
+// high entropy, because the binder values used for authentication can be used
+// to mount a dictionary attack on the PSK. So while the TLS 1.3 PSK mechanism
+// is suitable for the session resumption cases for which it is specified, it
+// cannot be used when the client and server share only a low-entropy secret.
+//
+// See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html
+//
+// Currently, only the SPAKE2PLUS_V1 named PAKE algorithm is implemented; see
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html#section-8.1.
+
+// TLS1_3_NAMED_PAKE_SPAKE2PLUSV1 is the codepoint for the SPAKE2PLUS_V1 named
+// PAKE. See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html#name-named-pake-registry.
+#define TLS1_3_NAMED_PAKE_SPAKE2PLUSV1 0xFFFF
+
+// SSL_CREDENTIAL_new_SPAKE2PLUSV1 creates a new |SSL_CREDENTIAL| to be used for
+// authentication with the SPAKE2PLUS_V1 Named PAKE.
+OPENSSL_EXPORT SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1(void);
+
+// SSL_CREDENTIAL_set1_PAKE_identities sets the context and peer identity
+// information associated with the PAKE credential. In PAKE settings, both
+// client and server must agree on their peer's identity in order for
+// authentication to succeed. If |context_len| is zero then a default context
+// string will be used.
+OPENSSL_EXPORT int SSL_CREDENTIAL_set1_PAKE_identities(
+    SSL_CREDENTIAL *cred, const uint8_t *context, size_t context_len,
+    const uint8_t *client_identity, size_t client_identity_len,
+    const uint8_t *server_identity, size_t server_identity_len);
+
+// SSL_CREDENTIAL_set1_PAKE_client_password_record configures the
+// |SSL_CREDENTIAL| to use the designated password verifier for authentication
+// with a server. This password verifier must be previously generated offline
+// and shared with the server for authentication to succeed. See
+// |SPAKE2PLUS_register| for more information about generating
+// the client password verifier.
+OPENSSL_EXPORT int SSL_CREDENTIAL_set1_PAKE_client_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len);
+
+// SSL_CREDENTIAL_set1_PAKE_server_password_record configures the
+// |SSL_CREDENTIAL| to use the designated password verifier and registration
+// record to authenticate an incoming client connection. This information must
+// have been previously generated and shared by a client offline. See
+// |SPAKE2PLUS_register_ScryptDefault| for more information about generating
+// the server password verifier.
+OPENSSL_EXPORT int SSL_CREDENTIAL_set1_PAKE_server_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len, const uint8_t *registration_record,
+    size_t registration_record_len);
+
+// SSL_CTX_set_pake_selection_cb configures a callback |cb| to be invoked on the
+// server upon receipt of a ClientHello that wishes to negotiate use of a name
+// PAKE. The callback is invoked with the codepoint identifying the named PAKE,
+// the identity information the client expressed on the wire (carried in
+// |client_identity| and |server_identity|, respectively), and an arbitrary
+// argument |arg| that the calling application can configure.
+OPENSSL_EXPORT void SSL_CTX_set_pake_selection_cb(
+    SSL_CTX *ctx,
+    int (*cb)(SSL *ssl, uint16_t named_pake, const uint8_t *client_identity,
+              size_t client_identity_len, const uint8_t *server_identity,
+              size_t server_identity_len, void *arg),
+    void *arg);
+
+// SSL_negotiated_pake returns the negotiated PAKE algorithm, or zero if one was
+// not negotiated.
+OPENSSL_EXPORT uint16_t SSL_negotiated_pake(const SSL *ssl);
+
+
 // QUIC integration.
 //
 // QUIC acts as an underlying transport for the TLS 1.3 handshake. The following
@@ -6185,6 +6260,8 @@ BSSL_NAMESPACE_END
 #define SSL_R_INVALID_OUTER_EXTENSION 320
 #define SSL_R_INCONSISTENT_ECH_NEGOTIATION 321
 #define SSL_R_INVALID_ALPS_CODEPOINT 322
+#define SSL_R_PASSWORD_VERIFIER_WRONG_SIZE 323
+#define SSL_R_NO_PAKE_MATCH 324
 #define SSL_R_SSLV3_ALERT_CLOSE_NOTIFY 1000
 #define SSL_R_SSLV3_ALERT_UNEXPECTED_MESSAGE 1010
 #define SSL_R_SSLV3_ALERT_BAD_RECORD_MAC 1020
@@ -6219,5 +6296,6 @@ BSSL_NAMESPACE_END
 #define SSL_R_TLSV1_ALERT_CERTIFICATE_REQUIRED 1116
 #define SSL_R_TLSV1_ALERT_NO_APPLICATION_PROTOCOL 1120
 #define SSL_R_TLSV1_ALERT_ECH_REQUIRED 1121
+#define SSL_R_PAKE_AND_KEY_SHARE_NOT_ALLOWED 1122
 
 #endif  // OPENSSL_HEADER_SSL_H

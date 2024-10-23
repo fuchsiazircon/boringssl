@@ -22329,6 +22329,45 @@ func addKeyUpdateTests() {
 	})
 }
 
+func addPAKETests() {
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Extension-Valid",
+		testType: serverTest,
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendValidPAKEExtension: true,
+			},
+		},
+		shouldFail:    true,
+		expectedError: ":MISSING_KEY_SHARE:",
+	})
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Extension-Duplicate",
+		testType: serverTest,
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendDuplicatePAKEs: true,
+			},
+		},
+		shouldFail:    true,
+		expectedError: ":ERROR_PARSING_EXTENSION:",
+	})
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Extension-Different-Client-Identity",
+		testType: serverTest,
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendPAKEsWithDifferentClientIdentities: true,
+			},
+		},
+		shouldFail:    true,
+		expectedError: ":ERROR_PARSING_EXTENSION:",
+	})
+}
+
 func worker(dispatcher *shimDispatcher, statusChan chan statusMsg, c chan *testCase, shimPath string, wg *sync.WaitGroup) {
 	defer wg.Done()
 
@@ -22581,6 +22620,7 @@ func main() {
 	addCompliancePolicyTests()
 	addCertificateSelectionTests()
 	addKeyUpdateTests()
+	addPAKETests()
 
 	toAppend, err := convertToSplitHandshakeTests(testCases)
 	if err != nil {
