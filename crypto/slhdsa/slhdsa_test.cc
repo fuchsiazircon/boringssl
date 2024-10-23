@@ -19,6 +19,7 @@
 #include <vector>
 
 #include <gtest/gtest.h>
+#include <openssl/obj.h>
 #include <openssl/slhdsa.h>
 
 #include "../test/file_test.h"
@@ -81,6 +82,46 @@ TEST(SLHDSATest, BasicSignVerify) {
                                     sizeof(kMessage), kContext, 1),
             1);
 }
+
+TEST(SLHDSATest, BasicPrehashSignVerify) {
+  uint8_t pub[SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES];
+  uint8_t priv[SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES];
+  SLHDSA_SHA2_128S_generate_key(pub, priv);
+
+  // Use a constant 32-byte value as the prehashed message
+  uint8_t kHashedMessage[32] = {0x42};
+  uint8_t kContext[256] = {0};
+  uint8_t signature[SLHDSA_SHA2_128S_SIGNATURE_BYTES];
+  ASSERT_TRUE(SLHDSA_SHA2_128S_prehash_sign(signature, priv, kHashedMessage,
+                                            sizeof(kHashedMessage), NID_sha256,
+                                            nullptr, 0));
+  EXPECT_EQ(SLHDSA_SHA2_128S_prehash_verify(
+                signature, sizeof(signature), pub, kHashedMessage,
+                sizeof(kHashedMessage), NID_sha256, nullptr, 0),
+            1);
+  EXPECT_EQ(SLHDSA_SHA2_128S_prehash_verify(
+                signature, sizeof(signature), pub, kHashedMessage,
+                sizeof(kHashedMessage), NID_sha256, kContext, 1),
+            0);
+  EXPECT_EQ(SLHDSA_SHA2_128S_prehash_verify(
+                signature, sizeof(signature), pub, kHashedMessage,
+                sizeof(kHashedMessage), NID_sha256, kContext, 256),
+            0);
+
+  ASSERT_TRUE(SLHDSA_SHA2_128S_prehash_sign(signature, priv, kHashedMessage,
+                                            sizeof(kHashedMessage), NID_sha256,
+                                            kContext, 1));
+  EXPECT_EQ(SLHDSA_SHA2_128S_prehash_verify(
+                signature, sizeof(signature), pub, kHashedMessage,
+                sizeof(kHashedMessage), NID_sha256, kContext, 1),
+            1);
+
+  uint8_t kWrongLengthHash[16] = {0x42};
+  EXPECT_FALSE(SLHDSA_SHA2_128S_prehash_sign(signature, priv, kWrongLengthHash,
+                                             sizeof(kWrongLengthHash),
+                                             NID_sha256, nullptr, 0));
+}
+
 
 static void NISTKeyGenerationFileTest(FileTest *t) {
   std::vector<uint8_t> seed, expected_pub, expected_priv;
