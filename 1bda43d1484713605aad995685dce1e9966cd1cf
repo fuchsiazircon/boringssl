@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13020938_1ed9c774",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-23T22:10:55Z",
+      "side": 1,
+      "message": "That\u0027s true that this callsite cares about both the start and end for the `!should_extend` case. I was thinking that both cases (range unambiguously in a single byte and needing to check additional bytes) could share the same loop to find the end bit. However, attempting to write that code results in a lot of gymnastics to share the loop to find the end bit, so this looks good as is.",
+      "parentUuid": "7ea254d3_04c98e0f",
+      "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "032c55e9_b54737cc",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 3
