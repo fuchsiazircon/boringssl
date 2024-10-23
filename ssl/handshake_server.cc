@@ -781,6 +781,20 @@ static enum ssl_hs_wait_t do_read_client_hello_after_ech(SSL_HANDSHAKE *hs) {
     return ssl_hs_error;
   }
 
+  if (hs->pake_share && ssl->ctx->select_pake_cb &&
+      !ssl->ctx->select_pake_cb(hs->ssl, hs->pake_share->named_pake,
+                                hs->pake_share->client_identity.data(),
+                                hs->pake_share->client_identity.size(),
+                                hs->pake_share->server_identity.data(),
+                                hs->pake_share->server_identity.size(),
+                                ssl->ctx->select_pake_cb_arg)) {
+    // The client is trying to do a PAKE handshake but we don't recognise it.
+    // This is fatal.
+    OPENSSL_PUT_ERROR(SSL, SSL_R_NO_PAKE_MATCH);
+    ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_ILLEGAL_PARAMETER);
+    return ssl_hs_error;
+  }
+
   hs->state = state12_cert_callback;
   return ssl_hs_ok;
 }

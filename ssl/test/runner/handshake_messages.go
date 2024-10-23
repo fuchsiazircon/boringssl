@@ -145,6 +145,13 @@ type echClientOuter struct {
 	payload  []byte
 }
 
+type pake struct {
+	id             uint16
+	clientIdentity []byte
+	serverIdentity []byte
+	msg            []byte
+}
+
 type clientHelloMsg struct {
 	raw                                      []byte
 	isDTLS                                   bool
@@ -197,6 +204,7 @@ type clientHelloMsg struct {
 	delegatedCredential                      []signatureAlgorithm
 	alpsProtocols                            []string
 	alpsProtocolsOld                         []string
+	pakes                                    []pake
 	outerExtensions                          []uint16
 	reorderOuterExtensionsWithoutCompressing bool
 	prefixExtensions                         []uint16
@@ -537,7 +545,21 @@ func (m *clientHelloMsg) marshalBody(hello *cryptobyte.Builder, typ clientHelloT
 			body: body.BytesOrPanic(),
 		})
 	}
-
+	if len(m.pakes) > 0 {
+		body := cryptobyte.NewBuilder(nil)
+		body.AddUint16LengthPrefixed(func(pakeList *cryptobyte.Builder) {
+			for _, pake := range m.pakes {
+				pakeList.AddUint16(pake.id)
+				addUint16LengthPrefixedBytes(pakeList, pake.clientIdentity)
+				addUint16LengthPrefixedBytes(pakeList, pake.serverIdentity)
+				addUint16LengthPrefixedBytes(pakeList, pake.msg)
+			}
+		})
+		extensions = append(extensions, extension{
+			id:   extensionPAKE,
+			body: body.BytesOrPanic(),
+		})
+	}
 	// The PSK extension must be last. See https://tools.ietf.org/html/rfc8446#section-4.2.11
 	if len(m.pskIdentities) > 0 {
 		pskExtension := cryptobyte.NewBuilder(nil)

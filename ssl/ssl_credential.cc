@@ -19,6 +19,7 @@
 #include <openssl/span.h>
 
 #include "../crypto/internal.h"
+#include "../crypto/spake2plus/internal.h"
 #include "internal.h"
 
 
@@ -142,15 +143,11 @@ void ssl_credential_st::ClearCertAndKey() {
 }
 
 bool ssl_credential_st::UsesX509() const {
-  // Currently, all credential types use X.509. However, we may add other
-  // certificate types in the future. Add the checks in the setters now, so we
-  // don't forget.
-  return true;
+  return type != SSLCredentialType::kPAKE;
 }
 
 bool ssl_credential_st::UsesPrivateKey() const {
-  // Currently, all credential types use private keys. However, we may add PSK
-  return true;
+  return type != SSLCredentialType::kPAKE;
 }
 
 bool ssl_credential_st::IsComplete() const {
@@ -281,6 +278,10 @@ SSL_CREDENTIAL *SSL_CREDENTIAL_new_x509(void) {
 
 SSL_CREDENTIAL *SSL_CREDENTIAL_new_delegated(void) {
   return New<SSL_CREDENTIAL>(SSLCredentialType::kDelegated);
+}
+
+SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1(void) {
+  return New<SSL_CREDENTIAL>(SSLCredentialType::kPAKE);
 }
 
 void SSL_CREDENTIAL_up_ref(SSL_CREDENTIAL *cred) { cred->UpRefInternal(); }
@@ -423,6 +424,68 @@ int SSL_CREDENTIAL_set1_signed_cert_timestamp_list(SSL_CREDENTIAL *cred,
   }
 
   cred->signed_cert_timestamp_list = UpRef(sct_list);
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_identities(
+    SSL_CREDENTIAL *cred, const uint8_t *context, size_t context_len,
+    const uint8_t *client_identity, size_t client_identity_len,
+    const uint8_t *server_identity, size_t server_identity_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  static const uint8_t kDefaultPAKEContext[] = "TLS-PAKE";
+  cred->pake_context.CopyFrom(context_len == 0
+                                  ? MakeConstSpan(kDefaultPAKEContext)
+                                  : MakeConstSpan(context, context_len));
+  cred->client_identity.CopyFrom(
+      MakeConstSpan(client_identity, client_identity_len));
+  cred->server_identity.CopyFrom(
+      MakeConstSpan(server_identity, server_identity_len));
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_client_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  if (password_verifier_len != (2 * SPAKE2PLUS_PW_VERIFIER_SIZE)) {
+    OPENSSL_PUT_ERROR(SSL, SSL_R_PASSWORD_VERIFIER_WRONG_SIZE);
+    return 0;
+  }
+
+  cred->password_verifier_w0.CopyFrom(
+      MakeConstSpan(password_verifier, SPAKE2PLUS_PW_VERIFIER_SIZE));
+  cred->password_verifier_w1.CopyFrom(
+      MakeConstSpan(password_verifier + SPAKE2PLUS_PW_VERIFIER_SIZE,
+                    SPAKE2PLUS_PW_VERIFIER_SIZE));
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_server_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len, const uint8_t *registration_record,
+    size_t registration_record_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  if (password_verifier_len != SPAKE2PLUS_PW_VERIFIER_SIZE) {
+    OPENSSL_PUT_ERROR(SSL, SSL_R_PASSWORD_VERIFIER_WRONG_SIZE);
+    return 0;
+  }
+
+  cred->password_verifier_w0.CopyFrom(
+      MakeConstSpan(password_verifier, password_verifier_len));
+  cred->registration_record.CopyFrom(
+      MakeConstSpan(registration_record, registration_record_len));
   return 1;
 }
 

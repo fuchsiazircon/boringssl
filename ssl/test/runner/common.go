@@ -133,6 +133,7 @@ const (
 	extensionRenegotiationInfo          uint16 = 0xff01
 	extensionQUICTransportParamsLegacy  uint16 = 0xffa5 // draft-ietf-quic-tls-32 and earlier
 	extensionChannelID                  uint16 = 30032  // not IANA assigned
+	extensionPAKE                       uint16 = 35387  // not IANA assigned
 	extensionDuplicate                  uint16 = 0xffff // not IANA assigned
 	extensionEncryptedClientHello       uint16 = 0xfe0d // not IANA assigned
 	extensionECHOuterExtensions         uint16 = 0xfd00 // not IANA assigned
@@ -2011,6 +2012,21 @@ type ProtocolBugs struct {
 	// read epoch is never allowed to wrap around because that would be a bug in
 	// the shim.
 	AllowEpochOverflow bool
+
+	// SendValidPAKEExtension, if true, causes the server to send a PAKE
+	// extension. This extension won't have any issues, but the Go client code
+	// doesn't actually support the full PAKE spec and thus it's listed here in
+	// ProtocolBugs.
+	SendValidPAKEExtension bool
+
+	// SendDuplicatePAKEs, if true, causes the server to send a PAKE extension
+	// with two PAKEs that have the same ID.
+	SendDuplicatePAKEs bool
+
+	// SendPAKEsWithDifferentClientIdentities, if true, causes the server to
+	// send a PAKE extension with two PAKEs that have different client
+	// identity values.
+	SendPAKEsWithDifferentClientIdentities bool
 }
 
 func (c *Config) serverInit() {

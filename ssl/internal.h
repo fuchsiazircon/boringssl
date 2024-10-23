@@ -167,6 +167,7 @@
 #include "../crypto/err/internal.h"
 #include "../crypto/internal.h"
 #include "../crypto/lhash/internal.h"
+#include "../crypto/spake2plus/internal.h"
 
 
 #if defined(OPENSSL_WINDOWS)
@@ -1999,6 +2000,7 @@ bool ssl_encrypt_client_hello(SSL_HANDSHAKE *hs, Span<const uint8_t> enc);
 enum class SSLCredentialType {
   kX509,
   kDelegated,
+  kPAKE,
 };
 
 BSSL_NAMESPACE_END
@@ -2092,6 +2094,15 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
 
   // OCSP response to be sent to the client, if requested.
   bssl::UniquePtr<CRYPTO_BUFFER> ocsp_response;
+
+  // PAKE-specific information that applications can configure for
+  // authentication.
+  bssl::Array<uint8_t> pake_context;
+  bssl::Array<uint8_t> client_identity;
+  bssl::Array<uint8_t> server_identity;
+  bssl::Array<uint8_t> password_verifier_w0;
+  bssl::Array<uint8_t> password_verifier_w1;
+  bssl::Array<uint8_t> registration_record;
 
   CRYPTO_EX_DATA ex_data;
 
@@ -2240,6 +2251,21 @@ struct SSL_HANDSHAKE_HINTS {
   Array<uint8_t> decrypted_ticket;
   bool renew_ticket = false;
   bool ignore_ticket = false;
+};
+
+class SSLPAKEShare {
+ public:
+  SSLPAKEShare(uint16_t named_pake, const uint8_t *client_identity,
+               size_t client_identity_len, const uint8_t *server_identity,
+               size_t server_identity_len, const uint8_t *pake_message,
+               size_t pake_message_len);
+  ~SSLPAKEShare();
+  static constexpr bool kAllowUniquePtr = true;
+
+  uint16_t named_pake;
+  Array<uint8_t> client_identity;
+  Array<uint8_t> server_identity;
+  Array<uint8_t> pake_message;
 };
 
 struct SSL_HANDSHAKE {
@@ -2572,6 +2598,20 @@ struct SSL_HANDSHAKE {
 
   // grease_seed is the entropy for GREASE values.
   uint8_t grease_seed[ssl_grease_last_index + 1] = {0};
+
+  // pake_share is the PAKE message exchanged over the wire, if any.
+  UniquePtr<SSLPAKEShare> pake_share;
+
+  // pake_share_bytes are the bytes of the PAKEShare to send, if any.
+  Array<uint8_t> pake_share_bytes;
+
+  // pake_participant is the PAKE participant object we are using in the
+  // handshake, if any.
+  UniquePtr<SPAKE2PLUS_CTX> pake_participant;
+
+  // pake_shared_secret is the PAKE shared secret used in lieu of the TLS ECDHE
+  // shared secret.
+  Array<uint8_t> pake_shared_secret;
 };
 
 // kMaxTickets is the maximum number of tickets to send immediately after the
@@ -2645,6 +2685,10 @@ bool ssl_setup_extension_permutation(SSL_HANDSHAKE *hs);
 // a single key share of the specified group.
 bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id);
 
+// ssl_setup_pake_shares computes the client PAKe shares and saves them in |hs|.
+// It returns true on success and false on failure.
+bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs);
+
 bool ssl_ext_key_share_parse_serverhello(SSL_HANDSHAKE *hs,
                                          Array<uint8_t> *out_secret,
                                          uint8_t *out_alert, CBS *contents);
@@ -2653,6 +2697,10 @@ bool ssl_ext_key_share_parse_clienthello(SSL_HANDSHAKE *hs, bool *out_found,
                                          uint8_t *out_alert,
                                          const SSL_CLIENT_HELLO *client_hello);
 bool ssl_ext_key_share_add_serverhello(SSL_HANDSHAKE *hs, CBB *out);
+
+bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
+                                    Array<uint8_t> *out_secret,
+                                    uint8_t *out_alert, CBS *contents);
 
 bool ssl_ext_pre_shared_key_parse_serverhello(SSL_HANDSHAKE *hs,
                                               uint8_t *out_alert,
@@ -3191,6 +3239,9 @@ struct SSL3_STATE {
   // early version, then switched to the final version. To distinguish these
   // cases, use |ssl_has_final_version|.
   uint16_t version = 0;
+
+  // negotiated_pake indicates which PAKE algorithm was negotiated, if any.
+  uint16_t negotiated_pake = 0;
 
   // early_data_skipped is the amount of early data that has been skipped by the
   // record layer.
@@ -4270,6 +4321,19 @@ struct ssl_ctx_st : public bssl::RefCounted<ssl_ctx_st> {
   // |ssl_select_cert_result_t| for details of the return values.
   ssl_select_cert_result_t (*select_certificate_cb)(const SSL_CLIENT_HELLO *) =
       nullptr;
+
+  // select_pake_cb is called before most ClientHello processing and
+  // before the decision whether to resume a session is made. It
+  // returns 1 if finding a PAKE record and setting a PAKE credential
+  // was successful, and 0 otherwise. This callback may be invoked multiple
+  // times, one for each supported named PAKE algorithm expressed from the
+  // client.
+  int (*select_pake_cb)(SSL *ssl, uint16_t named_pake,
+                        const uint8_t *client_identity,
+                        size_t client_identity_len,
+                        const uint8_t *server_identity,
+                        size_t server_identity_len, void *arg) = nullptr;
+  void *select_pake_cb_arg = nullptr;
 
   // dos_protection_cb is called once the resumption decision for a ClientHello
   // has been made. It returns one to continue the handshake or zero to
