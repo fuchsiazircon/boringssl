@@ -224,8 +224,10 @@ struct TestConfig {
   int expect_selected_credential = -1;
   std::vector<CredentialConfig> credentials;
   int private_key_delay_ms = 0;
+  bool pake = false;
+  bool pake_with_certs_too = false;
 
-  std::vector<const char*> handshaker_args;
+  std::vector<const char *> handshaker_args;
 
   bssl::UniquePtr<SSL_CTX> SetupCtx(SSL_CTX *old_ctx) const;
 
