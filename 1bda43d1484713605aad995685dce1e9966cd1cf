@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa89b8a9_d523778b",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-23T20:50:34Z",
+      "side": 1,
+      "message": "Do you anticipate `FirstUnmarkedRangeInByte` will be used elsewhere? If not, it seems like the first callsite to it only cares about the start, and the second callsite only the end, so its two halves might as well be inlined here, and reduce the complexity of extending the one-byte range.",
+      "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
