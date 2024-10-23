@@ -63,6 +63,30 @@
       },
       "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8e08d7_e3ee9510",
+        "filename": "crypto/fipsmodule/modes/gcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-10-23T04:04:36Z",
+      "side": 1,
+      "message": "I\u0027d lean towards a separate enum for the GHASH implementation, but let me know how you\u0027d like me to proceed here.  I see you\u0027re replacing delocate in https://boringssl-review.googlesource.com/c/boringssl/+/70849, so maybe you are intending to do that first?",
+      "parentUuid": "47e65f8b_5302747d",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
