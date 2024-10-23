@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"boringssl.googlesource.com/boringssl/ssl/test/runner/hpke"
+	"boringssl.googlesource.com/boringssl/ssl/test/runner/spake2plus"
 )
 
 const (
@@ -133,6 +134,7 @@ const (
 	extensionRenegotiationInfo          uint16 = 0xff01
 	extensionQUICTransportParamsLegacy  uint16 = 0xffa5 // draft-ietf-quic-tls-32 and earlier
 	extensionChannelID                  uint16 = 30032  // not IANA assigned
+	extensionPAKE                       uint16 = 35387  // not IANA assigned
 	extensionDuplicate                  uint16 = 0xffff // not IANA assigned
 	extensionEncryptedClientHello       uint16 = 0xfe0d // not IANA assigned
 	extensionECHOuterExtensions         uint16 = 0xfd00 // not IANA assigned
@@ -263,6 +265,9 @@ const (
 
 // draft-ietf-tls-esni-13, sections 7.2 and 7.2.1.
 const echAcceptConfirmationLength = 8
+
+// Temporary value; pre RFC.
+const spakeId = 0x7d96
 
 // ConnectionState records basic TLS details about the connection.
 type ConnectionState struct {
@@ -628,6 +633,10 @@ type Config struct {
 	// header includes a length field. The default is to include the length
 	// field.
 	DTLSRecordHeaderOmitLength bool
+
+	// PAKEContext, if set, configures TLS to authenticate using a low-entropy,
+	// shared secret.
+	PAKEContext *spake2plus.Context
 
 	// Bugs specifies optional misbehaviour to be used for testing other
 	// implementations.
@@ -2014,6 +2023,18 @@ type ProtocolBugs struct {
 
 	// AllowEpochOverflow allows DTLS epoch numbers to wrap around.
 	AllowEpochOverflow bool
+
+	// SendDuplicatePAKEs, if true, causes the server to send a PAKE extension
+	// with two PAKEs that have the same ID.
+	SendDuplicatePAKEs bool
+
+	// SendPAKEInHelloRetryRequest causes any HelloRetryRequest message to contain
+	// a PAKE extension.
+	SendPAKEInHelloRetryRequest bool
+
+	// UnsolicitedPAKE causes a ServerHello to contain a PAKE response, even if the
+	// client didn't request it.
+	UnsolicitedPAKE bool
 }
 
 func (c *Config) serverInit() {
