@@ -421,6 +421,7 @@ set(
   crypto/slhdsa/slhdsa.cc
   crypto/slhdsa/thash.cc
   crypto/slhdsa/wots.cc
+  crypto/spake2plus/spake2plus.cc
   crypto/spx/spx.cc
   crypto/spx/spx_address.cc
   crypto/spx/spx_fors.cc
@@ -666,6 +667,7 @@ set(
   crypto/slhdsa/params.h
   crypto/slhdsa/thash.h
   crypto/slhdsa/wots.h
+  crypto/spake2plus/internal.h
   crypto/spx/spx_address.h
   crypto/spx/spx_fors.h
   crypto/spx/spx_merkle.h
@@ -793,6 +795,7 @@ set(
   crypto/self_test.cc
   crypto/siphash/siphash_test.cc
   crypto/slhdsa/slhdsa_test.cc
+  crypto/spake2plus/spake2plus_test.cc
   crypto/spx/spx_test.cc
   crypto/stack/stack_test.cc
   crypto/test/gtest_main.cc
