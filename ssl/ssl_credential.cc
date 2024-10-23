@@ -19,6 +19,7 @@
 #include <openssl/span.h>
 
 #include "../crypto/internal.h"
+#include "../crypto/spake2plus/internal.h"
 #include "internal.h"
 
 
@@ -142,15 +143,11 @@ void ssl_credential_st::ClearCertAndKey() {
 }
 
 bool ssl_credential_st::UsesX509() const {
-  // Currently, all credential types use X.509. However, we may add other
-  // certificate types in the future. Add the checks in the setters now, so we
-  // don't forget.
-  return true;
+  return type != SSLCredentialType::kPAKE;
 }
 
 bool ssl_credential_st::UsesPrivateKey() const {
-  // Currently, all credential types use private keys. However, we may add PSK
-  return true;
+  return type != SSLCredentialType::kPAKE;
 }
 
 bool ssl_credential_st::IsComplete() const {
@@ -257,6 +254,23 @@ bool ssl_credential_st::ChainContainsIssuer(
     }
   }
   return false;
+}
+
+bool ssl_credential_st::ClaimPakeAttempt() const {
+  unsigned current_attempts_remaining =
+      pake_attempts.load(std::memory_order_relaxed);
+  for (;;) {
+    if (current_attempts_remaining == 0) {
+      OPENSSL_PUT_ERROR(SSL, SSL_R_PAKE_EXHAUSTED);
+      return false;
+    }
+    if (pake_attempts.compare_exchange_strong(current_attempts_remaining,
+                                              current_attempts_remaining - 1)) {
+      break;
+    }
+  }
+
+  return true;
 }
 
 bool ssl_credential_st::AppendIntermediateCert(UniquePtr<CRYPTO_BUFFER> cert) {
@@ -424,6 +438,105 @@ int SSL_CREDENTIAL_set1_signed_cert_timestamp_list(SSL_CREDENTIAL *cred,
 
   cred->signed_cert_timestamp_list = UpRef(sct_list);
   return 1;
+}
+
+int SSL_CREDENTIAL_SPAKE2PLUSV1_register(
+    uint8_t out_w0[32], uint8_t out_w1[32], uint8_t out_registration_record[65],
+    const uint8_t *password, size_t password_len,
+    const uint8_t *client_identity, size_t client_identity_len,
+    const uint8_t *server_identity, size_t server_identity_len) {
+  return spake2plus::Register(
+      Span(out_w0, 32), Span(out_w1, 32), Span(out_registration_record, 65),
+      Span(password, password_len), Span(client_identity, client_identity_len),
+      Span(server_identity, server_identity_len));
+}
+
+static SSL_CREDENTIAL *ssl_credential_new_spake2plusv1(
+    Span<const uint8_t> context, Span<const uint8_t> client_identity,
+    Span<const uint8_t> server_identity, unsigned attempts) {
+  SSL_CREDENTIAL *cred = New<SSL_CREDENTIAL>(SSLCredentialType::kPAKE);
+  if (cred == nullptr) {
+    return nullptr;
+  }
+
+  if (context.empty()) {
+    static const uint8_t kDefaultPAKEContext[] = "TLS-PAKE";
+    context =
+        MakeConstSpan(kDefaultPAKEContext, sizeof(kDefaultPAKEContext) - 1);
+  }
+
+  if (!cred->pake_context.CopyFrom(context) ||
+      !cred->client_identity.CopyFrom(client_identity) ||
+      !cred->server_identity.CopyFrom(server_identity)) {
+    goto err;
+  }
+
+  cred->pake_attempts.store(attempts);
+
+  return cred;
+
+err:
+  SSL_CREDENTIAL_free(cred);
+  return nullptr;
+}
+
+SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1_client(
+    const uint8_t *context, size_t context_len, const uint8_t *client_identity,
+    size_t client_identity_len, const uint8_t *server_identity,
+    size_t server_identity_len, unsigned attempts, const uint8_t *w0,
+    size_t w0_len, const uint8_t *w1, size_t w1_len) {
+  if (w0_len != spake2plus::kVerifierSize ||
+      w1_len != spake2plus::kVerifierSize ||
+      (context == nullptr && context_len != 0)) {
+    OPENSSL_PUT_ERROR(SSL, SSL_R_INVALID_SPAKE2PLUSV1_VALUE);
+    return nullptr;
+  }
+
+  SSL_CREDENTIAL *cred = ssl_credential_new_spake2plusv1(
+      MakeConstSpan(context, context_len),
+      MakeConstSpan(client_identity, client_identity_len),
+      MakeConstSpan(server_identity, server_identity_len), attempts);
+  if (!cred) {
+    return nullptr;
+  }
+
+  if (!cred->password_verifier_w0.CopyFrom(MakeConstSpan(w0, w0_len)) ||
+      !cred->password_verifier_w1.CopyFrom(MakeConstSpan(w1, w1_len))) {
+    SSL_CREDENTIAL_free(cred);
+    return nullptr;
+  }
+
+  return cred;
+}
+
+SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1_server(
+    const uint8_t *context, size_t context_len, const uint8_t *client_identity,
+    size_t client_identity_len, const uint8_t *server_identity,
+    size_t server_identity_len, unsigned attempts, const uint8_t *w0,
+    size_t w0_len, const uint8_t *registration_record,
+    size_t registration_record_len) {
+  if (w0_len != spake2plus::kVerifierSize ||
+      registration_record_len != spake2plus::kRegistrationRecordSize ||
+      (context == nullptr && context_len != 0)) {
+    return nullptr;
+  }
+
+  SSL_CREDENTIAL *cred = ssl_credential_new_spake2plusv1(
+      MakeConstSpan(context, context_len),
+      MakeConstSpan(client_identity, client_identity_len),
+      MakeConstSpan(server_identity, server_identity_len), attempts);
+  if (!cred) {
+    return nullptr;
+  }
+
+  if (!cred->password_verifier_w0.CopyFrom(MakeConstSpan(w0, w0_len)) ||
+      !cred->registration_record.CopyFrom(
+          MakeConstSpan(registration_record, registration_record_len))) {
+    SSL_CREDENTIAL_free(cred);
+    return nullptr;
+  }
+
+  return cred;
 }
 
 int SSL_CTX_add1_credential(SSL_CTX *ctx, SSL_CREDENTIAL *cred) {

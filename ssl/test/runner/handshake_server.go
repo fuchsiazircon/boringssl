@@ -688,7 +688,7 @@ func (hs *serverHandshakeState) doTLS13Handshake() error {
 		return errors.New("tls: early data extension received in DTLS")
 	}
 
-	hs.hello.hasKeyShare = true
+	hs.hello.hasKeyShare = config.PAKEContext == nil && !config.Bugs.UnsolicitedPAKE
 	if hs.sessionState != nil && config.Bugs.NegotiatePSKResumption {
 		hs.hello.hasKeyShare = false
 	}
@@ -725,6 +725,28 @@ ResendHelloRetryRequest:
 	if len(config.Bugs.CustomHelloRetryRequestExtension) > 0 {
 		sendHelloRetryRequest = true
 		helloRetryRequest.customExtension = config.Bugs.CustomHelloRetryRequestExtension
+	}
+
+	var pakeMessage []byte
+	if config.Bugs.SendPAKEInHelloRetryRequest {
+		helloRetryRequest.pakeId = spakeId
+		helloRetryRequest.pakeMessage = []byte{1}
+	} else if config.PAKEContext != nil && hs.sessionState == nil {
+		if len(hs.clientHello.pakeShares) == 0 {
+			return errors.New("tls: client not configured with PAKE")
+		}
+		if !bytes.Equal(hs.clientHello.pakeClientId, config.PAKEContext.IdProver) ||
+			!bytes.Equal(hs.clientHello.pakeServerId, config.PAKEContext.IdVerifier) {
+			return fmt.Errorf("tls: client configured with different PAKE identities: got (%x, %x), wanted (%x, %x)", hs.clientHello.pakeClientId, hs.clientHello.pakeServerId, config.PAKEContext.IdProver, config.PAKEContext.IdVerifier)
+		}
+		for _, pake := range hs.clientHello.pakeShares {
+			if pake.id == spakeId {
+				pakeMessage = pake.msg
+			}
+		}
+		if pakeMessage == nil {
+			return errors.New("tls: client does not support SPAKE2+")
+		}
 	}
 
 	var selectedKeyShare *keyShareEntry
@@ -1013,6 +1035,21 @@ ResendHelloRetryRequest:
 				keyExchange: ciphertext,
 			}
 		}
+	} else if config.PAKEContext != nil && hs.sessionState == nil {
+		share, confirm, sharedSecret, err := config.PAKEContext.ProcessProverShare(pakeMessage)
+		if err != nil {
+			c.sendAlert(alertHandshakeFailure)
+			return fmt.Errorf("while processing SPAKE2+ prover share: %w", err)
+		}
+		hs.finishedHash.nextSecret()
+		hs.finishedHash.addEntropy(sharedSecret)
+		hs.hello.pakeId = spakeId
+		hs.hello.pakeMessage = slices.Concat(share, confirm)
+	} else if config.Bugs.UnsolicitedPAKE {
+		hs.finishedHash.nextSecret()
+		hs.finishedHash.addEntropy(hs.finishedHash.zeroSecret())
+		hs.hello.pakeId = spakeId
+		hs.hello.pakeMessage = []byte{1}
 	} else {
 		hs.finishedHash.nextSecret()
 		hs.finishedHash.addEntropy(hs.finishedHash.zeroSecret())
@@ -1066,7 +1103,7 @@ ResendHelloRetryRequest:
 		c.writeRecord(recordTypeHandshake, encryptedExtensions.marshal())
 	}
 
-	if hs.sessionState == nil {
+	if hs.sessionState == nil && config.PAKEContext == nil {
 		if config.ClientAuth >= RequestClientCert {
 			// Request a client certificate
 			certReq := &certificateRequestMsg{
@@ -2039,8 +2076,7 @@ func (hs *serverHandshakeState) doFullHandshake() error {
 func (hs *serverHandshakeState) establishKeys() error {
 	c := hs.c
 
-	clientMAC, serverMAC, clientKey, serverKey, clientIV, serverIV :=
-		keysFromMasterSecret(c.vers, hs.suite, hs.masterSecret, hs.clientHello.random, hs.hello.random, hs.suite.macLen, hs.suite.keyLen, hs.suite.ivLen(c.vers))
+	clientMAC, serverMAC, clientKey, serverKey, clientIV, serverIV := keysFromMasterSecret(c.vers, hs.suite, hs.masterSecret, hs.clientHello.random, hs.hello.random, hs.suite.macLen, hs.suite.keyLen, hs.suite.ivLen(c.vers))
 
 	var clientCipher, serverCipher any
 	var clientHash, serverHash macFunction
