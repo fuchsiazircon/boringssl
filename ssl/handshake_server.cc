@@ -781,6 +781,18 @@ static enum ssl_hs_wait_t do_read_client_hello_after_ech(SSL_HANDSHAKE *hs) {
     return ssl_hs_error;
   }
 
+  // Call back to the application to determine if PAKE should be used or
+  // negotiated.
+  if (ssl->ctx->select_pake_cb != NULL && hs->pake_share.get() != nullptr) {
+    (void)ssl->ctx->select_pake_cb(hs->ssl, hs->pake_share->named_pake,
+                                   hs->pake_share->client_identity.data(),
+                                   hs->pake_share->client_identity.size(),
+                                   hs->pake_share->server_identity.data(),
+                                   hs->pake_share->server_identity.size(),
+                                   ssl->ctx->select_pake_cb_arg);
+    // TODO(caw): implement protocol simulation if a PAKE record was not found
+  }
+
   hs->state = state12_cert_callback;
   return ssl_hs_ok;
 }
