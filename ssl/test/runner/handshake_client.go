@@ -673,6 +673,34 @@ func (hs *clientHandshakeState) createClientHello(innerHello *clientHelloMsg, ec
 		}
 	}
 
+	numPAKEConfigs := 0
+	if ctx := c.config.PAKEContext; ctx != nil {
+		share, err := ctx.GenerateProverShare()
+		if err != nil {
+			return nil, err
+		}
+		hello.pakeClientId = ctx.IdProver
+		hello.pakeServerId = ctx.IdVerifier
+		hello.pakeShares = append(hello.pakeShares, pakeShare{id: spakeId, msg: share})
+		numPAKEConfigs++
+	}
+	if c.config.Bugs.SendDuplicatePAKEs {
+		hello.pakeClientId = []byte("client")
+		hello.pakeServerId = []byte("server")
+		hello.pakeShares = append(hello.pakeShares, pakeShare{id: 1, msg: []byte{1}})
+		hello.pakeShares = append(hello.pakeShares, pakeShare{id: 1, msg: []byte{1}})
+		numPAKEConfigs++
+	}
+	if numPAKEConfigs > 1 {
+		panic("at most one of PAKEContext, SendDuplicatePAKEs, or SendPAKEsWithDifferentClientIdentities may be set")
+	} else if numPAKEConfigs == 1 {
+		if maxVersion < VersionTLS13 {
+			panic("The PAKE extension is only supported in TLS 1.3")
+		}
+		hello.hasKeyShares = false
+		hello.keyShares = nil
+	}
+
 	possibleCipherSuites := c.config.cipherSuites()
 	hello.cipherSuites = make([]uint16, 0, len(possibleCipherSuites))
 
@@ -1123,29 +1151,47 @@ func (hs *clientHandshakeState) doTLS13Handshake(msg any) error {
 	}
 	hs.finishedHash.addEntropy(pskSecret)
 
-	if !hs.serverHello.hasKeyShare {
-		c.sendAlert(alertUnsupportedExtension)
-		return errors.New("tls: server omitted KeyShare on resumption.")
-	}
-
-	// Resolve ECDHE and compute the handshake secret.
-	ecdheSecret := zeroSecret
-	if !c.config.Bugs.MissingKeyShare && !c.config.Bugs.SecondClientHelloMissingKeyShare {
-		kem, ok := hs.keyShares[hs.serverHello.keyShare.group]
-		if !ok {
-			c.sendAlert(alertHandshakeFailure)
-			return errors.New("tls: server selected an unsupported group")
+	sharedSecret := zeroSecret
+	if len(hs.serverHello.pakeMessage) != 0 {
+		if c.config.PAKEContext == nil {
+			return errors.New("server selected a PAKE unexpectedly")
 		}
-		c.curveID = hs.serverHello.keyShare.group
+		if hs.serverHello.pakeId != spakeId {
+			return errors.New("server selected an unknown PAKE")
+		}
+		if expected := 65 + 32; len(hs.serverHello.pakeMessage) != expected {
+			return fmt.Errorf("wrong length SPAKE2+ message, got %d, want %d", len(hs.serverHello.pakeMessage), expected)
+		}
 
 		var err error
-		ecdheSecret, err = kem.decap(c.config, hs.serverHello.keyShare.keyExchange)
-		if err != nil {
+		if _, sharedSecret, err = c.config.PAKEContext.ComputeProverConfirmation(hs.serverHello.pakeMessage[:65], hs.serverHello.pakeMessage[65:]); err != nil {
 			return err
 		}
+	} else {
+		if !hs.serverHello.hasKeyShare {
+			c.sendAlert(alertUnsupportedExtension)
+			return errors.New("tls: server omitted KeyShare on resumption.")
+		}
+
+		// Resolve ECDHE and compute the handshake secret.
+		if !c.config.Bugs.MissingKeyShare && !c.config.Bugs.SecondClientHelloMissingKeyShare {
+			kem, ok := hs.keyShares[hs.serverHello.keyShare.group]
+			if !ok {
+				c.sendAlert(alertHandshakeFailure)
+				return errors.New("tls: server selected an unsupported group")
+			}
+			c.curveID = hs.serverHello.keyShare.group
+
+			var err error
+			sharedSecret, err = kem.decap(c.config, hs.serverHello.keyShare.keyExchange)
+			if err != nil {
+				return err
+			}
+		}
 	}
+
 	hs.finishedHash.nextSecret()
-	hs.finishedHash.addEntropy(ecdheSecret)
+	hs.finishedHash.addEntropy(sharedSecret)
 	hs.writeServerHash(hs.serverHello.marshal())
 
 	// Derive handshake traffic keys and switch read key to handshake
@@ -1178,6 +1224,8 @@ func (hs *clientHandshakeState) doTLS13Handshake(msg any) error {
 		c.peerCertificates = hs.session.serverCertificates
 		c.sctList = hs.session.sctList
 		c.ocspResponse = hs.session.ocspResponse
+	} else if c.config.PAKEContext != nil {
+		// The PAKE authenticates the connection.
 	} else {
 		msg, err := c.readHandshake()
 		if err != nil {
@@ -1867,8 +1915,7 @@ func (hs *clientHandshakeState) verifyCertificates(certMsg *certificateMsg) erro
 func (hs *clientHandshakeState) establishKeys() error {
 	c := hs.c
 
-	clientMAC, serverMAC, clientKey, serverKey, clientIV, serverIV :=
-		keysFromMasterSecret(c.vers, hs.suite, hs.masterSecret, hs.hello.random, hs.serverHello.random, hs.suite.macLen, hs.suite.keyLen, hs.suite.ivLen(c.vers))
+	clientMAC, serverMAC, clientKey, serverKey, clientIV, serverIV := keysFromMasterSecret(c.vers, hs.suite, hs.masterSecret, hs.hello.random, hs.serverHello.random, hs.suite.macLen, hs.suite.keyLen, hs.suite.ivLen(c.vers))
 	var clientCipher, serverCipher any
 	var clientHash, serverHash macFunction
 	if hs.suite.cipher != nil {
