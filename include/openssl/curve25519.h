@@ -182,7 +182,6 @@ OPENSSL_EXPORT int SPAKE2_process_msg(SPAKE2_CTX *ctx, uint8_t *out_key,
                                       const uint8_t *their_msg,
                                       size_t their_msg_len);
 
-
 #if defined(__cplusplus)
 }  // extern C
 
