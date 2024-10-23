@@ -43,6 +43,7 @@
 #include <openssl/x509.h>
 
 #include "../crypto/internal.h"
+#include "../crypto/spake2plus/internal.h"
 #include "../crypto/test/file_util.h"
 #include "../crypto/test/test_util.h"
 #include "internal.h"
@@ -3780,7 +3781,6 @@ TEST_P(SSLVersionTest, DefaultTicketKeyRotation) {
                                      true /* changed */));
 
   // Verify ticket resumption actually works.
-  bssl::UniquePtr<SSL> client, server;
   bssl::UniquePtr<SSL_SESSION> session =
       CreateClientSession(client_ctx_.get(), server_ctx_.get());
   ASSERT_TRUE(session);
@@ -9855,6 +9855,120 @@ TEST(SSLTest, SetGetCompliancePolicy) {
     SSL_set_compliance_policy(ssl.get(), policy);
     EXPECT_EQ(SSL_get_compliance_policy(ssl.get()), policy);
   }
+}
+
+TEST(SSLTest, SPAKE2PLUS) {
+  uint8_t pw_verifier_w0[spake2plus::kVerifierSize];
+  uint8_t pw_verifier_w1[spake2plus::kVerifierSize];
+  uint8_t registration_record[spake2plus::kRegistrationRecordSize];
+
+  static const uint8_t kContext[] = "test context";
+  static const uint8_t kPassword[] = "password";
+  static const uint8_t kClientIdentity[] = "client";
+  static const uint8_t kServerIdentity[] = "server";
+
+  ASSERT_TRUE(spake2plus::Register(pw_verifier_w0, pw_verifier_w1,
+                                   registration_record, kPassword,
+                                   kClientIdentity, kServerIdentity));
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1_client(
+          kContext, sizeof(kContext), kClientIdentity, sizeof(kClientIdentity),
+          kServerIdentity, sizeof(kServerIdentity), /*attempts=*/1,
+          pw_verifier_w0, sizeof(pw_verifier_w0), pw_verifier_w1,
+          sizeof(pw_verifier_w1)));
+  ASSERT_TRUE(client_cred);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> server_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1_server(
+          kContext, sizeof(kContext), kClientIdentity, sizeof(kClientIdentity),
+          kServerIdentity, sizeof(kServerIdentity), /*attempts=*/1,
+          pw_verifier_w0, sizeof(pw_verifier_w0), registration_record,
+          sizeof(registration_record)));
+  ASSERT_TRUE(server_cred);
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+  ASSERT_TRUE(SSL_CTX_add1_credential(server_ctx.get(), server_cred.get()));
+
+  bssl::UniquePtr<SSL> client, server;
+  ASSERT_TRUE(ConnectClientAndServer(&client, &server, client_ctx.get(),
+                                     server_ctx.get()));
+}
+
+TEST(SSLTest, SPAKE2PLUSResumption) {
+  uint8_t pw_verifier_w0[spake2plus::kVerifierSize];
+  uint8_t pw_verifier_w1[spake2plus::kVerifierSize];
+  uint8_t registration_record[spake2plus::kRegistrationRecordSize];
+
+  std::string context = "test context";
+  std::string pw = "password";
+  std::string client_identity = "client";
+  std::string server_identity = "server";
+
+  ASSERT_TRUE(spake2plus::Register(
+      pw_verifier_w0, pw_verifier_w1, registration_record, StringAsBytes(pw),
+      StringAsBytes(client_identity), StringAsBytes(server_identity)));
+
+  bssl::UniquePtr<SSL_CTX> client_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(client_ctx);
+  bssl::UniquePtr<SSL_CTX> server_ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(server_ctx);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> client_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1_client(
+          reinterpret_cast<const uint8_t *>(context.data()), context.size(),
+          reinterpret_cast<const uint8_t *>(client_identity.data()),
+          client_identity.size(),
+          reinterpret_cast<const uint8_t *>(server_identity.data()),
+          server_identity.size(), /*attempts=*/1, pw_verifier_w0,
+          sizeof(pw_verifier_w0), pw_verifier_w1, sizeof(pw_verifier_w1)));
+  ASSERT_TRUE(client_cred);
+
+  bssl::UniquePtr<SSL_CREDENTIAL> server_cred(
+      SSL_CREDENTIAL_new_SPAKE2PLUSV1_server(
+          reinterpret_cast<const uint8_t *>(context.data()), context.size(),
+          reinterpret_cast<const uint8_t *>(client_identity.data()),
+          client_identity.size(),
+          reinterpret_cast<const uint8_t *>(server_identity.data()),
+          server_identity.size(), /*attempts=*/1, pw_verifier_w0,
+          sizeof(pw_verifier_w0), registration_record,
+          sizeof(registration_record)));
+  ASSERT_TRUE(server_cred);
+
+  ASSERT_TRUE(SSL_CTX_add1_credential(client_ctx.get(), client_cred.get()));
+  ASSERT_TRUE(SSL_CTX_add1_credential(server_ctx.get(), server_cred.get()));
+
+  static const time_t kStartTime = 1001;
+  g_current_time.tv_sec = kStartTime;
+
+  SSL_CTX_set_timeout(server_ctx.get(), std::numeric_limits<uint32_t>::max());
+  SSL_CTX_set_session_psk_dhe_timeout(server_ctx.get(),
+                                      std::numeric_limits<uint32_t>::max());
+
+  SSL_CTX_set_current_time_cb(client_ctx.get(), FrozenTimeCallback);
+  SSL_CTX_set_current_time_cb(server_ctx.get(), CurrentTimeCallback);
+
+  SSL_CTX_set_session_cache_mode(client_ctx.get(), SSL_SESS_CACHE_BOTH);
+  SSL_CTX_set_session_cache_mode(server_ctx.get(), SSL_SESS_CACHE_OFF);
+
+  // Initialize ticket_key with the current key and check that it was
+  // initialized to something, not all zeros.
+  uint8_t ticket_key[kTicketKeyLen] = {0};
+  TRACED_CALL(
+      ExpectTicketKeyChanged(server_ctx.get(), ticket_key, true /* changed */));
+
+  // Verify resumption after a SPAKE2+ handshake works
+  bssl::UniquePtr<SSL> client, server;
+  bssl::UniquePtr<SSL_SESSION> session =
+      CreateClientSession(client_ctx.get(), server_ctx.get());
+  ASSERT_TRUE(session);
+  TRACED_CALL(ExpectSessionReused(client_ctx.get(), server_ctx.get(),
+                                  session.get(), true /* reused */));
 }
 
 }  // namespace
