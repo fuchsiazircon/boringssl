@@ -16,10 +16,11 @@
 
 #include <assert.h>
 
+#include <openssl/spake2plus.h>
 #include <openssl/span.h>
 
-#include "internal.h"
 #include "../crypto/internal.h"
+#include "internal.h"
 
 
 BSSL_NAMESPACE_BEGIN
@@ -27,8 +28,7 @@ BSSL_NAMESPACE_BEGIN
 // new_leafless_chain returns a fresh stack of buffers set to {nullptr}.
 static UniquePtr<STACK_OF(CRYPTO_BUFFER)> new_leafless_chain(void) {
   UniquePtr<STACK_OF(CRYPTO_BUFFER)> chain(sk_CRYPTO_BUFFER_new_null());
-  if (!chain ||
-      !sk_CRYPTO_BUFFER_push(chain.get(), nullptr)) {
+  if (!chain || !sk_CRYPTO_BUFFER_push(chain.get(), nullptr)) {
     return nullptr;
   }
 
@@ -143,14 +143,16 @@ void ssl_credential_st::ClearCertAndKey() {
 }
 
 bool ssl_credential_st::UsesX509() const {
-  // Currently, all credential types use X.509. However, we may add other
-  // certificate types in the future. Add the checks in the setters now, so we
-  // don't forget.
+  if (type == SSLCredentialType::kPAKE) {
+    return false;
+  }
   return true;
 }
 
 bool ssl_credential_st::UsesPrivateKey() const {
-  // Currently, all credential types use private keys. However, we may add PSK
+  if (type == SSLCredentialType::kPAKE) {
+    return false;
+  }
   return true;
 }
 
@@ -240,12 +242,12 @@ void ssl_credential_st::ClearIntermediateCerts() {
 
 bool ssl_credential_st::ChainContainsIssuer(
     bssl::Span<const uint8_t> dn) const {
-    if (UsesX509()) {
-    // TODO(bbe) This is used for matching a chain by CA name for the CA extension.
-    // If we require a chain to be present, we could remove any remaining parts
-    // of the chain after the found issuer, on the assumption that the peer
-    // sending the CA extension has the issuer in their trust store and does not
-    // need us to waste bytes on the wire.
+  if (UsesX509()) {
+    // TODO(bbe) This is used for matching a chain by CA name for the CA
+    // extension. If we require a chain to be present, we could remove any
+    // remaining parts of the chain after the found issuer, on the assumption
+    // that the peer sending the CA extension has the issuer in their trust
+    // store and does not need us to waste bytes on the wire.
     CBS dn_cbs;
     CBS_init(&dn_cbs, dn.data(), dn.size());
     for (size_t i = 0; i < sk_CRYPTO_BUFFER_num(chain.get()); i++) {
@@ -282,6 +284,10 @@ SSL_CREDENTIAL *SSL_CREDENTIAL_new_x509(void) {
 
 SSL_CREDENTIAL *SSL_CREDENTIAL_new_delegated(void) {
   return New<SSL_CREDENTIAL>(SSLCredentialType::kDelegated);
+}
+
+SSL_CREDENTIAL *SSL_CREDENTIAL_new_SPAKE2PLUSV1(void) {
+  return New<SSL_CREDENTIAL>(SSLCredentialType::kPAKE);
 }
 
 void SSL_CREDENTIAL_up_ref(SSL_CREDENTIAL *cred) { cred->UpRefInternal(); }
@@ -344,8 +350,8 @@ int SSL_CREDENTIAL_set1_cert_chain(SSL_CREDENTIAL *cred,
   return 1;
 }
 
-int SSL_CREDENTIAL_set1_delegated_credential(
-    SSL_CREDENTIAL *cred, CRYPTO_BUFFER *dc) {
+int SSL_CREDENTIAL_set1_delegated_credential(SSL_CREDENTIAL *cred,
+                                             CRYPTO_BUFFER *dc) {
   if (cred->type != SSLCredentialType::kDelegated) {
     OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
@@ -424,6 +430,60 @@ int SSL_CREDENTIAL_set1_signed_cert_timestamp_list(SSL_CREDENTIAL *cred,
   }
 
   cred->signed_cert_timestamp_list = UpRef(sct_list);
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_identities(
+    SSL_CREDENTIAL *cred, const uint8_t *context, size_t context_len,
+    const uint8_t *client_identity, size_t client_identity_len,
+    const uint8_t *server_identity, size_t server_identity_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->pake_context.CopyFrom(MakeConstSpan(context, context_len));
+  cred->client_identity.CopyFrom(
+      MakeConstSpan(client_identity, client_identity_len));
+  cred->server_identity.CopyFrom(
+      MakeConstSpan(server_identity, server_identity_len));
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_client_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  if (password_verifier_len != (2 * SPAKE2PLUS_MAX_VERIFIER_SIZE)) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_PASSED_INVALID_PARAMETER);
+    return 0;
+  }
+
+  cred->password_verifier_w0.CopyFrom(
+      MakeConstSpan(password_verifier, SPAKE2PLUS_MAX_VERIFIER_SIZE));
+  cred->password_verifier_w1.CopyFrom(
+      MakeConstSpan(password_verifier + SPAKE2PLUS_MAX_VERIFIER_SIZE,
+                    SPAKE2PLUS_MAX_VERIFIER_SIZE));
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_PAKE_server_password_record(
+    SSL_CREDENTIAL *cred, const uint8_t *password_verifier,
+    size_t password_verifier_len, const uint8_t *registration_record,
+    size_t registration_record_len) {
+  if (cred->type != SSLCredentialType::kPAKE) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->password_verifier_w0.CopyFrom(
+      MakeConstSpan(password_verifier, password_verifier_len));
+  cred->registration_record.CopyFrom(
+      MakeConstSpan(registration_record, registration_record_len));
   return 1;
 }
 
