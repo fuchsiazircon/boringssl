@@ -16,6 +16,24 @@
       "message": "Do you anticipate `FirstUnmarkedRangeInByte` will be used elsewhere? If not, it seems like the first callsite to it only cares about the start, and the second callsite only the end, so its two halves might as well be inlined here, and reduce the complexity of extending the one-byte range.",
       "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea254d3_04c98e0f",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-23T21:07:56Z",
+      "side": 1,
+      "message": "This call site cares about both the start and end. It\u0027s the `!should_extend` case. That is, whether the unmarked range begins and ends at the same byte.",
+      "parentUuid": "aa89b8a9_d523778b",
+      "revId": "1bda43d1484713605aad995685dce1e9966cd1cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
