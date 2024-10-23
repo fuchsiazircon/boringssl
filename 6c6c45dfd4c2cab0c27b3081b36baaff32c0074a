@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9faef4_5a2775b8",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-23T21:49:37Z",
+      "side": 1,
+      "message": "Is this a statement about inputs to this function, its return value, or both?",
+      "revId": "6c6c45dfd4c2cab0c27b3081b36baaff32c0074a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2261da4_a604545d",
+        "filename": "ssl/ssl_internal_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-23T21:49:37Z",
+      "side": 1,
+      "message": "Should `kMaxSequence - 0xff` here be `kMaxSequence00`?",
+      "revId": "6c6c45dfd4c2cab0c27b3081b36baaff32c0074a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
