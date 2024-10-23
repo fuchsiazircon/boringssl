@@ -152,7 +152,8 @@ SSL_HANDSHAKE::SSL_HANDSHAKE(SSL *ssl_arg)
       apply_jdk11_workaround(false),
       can_release_private_key(false),
       channel_id_negotiated(false),
-      received_hello_verify_request(false) {
+      received_hello_verify_request(false),
+      pake_participant(nullptr) {
   assert(ssl);
 
   // Draw entropy for all GREASE values at once. This avoids calling
@@ -164,6 +165,7 @@ SSL_HANDSHAKE::SSL_HANDSHAKE(SSL *ssl_arg)
 
 SSL_HANDSHAKE::~SSL_HANDSHAKE() {
   ssl->ctx->x509_method->hs_flush_cached_ca_names(this);
+  OPENSSL_free(this->pake_participant);
 }
 
 bool SSL_HANDSHAKE::GetClientHello(SSLMessage *out_msg,

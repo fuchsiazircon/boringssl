@@ -399,6 +399,7 @@ enum {
 #define ERR_R_PASSED_NULL_PARAMETER (3 | ERR_R_FATAL)
 #define ERR_R_INTERNAL_ERROR (4 | ERR_R_FATAL)
 #define ERR_R_OVERFLOW (5 | ERR_R_FATAL)
+#define ERR_R_PASSED_INVALID_PARAMETER (6 | ERR_R_FATAL)
 
 
 // Deprecated functions.
