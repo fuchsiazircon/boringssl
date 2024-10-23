@@ -673,6 +673,32 @@ func (hs *clientHandshakeState) createClientHello(innerHello *clientHelloMsg, ec
 		}
 	}
 
+	numPAKEBugs := 0
+	if c.config.Bugs.SendValidPAKEExtension {
+		hello.pakes = append(hello.pakes, pake{id: 1, clientIdentity: []byte{1}, serverIdentity: []byte{2}, msg: []byte{3}})
+		hello.pakes = append(hello.pakes, pake{id: 2, clientIdentity: []byte{1}, serverIdentity: []byte{2}, msg: []byte{3}})
+		numPAKEBugs++
+	}
+	if c.config.Bugs.SendDuplicatePAKEs {
+		hello.pakes = append(hello.pakes, pake{id: 1, clientIdentity: []byte{1}, serverIdentity: []byte{2}, msg: []byte{3}})
+		hello.pakes = append(hello.pakes, pake{id: 1, clientIdentity: []byte{1}, serverIdentity: []byte{2}, msg: []byte{3}})
+		numPAKEBugs++
+	}
+	if c.config.Bugs.SendPAKEsWithDifferentClientIdentities {
+		hello.pakes = append(hello.pakes, pake{id: 1, clientIdentity: []byte{1}, serverIdentity: []byte{2}, msg: []byte{3}})
+		hello.pakes = append(hello.pakes, pake{id: 2, clientIdentity: []byte{2}, serverIdentity: []byte{2}, msg: []byte{3}})
+		numPAKEBugs++
+	}
+	if numPAKEBugs > 1 {
+		panic("at most one of SendDuplicatePAKEs, SendPAKEsWithDifferentClientIdentities, or SendValidPAKEExtension may be set")
+	} else if numPAKEBugs == 1 {
+		if maxVersion < VersionTLS13 {
+			panic("SendValidPAKEExtension is only supported in TLS 1.3")
+		}
+		hello.hasKeyShares = false
+		hello.keyShares = nil
+	}
+
 	possibleCipherSuites := c.config.cipherSuites()
 	hello.cipherSuites = make([]uint16, 0, len(possibleCipherSuites))
 
