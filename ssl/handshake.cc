@@ -22,6 +22,24 @@
 
 BSSL_NAMESPACE_BEGIN
 
+SSLPAKEShare::SSLPAKEShare(uint16_t in_named_pake,
+                           const uint8_t *in_client_identity,
+                           size_t in_client_identity_len,
+                           const uint8_t *in_server_identity,
+                           size_t in_server_identity_len,
+                           const uint8_t *in_pake_message,
+                           size_t in_pake_message_len) {
+  this->named_pake = in_named_pake;
+  this->client_identity.CopyFrom(
+      MakeConstSpan(in_client_identity, in_client_identity_len));
+  this->server_identity.CopyFrom(
+      MakeConstSpan(in_server_identity, in_server_identity_len));
+  this->pake_message.CopyFrom(
+      MakeConstSpan(in_pake_message, in_pake_message_len));
+}
+
+SSLPAKEShare::~SSLPAKEShare() = default;
+
 SSL_HANDSHAKE::SSL_HANDSHAKE(SSL *ssl_arg)
     : ssl(ssl_arg),
       transcript(SSL_is_dtls(ssl_arg)),

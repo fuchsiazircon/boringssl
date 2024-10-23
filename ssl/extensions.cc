@@ -31,6 +31,7 @@
 #include <openssl/rand.h>
 
 #include "../crypto/internal.h"
+#include "../crypto/spake2plus/internal.h"
 #include "internal.h"
 
 
@@ -2241,7 +2242,8 @@ bool ssl_ext_key_share_parse_clienthello(SSL_HANDSHAKE *hs, bool *out_found,
                                          Span<const uint8_t> *out_peer_key,
                                          uint8_t *out_alert,
                                          const SSL_CLIENT_HELLO *client_hello) {
-  // We only support connections that include an ECDHE key exchange.
+  // We only support connections that include an ECDHE key exchange, or use a
+  // PAKE.
   CBS contents;
   if (!ssl_client_hello_get_extension(client_hello, &contents,
                                       TLSEXT_TYPE_key_share)) {
@@ -2290,7 +2292,30 @@ bool ssl_ext_key_share_parse_clienthello(SSL_HANDSHAKE *hs, bool *out_found,
   return true;
 }
 
+bool ssl_ext_pake_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
+  if (hs->pake_share_bytes.empty()) {
+    return true;
+  }
+
+  CBB pake_ext, pake_msg;
+  if (!CBB_add_u16(out, TLSEXT_TYPE_pake) ||
+      !CBB_add_u16_length_prefixed(out, &pake_ext) ||
+      !CBB_add_u16(&pake_ext, TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) ||
+      !CBB_add_u16_length_prefixed(&pake_ext, &pake_msg) ||
+      !CBB_add_bytes(&pake_msg, hs->pake_share_bytes.data(),
+                     hs->pake_share_bytes.size()) ||
+      !CBB_flush(out)) {
+    return false;
+  }
+  return true;
+}
+
 bool ssl_ext_key_share_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
+  if (!hs->pake_share_bytes.empty()) {
+    // We don't add the key share extension if a PAKE is offered.
+    return true;
+  }
+
   CBB entry, ciphertext;
   if (!CBB_add_u16(out, TLSEXT_TYPE_key_share) ||
       !CBB_add_u16_length_prefixed(out, &entry) ||
@@ -2822,6 +2847,216 @@ static bool cert_compression_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
   return true;
 }
 
+// PAKEs
+//
+// See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html
+
+static bool get_credential_list(const SSL_HANDSHAKE *hs,
+                                Array<SSL_CREDENTIAL *> *out) {
+  CERT *cert = hs->config->cert.get();
+
+  size_t num_creds = cert->credentials.size();
+  bool include_legacy = cert->legacy_credential->IsComplete();
+  if (include_legacy) {
+    num_creds++;
+  }
+
+  if (!out->Init(num_creds)) {
+    return false;
+  }
+
+  for (size_t i = 0; i < cert->credentials.size(); i++) {
+    (*out)[i] = cert->credentials[i].get();
+  }
+  if (include_legacy) {
+    (*out)[num_creds - 1] = cert->legacy_credential.get();
+  }
+  return true;
+}
+
+bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs) {
+  hs->pake_share_bytes.Reset();
+  if (hs->max_version < TLS1_3_VERSION) {
+    return true;
+  }
+
+  Array<SSL_CREDENTIAL *> creds;
+  if (!get_credential_list(hs, &creds)) {
+    return false;
+  }
+
+  // Scan for a PAKE credential.
+  SSL_CREDENTIAL *client_cred = nullptr;
+  for (SSL_CREDENTIAL *cred : creds) {
+    if (cred->type == SSLCredentialType::kPAKE) {
+      client_cred = cred;
+      break;
+    }
+  }
+
+  if (client_cred == nullptr) {
+    // If there were no configured PAKE credentials, proceed without filling
+    // in the PAKE extension.
+    return true;
+  }
+
+  hs->pake_participant.reset(SPAKE2PLUS_CTX_new_prover(
+      client_cred->pake_context.data(), client_cred->pake_context.size(),
+      client_cred->client_identity.data(), client_cred->client_identity.size(),
+      client_cred->server_identity.data(), client_cred->server_identity.size(),
+      client_cred->password_verifier_w0.data(),
+      client_cred->password_verifier_w0.size(),
+      client_cred->password_verifier_w1.data(),
+      client_cred->password_verifier_w1.size()));
+
+  uint8_t prover_share[SPAKE2PLUS_SHARE_SIZE];
+  size_t prover_share_len = sizeof(prover_share);
+  if (!SPAKE2PLUS_generate_prover_share(hs->pake_participant.get(),
+                                        prover_share)) {
+    return false;
+  }
+
+  const uint16_t kNamedPAKE = TLS1_3_NAMED_PAKE_SPAKE2PLUSV1;
+  hs->pake_share = MakeUnique<SSLPAKEShare>(
+      kNamedPAKE, client_cred->client_identity.data(),
+      client_cred->client_identity.size(), client_cred->server_identity.data(),
+      client_cred->server_identity.size(), prover_share, prover_share_len);
+  hs->credential = UpRef(client_cred);
+
+  bssl::ScopedCBB cbb;
+  CBB pake_share, client_identity, server_identity, pake_message;
+  if (!CBB_init(cbb.get(), SPAKE2PLUS_REGISTRATION_RECORD_SIZE) ||
+      !CBB_add_u16_length_prefixed(cbb.get(), &pake_share) ||
+      !CBB_add_u16(&pake_share, kNamedPAKE) ||
+      !CBB_add_u16_length_prefixed(&pake_share, &client_identity) ||
+      !CBB_add_bytes(&client_identity, client_cred->client_identity.data(),
+                     client_cred->client_identity.size()) ||
+      !CBB_add_u16_length_prefixed(&pake_share, &server_identity) ||
+      !CBB_add_bytes(&server_identity, client_cred->server_identity.data(),
+                     client_cred->server_identity.size()) ||
+      !CBB_add_u16_length_prefixed(&pake_share, &pake_message) ||
+      !CBB_add_bytes(&pake_message, prover_share, prover_share_len) ||
+      !CBB_flush(cbb.get())) {
+    return false;
+  }
+
+  return CBBFinishArray(cbb.get(), &hs->pake_share_bytes);
+}
+
+static bool ext_pake_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
+                                     CBB *out_compressible,
+                                     ssl_client_hello_type_t type) {
+  if (hs->pake_share_bytes.empty()) {
+    return true;
+  }
+
+  CBB pake_share_bytes;
+  if (!CBB_add_u16(out_compressible, TLSEXT_TYPE_pake) ||
+      !CBB_add_u16_length_prefixed(out_compressible, &pake_share_bytes) ||
+      !CBB_add_bytes(&pake_share_bytes, hs->pake_share_bytes.data(),
+                     hs->pake_share_bytes.size()) ||
+      !CBB_flush(out_compressible)) {
+    return false;
+  }
+
+  return true;
+}
+
+bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
+                                    Array<uint8_t> *out_secret,
+                                    uint8_t *out_alert, CBS *contents) {
+  *out_alert = SSL_AD_DECODE_ERROR;
+  CBS pake_message;
+  uint16_t named_pake;
+  if (!CBS_get_u16(contents, &named_pake) ||
+      !CBS_get_u16_length_prefixed(contents, &pake_message) ||
+      CBS_len(contents) != 0 ||  //
+      named_pake != TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
+    return false;
+  }
+
+  // Check that the server's PAKE share consists of the right number of
+  // bytes for a PAKE share and a key confirmation message.
+  if (CBS_len(&pake_message) !=
+      SPAKE2PLUS_SHARE_SIZE + SPAKE2PLUS_CONFIRM_SIZE) {
+    return false;
+  }
+
+  *out_alert = SSL_AD_INTERNAL_ERROR;
+  uint8_t prover_confirm[SPAKE2PLUS_CONFIRM_SIZE];
+  uint8_t prover_secret[SPAKE2PLUS_SECRET_SIZE];
+  if (!SPAKE2PLUS_compute_prover_confirmation(
+          hs->pake_participant.get(), prover_confirm, prover_secret,
+          CBS_data(&pake_message), SPAKE2PLUS_SHARE_SIZE,
+          CBS_data(&pake_message) + SPAKE2PLUS_SHARE_SIZE,
+          SPAKE2PLUS_CONFIRM_SIZE)) {
+    return false;
+  }
+
+  Array<uint8_t> secret;
+  if (!secret.CopyFrom(prover_secret)) {
+    return false;
+  }
+  *out_secret = std::move(secret);
+  *out_named_pake = named_pake;
+
+  return true;
+}
+
+static bool ext_pake_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
+                                       CBS *contents) {
+  if (contents == nullptr) {
+    return true;
+  }
+
+  *out_alert = SSL_AD_DECODE_ERROR;
+  CBS pake_shares;
+  if (!CBS_get_u16_length_prefixed(contents, &pake_shares) ||
+      CBS_len(contents) != 0) {
+    return false;
+  }
+
+  uint16_t last_named_pake = 0;
+  CBS first_client_identity;
+  for (unsigned i = 0; CBS_len(&pake_shares) > 0; i++) {
+    uint16_t named_pake;
+    CBS client_identity, server_identity, pake_message;
+    if (!CBS_get_u16(&pake_shares, &named_pake) ||
+        !CBS_get_u16_length_prefixed(&pake_shares, &client_identity) ||
+        !CBS_get_u16_length_prefixed(&pake_shares, &server_identity) ||
+        !CBS_get_u16_length_prefixed(&pake_shares, &pake_message)) {
+      return false;
+    }
+
+    // PAKEs must be sent in strictly monotonic order.
+    if (i > 0 && last_named_pake >= named_pake) {
+      return false;
+    }
+    last_named_pake = named_pake;
+
+    // Make sure all identity values are the same
+    if (i == 0) {
+      first_client_identity = client_identity;
+    } else if (!CBS_mem_equal(&first_client_identity,
+                              CBS_data(&client_identity),
+                              CBS_len(&client_identity))) {
+      return false;
+    }
+
+    // If we support this named PAKE, create and store the client's PAKE share.
+    if (named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
+      hs->pake_share = MakeUnique<SSLPAKEShare>(
+          named_pake, CBS_data(&client_identity), CBS_len(&client_identity),
+          CBS_data(&server_identity), CBS_len(&server_identity),
+          CBS_data(&pake_message), CBS_len(&pake_message));
+    }
+  }
+
+  return true;
+}
+
+
 // Application-level Protocol Settings
 //
 // https://tools.ietf.org/html/draft-vvv-tls-alps-01
@@ -3223,6 +3458,15 @@ static const struct tls_extension kExtensions[] = {
         ext_certificate_authorities_add_clienthello,
         forbid_parse_serverhello,
         ext_certificate_authorities_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_pake,
+        ext_pake_add_clienthello,
+        // This extension is unencrypted and so adding and parsing it from the
+        // ServerHello is handled elsewhere.
+        forbid_parse_serverhello,
+        ext_pake_parse_clienthello,
         dont_add_serverhello,
     },
 };

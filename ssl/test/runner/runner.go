@@ -48,6 +48,7 @@ import (
 	"time"
 
 	"boringssl.googlesource.com/boringssl/ssl/test/runner/hpke"
+	"boringssl.googlesource.com/boringssl/ssl/test/runner/spake2plus"
 	"boringssl.googlesource.com/boringssl/util/testresult"
 	"golang.org/x/crypto/cryptobyte"
 )
@@ -205,13 +206,17 @@ func initKeys() {
 
 var channelIDBytes []byte
 
-var testOCSPResponse = []byte{1, 2, 3, 4}
-var testOCSPResponse2 = []byte{5, 6, 7, 8}
-var testSCTList = []byte{0, 6, 0, 4, 5, 6, 7, 8}
-var testSCTList2 = []byte{0, 6, 0, 4, 1, 2, 3, 4}
+var (
+	testOCSPResponse  = []byte{1, 2, 3, 4}
+	testOCSPResponse2 = []byte{5, 6, 7, 8}
+	testSCTList       = []byte{0, 6, 0, 4, 5, 6, 7, 8}
+	testSCTList2      = []byte{0, 6, 0, 4, 1, 2, 3, 4}
+)
 
-var testOCSPExtension = append([]byte{byte(extensionStatusRequest) >> 8, byte(extensionStatusRequest), 0, 8, statusTypeOCSP, 0, 0, 4}, testOCSPResponse...)
-var testSCTExtension = append([]byte{byte(extensionSignedCertificateTimestamp) >> 8, byte(extensionSignedCertificateTimestamp), 0, byte(len(testSCTList))}, testSCTList...)
+var (
+	testOCSPExtension = append([]byte{byte(extensionStatusRequest) >> 8, byte(extensionStatusRequest), 0, 8, statusTypeOCSP, 0, 0, 4}, testOCSPResponse...)
+	testSCTExtension  = append([]byte{byte(extensionSignedCertificateTimestamp) >> 8, byte(extensionSignedCertificateTimestamp), 0, byte(len(testSCTList))}, testSCTList...)
+)
 
 var (
 	rsaCertificate       Credential
@@ -1071,7 +1076,7 @@ func doExchange(test *testCase, config *Config, conn net.Conn, isResume bool, tr
 		// If readWithUnfinishedWrite is set, the shim prefix will be
 		// available later.
 		if shimPrefix != "" && !test.readWithUnfinishedWrite {
-			var buf = make([]byte, len(shimPrefix))
+			buf := make([]byte, len(shimPrefix))
 			_, err := io.ReadFull(tlsConn, buf)
 			if err != nil {
 				return err
@@ -1165,7 +1170,7 @@ func doExchange(test *testCase, config *Config, conn net.Conn, isResume bool, tr
 
 		// Consume the shim prefix if needed.
 		if shimPrefix != "" {
-			var buf = make([]byte, len(shimPrefix))
+			buf := make([]byte, len(shimPrefix))
 			_, err := io.ReadFull(tlsConn, buf)
 			if err != nil {
 				return err
@@ -4572,7 +4577,7 @@ func addCBCPaddingTests() {
 }
 
 func addCBCSplittingTests() {
-	var cbcCiphers = []struct {
+	cbcCiphers := []struct {
 		name   string
 		cipher uint16
 	}{
@@ -4892,7 +4897,6 @@ func addClientAuthTests() {
 			"-use-client-ca-list", "<EMPTY>",
 		},
 	})
-
 }
 
 func addExtendedMasterSecretTests() {
@@ -7802,7 +7806,7 @@ func addExtensionTests() {
 						config: Config{
 							MaxVersion:          ver.version,
 							NextProtos:          []string{"proto"},
-							ApplicationSettings: map[string][]byte{"proto": []byte{}},
+							ApplicationSettings: map[string][]byte{"proto": {}},
 							ALPSUseNewCodepoint: alpsCodePoint,
 						},
 						resumeSession: true,
@@ -7822,7 +7826,7 @@ func addExtensionTests() {
 						config: Config{
 							MaxVersion:          ver.version,
 							NextProtos:          []string{"proto"},
-							ApplicationSettings: map[string][]byte{"proto": []byte{}},
+							ApplicationSettings: map[string][]byte{"proto": {}},
 							ALPSUseNewCodepoint: alpsCodePoint,
 						},
 						resumeSession: true,
@@ -7887,7 +7891,7 @@ func addExtensionTests() {
 						config: Config{
 							MaxVersion:          ver.version,
 							NextProtos:          []string{"proto"},
-							ApplicationSettings: map[string][]byte{"proto": []byte{}},
+							ApplicationSettings: map[string][]byte{"proto": {}},
 							Bugs:                bugs,
 							ALPSUseNewCodepoint: alpsCodePoint,
 						},
@@ -10467,8 +10471,10 @@ var testSignatureAlgorithms = []struct {
 	{"ECDSA", 0, &ecdsaP256Certificate, CurveP256},
 }
 
-const fakeSigAlg1 signatureAlgorithm = 0x2a01
-const fakeSigAlg2 signatureAlgorithm = 0xff01
+const (
+	fakeSigAlg1 signatureAlgorithm = 0x2a01
+	fakeSigAlg2 signatureAlgorithm = 0xff01
+)
 
 func addSignatureAlgorithmTests() {
 	// Not all ciphers involve a signature. Advertise a list which gives all
@@ -13026,7 +13032,6 @@ func addExportTrafficSecretsTests() {
 		{"AEAD-AES128-GCM-SHA256", TLS_AES_128_GCM_SHA256},
 		{"AEAD-AES256-GCM-SHA384", TLS_AES_256_GCM_SHA384},
 	} {
-
 		testCases = append(testCases, testCase{
 			name: "ExportTrafficSecrets-" + cipherSuite.name,
 			config: Config{
@@ -18252,7 +18257,7 @@ func addJDK11WorkaroundTests() {
 		flags: []string{"-max-version", strconv.Itoa(VersionTLS12)},
 	})
 
-	var clientHelloTests = []struct {
+	clientHelloTests := []struct {
 		clientHello []byte
 		isJDK11     bool
 	}{
@@ -18560,7 +18565,8 @@ var echCiphers = []echCipher{
 	{
 		name:   "HKDF-SHA256-AES-256-GCM",
 		cipher: HPKECipherSuite{KDF: hpke.HKDFSHA256, AEAD: hpke.AES256GCM},
-	}, {
+	},
+	{
 		name:   "HKDF-SHA256-ChaCha20-Poly1305",
 		cipher: HPKECipherSuite{KDF: hpke.HKDFSHA256, AEAD: hpke.ChaCha20Poly1305},
 	},
@@ -18754,7 +18760,8 @@ func addEncryptedClientHelloTests() {
 				flags: []string{
 					"-ech-server-config", base64FlagValue(echConfig.ECHConfig.Raw),
 					"-ech-server-key", base64FlagValue(echConfig.Key),
-					"-ech-is-retry-config", "1"},
+					"-ech-is-retry-config", "1",
+				},
 				shouldFail:         true,
 				expectedLocalError: "remote error: illegal parameter",
 				expectedError:      ":INVALID_CLIENT_HELLO_INNER:",
@@ -22849,6 +22856,68 @@ func addKeyUpdateTests() {
 	})
 }
 
+func addPAKETests() {
+	var (
+		spakeClientIdentity = []byte("client")
+		spakeServerIdentity = []byte("server")
+		spakeContext        = []byte("TLS-PAKE")
+		spakePassword       = []byte("password")
+	)
+
+	w0, w1, _, err := spake2plus.Register(spakePassword, spakeClientIdentity, spakeServerIdentity)
+	if err != nil {
+		panic(err)
+	}
+	spakeClientCtx, err := spake2plus.NewProver(spakeContext, spakeClientIdentity, spakeServerIdentity, w0, w1)
+	if err != nil {
+		panic(err)
+	}
+
+	testCases = append(testCases, testCase{
+		name:     "PAKE-No-Server-Support",
+		testType: serverTest,
+		config: Config{
+			MinVersion:  VersionTLS13,
+			PAKEContext: spakeClientCtx,
+		},
+		shouldFail:    true,
+		expectedError: ":MISSING_KEY_SHARE:",
+	})
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Server",
+		testType: serverTest,
+		config: Config{
+			MinVersion:  VersionTLS13,
+			PAKEContext: spakeClientCtx,
+		},
+		flags: []string{"-pake"},
+	})
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Extension-Duplicate",
+		testType: serverTest,
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendDuplicatePAKEs: true,
+			},
+		},
+		shouldFail:    true,
+		expectedError: ":ERROR_PARSING_EXTENSION:",
+	})
+	testCases = append(testCases, testCase{
+		name:     "PAKE-Extension-Different-Client-Identity",
+		testType: serverTest,
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendPAKEsWithDifferentClientIdentities: true,
+			},
+		},
+		shouldFail:    true,
+		expectedError: ":ERROR_PARSING_EXTENSION:",
+	})
+}
+
 func worker(dispatcher *shimDispatcher, statusChan chan statusMsg, c chan *testCase, shimPath string, wg *sync.WaitGroup) {
 	defer wg.Done()
 
@@ -23101,6 +23170,7 @@ func main() {
 	addCompliancePolicyTests()
 	addCertificateSelectionTests()
 	addKeyUpdateTests()
+	addPAKETests()
 
 	toAppend, err := convertToSplitHandshakeTests(testCases)
 	if err != nil {

@@ -145,6 +145,13 @@ type echClientOuter struct {
 	payload  []byte
 }
 
+type pake struct {
+	id             uint16
+	clientIdentity []byte
+	serverIdentity []byte
+	msg            []byte
+}
+
 type clientHelloMsg struct {
 	raw                                      []byte
 	isDTLS                                   bool
@@ -197,6 +204,7 @@ type clientHelloMsg struct {
 	delegatedCredential                      []signatureAlgorithm
 	alpsProtocols                            []string
 	alpsProtocolsOld                         []string
+	pakes                                    []pake
 	outerExtensions                          []uint16
 	reorderOuterExtensionsWithoutCompressing bool
 	prefixExtensions                         []uint16
@@ -537,7 +545,21 @@ func (m *clientHelloMsg) marshalBody(hello *cryptobyte.Builder, typ clientHelloT
 			body: body.BytesOrPanic(),
 		})
 	}
-
+	if len(m.pakes) > 0 {
+		body := cryptobyte.NewBuilder(nil)
+		body.AddUint16LengthPrefixed(func(pakeList *cryptobyte.Builder) {
+			for _, pake := range m.pakes {
+				pakeList.AddUint16(pake.id)
+				addUint16LengthPrefixedBytes(pakeList, pake.clientIdentity)
+				addUint16LengthPrefixedBytes(pakeList, pake.serverIdentity)
+				addUint16LengthPrefixedBytes(pakeList, pake.msg)
+			}
+		})
+		extensions = append(extensions, extension{
+			id:   extensionPAKE,
+			body: body.BytesOrPanic(),
+		})
+	}
 	// The PSK extension must be last. See https://tools.ietf.org/html/rfc8446#section-4.2.11
 	if len(m.pskIdentities) > 0 {
 		pskExtension := cryptobyte.NewBuilder(nil)
@@ -1209,6 +1231,8 @@ type serverHelloMsg struct {
 	omitExtensions        bool
 	emptyExtensions       bool
 	extensions            serverExtensions
+	pakeId                uint16
+	pakeMessage           []byte
 }
 
 func (m *serverHelloMsg) marshal() []byte {
@@ -1376,6 +1400,10 @@ func (m *serverHelloMsg) unmarshal(data []byte) bool {
 				m.hasPSKIdentity = true
 			case extensionSupportedVersions:
 				// Parsed above.
+			case extensionPAKE:
+				if !body.ReadUint16(&m.pakeId) || !readUint16LengthPrefixedBytes(&body, &m.pakeMessage) {
+					return false
+				}
 			default:
 				// Only allow the 3 extensions that are sent in
 				// the clear in TLS 1.3.
@@ -2000,7 +2028,6 @@ func (m *certificateMsg) marshal() (x []byte) {
 				}
 			}
 		})
-
 	})
 
 	m.raw = certMsg.BytesOrPanic()
@@ -2708,8 +2735,7 @@ func (m *channelIDMsg) unmarshal(data []byte) bool {
 	return true
 }
 
-type helloRequestMsg struct {
-}
+type helloRequestMsg struct{}
 
 func (*helloRequestMsg) marshal() []byte {
 	return []byte{typeHelloRequest, 0, 0, 0}

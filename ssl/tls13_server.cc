@@ -28,9 +28,11 @@
 #include <openssl/mem.h>
 #include <openssl/rand.h>
 #include <openssl/stack.h>
+#include <sys/types.h>
 
 #include "../crypto/internal.h"
 #include "internal.h"
+#include "openssl/span.h"
 
 
 BSSL_NAMESPACE_BEGIN
@@ -42,6 +44,29 @@ static const uint8_t kZeroes[EVP_MAX_MD_SIZE] = {0};
 // drift between client and server clock rate since the ticket was issued.
 // See RFC 8446, section 8.3.
 static const int32_t kMaxTicketAgeSkewSeconds = 60;
+
+static bool resolve_pake_secret(SSL_HANDSHAKE *hs) {
+  uint8_t verifier_share[SPAKE2PLUS_SHARE_SIZE];
+  uint8_t verifier_confirm[SPAKE2PLUS_CONFIRM_SIZE];
+  uint8_t shared_secret[SPAKE2PLUS_SECRET_SIZE];
+  if (!SPAKE2PLUS_process_prover_share(
+          hs->pake_participant.get(), verifier_share, verifier_confirm,
+          shared_secret, hs->pake_share->pake_message.data(),
+          hs->pake_share->pake_message.size())) {
+    return false;
+  }
+
+  bssl::ScopedCBB cbb;
+  if (!CBB_init(cbb.get(), sizeof(verifier_share) + sizeof(verifier_confirm)) ||
+      !CBB_add_bytes(cbb.get(), verifier_share, sizeof(verifier_share)) ||
+      !CBB_add_bytes(cbb.get(), verifier_confirm, sizeof(verifier_confirm)) ||
+      !CBBFinishArray(cbb.get(), &hs->pake_share_bytes)) {
+    return false;
+  }
+
+  return tls13_advance_key_schedule(
+      hs, MakeConstSpan(shared_secret, sizeof(shared_secret)));
+}
 
 static bool resolve_ecdhe_secret(SSL_HANDSHAKE *hs,
                                  const SSL_CLIENT_HELLO *client_hello) {
@@ -220,8 +245,9 @@ static bool add_new_session_tickets(SSL_HANDSHAKE *hs, bool *out_sent_tickets) {
   return true;
 }
 
-static bool check_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred,
-                             uint16_t *out_sigalg) {
+static bool check_signature_credential(SSL_HANDSHAKE *hs,
+                                       const SSL_CREDENTIAL *cred,
+                                       uint16_t *out_sigalg) {
   switch (cred->type) {
     case SSLCredentialType::kX509:
       break;
@@ -234,9 +260,12 @@ static bool check_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred,
         return false;
       }
       break;
+    case SSLCredentialType::kPAKE:
+      // PAKE algorithms don't use signatures.
+      return false;
   }
 
-  // All currently supported credentials require a signature. If |cred| is a
+  // If we reach here then the credential requires a signature. If |cred| is a
   // delegated credential, this also checks that the peer supports delegated
   // credentials and matched |dc_cert_verify_algorithm|.
   if (!tls1_choose_signature_algorithm(hs, cred, out_sigalg)) {
@@ -245,6 +274,26 @@ static bool check_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred,
   // Use this credential if it either matches a requested issuer,
   // or does not require issuer matching.
   return ssl_credential_matches_requested_issuers(hs, cred);
+}
+
+static bool check_pake_credential(SSL_HANDSHAKE *hs,
+                                  const SSL_CREDENTIAL *cred) {
+  switch (cred->type) {
+    case SSLCredentialType::kX509:
+    case SSLCredentialType::kDelegated:
+      return false;
+    case SSLCredentialType::kPAKE:
+      // If the client offered a PAKE extension that matches the version we
+      // implement, let's use it.
+      if (hs->pake_share &&
+          hs->pake_share->named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
+        return true;
+      }
+      // We were configured with a PAKE credential but it doesn't match the
+      // client's preference.
+      return false;
+  }
+  BSSL_CHECK(false);
 }
 
 static enum ssl_hs_wait_t do_select_parameters(SSL_HANDSHAKE *hs) {
@@ -285,9 +334,18 @@ static enum ssl_hs_wait_t do_select_parameters(SSL_HANDSHAKE *hs) {
   for (SSL_CREDENTIAL *cred : creds) {
     ERR_clear_error();
     uint16_t sigalg;
-    if (check_credential(hs, cred, &sigalg)) {
+    if (check_signature_credential(hs, cred, &sigalg)) {
       hs->credential = UpRef(cred);
       hs->signature_algorithm = sigalg;
+      break;
+    } else if (check_pake_credential(hs, cred)) {
+      hs->credential = UpRef(cred);
+      hs->pake_participant.reset(SPAKE2PLUS_CTX_new_verifier(
+          cred->pake_context.data(), cred->pake_context.size(),
+          cred->client_identity.data(), cred->client_identity.size(),
+          cred->server_identity.data(), cred->server_identity.size(),
+          cred->password_verifier_w0.data(), cred->password_verifier_w0.size(),
+          cred->registration_record.data(), cred->registration_record.size()));
       break;
     }
   }
@@ -491,12 +549,20 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
   }
 
   // Determine if we need HelloRetryRequest.
-  bool found_key_share;
-  if (!ssl_ext_key_share_parse_clienthello(hs, &found_key_share,
-                                           /*out_key_share=*/nullptr, &alert,
-                                           &client_hello)) {
-    ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
-    return ssl_hs_error;
+  bool need_hrr = true;
+
+  if (hs->pake_participant) {
+    // If we negotiated a PAKE, then derive the shared secret.
+    need_hrr = false;
+  } else {
+    bool found_key_share;
+    if (!ssl_ext_key_share_parse_clienthello(hs, &found_key_share,
+                                             /*out_key_share=*/nullptr, &alert,
+                                             &client_hello)) {
+      ssl_send_alert(ssl, SSL3_AL_FATAL, alert);
+      return ssl_hs_error;
+    }
+    need_hrr = !found_key_share;
   }
 
   // Determine if we're negotiating 0-RTT.
@@ -526,7 +592,7 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
     ssl->s3->early_data_reason = ssl_early_data_ticket_age_skew;
   } else if (!quic_ticket_compatible(session.get(), hs->config)) {
     ssl->s3->early_data_reason = ssl_early_data_quic_parameter_mismatch;
-  } else if (!found_key_share) {
+  } else if (need_hrr) {
     ssl->s3->early_data_reason = ssl_early_data_hello_retry_request;
   } else {
     // |ssl_session_is_resumable| forbids cross-cipher resumptions even if the
@@ -592,7 +658,7 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
     ssl->s3->skip_early_data = true;
   }
 
-  if (!found_key_share) {
+  if (need_hrr) {
     ssl->method->next_message(ssl);
     if (!hs->transcript.UpdateForHelloRetryRequest()) {
       return ssl_hs_error;
@@ -601,8 +667,14 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
     return ssl_hs_ok;
   }
 
-  if (!resolve_ecdhe_secret(hs, &client_hello)) {
-    return ssl_hs_error;
+  if (hs->pake_participant) {
+    if (!resolve_pake_secret(hs)) {
+      return ssl_hs_error;
+    }
+  } else {
+    if (!resolve_ecdhe_secret(hs, &client_hello)) {
+      return ssl_hs_error;
+    }
   }
 
   ssl->method->next_message(ssl);
@@ -831,6 +903,7 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
       !CBB_add_u8(&body, 0) ||
       !CBB_add_u16_length_prefixed(&body, &extensions) ||
       !ssl_ext_pre_shared_key_add_serverhello(hs, &extensions) ||
+      !ssl_ext_pake_add_serverhello(hs, &extensions) ||
       !ssl_ext_key_share_add_serverhello(hs, &extensions) ||
       !ssl_ext_supported_versions_add_serverhello(hs, &extensions) ||
       !ssl->method->finish_message(ssl, cbb.get(), &server_hello)) {
@@ -892,7 +965,7 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
   }
 
   // Send a CertificateRequest, if necessary.
-  if (hs->cert_request) {
+  if (hs->cert_request && !hs->pake_share_bytes.data()) {
     CBB cert_request_extensions, sigalg_contents, sigalgs_cbb;
     if (!ssl->method->init_message(ssl, cbb.get(), &body,
                                    SSL3_MT_CERTIFICATE_REQUEST) ||
@@ -925,7 +998,7 @@ static enum ssl_hs_wait_t do_send_server_hello(SSL_HANDSHAKE *hs) {
   }
 
   // Send the server Certificate message, if necessary.
-  if (!ssl->s3->session_reused) {
+  if (!ssl->s3->session_reused && !hs->pake_share_bytes.data()) {
     if (!tls13_add_certificate(hs)) {
       return ssl_hs_error;
     }
