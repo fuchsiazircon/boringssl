@@ -16,6 +16,137 @@
       "message": "I\u0027ll resolve the conflicts in a bit. Just wanted to get this CL up sooner rather than later. I\u0027m happy to hop on a call to discuss things if that would be easier than asynchronous feedback. Just let me know your preference. \n\nThanks in advance for taking the time to review!",
       "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46b41e1_da16d14e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "Very quick pass. Primary comment at this point: needs clang-format to be run on it.",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5696204a_090833c9",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "These out...len arguments are only ever read from?",
+      "range": {
+        "startLine": 67,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426bf653_b17e4c82",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "I think the `ctx` argument to the ECC functions is vestigial at this point, so probably just dropping all the BN_CTX stuff is the correct move. But, if not, `BN_CTX_start` must be matched with `BN_CTX_end`.",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7c3ee2_0477b6d0",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "goto _can_ be used reasonably 😊",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c4b0a8_c1936b03",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "`ctx` is leaked in these early returns.",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4119ebcc_1a5cec34",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "BN_copy can fail.",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e19f7e2_06c31e9d",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T23:12:51Z",
+      "side": 1,
+      "message": "isn\u0027t this an enum value? Is there a `role \u003d\u003d ` missing?",
+      "range": {
+        "startLine": 274,
+        "startChar": 13,
+        "endLine": 274,
+        "endChar": 37
+      },
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
