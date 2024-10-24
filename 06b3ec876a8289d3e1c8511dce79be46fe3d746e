@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa52ff92_1c24ed94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T17:41:55Z",
+      "side": 1,
+      "message": "More ACVP coverage 🙇. I\u0027ve used this to pass ACVTS demo server submissions for both algorithms. I found translating NIST\u0027s algorithm for SHAKE MCT to be particularly annoying to get right so hopefully this is helpful to someone else one day!",
+      "revId": "06b3ec876a8289d3e1c8511dce79be46fe3d746e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
