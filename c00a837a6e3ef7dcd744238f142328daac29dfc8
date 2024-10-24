@@ -16,6 +16,24 @@
       "message": "Just making sure I understand this correctly: The only case that end will be affected by this line of code (`end \u003d std::max(...)`) is if the whole range [start, end) is within the first marked range, and std::max is used here to maintain that invariant that start \u003c\u003d end instead of having a different early-exit condition.",
       "revId": "c00a837a6e3ef7dcd744238f142328daac29dfc8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c599a235_39497898",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-24T18:43:01Z",
+      "side": 1,
+      "message": "...oh, good point. Yeah, I guess there\u0027s no reason for this line. I\u0027ll remove it and move the assert to the start.",
+      "parentUuid": "3dc3dc9c_72855cc4",
+      "revId": "c00a837a6e3ef7dcd744238f142328daac29dfc8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
