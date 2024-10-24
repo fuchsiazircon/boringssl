@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d345e7a8_bc056318",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-24T18:38:24Z",
+      "side": 1,
+      "message": "Found the lost commit. It was on another machine and I forgot to push.",
+      "parentUuid": "2f4da6ec_5b9f421d",
+      "revId": "6c6c45dfd4c2cab0c27b3081b36baaff32c0074a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2261da4_a604545d",
