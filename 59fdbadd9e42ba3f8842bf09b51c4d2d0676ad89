@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f6c84da_4da2a223",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "I think that makes sense. I went ahead and switched everything over to working in whole bytes and rejecting inputs that indicate fractional bytes.",
+      "parentUuid": "77810307_95f3955a",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c9e404_63fcf5bf",
         "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-10-24T17:51:18Z",
       "side": 1,
       "message": "BitOutLength",
+      "range": {
+        "startLine": 101,
+        "startChar": 109,
+        "endLine": 101,
+        "endChar": 118
+      },
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c1accc_b76bff72",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "Oops, good catch. Fixed.",
+      "parentUuid": "f3c9e404_63fcf5bf",
       "range": {
         "startLine": 101,
         "startChar": 109,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8325f88e_e2bedcdc",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "295062cd_f676da7e",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f58f1ef_80a1a9b1",
         "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
         "patchSetId": 1
@@ -71,6 +131,24 @@
       "writtenOn": "2024-10-24T17:51:18Z",
       "side": 1,
       "message": "nit: check that outputLenBytes \u003e\u003d 2.",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d577dd6_7502c160",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0f58f1ef_80a1a9b1",
       "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c104eb69_2ba16de7",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "dd779a18_ddb74a38",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bf02a51_41c09f9f",
         "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
         "patchSetId": 1
@@ -111,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f63dc9d_24834c09",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. Fixed up.",
+      "parentUuid": "7bf02a51_41c09f9f",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e8c8514_e7c8df6c",
         "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2024-10-24T17:51:18Z",
       "side": 1,
       "message": "Something\u0027s odd here, no? Is `rightmostOutputBits` actually a bit count, because it\u0027s being used as a byte count, I think.",
+      "range": {
+        "startLine": 732,
+        "startChar": 35,
+        "endLine": 732,
+        "endChar": 54
+      },
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3899c080_d5f95ea4",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:20:24Z",
+      "side": 1,
+      "message": "The spec was killing me w.r.t bits vs bytes. I started to doubt my own sanity for a period and the 90+ minute iteration cycle with the demo server didn\u0027t help. 😩\n\nI\u0027m reasonably confident in the calculation (and it seems to align with what libacvp is doing: https://github.com/cisco/libacvp/blob/9ee15db6e6c6f123f5fdd72e453eca261482ea94/src/acvp_hash.c#L343-L353) but it\u0027s hard to square with the spec as written. I dropped the \"Bits\" suffix on the var name as a light attempt to clarify what\u0027s going on. Open to other ideas!\n\nI took some comfort when I found some ref\u0027s online to similar confusion. E.g. https://crypto.stackexchange.com/questions/109531/shake128-range-calculation-for-montecarlo-messages",
+      "parentUuid": "9e8c8514_e7c8df6c",
       "range": {
         "startLine": 732,
         "startChar": 35,
