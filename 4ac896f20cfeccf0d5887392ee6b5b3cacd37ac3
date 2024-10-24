@@ -16,6 +16,24 @@
       "message": "This comment is a little odd here now.",
       "revId": "4ac896f20cfeccf0d5887392ee6b5b3cacd37ac3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906241b8_8870e878",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:19:35Z",
+      "side": 1,
+      "message": "Yea, I wasn\u0027t sure where to put it without replicating it 4x, but I perhaps replicating it 4x is the way to go. Done.",
+      "parentUuid": "bf94de66_393807ea",
+      "revId": "4ac896f20cfeccf0d5887392ee6b5b3cacd37ac3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
