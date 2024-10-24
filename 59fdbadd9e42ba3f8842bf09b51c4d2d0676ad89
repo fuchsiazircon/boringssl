@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77810307_95f3955a",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "not totally sure, but I think the code should check that BitOutLength % 8 \u003d\u003d 0 and send whole numbers of bytes to the module wrapper. Otherwise the question of whether fractional byte are supported is outstanding and I think answering it with a \"no\" would be clearer.",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c9e404_63fcf5bf",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "BitOutLength",
+      "range": {
+        "startLine": 101,
+        "startChar": 109,
+        "endLine": 101,
+        "endChar": 118
+      },
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295062cd_f676da7e",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "(ditto about these bit lengths.)",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f58f1ef_80a1a9b1",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "nit: check that outputLenBytes \u003e\u003d 2.",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd779a18_ddb74a38",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "check that this is \u003e\u003d 1.",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf02a51_41c09f9f",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "don\u0027t you only need the previous `md`, not all of them? Also, msg[i-1] is never referenced so it looks like `msg` could just be a loop-local slice.",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8c8514_e7c8df6c",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T17:51:18Z",
+      "side": 1,
+      "message": "Something\u0027s odd here, no? Is `rightmostOutputBits` actually a bit count, because it\u0027s being used as a byte count, I think.",
+      "range": {
+        "startLine": 732,
+        "startChar": 35,
+        "endLine": 732,
+        "endChar": 54
+      },
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
