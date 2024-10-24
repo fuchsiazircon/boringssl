@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48badff3_bb664b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T16:56:42Z",
+      "side": 1,
+      "message": "note: there\u0027s not obviously any external test vectors for this mode and NIST doesn\u0027t provide them either.",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
