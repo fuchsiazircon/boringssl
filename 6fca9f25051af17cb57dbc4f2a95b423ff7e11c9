@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feea11a3_b9dc1290",
+        "filename": "rust/bssl-sys/build.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-24T21:04:39Z",
+      "side": 1,
+      "message": "This is crate (and hash) specific. An example I made a \u0027testing\u0027 crate and here\u0027s its outdir:\n\n`/home/danakj/s/testing/target/debug/build/testing-3c177c3b1aafc934/out`",
+      "parentUuid": "35787114_4a8c187d",
+      "revId": "6fca9f25051af17cb57dbc4f2a95b423ff7e11c9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a880ee2_2ca5e72a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-24T20:58:12Z",
       "side": 1,
       "message": "Maybe mention the output directory to help with any debugging?\n\n```rust\nstd::fs::copy(\u0026bindgen_source_file, \u0026bindgen_out_file).expect(\u0026format!(\n        \"Could not copy bindings from \u0027{}\u0027 to \u0027{}\u0027\",\n        bindgen_source_file.display(),\n        bindgen_out_file.display()\n    ));\n```",
+      "revId": "6fca9f25051af17cb57dbc4f2a95b423ff7e11c9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63da8e83_a7a2ce5c",
+        "filename": "rust/bssl-sys/build.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-24T21:04:39Z",
+      "side": 1,
+      "message": "Done.\n\nAlso in testing this I noticed that removing the file didn\u0027t re-copy it, added the cargo:rerun-if-changed directive to ensure the copy happens again on update.",
+      "parentUuid": "5a880ee2_2ca5e72a",
       "revId": "6fca9f25051af17cb57dbc4f2a95b423ff7e11c9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
