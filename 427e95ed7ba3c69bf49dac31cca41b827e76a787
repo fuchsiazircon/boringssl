@@ -16,6 +16,24 @@
       "message": "Please explain the implication in the commit message since this doesn\u0027t appear in Gerrit documentation.",
       "revId": "427e95ed7ba3c69bf49dac31cca41b827e76a787",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d24230_c981654c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16951
+      },
+      "writtenOn": "2024-10-24T17:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8735388_e6126281",
+      "revId": "427e95ed7ba3c69bf49dac31cca41b827e76a787",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
