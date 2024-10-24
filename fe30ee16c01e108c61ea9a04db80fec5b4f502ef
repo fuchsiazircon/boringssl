@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b804223_43c23c9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-24T14:29:19Z",
+      "side": 1,
+      "message": "I\u0027ll resolve the conflicts in a bit. Just wanted to get this CL up sooner rather than later. I\u0027m happy to hop on a call to discuss things if that would be easier than asynchronous feedback. Just let me know your preference. \n\nThanks in advance for taking the time to review!",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
