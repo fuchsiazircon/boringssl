@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa02628e_a00cc407",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-24T02:04:10Z",
+      "side": 1,
+      "message": "Looks like the CQ is unhappy at you, I think because `assert` expands out to nothing. We have `BSSL_CHECK`, but this\u0027ll also break in the shared library build.\n\nHmm. We could just do something very silly like:\n\n* Have a dumb accessor like `is_tls13()` that just checks for the two constants, and not think about it too hard, or\n* Just precompute it in the struct/table a la `kAllVersions`",
+      "revId": "d40167618dd167e83bef8f7b92ce492a256dd1e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
