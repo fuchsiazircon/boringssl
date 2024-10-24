@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d333a555_ccae6c31",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "`constexpr` implies `static`, I think? (godbolt seems to agree.) However, no problem adding an anonymous namespace around this just in case.",
+      "parentUuid": "71d826a1_693642f0",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77545490_e9b767a6",
@@ -52,6 +70,42 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51b0fde_a4c35219",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "I didn\u0027t end up doing this:\n\nHaving the vector and matrix functions take K and L as template arguments works nicely. Having to write `Params::kK` as template arguments all over the place is a bit ugly. I think those points dominate, although that\u0027s a bit of a personal preference.",
+      "parentUuid": "77545490_e9b767a6",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fc7741_318891ed",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7aa7245_da26b155",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76d8bc7_aa73dc44",
@@ -65,6 +119,30 @@
       "writtenOn": "2024-10-09T21:09:45Z",
       "side": 1,
       "message": "Should this be `scalar_decode_signed_4_4` now that we might have other etas?",
+      "range": {
+        "startLine": 764,
+        "startChar": 11,
+        "endLine": 764,
+        "endChar": 37
+      },
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fa3195_0982e16f",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76d8bc7_aa73dc44",
       "range": {
         "startLine": 764,
         "startChar": 11,
@@ -92,6 +170,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d18ee08_ac29b9e6",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a0e293_2e2ef195",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6433e085_a3c9c42a",
@@ -105,6 +201,24 @@
       "writtenOn": "2024-10-09T21:09:45Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70107fc_59361b95",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-24T22:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6433e085_a3c9c42a",
       "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
