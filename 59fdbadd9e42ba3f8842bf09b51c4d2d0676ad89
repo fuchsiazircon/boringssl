@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99367625_db86cd63",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6c84da_4da2a223",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c9e404_63fcf5bf",
@@ -83,6 +101,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9d6b5a_311f9278",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c1accc_b76bff72",
+      "range": {
+        "startLine": 101,
+        "startChar": 109,
+        "endLine": 101,
+        "endChar": 118
+      },
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295062cd_f676da7e",
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "295062cd_f676da7e",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce25f6c_89df3d0d",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/shake.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8325f88e_e2bedcdc",
       "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -153,6 +213,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50ce4d8_0fa067c4",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d577dd6_7502c160",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd779a18_ddb74a38",
@@ -188,6 +266,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfc945c_f7d6ecfa",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c104eb69_2ba16de7",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf02a51_41c09f9f",
@@ -219,6 +315,24 @@
       "side": 1,
       "message": "Yes, you\u0027re right. Fixed up.",
       "parentUuid": "7bf02a51_41c09f9f",
+      "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53928860_697a817b",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-10-24T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f63dc9d_24834c09",
       "revId": "59fdbadd9e42ba3f8842bf09b51c4d2d0676ad89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
