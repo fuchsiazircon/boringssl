@@ -24,6 +24,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076fff4e_20a44f1c",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "22b08378_009afde6",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72c7ed5_29e1c4e7",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "22b08378_009afde6",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62a6f46e_07e07997",
@@ -37,6 +85,42 @@
       "writtenOn": "2024-10-25T16:19:23Z",
       "side": 1,
       "message": "```suggestion\n   overtop of the release artifacts in GitHub.  (The next step will check that the archive is\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c278201d_8977d34f",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "62a6f46e_07e07997",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f4b310_0f4d5f4f",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "62a6f46e_07e07997",
       "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +142,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e259ae_75e9558e",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a049ab42_0513a3d7",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0fdad03_0b4c6e4b",
@@ -71,6 +173,24 @@
       "writtenOn": "2024-10-25T16:19:23Z",
       "side": 1,
       "message": "```suggestion\n7. Run `go run ./util/prepare_bcr_module TAG` and follow the instructions. The\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebf37b1_55b485b2",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a0fdad03_0b4c6e4b",
       "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -92,6 +212,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f144b79f_47085809",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f6ce7fd8_434a0627",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c4ce42_48a63bd4",
@@ -109,6 +247,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a3a833_de222875",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f3c4ce42_48a63bd4",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "852629ad_66af7f30",
@@ -122,6 +278,24 @@
       "writtenOn": "2024-10-25T16:19:23Z",
       "side": 1,
       "message": "```suggestion\n   directory, and submit it as a pull request to bazel-central-registry.\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431a1611_b01008e6",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-25T18:10:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "852629ad_66af7f30",
       "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
