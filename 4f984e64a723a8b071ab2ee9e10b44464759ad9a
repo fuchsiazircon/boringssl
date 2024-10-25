@@ -104,6 +104,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9e774b_7caef863",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-25T18:39:08Z",
+      "side": 1,
+      "message": "Not without a proc macro I think, cuz it has to happen at compile time.\n\nWe could pass a --cfg in that build or all the other builds or something temporarily if we have to.. Mohannad what can we do with that rules.mk?",
+      "parentUuid": "3a0732c4_1b28ff8f",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
