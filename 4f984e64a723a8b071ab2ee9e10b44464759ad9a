@@ -80,6 +80,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0732c4_1b28ff8f",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T18:36:59Z",
+      "side": 1,
+      "message": "Sounds good! Either way, google3 isn\u0027t doing this at all right now, so this can\u0027t make it worse. 😊\n\nEdit: Ugh, actually I just remembered there was one more downstream build. AOSP has two builds.\nhttps://cs.android.com/android/platform/superproject/main/+/main:trusty/user/base/lib/bssl-sys-rust/rules.mk;l\u003d59?q\u003dBINDGEN_RS_FILE\n\nUntil something is done there (maybe b/358302178 will save us), would it be possible to do something gross like using `BINDGEN_RS_FILE` when set and otherwise using `OUT_DIR`?",
+      "parentUuid": "ef2e74d6_242ad695",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
