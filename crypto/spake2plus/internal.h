@@ -17,7 +17,7 @@
 
 #if defined(__cplusplus)
 extern "C" {
-#endif // defined(__cplusplus)
+#endif  // defined(__cplusplus)
 
 enum spake2plus_role_t {
   spake2plus_role_prover,
@@ -65,17 +65,15 @@ struct spake2plus_ctx_st {
 
 // Internal constructor exposed for test vectors
 SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_context(
-  enum spake2plus_role_t role,
-  const uint8_t *context, size_t context_len,
-  const uint8_t *id_prover, size_t id_prover_len,
-  const uint8_t *id_verifier, size_t id_verifier_len,
-  const uint8_t *pw_verifier_w0, size_t pw_verifier_w0_len,
-  const uint8_t *pw_verifier_w1, size_t pw_verifier_w1_len,
-  const uint8_t *registration_record, size_t registration_record_len,
-  BIGNUM *x, BIGNUM *y);
+    enum spake2plus_role_t role, const uint8_t *context, size_t context_len,
+    const uint8_t *id_prover, size_t id_prover_len, const uint8_t *id_verifier,
+    size_t id_verifier_len, const uint8_t *pw_verifier_w0,
+    size_t pw_verifier_w0_len, const uint8_t *pw_verifier_w1,
+    size_t pw_verifier_w1_len, const uint8_t *registration_record,
+    size_t registration_record_len, BIGNUM *x, BIGNUM *y);
 
 #if defined(__cplusplus)
-} // extern C
-#endif // defined(__cplusplus)
+}  // extern C
+#endif  // defined(__cplusplus)
 
 #endif  // OPENSSL_HEADER_SPAKE2PLUS_INTERNAL_H
