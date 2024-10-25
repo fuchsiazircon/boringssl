@@ -16,6 +16,24 @@
       "message": "optional: would it be worth adding `operator++` to DTLSRecordNumber?",
       "revId": "46211bb28313280579e24ff2485aea8843a99313",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140c6792_37b8943a",
+        "filename": "ssl/dtls_record.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T17:44:20Z",
+      "side": 1,
+      "message": "Done. I went with `HasNext()` and `Next()` methods to avoid needing to have both `foo++` and `++foo` and whatnot.",
+      "parentUuid": "1d61a71c_1a326824",
+      "revId": "46211bb28313280579e24ff2485aea8843a99313",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
