@@ -56,6 +56,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2e74d6_242ad695",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-25T18:32:43Z",
+      "side": 1,
+      "message": "I will be surprised if we can\u0027t make it work. BoringSSL and CrabbyAvif is the only crates we could find that did this custom env var to find the file. The tutorial tells you to put it in `OUT_DIR` though crates are a mix between that and generating it right into the source tree.\n\nMohannad is looking at fixing Crabbyavif\u0027s Blaze rules to have the file in OUT_DIR and the same will need to happen for BoringSSL there (I forgot/didn\u0027t realize there\u0027s BoringSSL Blaze rules).\n\nLet\u0027s see what we see in Google3 then, but the custom env var is an outlier here. If we can\u0027t do that then boringssl could consider generating the files into the source tree, that is the Other True Way.",
+      "parentUuid": "a9d9b377_87118420",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
