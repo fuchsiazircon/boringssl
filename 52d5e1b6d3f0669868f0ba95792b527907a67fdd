@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c5bf55_71123d16",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:55:12Z",
+      "side": 0,
+      "message": "(This\u0027ll break the autoroller, but that\u0027s fine. We can do a manual roll with your fixup. Actually it would be interesting to get data on what breaking the autoroller looks like because we\u0027ve never done it before!)",
+      "revId": "52d5e1b6d3f0669868f0ba95792b527907a67fdd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

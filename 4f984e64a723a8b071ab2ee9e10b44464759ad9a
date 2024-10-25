@@ -33,6 +33,29 @@
       "message": "(Leaving for davidben to see and approve. Also happy to land this now if it\u0027s blocking things.)",
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d9b377_87118420",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:55:12Z",
+      "side": 1,
+      "message": "Huh. My understanding was that most of Google\u0027s build systems were unhappy with this `OUT_DIR` scheme. Do you know if google3 and Bazel\u0027s Rust rules can handle it?\n\nLooking at google3 right now, the Rust team actually messed that one up and they used the bindgen output without including this `lib.rs` file. That was a mistake and we shouldn\u0027t have stamped that. Whoops. We need this `lib.rs` because it\u0027s our only place to work around bindgen deficiencies. (Ideally those deficiencies would just be fixed, but our experience has been that Rust is very very slow at fixing bindgen bugs, so we need a point to tweak things.)",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
