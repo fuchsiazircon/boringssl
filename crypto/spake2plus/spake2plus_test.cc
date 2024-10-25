@@ -49,8 +49,8 @@ struct SPAKEPLUSRun {
         reinterpret_cast<const uint8_t *>(prover_names.first.data()),
         prover_names.first.size(),
         reinterpret_cast<const uint8_t *>(prover_names.second.data()),
-        prover_names.second.size(), pw_verifier_w0, &pw_verifier_w0_len,
-        pw_verifier_w1, &pw_verifier_w1_len, registration_record,
+        prover_names.second.size(), pw_verifier_w0, pw_verifier_w0_len,
+        pw_verifier_w1, pw_verifier_w1_len, registration_record,
         &registration_record_len);
     if (!result) {
       return false;

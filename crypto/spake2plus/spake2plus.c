@@ -62,8 +62,8 @@ static uint8_t N_bytes[] = {
 int SPAKE2PLUS_register_ScryptDefault(
     const uint8_t *pw, size_t pw_len, const uint8_t *id_prover,
     size_t id_prover_len, const uint8_t *id_verifier, size_t id_verifier_len,
-    uint8_t *out_pw_verifier_w0, size_t *out_pw_verifier_w0_len,
-    uint8_t *out_pw_verifier_w1, size_t *out_pw_verifier_w1_len,
+    uint8_t *out_pw_verifier_w0, size_t out_pw_verifier_w0_len,
+    uint8_t *out_pw_verifier_w1, size_t out_pw_verifier_w1_len,
     uint8_t *out_registration_record, size_t *out_registration_record_len) {
   CBB mhf_input, pw_input, id_prover_input, id_verifier_input;
   if (!CBB_init(&mhf_input,
@@ -153,23 +153,23 @@ int SPAKE2PLUS_register_ScryptDefault(
     return 0;
   }
 
-  if (*out_pw_verifier_w0_len < BN_num_bytes(&w0)) {
+  if (out_pw_verifier_w0_len < BN_num_bytes(&w0)) {
     EC_POINT_free(L);
     BN_CTX_free(ctx);
     return 0;
   }
-  if (!BN_bn2bin_padded(out_pw_verifier_w0, *out_pw_verifier_w0_len, &w0)) {
+  if (!BN_bn2bin_padded(out_pw_verifier_w0, out_pw_verifier_w0_len, &w0)) {
     EC_POINT_free(L);
     BN_CTX_free(ctx);
     return 0;
   }
 
-  if (*out_pw_verifier_w1_len < BN_num_bytes(&w1)) {
+  if (out_pw_verifier_w1_len < BN_num_bytes(&w1)) {
     EC_POINT_free(L);
     BN_CTX_free(ctx);
     return 0;
   }
-  if (!BN_bn2bin_padded(out_pw_verifier_w1, *out_pw_verifier_w1_len, &w1)) {
+  if (!BN_bn2bin_padded(out_pw_verifier_w1, out_pw_verifier_w1_len, &w1)) {
     EC_POINT_free(L);
     BN_CTX_free(ctx);
     return 0;
@@ -197,11 +197,6 @@ SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_context(
     size_t pw_verifier_w0_len, const uint8_t *pw_verifier_w1,
     size_t pw_verifier_w1_len, const uint8_t *registration_record,
     size_t registration_record_len, BIGNUM *x, BIGNUM *y) {
-  SPAKE2PLUS_CTX *ctx = OPENSSL_zalloc(sizeof(SPAKE2PLUS_CTX));
-  if (ctx == NULL) {
-    return NULL;
-  }
-
   if (role == spake2plus_role_prover &&
       (pw_verifier_w0 == NULL || pw_verifier_w1 == NULL ||
        registration_record != NULL || y != NULL)) {
@@ -209,6 +204,11 @@ SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_context(
   } else if (role == spake2plus_role_verifier &&
              (pw_verifier_w0 == NULL || registration_record == NULL ||
               pw_verifier_w1 != NULL || x != NULL)) {
+    return NULL;
+  }
+
+  SPAKE2PLUS_CTX *ctx = OPENSSL_zalloc(sizeof(SPAKE2PLUS_CTX));
+  if (ctx == NULL) {
     return NULL;
   }
 
@@ -260,7 +260,11 @@ SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_context(
 
   if (x) {
     BN_init(&ctx->x);
-    BN_copy(&ctx->x, x);
+    if (!BN_copy(&ctx->x, x)) {
+      SPAKE2PLUS_CTX_free(ctx);
+      BN_CTX_free(bn_ctx);
+      return NULL;
+    }
   } else if (role == spake2plus_role_prover) {
     BN_init(&ctx->x);
     if (!BN_rand_range_ex(&ctx->x, 1, EC_GROUP_get0_order(group))) {
@@ -272,8 +276,12 @@ SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_context(
 
   if (y) {
     BN_init(&ctx->y);
-    BN_copy(&ctx->y, y);
-  } else if (spake2plus_role_verifier) {
+    if (!BN_copy(&ctx->y, y)) {
+      SPAKE2PLUS_CTX_free(ctx);
+      BN_CTX_free(bn_ctx);
+      return NULL;
+    }
+  } else if (role == spake2plus_role_verifier) {
     BN_init(&ctx->y);
     if (!BN_rand_range_ex(&ctx->y, 1, EC_GROUP_get0_order(group))) {
       SPAKE2PLUS_CTX_free(ctx);

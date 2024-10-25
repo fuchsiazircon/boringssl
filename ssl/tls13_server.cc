@@ -68,7 +68,8 @@ static bool resolve_ecdhe_secret(SSL_HANDSHAKE *hs,
     secret.CopyFrom(hs->pake_shared_secret);
   } else {
     SSL_HANDSHAKE_HINTS *const hints = hs->hints.get();
-    if (hints && !hs->hints_requested && hints->key_share_group_id == group_id &&
+    if (hints && !hs->hints_requested &&
+        hints->key_share_group_id == group_id &&
         !hints->key_share_secret.empty()) {
       // Copy the key_share secret from hints.
       if (!hs->key_share_ciphertext.CopyFrom(hints->key_share_ciphertext) ||
@@ -105,8 +106,7 @@ static int ssl_ext_supported_versions_add_serverhello(SSL_HANDSHAKE *hs,
   CBB contents;
   if (!CBB_add_u16(out, TLSEXT_TYPE_supported_versions) ||
       !CBB_add_u16_length_prefixed(out, &contents) ||
-      !CBB_add_u16(&contents, hs->ssl->s3->version) ||
-      !CBB_flush(out)) {
+      !CBB_add_u16(&contents, hs->ssl->s3->version) || !CBB_flush(out)) {
     return 0;
   }
 
@@ -130,8 +130,8 @@ static const SSL_CIPHER *choose_tls13_cipher(
 
 static bool add_new_session_tickets(SSL_HANDSHAKE *hs, bool *out_sent_tickets) {
   SSL *const ssl = hs->ssl;
-  if (// If the client doesn't accept resumption with PSK_DHE_KE, don't send a
-      // session ticket.
+  if (  // If the client doesn't accept resumption with PSK_DHE_KE, don't send a
+        // session ticket.
       !hs->accept_psk_mode ||
       // We only implement stateless resumption in TLS 1.3, so skip sending
       // tickets if disabled.
@@ -211,7 +211,9 @@ static bool add_new_session_tickets(SSL_HANDSHAKE *hs, bool *out_sent_tickets) {
   return true;
 }
 
-static bool check_signature_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred, uint16_t *out_sigalg) {
+static bool check_signature_credential(SSL_HANDSHAKE *hs,
+                                       const SSL_CREDENTIAL *cred,
+                                       uint16_t *out_sigalg) {
   switch (cred->type) {
     case SSLCredentialType::kX509:
       break;
@@ -240,17 +242,21 @@ static bool check_signature_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *
   return ssl_credential_matches_requested_issuers(hs, cred);
 }
 
-static bool check_pake_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred) {
+static bool check_pake_credential(SSL_HANDSHAKE *hs,
+                                  const SSL_CREDENTIAL *cred) {
   switch (cred->type) {
     case SSLCredentialType::kX509:
     case SSLCredentialType::kDelegated:
       return false;
     case SSLCredentialType::kPAKE:
-      // If the client offered a PAKE extension that matches the version we implement, let's use it.
-      if (hs->pake_share && hs->pake_share->named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
+      // If the client offered a PAKE extension that matches the version we
+      // implement, let's use it.
+      if (hs->pake_share &&
+          hs->pake_share->named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
         return true;
       }
-      // We were configured with a PAKE credential but it doesn't match the client's preference.
+      // We were configured with a PAKE credential but it doesn't match the
+      // client's preference.
       return false;
   }
 }
@@ -300,11 +306,11 @@ static enum ssl_hs_wait_t do_select_parameters(SSL_HANDSHAKE *hs) {
     } else if (check_pake_credential(hs, cred)) {
       hs->credential = UpRef(cred);
       hs->pake_participant = SPAKE2PLUS_CTX_new_verifier(
-        cred->pake_context.data(), cred->pake_context.size(),
-        cred->client_identity.data(), cred->client_identity.size(),
-        cred->server_identity.data(), cred->server_identity.size(),
-        cred->password_verifier_w0.data(), cred->password_verifier_w0.size(),
-        cred->registration_record.data(), cred->registration_record.size());
+          cred->pake_context.data(), cred->pake_context.size(),
+          cred->client_identity.data(), cred->client_identity.size(),
+          cred->server_identity.data(), cred->server_identity.size(),
+          cred->password_verifier_w0.data(), cred->password_verifier_w0.size(),
+          cred->registration_record.data(), cred->registration_record.size());
       break;
     }
   }
@@ -516,11 +522,12 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
     size_t verifier_confirm_len = sizeof(verifier_confirm);
     uint8_t shared_secret[SPAKE2PLUS_MAX_KEY_SIZE];
     size_t shared_secret_len = sizeof(shared_secret);
-    if (!SPAKE2PLUS_process_prover_share(hs->pake_participant,
-      hs->pake_share->pake_message.data(), hs->pake_share->pake_message.size(), 
-      verifier_share, &verifier_share_len, sizeof(verifier_share), 
-      verifier_confirm, &verifier_confirm_len, sizeof(verifier_confirm),
-      shared_secret, &shared_secret_len, sizeof(shared_secret))) {
+    if (!SPAKE2PLUS_process_prover_share(
+            hs->pake_participant, hs->pake_share->pake_message.data(),
+            hs->pake_share->pake_message.size(), verifier_share,
+            &verifier_share_len, sizeof(verifier_share), verifier_confirm,
+            &verifier_confirm_len, sizeof(verifier_confirm), shared_secret,
+            &shared_secret_len, sizeof(shared_secret))) {
       return ssl_hs_error;
     }
 
@@ -532,9 +539,11 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
     CBB client_identity, server_identity, pake_message;
     if (!CBB_add_u16(cbb.get(), named_pake) ||
         !CBB_add_u16_length_prefixed(cbb.get(), &client_identity) ||
-        !CBB_add_bytes(&client_identity, hs->credential->client_identity.data(), hs->credential->client_identity.size()) ||
+        !CBB_add_bytes(&client_identity, hs->credential->client_identity.data(),
+                       hs->credential->client_identity.size()) ||
         !CBB_add_u16_length_prefixed(cbb.get(), &server_identity) ||
-        !CBB_add_bytes(&server_identity, hs->credential->server_identity.data(), hs->credential->server_identity.size()) ||
+        !CBB_add_bytes(&server_identity, hs->credential->server_identity.data(),
+                       hs->credential->server_identity.size()) ||
         !CBB_add_u16_length_prefixed(cbb.get(), &pake_message) ||
         !CBB_add_bytes(&pake_message, verifier_share, verifier_share_len) ||
         !CBB_add_bytes(&pake_message, verifier_confirm, verifier_confirm_len) ||
@@ -1053,8 +1062,8 @@ static enum ssl_hs_wait_t do_send_half_rtt_ticket(SSL_HANDSHAKE *hs) {
     // the wire sooner and also avoids triggering a write on |SSL_read| when
     // processing the client Finished. This requires computing the client
     // Finished early. See RFC 8446, section 4.6.1.
-    static const uint8_t kEndOfEarlyData[4] = {SSL3_MT_END_OF_EARLY_DATA, 0,
-                                               0, 0};
+    static const uint8_t kEndOfEarlyData[4] = {SSL3_MT_END_OF_EARLY_DATA, 0, 0,
+                                               0};
     if (ssl->quic_method == nullptr &&
         !hs->transcript.Update(kEndOfEarlyData)) {
       OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
@@ -1298,8 +1307,7 @@ static enum ssl_hs_wait_t do_read_channel_id(SSL_HANDSHAKE *hs) {
     return ssl_hs_read_message;
   }
   if (!ssl_check_message_type(ssl, msg, SSL3_MT_CHANNEL_ID) ||
-      !tls1_verify_channel_id(hs, msg) ||
-      !ssl_hash_message(hs, msg)) {
+      !tls1_verify_channel_id(hs, msg) || !ssl_hash_message(hs, msg)) {
     return ssl_hs_error;
   }
 
@@ -1326,8 +1334,7 @@ static enum ssl_hs_wait_t do_read_client_finished(SSL_HANDSHAKE *hs) {
   }
 
   if (!ssl->s3->early_data_accepted) {
-    if (!ssl_hash_message(hs, msg) ||
-        !tls13_derive_resumption_secret(hs)) {
+    if (!ssl_hash_message(hs, msg) || !tls13_derive_resumption_secret(hs)) {
       return ssl_hs_error;
     }
 

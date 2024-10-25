@@ -28,8 +28,8 @@ extern "C" {
 // risk of disclosing the password, known only to the prover, to the verifier.
 //
 // This is an implementation of SPAKE2+ using P-256 as the group, SHA256 as
-// the hash function, HKDF-SHA256 as the key derivation function, and HMAC-SHA256
-// as the message authentication code.
+// the hash function, HKDF-SHA256 as the key derivation function, and
+// HMAC-SHA256 as the message authentication code.
 //
 // See https://datatracker.ietf.org/doc/html/rfc9383
 
@@ -37,55 +37,53 @@ extern "C" {
 #define SPAKE2PLUS_MAX_REGISTRATION_RECORD_SIZE 65
 
 // SPAKE2PLUS_register_ScryptDefault computes the values needed in the offline
-// registration step of the SPAKE2+ protocol. See the following for more details:
-// https://datatracker.ietf.org/doc/html/rfc9383#section-3.2
-// 
+// registration step of the SPAKE2+ protocol. See the following for more
+// details: https://datatracker.ietf.org/doc/html/rfc9383#section-3.2
+//
 // The |pw| argument is the mandatory prover password. The |out_pw_verifier_w0|,
 // |out_pw_verifier_w1|, and |out_registration_record| arguments are where the
-// password verifiers (w0 and w1) and registration record (L) are stored, respectively.
-// The verifier is given |pw_verifier_w1| and |registration_record| in order to run
-// the online portion of the protocol.
+// password verifiers (w0 and w1) and registration record (L) are stored,
+// respectively. The verifier is given |pw_verifier_w1| and
+// |registration_record| in order to run the online portion of the protocol.
 OPENSSL_EXPORT int SPAKE2PLUS_register_ScryptDefault(
-    const uint8_t *pw, size_t pw_len,
-    const uint8_t *id_prover, size_t id_prover_len,
-    const uint8_t *id_verifier, size_t id_verifier_len,
-    uint8_t *out_pw_verifier_w0, size_t *out_pw_verifier_w0_len,
-    uint8_t *out_pw_verifier_w1, size_t *out_pw_verifier_w1_len,
+    const uint8_t *pw, size_t pw_len, const uint8_t *id_prover,
+    size_t id_prover_len, const uint8_t *id_verifier, size_t id_verifier_len,
+    uint8_t *out_pw_verifier_w0, size_t out_pw_verifier_w0_len,
+    uint8_t *out_pw_verifier_w1, size_t out_pw_verifier_w1_len,
     uint8_t *out_registration_record, size_t *out_registration_record_len);
 
-// SPAKE2PLUS_CTX_new_prover creates a new |SPAKE2_CTX| for a prover (which can only
-// be used for a single execution of the protocol).
+// SPAKE2PLUS_CTX_new_prover creates a new |SPAKE2_CTX| for a prover (which can
+// only be used for a single execution of the protocol).
 //
-// The |context| argument is an application-specific value meant to constrain the
-// protocol execution. The |pw_verifier_w0| and |pw_verifier_w1| arguments are password
-// verifier values computed during the offline registration phase of the protocol. The
-// |id_prover| and |id_verifier| arguments allow optional, opaque names to be bound into
-// the protocol. See the following for more information about how these identities may
-// be chosen:
+// The |context| argument is an application-specific value meant to constrain
+// the protocol execution. The |pw_verifier_w0| and |pw_verifier_w1| arguments
+// are password verifier values computed during the offline registration phase
+// of the protocol. The |id_prover| and |id_verifier| arguments allow optional,
+// opaque names to be bound into the protocol. See the following for more
+// information about how these identities may be chosen:
 // https://datatracker.ietf.org/doc/html/rfc9383#name-definition-of-spake2
 OPENSSL_EXPORT SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_prover(
-    const uint8_t *context, size_t context_len,
-    const uint8_t *id_prover, size_t id_prover_len,
-    const uint8_t *id_verifier, size_t id_verifier_len,
+    const uint8_t *context, size_t context_len, const uint8_t *id_prover,
+    size_t id_prover_len, const uint8_t *id_verifier, size_t id_verifier_len,
     const uint8_t *pw_verifier_w0, size_t pw_verifier_w0_len,
     const uint8_t *pw_verifier_w1, size_t pw_verifier_w1_len);
 
-// SPAKE2PLUS_CTX_new_verifier creates a new |SPAKE2_CTX| for a verifier (which can only
-// be used for a single execution of the protocol).
+// SPAKE2PLUS_CTX_new_verifier creates a new |SPAKE2_CTX| for a verifier (which
+// can only be used for a single execution of the protocol).
 //
-// The |context| argument is an application-specific value meant to constrain the
-// protocol execution. The |pw_verifier_w0| and |registration_record| arguments are
-// required, and are computed by the prover via |SPAKE2PLUS_register_ScryptDefault|. Only the prover
-// can produce |pw_verifier_w0| and |registration_record|, as they require knowledge
-// of the password. The prover must securely transmit this to the verifier out-of-band.
-// The |id_prover| and |id_verifier| arguments allow optional, opaque names to be bound
-// into the protocol. See the following for more information about how these identities
-// may be chosen:
+// The |context| argument is an application-specific value meant to constrain
+// the protocol execution. The |pw_verifier_w0| and |registration_record|
+// arguments are required, and are computed by the prover via
+// |SPAKE2PLUS_register_ScryptDefault|. Only the prover can produce
+// |pw_verifier_w0| and |registration_record|, as they require knowledge of the
+// password. The prover must securely transmit this to the verifier out-of-band.
+// The |id_prover| and |id_verifier| arguments allow optional, opaque names to
+// be bound into the protocol. See the following for more information about how
+// these identities may be chosen:
 // https://datatracker.ietf.org/doc/html/rfc9383#name-definition-of-spake2
 OPENSSL_EXPORT SPAKE2PLUS_CTX *SPAKE2PLUS_CTX_new_verifier(
-    const uint8_t *context, size_t context_len,
-    const uint8_t *id_prover, size_t id_prover_len,
-    const uint8_t *id_verifier, size_t id_verifier_len,
+    const uint8_t *context, size_t context_len, const uint8_t *id_prover,
+    size_t id_prover_len, const uint8_t *id_verifier, size_t id_verifier_len,
     const uint8_t *pw_verifier_w0, size_t pw_verifier_w0_len,
     const uint8_t *registration_record, size_t registration_record_len);
 
@@ -95,11 +93,13 @@ OPENSSL_EXPORT void SPAKE2PLUS_CTX_free(SPAKE2PLUS_CTX *ctx);
 // SPAKE2PLUS_MAX_SHARE_SIZE is the maximum size of a SPAKE2+ key share.
 #define SPAKE2PLUS_MAX_SHARE_SIZE 65
 
-// SPAKE2PLUS_MAX_CONFIRM_SIZE is the maximum size of a SPAKE2+ key confirmation message.
+// SPAKE2PLUS_MAX_CONFIRM_SIZE is the maximum size of a SPAKE2+ key confirmation
+// message.
 #define SPAKE2PLUS_MAX_CONFIRM_SIZE 32
 
-// SPAKE2PLUS_generate_prover_share computes a SPAKE2+ share given |SPAKE2PLUS_CTX|, writes
-// it to |out| and sets |*out_len| to the number of bytes written.
+// SPAKE2PLUS_generate_prover_share computes a SPAKE2+ share given
+// |SPAKE2PLUS_CTX|, writes it to |out| and sets |*out_len| to the number of
+// bytes written.
 //
 // At most |max_out_len| bytes are written to |out| and, in order to ensure
 // success, |max_out_len| should be at least |SPAKE2PLUS_MAX_SHARE_SIZE| bytes.
@@ -108,54 +108,61 @@ OPENSSL_EXPORT void SPAKE2PLUS_CTX_free(SPAKE2PLUS_CTX *ctx);
 // This function can only be called on the prover.
 //
 // It returns one on success and zero on error.
-OPENSSL_EXPORT int SPAKE2PLUS_generate_prover_share(SPAKE2PLUS_CTX *ctx, uint8_t *out,
-                                                    size_t *out_len, size_t max_out_len);
+OPENSSL_EXPORT int SPAKE2PLUS_generate_prover_share(SPAKE2PLUS_CTX *ctx,
+                                                    uint8_t *out,
+                                                    size_t *out_len,
+                                                    size_t max_out_len);
 
-// SPAKE2PLUS_process_prover_share computes a SPAKE2+ share given |SPAKE2PLUS_CTX| and an
-// input share |share|, writes it to |out_share| and sets |*out_share_len| to the
-// number of bytes written. It also computes the key confirmation message, writes
-// it to |out_confirm|, and sets |*out_confirm_len| to the number of bytes written.
-// Finally, it computes the shared secret, writes it to |out_secret|, and sets
+// SPAKE2PLUS_process_prover_share computes a SPAKE2+ share given
+// |SPAKE2PLUS_CTX| and an input share |share|, writes it to |out_share| and
+// sets |*out_share_len| to the number of bytes written. It also computes the
+// key confirmation message, writes it to |out_confirm|, and sets
+// |*out_confirm_len| to the number of bytes written. Finally, it computes the
+// shared secret, writes it to |out_secret|, and sets
 // |*out_secret_len| to the number of bytes written.
 //
 // At most |max_out_share_len|, |max_out_confirm_len|, and |max_out_secret_len|
-// bytes are written to |out_share|, |out_confirm|, and |out_secret| and, in order
-// to ensure success |max_out_len|, |max_out_confirm_len|, and |max_out_secret_len|
-// should be at least |SPAKE2PLUS_MAX_SHARE_SIZE|, |SPAKE2PLUS_MAX_CONFIRM_SIZE|,
-// and |SPAKE2PLUS_MAX_KEY_SIZE| bytes, respectively.
+// bytes are written to |out_share|, |out_confirm|, and |out_secret| and, in
+// order to ensure success |max_out_len|, |max_out_confirm_len|, and
+// |max_out_secret_len| should be at least |SPAKE2PLUS_MAX_SHARE_SIZE|,
+// |SPAKE2PLUS_MAX_CONFIRM_SIZE|, and |SPAKE2PLUS_MAX_KEY_SIZE| bytes,
+// respectively.
 //
 // This function can only be called once for a given |SPAKE2PLUS_CTX|.
 // This function can only be called on the verifier.
 //
 // It returns one on success and zero on error.
-OPENSSL_EXPORT int SPAKE2PLUS_process_prover_share(SPAKE2PLUS_CTX *ctx, const uint8_t *share, size_t share_len,
-                                                   uint8_t *out_share, size_t *out_share_len, size_t max_out_share_len,
-                                                   uint8_t *out_confirm, size_t *out_confirm_len, size_t max_out_confirm_len,
-                                                   uint8_t *out_secret, size_t *out_secret_len, size_t max_out_secret_len);
+OPENSSL_EXPORT int SPAKE2PLUS_process_prover_share(
+    SPAKE2PLUS_CTX *ctx, const uint8_t *share, size_t share_len,
+    uint8_t *out_share, size_t *out_share_len, size_t max_out_share_len,
+    uint8_t *out_confirm, size_t *out_confirm_len, size_t max_out_confirm_len,
+    uint8_t *out_secret, size_t *out_secret_len, size_t max_out_secret_len);
 
-// SPAKE2PLUS_compute_prover_confirmation computes a SPAKE2+ key confirmation message given
-// |SPAKE2PLUS_CTX|, writes it to |out| and sets |*out_len| to the number of bytes written.
-// This function is only permitted on the prover.
+// SPAKE2PLUS_compute_prover_confirmation computes a SPAKE2+ key confirmation
+// message given |SPAKE2PLUS_CTX|, writes it to |out| and sets |*out_len| to the
+// number of bytes written. This function is only permitted on the prover.
 //
 // At most |max_out_len| bytes are written to |out| and, in order to ensure
-// success, |max_out_len| should be at least |SPAKE2PLUS_MAX_CONFIRM_SIZE| bytes.
+// success, |max_out_len| should be at least |SPAKE2PLUS_MAX_CONFIRM_SIZE|
+// bytes.
 //
 // This function can only be called once for a given |SPAKE2PLUS_CTX|.
 // This function can only be called on the prover.
 //
 // It returns one on success and zero on error.
-OPENSSL_EXPORT int SPAKE2PLUS_compute_prover_confirmation(SPAKE2PLUS_CTX *ctx, const uint8_t *share, size_t share_len,
-                                                          const uint8_t *verifier_confirm, size_t verifier_confirm_len,
-                                                          uint8_t *out_confirm, size_t *out_confirm_len, size_t max_out_confirm_len,
-                                                          uint8_t *out_secret, size_t *out_secret_len, size_t max_out_secret_len);
+OPENSSL_EXPORT int SPAKE2PLUS_compute_prover_confirmation(
+    SPAKE2PLUS_CTX *ctx, const uint8_t *share, size_t share_len,
+    const uint8_t *verifier_confirm, size_t verifier_confirm_len,
+    uint8_t *out_confirm, size_t *out_confirm_len, size_t max_out_confirm_len,
+    uint8_t *out_secret, size_t *out_secret_len, size_t max_out_secret_len);
 
-// SPAKE2PLUS_MAX_KEY_SIZE is the maximum amount of key material that SPAKE2+ will
-// produce.
+// SPAKE2PLUS_MAX_KEY_SIZE is the maximum amount of key material that SPAKE2+
+// will produce.
 #define SPAKE2PLUS_MAX_KEY_SIZE 32
 
-// SPAKE2PLUS_verify_prover_confirmation verifies a SPAKE2+ key confirmation message |confirm| given
-// |SPAKE2PLUS_CTX|. If successful, it outputs the session key to |out|.
-// This function is only permitted on the verifier.
+// SPAKE2PLUS_verify_prover_confirmation verifies a SPAKE2+ key confirmation
+// message |confirm| given |SPAKE2PLUS_CTX|. If successful, it outputs the
+// session key to |out|. This function is only permitted on the verifier.
 //
 // At most |max_out_len| bytes are written to |out| and, in order to ensure
 // success, |max_out_len| should be at least |SPAKE2PLUS_MAX_KEY_SIZE| bytes.
@@ -164,7 +171,9 @@ OPENSSL_EXPORT int SPAKE2PLUS_compute_prover_confirmation(SPAKE2PLUS_CTX *ctx, c
 // This function can only be called on the verifier.
 //
 // It returns one on success and zero on error.
-OPENSSL_EXPORT int SPAKE2PLUS_verify_prover_confirmation(SPAKE2PLUS_CTX *ctx, const uint8_t *prover_confirm, size_t prover_confirm_len);
+OPENSSL_EXPORT int SPAKE2PLUS_verify_prover_confirmation(
+    SPAKE2PLUS_CTX *ctx, const uint8_t *prover_confirm,
+    size_t prover_confirm_len);
 
 
 #if defined(__cplusplus)

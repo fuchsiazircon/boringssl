@@ -514,9 +514,7 @@ static bool ignore_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
   return true;
 }
 
-static bool dont_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
-  return true;
-}
+static bool dont_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) { return true; }
 
 // Server name indication (SNI).
 //
@@ -567,8 +565,7 @@ static bool ext_sni_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
 }
 
 static bool ext_sni_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
-  if (hs->ssl->s3->session_reused ||
-      !hs->should_ack_sni) {
+  if (hs->ssl->s3->session_reused || !hs->should_ack_sni) {
     return true;
   }
 
@@ -704,8 +701,7 @@ static bool ext_ri_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
                                    ssl_client_hello_type_t type) {
   const SSL *const ssl = hs->ssl;
   // Renegotiation indication is not necessary in TLS 1.3.
-  if (hs->min_version >= TLS1_3_VERSION ||
-     type == ssl_client_hello_inner) {
+  if (hs->min_version >= TLS1_3_VERSION || type == ssl_client_hello_inner) {
     return true;
   }
 
@@ -878,8 +874,7 @@ static bool ext_ems_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
   SSL *const ssl = hs->ssl;
 
   if (contents != NULL) {
-    if (ssl_protocol_version(ssl) >= TLS1_3_VERSION ||
-        CBS_len(contents) != 0) {
+    if (ssl_protocol_version(ssl) >= TLS1_3_VERSION || CBS_len(contents) != 0) {
       return false;
     }
 
@@ -950,8 +945,7 @@ static bool ext_ticket_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   // advertise the extension to avoid potentially breaking servers which carry
   // over the state from the previous handshake, such as OpenSSL servers
   // without upstream's 3c3f0259238594d77264a78944d409f2127642c4.
-  if (!ssl->s3->initial_handshake_complete &&
-      ssl->session != nullptr &&
+  if (!ssl->s3->initial_handshake_complete && ssl->session != nullptr &&
       !ssl->session->ticket.empty() &&
       // Don't send TLS 1.3 session tickets in the ticket extension.
       ssl_session_protocol_version(ssl->session.get()) < TLS1_3_VERSION) {
@@ -1190,8 +1184,7 @@ static bool ext_npn_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
 
   while (CBS_len(contents) != 0) {
     CBS proto;
-    if (!CBS_get_u8_length_prefixed(contents, &proto) ||
-        CBS_len(&proto) == 0) {
+    if (!CBS_get_u8_length_prefixed(contents, &proto) || CBS_len(&proto) == 0) {
       return false;
     }
   }
@@ -1224,10 +1217,8 @@ static bool ext_npn_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
     return false;
   }
 
-  if (contents == NULL ||
-      ssl->s3->initial_handshake_complete ||
-      ssl->ctx->next_protos_advertised_cb == NULL ||
-      SSL_is_dtls(ssl)) {
+  if (contents == NULL || ssl->s3->initial_handshake_complete ||
+      ssl->ctx->next_protos_advertised_cb == NULL || SSL_is_dtls(ssl)) {
     return true;
   }
 
@@ -1256,8 +1247,7 @@ static bool ext_npn_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
   CBB contents;
   if (!CBB_add_u16(out, TLSEXT_TYPE_next_proto_neg) ||
       !CBB_add_u16_length_prefixed(out, &contents) ||
-      !CBB_add_bytes(&contents, npa, npa_len) ||
-      !CBB_flush(out)) {
+      !CBB_add_bytes(&contents, npa, npa_len) || !CBB_flush(out)) {
     return false;
   }
 
@@ -1422,8 +1412,7 @@ static bool ext_alpn_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
       CBS_len(contents) != 0 ||
       !CBS_get_u8_length_prefixed(&protocol_name_list, &protocol_name) ||
       // Empty protocol names are forbidden.
-      CBS_len(&protocol_name) == 0 ||
-      CBS_len(&protocol_name_list) != 0) {
+      CBS_len(&protocol_name) == 0 || CBS_len(&protocol_name_list) != 0) {
     return false;
   }
 
@@ -1511,8 +1500,7 @@ bool ssl_negotiate_alpn(SSL_HANDSHAKE *hs, uint8_t *out_alert,
 
   CBS protocol_name_list;
   if (!CBS_get_u16_length_prefixed(&contents, &protocol_name_list) ||
-      CBS_len(&contents) != 0 ||
-      !ssl_is_valid_alpn_list(protocol_name_list)) {
+      CBS_len(&contents) != 0 || !ssl_is_valid_alpn_list(protocol_name_list)) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_PARSE_TLSEXT);
     *out_alert = SSL_AD_DECODE_ERROR;
     return false;
@@ -1669,8 +1657,7 @@ static bool ext_srtp_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   const SSL *const ssl = hs->ssl;
   const STACK_OF(SRTP_PROTECTION_PROFILE) *profiles =
       SSL_get_srtp_profiles(ssl);
-  if (profiles == NULL ||
-      sk_SRTP_PROTECTION_PROFILE_num(profiles) == 0 ||
+  if (profiles == NULL || sk_SRTP_PROTECTION_PROFILE_num(profiles) == 0 ||
       !SSL_is_dtls(ssl)) {
     return true;
   }
@@ -1711,8 +1698,7 @@ static bool ext_srtp_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
   CBS profile_ids, srtp_mki;
   uint16_t profile_id;
   if (!CBS_get_u16_length_prefixed(contents, &profile_ids) ||
-      !CBS_get_u16(&profile_ids, &profile_id) ||
-      CBS_len(&profile_ids) != 0 ||
+      !CBS_get_u16(&profile_ids, &profile_id) || CBS_len(&profile_ids) != 0 ||
       !CBS_get_u8_length_prefixed(contents, &srtp_mki) ||
       CBS_len(contents) != 0) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_BAD_SRTP_PROTECTION_PROFILE_LIST);
@@ -1793,8 +1779,7 @@ static bool ext_srtp_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
       !CBB_add_u16_length_prefixed(out, &contents) ||
       !CBB_add_u16_length_prefixed(&contents, &profile_ids) ||
       !CBB_add_u16(&profile_ids, ssl->s3->srtp_profile->id) ||
-      !CBB_add_u8(&contents, 0 /* empty MKI */) ||
-      !CBB_flush(out)) {
+      !CBB_add_u8(&contents, 0 /* empty MKI */) || !CBB_flush(out)) {
     return false;
   }
 
@@ -1830,8 +1815,8 @@ static bool ext_ec_point_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   return ext_ec_point_add_extension(hs, out);
 }
 
-static bool ext_ec_point_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
-                                           CBS *contents) {
+static bool ext_ec_point_parse_serverhello(SSL_HANDSHAKE *hs,
+                                           uint8_t *out_alert, CBS *contents) {
   if (contents == NULL) {
     return true;
   }
@@ -1858,8 +1843,8 @@ static bool ext_ec_point_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert
   return true;
 }
 
-static bool ext_ec_point_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
-                                          CBS *contents) {
+static bool ext_ec_point_parse_clienthello(SSL_HANDSHAKE *hs,
+                                           uint8_t *out_alert, CBS *contents) {
   if (ssl_protocol_version(hs->ssl) >= TLS1_3_VERSION) {
     return true;
   }
@@ -1964,8 +1949,7 @@ bool ssl_ext_pre_shared_key_parse_serverhello(SSL_HANDSHAKE *hs,
                                               uint8_t *out_alert,
                                               CBS *contents) {
   uint16_t psk_id;
-  if (!CBS_get_u16(contents, &psk_id) ||
-      CBS_len(contents) != 0) {
+  if (!CBS_get_u16(contents, &psk_id) || CBS_len(contents) != 0) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
     *out_alert = SSL_AD_DECODE_ERROR;
     return false;
@@ -2000,8 +1984,7 @@ bool ssl_ext_pre_shared_key_parse_clienthello(
       !CBS_get_u16_length_prefixed(&identities, out_ticket) ||
       !CBS_get_u32(&identities, out_obfuscated_ticket_age) ||
       !CBS_get_u16_length_prefixed(contents, &binders) ||
-      CBS_len(&binders) == 0 ||
-      CBS_len(contents) != 0) {
+      CBS_len(&binders) == 0 || CBS_len(contents) != 0) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
     *out_alert = SSL_AD_DECODE_ERROR;
     return false;
@@ -2056,8 +2039,7 @@ bool ssl_ext_pre_shared_key_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
   if (!CBB_add_u16(out, TLSEXT_TYPE_pre_shared_key) ||
       !CBB_add_u16_length_prefixed(out, &contents) ||
       // We only consider the first identity for resumption
-      !CBB_add_u16(&contents, 0) ||
-      !CBB_flush(out)) {
+      !CBB_add_u16(&contents, 0) || !CBB_flush(out)) {
     return false;
   }
 
@@ -2096,8 +2078,7 @@ static bool ext_psk_key_exchange_modes_parse_clienthello(SSL_HANDSHAKE *hs,
 
   CBS ke_modes;
   if (!CBS_get_u8_length_prefixed(contents, &ke_modes) ||
-      CBS_len(&ke_modes) == 0 ||
-      CBS_len(contents) != 0) {
+      CBS_len(&ke_modes) == 0 || CBS_len(contents) != 0) {
     *out_alert = SSL_AD_DECODE_ERROR;
     return false;
   }
@@ -2134,8 +2115,7 @@ static bool ext_early_data_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   // handshakes with ClientHelloOuter, it can skip past early data. See
   // draft-ietf-tls-esni-13, section 6.1.
   if (!CBB_add_u16(out_compressible, TLSEXT_TYPE_early_data) ||
-      !CBB_add_u16(out_compressible, 0) ||
-      !CBB_flush(out_compressible)) {
+      !CBB_add_u16(out_compressible, 0) || !CBB_flush(out_compressible)) {
     return false;
   }
 
@@ -2181,10 +2161,10 @@ static bool ext_early_data_parse_serverhello(SSL_HANDSHAKE *hs,
 }
 
 static bool ext_early_data_parse_clienthello(SSL_HANDSHAKE *hs,
-                                             uint8_t *out_alert, CBS *contents) {
+                                             uint8_t *out_alert,
+                                             CBS *contents) {
   SSL *const ssl = hs->ssl;
-  if (contents == NULL ||
-      ssl_protocol_version(ssl) < TLS1_3_VERSION) {
+  if (contents == NULL || ssl_protocol_version(ssl) < TLS1_3_VERSION) {
     return true;
   }
 
@@ -2202,8 +2182,7 @@ static bool ext_early_data_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
     return true;
   }
 
-  if (!CBB_add_u16(out, TLSEXT_TYPE_early_data) ||
-      !CBB_add_u16(out, 0) ||
+  if (!CBB_add_u16(out, TLSEXT_TYPE_early_data) || !CBB_add_u16(out, 0) ||
       !CBB_flush(out)) {
     return false;
   }
@@ -2393,13 +2372,14 @@ bool ssl_ext_key_share_parse_clienthello(SSL_HANDSHAKE *hs, bool *out_found,
 }
 
 bool ssl_ext_key_share_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
-  // If we negotiated a PAKE and have a protocol message to write, include it in lieu
-  // of the key share extension.
+  // If we negotiated a PAKE and have a protocol message to write, include it in
+  // lieu of the key share extension.
   if (hs->pake_share_bytes.size() > 0) {
     CBB pake_share_bytes;
     if (!CBB_add_u16(out, TLSEXT_TYPE_pake) ||
         !CBB_add_u16_length_prefixed(out, &pake_share_bytes) ||
-        !CBB_add_bytes(&pake_share_bytes, hs->pake_share_bytes.data(), hs->pake_share_bytes.size()) ||
+        !CBB_add_bytes(&pake_share_bytes, hs->pake_share_bytes.data(),
+                       hs->pake_share_bytes.size()) ||
         !CBB_flush(out)) {
       return false;
     }
@@ -2508,14 +2488,12 @@ static bool ext_supported_groups_add_clienthello(const SSL_HANDSHAKE *hs,
 
   // Add a fake group. See RFC 8701.
   if (ssl->ctx->grease_enabled &&
-      !CBB_add_u16(&groups_bytes,
-                   ssl_get_grease_value(hs, ssl_grease_group))) {
+      !CBB_add_u16(&groups_bytes, ssl_get_grease_value(hs, ssl_grease_group))) {
     return false;
   }
 
   for (uint16_t group : tls1_get_grouplist(hs)) {
-    if (is_post_quantum_group(group) &&
-        hs->max_version < TLS1_3_VERSION) {
+    if (is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) {
       continue;
     }
     if (!CBB_add_u16(&groups_bytes, group)) {
@@ -2558,7 +2536,7 @@ static bool parse_u16_array(const CBS *cbs, Array<uint16_t> *out) {
 }
 
 static bool ext_supported_groups_parse_clienthello(SSL_HANDSHAKE *hs,
-                                                  uint8_t *out_alert,
+                                                   uint8_t *out_alert,
                                                    CBS *contents) {
   if (contents == NULL) {
     return true;
@@ -2566,8 +2544,7 @@ static bool ext_supported_groups_parse_clienthello(SSL_HANDSHAKE *hs,
 
   CBS supported_group_list;
   if (!CBS_get_u16_length_prefixed(contents, &supported_group_list) ||
-      CBS_len(&supported_group_list) == 0 ||
-      CBS_len(contents) != 0 ||
+      CBS_len(&supported_group_list) == 0 || CBS_len(contents) != 0 ||
       !parse_u16_array(&supported_group_list, &hs->peer_supported_group_list)) {
     return false;
   }
@@ -2585,9 +2562,9 @@ static bool ext_certificate_authorities_add_clienthello(
     ssl_client_hello_type_t type) {
   if (ssl_has_CA_names(hs->config)) {
     CBB ca_contents;
-    if (!CBB_add_u16(out, TLSEXT_TYPE_certificate_authorities) || //
-        !CBB_add_u16_length_prefixed(out, &ca_contents) || //
-        !ssl_add_CA_names(hs, &ca_contents) || //
+    if (!CBB_add_u16(out, TLSEXT_TYPE_certificate_authorities) ||  //
+        !CBB_add_u16_length_prefixed(out, &ca_contents) ||         //
+        !ssl_add_CA_names(hs, &ca_contents) ||                     //
         !CBB_flush(out)) {
       return false;
     }
@@ -2825,8 +2802,7 @@ static bool ext_delegated_credential_parse_clienthello(SSL_HANDSHAKE *hs,
   // accept for a delegated credential.
   CBS sigalg_list;
   if (!CBS_get_u16_length_prefixed(contents, &sigalg_list) ||
-      CBS_len(&sigalg_list) == 0 ||
-      CBS_len(contents) != 0 ||
+      CBS_len(&sigalg_list) == 0 || CBS_len(contents) != 0 ||
       !parse_u16_array(&sigalg_list, &hs->peer_delegated_credential_sigalgs)) {
     return false;
   }
@@ -2886,8 +2862,7 @@ static bool cert_compression_parse_clienthello(SSL_HANDSHAKE *hs,
 
   CBS alg_ids;
   if (!CBS_get_u8_length_prefixed(contents, &alg_ids) ||
-      CBS_len(contents) != 0 ||
-      CBS_len(&alg_ids) == 0 ||
+      CBS_len(contents) != 0 || CBS_len(&alg_ids) == 0 ||
       CBS_len(&alg_ids) % 2 == 1) {
     return false;
   }
@@ -2943,9 +2918,11 @@ static bool cert_compression_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
 
 // PAKEs
 //
-// See https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html
+// See
+// https://chris-wood.github.io/draft-bmw-tls-pake13/draft-bmw-tls-pake13.html
 
-static bool get_credential_list(const SSL_HANDSHAKE *hs, Array<SSL_CREDENTIAL *> *out) {
+static bool get_credential_list(const SSL_HANDSHAKE *hs,
+                                Array<SSL_CREDENTIAL *> *out) {
   CERT *cert = hs->config->cert.get();
 
   size_t num_creds = cert->credentials.size();
@@ -2980,7 +2957,8 @@ bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs) {
 
   SSL_CREDENTIAL *client_cred = nullptr;
   if (creds.empty()) {
-    // If there were no credentials, proceed without filling in the PAKE extension.
+    // If there were no credentials, proceed without filling in the PAKE
+    // extension.
     return true;
   } else {
     // Scan for a PAKE credential
@@ -2992,30 +2970,36 @@ bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs) {
       }
     }
     if (client_cred == nullptr) {
-      // If there were no configured PAKE credentials, proceed without filling in the PAKE extension.
+      // If there were no configured PAKE credentials, proceed without filling
+      // in the PAKE extension.
       return true;
     }
   }
 
-  // OPEN(caw): What if the context is NULL? Should we prefix it with something that is unique to the TLS integration?
+  // OPEN(caw): What if the context is NULL? Should we prefix it with something
+  // that is unique to the TLS integration?
   hs->pake_participant = SPAKE2PLUS_CTX_new_prover(
-    client_cred->pake_context.data(), client_cred->pake_context.size(),
-    client_cred->client_identity.data(), client_cred->client_identity.size(),
-    client_cred->server_identity.data(), client_cred->server_identity.size(),
-    client_cred->password_verifier_w0.data(), client_cred->password_verifier_w0.size(),
-    client_cred->password_verifier_w1.data(), client_cred->password_verifier_w1.size());
+      client_cred->pake_context.data(), client_cred->pake_context.size(),
+      client_cred->client_identity.data(), client_cred->client_identity.size(),
+      client_cred->server_identity.data(), client_cred->server_identity.size(),
+      client_cred->password_verifier_w0.data(),
+      client_cred->password_verifier_w0.size(),
+      client_cred->password_verifier_w1.data(),
+      client_cred->password_verifier_w1.size());
 
   uint8_t prover_share[SPAKE2PLUS_MAX_SHARE_SIZE];
   size_t prover_share_len = sizeof(prover_share);
-  if (!SPAKE2PLUS_generate_prover_share(hs->pake_participant, prover_share, &prover_share_len, sizeof(prover_share))) {
+  if (!SPAKE2PLUS_generate_prover_share(hs->pake_participant, prover_share,
+                                        &prover_share_len,
+                                        sizeof(prover_share))) {
     return false;
   }
 
   uint16_t named_pake = TLS1_3_NAMED_PAKE_SPAKE2PLUSV1;
-  UniquePtr<SSLPAKEShare> new_pake_share = MakeUnique<SSLPAKEShare>(named_pake, 
-  client_cred->client_identity.data(), client_cred->client_identity.size(), 
-  client_cred->server_identity.data(), client_cred->server_identity.size(), 
-  prover_share, prover_share_len);
+  UniquePtr<SSLPAKEShare> new_pake_share = MakeUnique<SSLPAKEShare>(
+      named_pake, client_cred->client_identity.data(),
+      client_cred->client_identity.size(), client_cred->server_identity.data(),
+      client_cred->server_identity.size(), prover_share, prover_share_len);
   hs->pake_share = std::move(new_pake_share);
   hs->credential = UpRef(client_cred);
 
@@ -3027,9 +3011,11 @@ bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs) {
   if (!CBB_add_u16_length_prefixed(cbb.get(), &pake_share) ||
       !CBB_add_u16(&pake_share, named_pake) ||
       !CBB_add_u16_length_prefixed(&pake_share, &client_identity) ||
-      !CBB_add_bytes(&client_identity, client_cred->client_identity.data(), client_cred->client_identity.size()) ||
+      !CBB_add_bytes(&client_identity, client_cred->client_identity.data(),
+                     client_cred->client_identity.size()) ||
       !CBB_add_u16_length_prefixed(&pake_share, &server_identity) ||
-      !CBB_add_bytes(&server_identity, client_cred->server_identity.data(), client_cred->server_identity.size()) ||
+      !CBB_add_bytes(&server_identity, client_cred->server_identity.data(),
+                     client_cred->server_identity.size()) ||
       !CBB_add_u16_length_prefixed(&pake_share, &pake_message) ||
       !CBB_add_bytes(&pake_message, prover_share, prover_share_len) ||
       !CBB_flush(cbb.get())) {
@@ -3040,8 +3026,8 @@ bool ssl_setup_pake_shares(SSL_HANDSHAKE *hs) {
 }
 
 static bool ext_pake_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
-                                 CBB *out_compressible,
-                                 ssl_client_hello_type_t type) {
+                                     CBB *out_compressible,
+                                     ssl_client_hello_type_t type) {
   if (hs->pake_share_bytes.size() == 0) {
     return true;
   }
@@ -3049,7 +3035,8 @@ static bool ext_pake_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   CBB pake_share_bytes;
   if (!CBB_add_u16(out_compressible, TLSEXT_TYPE_pake) ||
       !CBB_add_u16_length_prefixed(out_compressible, &pake_share_bytes) ||
-      !CBB_add_bytes(&pake_share_bytes, hs->pake_share_bytes.data(), hs->pake_share_bytes.size()) ||
+      !CBB_add_bytes(&pake_share_bytes, hs->pake_share_bytes.data(),
+                     hs->pake_share_bytes.size()) ||
       !CBB_flush(out_compressible)) {
     return false;
   }
@@ -3059,8 +3046,7 @@ static bool ext_pake_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
 
 bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
                                     Array<uint8_t> *out_secret,
-                                    uint8_t *out_alert, CBS *contents)
-{
+                                    uint8_t *out_alert, CBS *contents) {
   CBS client_identity, server_identity, pake_message;
   uint16_t named_pake;
   if (!CBS_get_u16(contents, &named_pake) ||
@@ -3071,21 +3057,27 @@ bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
     return false;
   }
 
-  // If we support this named PAKE, add the share to our list and create the verifier
+  // If we support this named PAKE, add the share to our list and create the
+  // verifier
   if (named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
-    // Check that the client and server identities echoed match that which we provided in our credential
+    // Check that the client and server identities echoed match that which we
+    // provided in our credential
     if (hs->credential->client_identity.size() != CBS_len(&client_identity) ||
-      memcmp(hs->credential->client_identity.data(), CBS_data(&client_identity), CBS_len(&client_identity)) != 0) {
+        memcmp(hs->credential->client_identity.data(),
+               CBS_data(&client_identity), CBS_len(&client_identity)) != 0) {
       *out_alert = SSL_AD_DECODE_ERROR;
       return false;
     }
     if (hs->credential->server_identity.size() != CBS_len(&server_identity) ||
-      memcmp(hs->credential->server_identity.data(), CBS_data(&server_identity), CBS_len(&server_identity)) != 0) {
+        memcmp(hs->credential->server_identity.data(),
+               CBS_data(&server_identity), CBS_len(&server_identity)) != 0) {
       *out_alert = SSL_AD_DECODE_ERROR;
       return false;
     }
-    // Check that the server's PAKE share consists of the right number of bytes for a PAKE share and a key confirmation message
-    if (CBS_len(&pake_message) != SPAKE2PLUS_MAX_SHARE_SIZE + SPAKE2PLUS_MAX_CONFIRM_SIZE) {
+    // Check that the server's PAKE share consists of the right number of bytes
+    // for a PAKE share and a key confirmation message
+    if (CBS_len(&pake_message) !=
+        SPAKE2PLUS_MAX_SHARE_SIZE + SPAKE2PLUS_MAX_CONFIRM_SIZE) {
       *out_alert = SSL_AD_DECODE_ERROR;
       return false;
     }
@@ -3094,12 +3086,14 @@ bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
     size_t prover_confirm_len = sizeof(prover_confirm);
     uint8_t prover_secret[SPAKE2PLUS_MAX_KEY_SIZE];
     size_t prover_secret_len = sizeof(prover_secret);
-    if (!SPAKE2PLUS_compute_prover_confirmation(hs->pake_participant,
-      CBS_data(&pake_message), SPAKE2PLUS_MAX_SHARE_SIZE,
-      CBS_data(&pake_message) + SPAKE2PLUS_MAX_SHARE_SIZE, SPAKE2PLUS_MAX_CONFIRM_SIZE, 
-      prover_confirm, &prover_confirm_len, sizeof(prover_confirm), 
-      prover_secret, &prover_secret_len, sizeof(prover_secret))) {
-        return false;
+    if (!SPAKE2PLUS_compute_prover_confirmation(
+            hs->pake_participant, CBS_data(&pake_message),
+            SPAKE2PLUS_MAX_SHARE_SIZE,
+            CBS_data(&pake_message) + SPAKE2PLUS_MAX_SHARE_SIZE,
+            SPAKE2PLUS_MAX_CONFIRM_SIZE, prover_confirm, &prover_confirm_len,
+            sizeof(prover_confirm), prover_secret, &prover_secret_len,
+            sizeof(prover_secret))) {
+      return false;
     }
 
     Array<uint8_t> secret;
@@ -3113,12 +3107,11 @@ bool ssl_ext_pake_parse_serverhello(SSL_HANDSHAKE *hs, uint16_t *out_named_pake,
 
     return true;
   }
-  
+
   return false;
 }
 
-static bool ext_pake_parse_clienthello(SSL_HANDSHAKE *hs,
-                                       uint8_t *out_alert,
+static bool ext_pake_parse_clienthello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
                                        CBS *cbs) {
   if (cbs == nullptr) {
     return true;
@@ -3179,8 +3172,9 @@ static bool ext_pake_parse_clienthello(SSL_HANDSHAKE *hs,
     if (ext_client_identity == NULL) {
       CBS_strdup(&client_identity, &ext_client_identity);
       ext_client_identity_len = CBS_len(&client_identity);
-    } else if (ext_client_identity_len != CBS_len(&client_identity) || 
-      memcmp(ext_client_identity, CBS_data(&client_identity), ext_client_identity_len) != 0) {
+    } else if (ext_client_identity_len != CBS_len(&client_identity) ||
+               memcmp(ext_client_identity, CBS_data(&client_identity),
+                      ext_client_identity_len) != 0) {
       *out_alert = SSL_AD_DECODE_ERROR;
       if (ext_client_identity) {
         OPENSSL_free((void *)ext_client_identity);
@@ -3191,10 +3185,10 @@ static bool ext_pake_parse_clienthello(SSL_HANDSHAKE *hs,
     // If we support this named PAKE, create and store the client's PAKE share
     if (named_pake == TLS1_3_NAMED_PAKE_SPAKE2PLUSV1) {
       hs->pake_share.reset();
-      UniquePtr<SSLPAKEShare> share = MakeUnique<SSLPAKEShare>(named_pake,
-        CBS_data(&client_identity), CBS_len(&client_identity),
-        CBS_data(&server_identity), CBS_len(&server_identity),
-        CBS_data(&pake_message), CBS_len(&pake_message));
+      UniquePtr<SSLPAKEShare> share = MakeUnique<SSLPAKEShare>(
+          named_pake, CBS_data(&client_identity), CBS_len(&client_identity),
+          CBS_data(&server_identity), CBS_len(&server_identity),
+          CBS_data(&pake_message), CBS_len(&pake_message));
       hs->pake_share = std::move(share);
     }
   }
@@ -3237,7 +3231,7 @@ static bool ext_alps_add_clienthello_impl(const SSL_HANDSHAKE *hs, CBB *out,
                                           ssl_client_hello_type_t type,
                                           bool use_new_codepoint) {
   const SSL *const ssl = hs->ssl;
-  if (// ALPS requires TLS 1.3.
+  if (  // ALPS requires TLS 1.3.
       hs->max_version < TLS1_3_VERSION ||
       // Do not offer ALPS without ALPN.
       hs->config->alpn_client_proto_list.empty() ||
@@ -3291,8 +3285,7 @@ static bool ext_alps_add_clienthello_old(const SSL_HANDSHAKE *hs, CBB *out,
 }
 
 static bool ext_alps_parse_serverhello_impl(SSL_HANDSHAKE *hs,
-                                            uint8_t *out_alert,
-                                            CBS *contents,
+                                            uint8_t *out_alert, CBS *contents,
                                             bool use_new_codepoint) {
   SSL *const ssl = hs->ssl;
   if (contents == nullptr) {
@@ -3322,16 +3315,14 @@ static bool ext_alps_parse_serverhello_impl(SSL_HANDSHAKE *hs,
   return true;
 }
 
-static bool ext_alps_parse_serverhello(SSL_HANDSHAKE *hs,
-                                       uint8_t *out_alert,
+static bool ext_alps_parse_serverhello(SSL_HANDSHAKE *hs, uint8_t *out_alert,
                                        CBS *contents) {
   return ext_alps_parse_serverhello_impl(hs, out_alert, contents,
                                          /*use_new_codepoint=*/true);
 }
 
 static bool ext_alps_parse_serverhello_old(SSL_HANDSHAKE *hs,
-                                           uint8_t *out_alert,
-                                           CBS *contents) {
+                                           uint8_t *out_alert, CBS *contents) {
   return ext_alps_parse_serverhello_impl(hs, out_alert, contents,
                                          /*use_new_codepoint=*/false);
 }
@@ -3347,7 +3338,7 @@ static bool ext_alps_add_serverhello_impl(SSL_HANDSHAKE *hs, CBB *out,
     return true;
   }
 
-   if (use_new_codepoint != hs->config->alps_use_new_codepoint) {
+  if (use_new_codepoint != hs->config->alps_use_new_codepoint) {
     // Do nothing, we'll send the other codepoint.
     return true;
   }
@@ -3401,8 +3392,7 @@ bool ssl_negotiate_alps(SSL_HANDSHAKE *hs, uint8_t *out_alert,
     bool found = false;
     CBS alps_list;
     if (!CBS_get_u16_length_prefixed(&alps_contents, &alps_list) ||
-        CBS_len(&alps_contents) != 0 ||
-        CBS_len(&alps_list) == 0) {
+        CBS_len(&alps_contents) != 0 || CBS_len(&alps_list) == 0) {
       OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
       *out_alert = SSL_AD_DECODE_ERROR;
       return false;
@@ -3436,199 +3426,199 @@ bool ssl_negotiate_alps(SSL_HANDSHAKE *hs, uint8_t *out_alert,
 
 // kExtensions contains all the supported extensions.
 static const struct tls_extension kExtensions[] = {
-  {
-    TLSEXT_TYPE_server_name,
-    ext_sni_add_clienthello,
-    ext_sni_parse_serverhello,
-    ext_sni_parse_clienthello,
-    ext_sni_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_encrypted_client_hello,
-    ext_ech_add_clienthello,
-    ext_ech_parse_serverhello,
-    ext_ech_parse_clienthello,
-    ext_ech_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_extended_master_secret,
-    ext_ems_add_clienthello,
-    ext_ems_parse_serverhello,
-    ext_ems_parse_clienthello,
-    ext_ems_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_renegotiate,
-    ext_ri_add_clienthello,
-    ext_ri_parse_serverhello,
-    ext_ri_parse_clienthello,
-    ext_ri_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_supported_groups,
-    ext_supported_groups_add_clienthello,
-    ext_supported_groups_parse_serverhello,
-    ext_supported_groups_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_ec_point_formats,
-    ext_ec_point_add_clienthello,
-    ext_ec_point_parse_serverhello,
-    ext_ec_point_parse_clienthello,
-    ext_ec_point_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_session_ticket,
-    ext_ticket_add_clienthello,
-    ext_ticket_parse_serverhello,
-    // Ticket extension client parsing is handled in ssl_session.c
-    ignore_parse_clienthello,
-    ext_ticket_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_application_layer_protocol_negotiation,
-    ext_alpn_add_clienthello,
-    ext_alpn_parse_serverhello,
-    // ALPN is negotiated late in |ssl_negotiate_alpn|.
-    ignore_parse_clienthello,
-    ext_alpn_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_status_request,
-    ext_ocsp_add_clienthello,
-    ext_ocsp_parse_serverhello,
-    ext_ocsp_parse_clienthello,
-    ext_ocsp_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_signature_algorithms,
-    ext_sigalgs_add_clienthello,
-    forbid_parse_serverhello,
-    ext_sigalgs_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_next_proto_neg,
-    ext_npn_add_clienthello,
-    ext_npn_parse_serverhello,
-    ext_npn_parse_clienthello,
-    ext_npn_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_certificate_timestamp,
-    ext_sct_add_clienthello,
-    ext_sct_parse_serverhello,
-    ext_sct_parse_clienthello,
-    ext_sct_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_channel_id,
-    ext_channel_id_add_clienthello,
-    ext_channel_id_parse_serverhello,
-    ext_channel_id_parse_clienthello,
-    ext_channel_id_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_srtp,
-    ext_srtp_add_clienthello,
-    ext_srtp_parse_serverhello,
-    ext_srtp_parse_clienthello,
-    ext_srtp_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_key_share,
-    ext_key_share_add_clienthello,
-    forbid_parse_serverhello,
-    ignore_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_psk_key_exchange_modes,
-    ext_psk_key_exchange_modes_add_clienthello,
-    forbid_parse_serverhello,
-    ext_psk_key_exchange_modes_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_early_data,
-    ext_early_data_add_clienthello,
-    ext_early_data_parse_serverhello,
-    ext_early_data_parse_clienthello,
-    ext_early_data_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_supported_versions,
-    ext_supported_versions_add_clienthello,
-    forbid_parse_serverhello,
-    ignore_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_cookie,
-    ext_cookie_add_clienthello,
-    forbid_parse_serverhello,
-    ignore_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_quic_transport_parameters,
-    ext_quic_transport_params_add_clienthello,
-    ext_quic_transport_params_parse_serverhello,
-    ext_quic_transport_params_parse_clienthello,
-    ext_quic_transport_params_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_quic_transport_parameters_legacy,
-    ext_quic_transport_params_add_clienthello_legacy,
-    ext_quic_transport_params_parse_serverhello_legacy,
-    ext_quic_transport_params_parse_clienthello_legacy,
-    ext_quic_transport_params_add_serverhello_legacy,
-  },
-  {
-    TLSEXT_TYPE_cert_compression,
-    cert_compression_add_clienthello,
-    cert_compression_parse_serverhello,
-    cert_compression_parse_clienthello,
-    cert_compression_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_delegated_credential,
-    ext_delegated_credential_add_clienthello,
-    forbid_parse_serverhello,
-    ext_delegated_credential_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_application_settings,
-    ext_alps_add_clienthello,
-    ext_alps_parse_serverhello,
-    // ALPS is negotiated late in |ssl_negotiate_alpn|.
-    ignore_parse_clienthello,
-    ext_alps_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_application_settings_old,
-    ext_alps_add_clienthello_old,
-    ext_alps_parse_serverhello_old,
-    // ALPS is negotiated late in |ssl_negotiate_alpn|.
-    ignore_parse_clienthello,
-    ext_alps_add_serverhello_old,
-  },
-  {
-    TLSEXT_TYPE_certificate_authorities,
-    ext_certificate_authorities_add_clienthello,
-    forbid_parse_serverhello,
-    ext_certificate_authorities_parse_clienthello,
-    dont_add_serverhello,
-  },
-  {
-    TLSEXT_TYPE_pake,
-    ext_pake_add_clienthello,
-    forbid_parse_serverhello,
-    ext_pake_parse_clienthello,
-    dont_add_serverhello,
-  },
+    {
+        TLSEXT_TYPE_server_name,
+        ext_sni_add_clienthello,
+        ext_sni_parse_serverhello,
+        ext_sni_parse_clienthello,
+        ext_sni_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_encrypted_client_hello,
+        ext_ech_add_clienthello,
+        ext_ech_parse_serverhello,
+        ext_ech_parse_clienthello,
+        ext_ech_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_extended_master_secret,
+        ext_ems_add_clienthello,
+        ext_ems_parse_serverhello,
+        ext_ems_parse_clienthello,
+        ext_ems_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_renegotiate,
+        ext_ri_add_clienthello,
+        ext_ri_parse_serverhello,
+        ext_ri_parse_clienthello,
+        ext_ri_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_supported_groups,
+        ext_supported_groups_add_clienthello,
+        ext_supported_groups_parse_serverhello,
+        ext_supported_groups_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_ec_point_formats,
+        ext_ec_point_add_clienthello,
+        ext_ec_point_parse_serverhello,
+        ext_ec_point_parse_clienthello,
+        ext_ec_point_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_session_ticket,
+        ext_ticket_add_clienthello,
+        ext_ticket_parse_serverhello,
+        // Ticket extension client parsing is handled in ssl_session.c
+        ignore_parse_clienthello,
+        ext_ticket_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_application_layer_protocol_negotiation,
+        ext_alpn_add_clienthello,
+        ext_alpn_parse_serverhello,
+        // ALPN is negotiated late in |ssl_negotiate_alpn|.
+        ignore_parse_clienthello,
+        ext_alpn_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_status_request,
+        ext_ocsp_add_clienthello,
+        ext_ocsp_parse_serverhello,
+        ext_ocsp_parse_clienthello,
+        ext_ocsp_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_signature_algorithms,
+        ext_sigalgs_add_clienthello,
+        forbid_parse_serverhello,
+        ext_sigalgs_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_next_proto_neg,
+        ext_npn_add_clienthello,
+        ext_npn_parse_serverhello,
+        ext_npn_parse_clienthello,
+        ext_npn_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_certificate_timestamp,
+        ext_sct_add_clienthello,
+        ext_sct_parse_serverhello,
+        ext_sct_parse_clienthello,
+        ext_sct_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_channel_id,
+        ext_channel_id_add_clienthello,
+        ext_channel_id_parse_serverhello,
+        ext_channel_id_parse_clienthello,
+        ext_channel_id_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_srtp,
+        ext_srtp_add_clienthello,
+        ext_srtp_parse_serverhello,
+        ext_srtp_parse_clienthello,
+        ext_srtp_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_key_share,
+        ext_key_share_add_clienthello,
+        forbid_parse_serverhello,
+        ignore_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_psk_key_exchange_modes,
+        ext_psk_key_exchange_modes_add_clienthello,
+        forbid_parse_serverhello,
+        ext_psk_key_exchange_modes_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_early_data,
+        ext_early_data_add_clienthello,
+        ext_early_data_parse_serverhello,
+        ext_early_data_parse_clienthello,
+        ext_early_data_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_supported_versions,
+        ext_supported_versions_add_clienthello,
+        forbid_parse_serverhello,
+        ignore_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_cookie,
+        ext_cookie_add_clienthello,
+        forbid_parse_serverhello,
+        ignore_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_quic_transport_parameters,
+        ext_quic_transport_params_add_clienthello,
+        ext_quic_transport_params_parse_serverhello,
+        ext_quic_transport_params_parse_clienthello,
+        ext_quic_transport_params_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_quic_transport_parameters_legacy,
+        ext_quic_transport_params_add_clienthello_legacy,
+        ext_quic_transport_params_parse_serverhello_legacy,
+        ext_quic_transport_params_parse_clienthello_legacy,
+        ext_quic_transport_params_add_serverhello_legacy,
+    },
+    {
+        TLSEXT_TYPE_cert_compression,
+        cert_compression_add_clienthello,
+        cert_compression_parse_serverhello,
+        cert_compression_parse_clienthello,
+        cert_compression_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_delegated_credential,
+        ext_delegated_credential_add_clienthello,
+        forbid_parse_serverhello,
+        ext_delegated_credential_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_application_settings,
+        ext_alps_add_clienthello,
+        ext_alps_parse_serverhello,
+        // ALPS is negotiated late in |ssl_negotiate_alpn|.
+        ignore_parse_clienthello,
+        ext_alps_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_application_settings_old,
+        ext_alps_add_clienthello_old,
+        ext_alps_parse_serverhello_old,
+        // ALPS is negotiated late in |ssl_negotiate_alpn|.
+        ignore_parse_clienthello,
+        ext_alps_add_serverhello_old,
+    },
+    {
+        TLSEXT_TYPE_certificate_authorities,
+        ext_certificate_authorities_add_clienthello,
+        forbid_parse_serverhello,
+        ext_certificate_authorities_parse_clienthello,
+        dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_pake,
+        ext_pake_add_clienthello,
+        forbid_parse_serverhello,
+        ext_pake_parse_clienthello,
+        dont_add_serverhello,
+    },
 };
 
 #define kNumExtensions (sizeof(kExtensions) / sizeof(struct tls_extension))
@@ -3943,8 +3933,7 @@ bool ssl_add_serverhello_tlsext(SSL_HANDSHAKE *hs, CBB *out) {
   }
 
   // Discard empty extensions blocks before TLS 1.3.
-  if (ssl_protocol_version(ssl) < TLS1_3_VERSION &&
-      CBB_len(&extensions) == 0) {
+  if (ssl_protocol_version(ssl) < TLS1_3_VERSION && CBB_len(&extensions) == 0) {
     CBB_discard_child(out);
   }
 
@@ -4291,8 +4280,8 @@ static enum ssl_ticket_aead_result_t ssl_decrypt_ticket_with_ticket_keys(
     }
     if (!HMAC_Init_ex(hmac_ctx.get(), key->hmac_key, sizeof(key->hmac_key),
                       tlsext_tick_md(), NULL) ||
-        !EVP_DecryptInit_ex(cipher_ctx.get(), cipher, NULL,
-                            key->aes_key, iv.data())) {
+        !EVP_DecryptInit_ex(cipher_ctx.get(), cipher, NULL, key->aes_key,
+                            iv.data())) {
       return ssl_ticket_aead_error;
     }
   }
@@ -4508,8 +4497,7 @@ bool tls1_verify_channel_id(SSL_HANDSHAKE *hs, const SSLMessage &msg) {
   CBS channel_id = msg.body, extension;
   if (!CBS_get_u16(&channel_id, &extension_type) ||
       !CBS_get_u16_length_prefixed(&channel_id, &extension) ||
-      CBS_len(&channel_id) != 0 ||
-      extension_type != TLSEXT_TYPE_channel_id ||
+      CBS_len(&channel_id) != 0 || extension_type != TLSEXT_TYPE_channel_id ||
       CBS_len(&extension) != TLSEXT_CHANNEL_ID_SIZE) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
     ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_DECODE_ERROR);
@@ -4595,8 +4583,7 @@ bool tls1_write_channel_id(SSL_HANDSHAKE *hs, CBB *cbb) {
       !BN_bn2cbb_padded(&child, 32, x.get()) ||
       !BN_bn2cbb_padded(&child, 32, y.get()) ||
       !BN_bn2cbb_padded(&child, 32, sig->r) ||
-      !BN_bn2cbb_padded(&child, 32, sig->s) ||
-      !CBB_flush(cbb)) {
+      !BN_bn2cbb_padded(&child, 32, sig->s) || !CBB_flush(cbb)) {
     return false;
   }
 
@@ -4670,16 +4657,14 @@ bool ssl_is_sct_list_valid(const CBS *contents) {
   // of the SCTs may be empty.
   CBS copy = *contents;
   CBS sct_list;
-  if (!CBS_get_u16_length_prefixed(&copy, &sct_list) ||
-      CBS_len(&copy) != 0 ||
+  if (!CBS_get_u16_length_prefixed(&copy, &sct_list) || CBS_len(&copy) != 0 ||
       CBS_len(&sct_list) == 0) {
     return false;
   }
 
   while (CBS_len(&sct_list) > 0) {
     CBS sct;
-    if (!CBS_get_u16_length_prefixed(&sct_list, &sct) ||
-        CBS_len(&sct) == 0) {
+    if (!CBS_get_u16_length_prefixed(&sct_list, &sct) || CBS_len(&sct) == 0) {
       return false;
     }
   }
