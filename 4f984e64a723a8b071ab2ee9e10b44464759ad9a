@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e9b186_65cd684b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-25T14:46:37Z",
+      "side": 1,
+      "message": "Thanks, we\u0027ll land the Chromium-side changes to put the file in OUT_DIR first, while keeping the env var there. Then land this, and then remove the env var from the Chromium GN rules.",
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
