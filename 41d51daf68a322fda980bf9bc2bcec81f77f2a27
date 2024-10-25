@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edf43d4_addb5fc3",
+        "filename": "ssl/tls_method.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T18:08:45Z",
+      "side": 1,
+      "message": "What I\u0027d really like to do is have the TLS and QUIC state be different, but that\u0027ll be a bit of a lift.",
+      "revId": "41d51daf68a322fda980bf9bc2bcec81f77f2a27",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
