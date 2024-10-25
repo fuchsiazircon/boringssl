@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "869900cd_d2e1648d",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T21:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e747a9_77e969eb",
+      "range": {
+        "startLine": 678,
+        "startChar": 48,
+        "endLine": 678,
+        "endChar": 52
+      },
+      "revId": "81d55f107d72f72987c35ed2a8edd6ed53497cc3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fffe137_97ae57e2",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-10-24T19:54:17Z",
       "side": 1,
       "message": "nit: SCOPED_TRACE(i)",
+      "revId": "81d55f107d72f72987c35ed2a8edd6ed53497cc3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6e0eb9_f6945b56",
+        "filename": "ssl/ssl_internal_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T21:40:52Z",
+      "side": 1,
+      "message": "Did one better: buffered it into a vector to compare the vectors, so that the output is a bit more readable.",
+      "parentUuid": "5fffe137_97ae57e2",
       "revId": "81d55f107d72f72987c35ed2a8edd6ed53497cc3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
