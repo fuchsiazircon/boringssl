@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b08378_009afde6",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n   GitHub [release](https://github.com/google/boringssl/releases/new). You\n   have to have write access to the GitHub mirror for this to work. If the\n   link does not work, ask another team member to\n   [add you](https://github.com/google/boringssl/settings/access).\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a6f46e_07e07997",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n   overtop of the release artifacts in GitHub.  (The next step will check that the archive is\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a049ab42_0513a3d7",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n   can make a GitHub pull request against it.\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fdad03_0b4c6e4b",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n7. Run `go run ./util/prepare_bcr_module TAG` and follow the instructions. The\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ce7fd8_434a0627",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n8. `cd` into the root of your bazel-central-registry fork, and run the bazelisk\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c4ce42_48a63bd4",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n   repository which is untracked, use `git status` to find it, and `git add` to\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852629ad_66af7f30",
+        "filename": "docs/releasing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-25T16:19:23Z",
+      "side": 1,
+      "message": "```suggestion\n   directory, and submit it as a pull request to bazel-central-registry.\n```",
+      "revId": "649d1f544fe9b386e6c12284b71f7a5946fdb7f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
