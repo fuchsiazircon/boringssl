@@ -416,6 +416,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17050d2_54c4165a",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-28T17:14:28Z",
+      "side": 1,
+      "message": "Yeh, thanks. I will wait for the makefile change before I land this so we know it won\u0027t break things. Then we can land + roll it to Chromium.",
+      "parentUuid": "0356bf8e_72944613",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
