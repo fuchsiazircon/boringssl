@@ -368,6 +368,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ec0670_ce6f477d",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-28T17:08:55Z",
+      "side": 1,
+      "message": "Yep, Mohannad is going to work on that now, and we\u0027ll ensure crabby is set up in a similar manner.\n\nI have updated this CL to have a cfg for Bazel once they _do_ want to use your sys crate file. PTAL",
+      "parentUuid": "8fdc364d_90a05754",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
