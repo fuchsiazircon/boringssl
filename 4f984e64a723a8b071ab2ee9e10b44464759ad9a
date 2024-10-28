@@ -248,6 +248,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a6ceb7_2c5b1ff7",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3307164
+      },
+      "writtenOn": "2024-10-28T15:08:06Z",
+      "side": 1,
+      "message": "`OUT_DIR is not something built into Make.`, yes I\u0027m aware that\u0027s why we can create an artificial `OUT_DIR`.\n\n`MODULE_RUST_ENV :\u003d $(MODULE_RUST_ENV) $(MODULE_BINDGEN_OUTPUT_ENV_VAR)\u003d$(MODULE_BINDGEN_OUTPUT_FILE)` this line can be changed to\n\n```\nMODULE_RUST_ENV :\u003d $(MODULE_RUST_ENV) \"OUT_DIR\"\u003d$(PARENT_DIR_BINDGEN_OUTPUT_FILE)\n```\n\nSo instead of giving the `BINDGEN_RS_FILE` directly, it would give the parent directory through an artificial `OUT_DIR` variable.",
+      "parentUuid": "2f7515aa_dcb22cff",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
