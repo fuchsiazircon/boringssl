@@ -176,6 +176,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b09dac_b9747ff9",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T14:56:16Z",
+      "side": 1,
+      "message": "That\u0027s disappointing. I guess, Rust to figures out compile-time `if`, yeah a `--cfg` is probably the way to go. If `OUT_DIR` is to be the preferred spelling, we can make that default and update Trusty\u0027s build.",
+      "parentUuid": "bc849580_adeae23e",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
