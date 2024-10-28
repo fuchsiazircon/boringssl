@@ -344,6 +344,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdc364d_90a05754",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T17:01:17Z",
+      "side": 1,
+      "message": "So, the Make-based build we\u0027re discussing is Trusty, which is part of Android. They *are* using our -sys crate and will need to pick up the cfg.",
+      "parentUuid": "648a5bce_129f21a7",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
