@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb550e60_1626f108",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T02:55:34Z",
+      "side": 1,
+      "message": "Oh huh, so it does. TIL. I guess the issue was just that, in header files, silly things happen if you don\u0027t mark it `inline`, but we\u0027re not in a header file.\n\n(I think you did need the anonymous namespace for the functions though.)",
+      "parentUuid": "d333a555_ccae6c31",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77545490_e9b767a6",
