@@ -272,6 +272,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df4d4b3_30fbf823",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-28T15:34:48Z",
+      "side": 1,
+      "message": "Ok I believe the plan of record then is:\n\n1. land chromium change to copy to OUT_DIR but keep BINDGEN_RS_FILE set https://chromium-review.googlesource.com/c/chromium/src/+/5953710\n2. set OUT_DIR in rules.mk along with BINDGEN_RS_FILE\n3. add --cfg\u003dbindgen_rs_file in google3 (or whatever naming for the cfg)\n4. land boringssl (this CL) and crabby changes that default to OUT_DIR unless cfg(bindgen_rs_file) is set\n5. remove BINDGEN_RS_FILE env var in chromium BUILD.gn rules for boring and crabby\n6. remove BINDGEN_RS_FILE env var in rules.mk",
+      "parentUuid": "12a6ceb7_2c5b1ff7",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
