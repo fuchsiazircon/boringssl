@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ab3488_ae4b8000",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "Also comment what this function does to `ssl-\u003ed1-\u003eoutgoing_written`.",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06857274_34cba990",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "optional nit: `prefix_len` instead of `prefix`.",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677bef1a_787fb6c9",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "I don\u0027t really like the `todo` variable name, but I can\u0027t think of a better one and it\u0027s pre-existing, so no action required here.",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2a8121_865d4663",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "s/Record/RecordType/\n\nright now it isn\u0027t clear that this variable refers to a record type\n\nThere are a lot of conditions baked into what this is tracking. What about tracking the epoch and the record type in 2 variables, and moving the logic to the reader of the variable?",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdb20d2_cdfb5223",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "s/MaxPacketLength/config.Bugs.MaxPacketLength/",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81277a59_8278fc56",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 1,
+      "message": "Both of these variable names are confusing. After reading the code, I figured out that they\u0027re both bits of state from the last (DTLS) packet that was read. Could these be replaced by a `lastReceivedPacket` variable of some struct type (either something that already exists or something new)?",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04d8cbf8_575427a4",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-28T22:48:23Z",
+      "side": 0,
+      "message": "why no more MTUExceeded test?",
+      "revId": "9ccc8a02d9dd3f0c0f70357c0d2736945daf474a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
