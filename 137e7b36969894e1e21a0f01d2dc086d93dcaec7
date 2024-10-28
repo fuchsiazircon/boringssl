@@ -72,6 +72,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba70690e_5ee3f410",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T16:51:14Z",
+      "side": 1,
+      "message": "I think that\u0027s just because it got inlined.\nhttps://godbolt.org/z/35h61EvY9\n\nThough I haven\u0027t managed to find the actual rules.",
+      "parentUuid": "c33689b9_0d656fa7",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77545490_e9b767a6",
