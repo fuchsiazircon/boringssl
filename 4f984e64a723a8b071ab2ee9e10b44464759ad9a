@@ -224,6 +224,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7515aa_dcb22cff",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 14726
+      },
+      "writtenOn": "2024-10-28T15:05:53Z",
+      "side": 1,
+      "message": "OUT_DIR is not something built into Make.",
+      "parentUuid": "226c056a_3a0e77b8",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
