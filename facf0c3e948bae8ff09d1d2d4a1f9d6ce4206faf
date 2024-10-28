@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c977a7_6a2a72fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Thank you for the comments!",
+      "parentUuid": "031dba6c_5c5c5152",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a672b624_20e2c70e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-28T15:48:06Z",
       "side": 1,
       "message": "If you aren\u0027t calling `BN_CTX_get`, no need to do a `BN_CTX_start` / `BN_CTX_end` pair. (Most of the EC code also doesn\u0027t use the `BN_CTX` mess anymore anyway. I think the only thing that\u0027s left is compressed coordinates, which internally allocates `BN_CTX` if missing, so honestly you probably can just pass in NULL her anyway.)",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923f7f3f_70c58ada",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "I removed all of the unnecessary ones. I think there\u0027s still one place where it\u0027s needed (for `BN_mod`) though?",
+      "parentUuid": "a672b624_20e2c70e",
       "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e016ac9_0732a3f8",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "ACK -- I replaced these with gotos!",
+      "parentUuid": "e3a40d35_3b349ff4",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8758e55_3c1665c4",
@@ -69,6 +123,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2745b2_97b2ec09",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Much better - thanks.",
+      "parentUuid": "c8758e55_3c1665c4",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d857052f_e6bd013b",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-10-28T15:48:06Z",
       "side": 1,
       "message": "Is this meant to be a constant-time comparison? (It\u0027s very confusing. `CRYPTO_memcmp` is the constant-time one. `OPENSSL_memcmp` is the irritating workaround for this [C language bug](https://davidben.net/2024/01/15/empty-slices.html).)",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baa5efb_4aacf14f",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Yeah, constant time. I went with `CRYPTO_memcmp`.",
+      "parentUuid": "d857052f_e6bd013b",
       "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

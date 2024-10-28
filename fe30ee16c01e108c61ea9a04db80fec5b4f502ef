@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e33f671_0d197b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "ACK, done, though clang-format did muck with some things in ssl.h that were unaffected by this change. Is there a preferred version of clang-format?",
+      "parentUuid": "b46b41e1_da16d14e",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5696204a_090833c9",
         "filename": "crypto/spake2plus/spake2plus.c",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2024-10-24T23:12:51Z",
       "side": 1,
       "message": "These out...len arguments are only ever read from?",
+      "range": {
+        "startLine": 67,
+        "startChar": 39,
+        "endLine": 67,
+        "endChar": 61
+      },
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4008c1a2_fe49f55a",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Fixed to make them read-only.",
+      "parentUuid": "5696204a_090833c9",
       "range": {
         "startLine": 67,
         "startChar": 39,
@@ -75,6 +117,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47da029d_3fe080f5",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "ACK, fixed, and also plugged some other leaks.",
+      "parentUuid": "426bf653_b17e4c82",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7c3ee2_0477b6d0",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-10-24T23:12:51Z",
       "side": 1,
       "message": "goto _can_ be used reasonably 😊",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ffbd17_3497a236",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Heh, yeah, I didn\u0027t know if y\u0027all had a preference here between huge walls of frees or gotos. I don\u0027t really care either way, so if you\u0027r prefer the latter, I\u0027ll switch.",
+      "parentUuid": "9e7c3ee2_0477b6d0",
       "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -109,6 +187,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97274688_31f0a9d1",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Good catch -- fixed.",
+      "parentUuid": "87c4b0a8_c1936b03",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4119ebcc_1a5cec34",
@@ -126,6 +222,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51a2284_c0bd96d0",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Good catch -- fixed.",
+      "parentUuid": "4119ebcc_1a5cec34",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e19f7e2_06c31e9d",
@@ -139,6 +253,30 @@
       "writtenOn": "2024-10-24T23:12:51Z",
       "side": 1,
       "message": "isn\u0027t this an enum value? Is there a `role \u003d\u003d ` missing?",
+      "range": {
+        "startLine": 274,
+        "startChar": 13,
+        "endLine": 274,
+        "endChar": 37
+      },
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca75c657_c7a90473",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-10-28T22:04:20Z",
+      "side": 1,
+      "message": "Good catch -- fixed.",
+      "parentUuid": "7e19f7e2_06c31e9d",
       "range": {
         "startLine": 274,
         "startChar": 13,
