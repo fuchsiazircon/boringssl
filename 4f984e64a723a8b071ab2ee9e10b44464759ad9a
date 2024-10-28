@@ -392,6 +392,30 @@
       },
       "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0356bf8e_72944613",
+        "filename": "rust/bssl-sys/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T17:11:38Z",
+      "side": 1,
+      "message": "Oh, I see. I missed that google3 would also be unable to support `OUT_DIR`. Gotcha. I dunno, it really seems like `OUT_DIR` was just a bad choice of convention on the Rust side. :-/ But I suppose this is a Rust cost we\u0027re already paying, so we\u0027re not making it worse.",
+      "parentUuid": "88ec0670_ce6f477d",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "4f984e64a723a8b071ab2ee9e10b44464759ad9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
