@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031dba6c_5c5c5152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T15:48:06Z",
+      "side": 1,
+      "message": "I probably won\u0027t have time to look at this in full before IETF, but some initial comments that\u0027ll hopefully shrink spake2plus.c dramatically. 😊",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a672b624_20e2c70e",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T15:48:06Z",
+      "side": 1,
+      "message": "If you aren\u0027t calling `BN_CTX_get`, no need to do a `BN_CTX_start` / `BN_CTX_end` pair. (Most of the EC code also doesn\u0027t use the `BN_CTX` mess anymore anyway. I think the only thing that\u0027s left is compressed coordinates, which internally allocates `BN_CTX` if missing, so honestly you probably can just pass in NULL her anyway.)",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a40d35_3b349ff4",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T15:48:06Z",
+      "side": 1,
+      "message": "We usually use this `goto err` pattern so we don\u0027t have to repeat these cleanups everywhere. In particular, all our free functions are fine with NULL.\n\nThat said, for code within the library, we can also stack-allocate basically all ECC temporaries. Look for `EC_SCALAR` and `EC_JACOBIAN` in `crypto/fipsmodule/ec/internal.h`. That should also remove the need for much of this cleanup.",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8758e55_3c1665c4",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T15:48:06Z",
+      "side": 1,
+      "message": "All this can be just `CRYPTO_store_u64_le(len_le, len);`",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d857052f_e6bd013b",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-28T15:48:06Z",
+      "side": 1,
+      "message": "Is this meant to be a constant-time comparison? (It\u0027s very confusing. `CRYPTO_memcmp` is the constant-time one. `OPENSSL_memcmp` is the irritating workaround for this [C language bug](https://davidben.net/2024/01/15/empty-slices.html).)",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
