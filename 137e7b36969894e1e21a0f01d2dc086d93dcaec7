@@ -90,6 +90,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a34ab8_088f8c92",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-10-28T16:53:32Z",
+      "side": 1,
+      "message": "But if it wasn\u0027t static, wouldn\u0027t it _have_ to be a .globl symbol because another compilation unit could reference it?",
+      "parentUuid": "ba70690e_5ee3f410",
+      "revId": "137e7b36969894e1e21a0f01d2dc086d93dcaec7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77545490_e9b767a6",
