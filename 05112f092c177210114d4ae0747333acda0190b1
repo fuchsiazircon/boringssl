@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb9a6b8_796cbe83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-28T19:20:59Z",
+      "side": 1,
+      "message": "This is the new https://boringssl-review.googlesource.com/c/boringssl/+/71610\n\nthat adam previously approved and david commented on, \nsee there for history.",
+      "revId": "05112f092c177210114d4ae0747333acda0190b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
