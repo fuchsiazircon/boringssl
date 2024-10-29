@@ -497,6 +497,12 @@ const Flag<TestConfig> *FindFlag(const char *name) {
         BoolFlag("-fips-202205", &TestConfig::fips_202205),
         BoolFlag("-wpa-202304", &TestConfig::wpa_202304),
         BoolFlag("-cnsa-202407", &TestConfig::cnsa_202407),
+        BoolFlag("-should_match_trust_anchor",
+                 &TestConfig::should_match_trust_anchor),
+        BoolFlag("-expect-peer-trust-anchors",
+                 &TestConfig::expect_peer_trust_anchors),
+        StringFlag("-trust-anchor-identifiers",
+                   &TestConfig::trust_anchor_identifiers),
         OptionalIntFlag("-expect-selected-credential",
                         &TestConfig::expect_selected_credential),
         // Credential flags are stateful. First, use one of the
@@ -537,6 +543,10 @@ const Flag<TestConfig> *FindFlag(const char *name) {
             Base64Flag("-pake-password", &CredentialConfig::pake_password)),
         CredentialFlag(
             BoolFlag("-wrong-pake-role", &CredentialConfig::wrong_pake_role)),
+        CredentialFlag(Base64Flag("-trust-anchor-id",
+                                  &CredentialConfig::trust_anchor_identifier)),
+        CredentialFlag(
+            BoolFlag("-must-match-issuer", &CredentialConfig::must_match_issuer)),
         IntFlag("-private-key-delay-ms", &TestConfig::private_key_delay_ms),
     };
     std::sort(ret.begin(), ret.end(), FlagNameComparator{});
@@ -944,6 +954,12 @@ static void InfoCallback(const SSL *ssl, int type, int val) {
         cred != nullptr ? GetCredentialInfo(cred) : nullptr;
     test_state->selected_credential =
         cred_info != nullptr ? cred_info->number : -1;
+
+    test_state->peer_matched_trust_anchor = SSL_peer_matched_trust_anchor(ssl);
+    const uint8_t *peer_tais;
+    size_t peer_tais_len;
+    test_state->peer_sent_trust_anchors =
+        SSL_get0_peer_trust_anchor_identifiers(ssl, &peer_tais, &peer_tais_len);
   }
 }
 
@@ -1469,6 +1485,22 @@ static bssl::UniquePtr<SSL_CREDENTIAL> CredentialFromConfig(
                               cred.get(), buf.get())) {
       return nullptr;
     }
+  }
+
+  if (!cred_config.trust_anchor_identifier.empty()) {
+    bssl::UniquePtr<CRYPTO_BUFFER> buf(
+        CRYPTO_BUFFER_new(cred_config.trust_anchor_identifier.data(),
+                          cred_config.trust_anchor_identifier.size(), nullptr));
+    if (buf == nullptr ||
+        !SSL_CREDENTIAL_set1_trust_anchor_identifier(cred.get(), buf.get())) {
+      return nullptr;
+    }
+  }
+
+  if(cred_config.must_match_issuer) {
+    SSL_CREDENTIAL_set_must_match_issuer(cred.get());
+  } else {
+    SSL_CREDENTIAL_clear_must_match_issuer(cred.get());
   }
 
   if (!SetCredentialInfo(cred.get(), std::move(info))) {
@@ -2330,6 +2362,13 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
   }
   if (!srtp_profiles.empty() &&
       !SSL_set_srtp_profiles(ssl.get(), srtp_profiles.c_str())) {
+    return nullptr;
+  }
+  if (!trust_anchor_identifiers.empty() &&
+      !SSL_set_trust_anchor_identifiers(
+          ssl.get(),
+          reinterpret_cast<const uint8_t *>(trust_anchor_identifiers.data()),
+          trust_anchor_identifiers.size())) {
     return nullptr;
   }
   if (enable_ocsp_stapling) {

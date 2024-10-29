@@ -692,6 +692,17 @@ static bool CheckHandshakeProperties(SSL *ssl, bool is_resume,
     return false;
   }
 
+  if (config->should_match_trust_anchor && !state->peer_matched_trust_anchor) {
+    fprintf(stderr, "Peer did not match a trust anchor but we expected to.\n");
+    return false;
+  }
+
+  if (config->expect_peer_trust_anchors && !state->peer_sent_trust_anchors) {
+    fprintf(stderr,
+            "Peer did not send a trust anchors list but we expected one.\n");
+    return false;
+  }
+
   if ((config->expect_hrr && !SSL_used_hello_retry_request(ssl)) ||
       (config->expect_no_hrr && SSL_used_hello_retry_request(ssl))) {
     fprintf(stderr, "Got %sHRR, but wanted opposite.\n",
