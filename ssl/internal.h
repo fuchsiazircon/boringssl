@@ -1942,6 +1942,12 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
   // |ClaimPAKEAttempt| call.
   void RestorePAKEAttempt() const;
 
+  // trust_anchor_id, if non-empty, is the trust anchor identifier
+  // for the root of the chain in |chain|. This also implies that chain
+  // is a certificate path ending in a certificate issued by the certificate
+  // with that trust anchor identifier.
+  bssl::UniquePtr<CRYPTO_BUFFER> trust_anchor_id;
+
   CRYPTO_EX_DATA ex_data;
 
   // must_match_issuer is a flag indicating that this credential should be
@@ -2266,6 +2272,11 @@ struct SSL_HANDSHAKE {
   // extension in our peer's CertificateRequest or ClientHello message
   UniquePtr<STACK_OF(CRYPTO_BUFFER)> ca_names;
 
+  // trust_anchors_list contains the list of trust anchor identifiers in wire
+  // format received via the Trust Anchors extension in our peer's Encrypted
+  // Extensions or ClientHello message
+  Array<uint8_t> trust_anchors_list;
+
   // cached_x509_ca_names contains a cache of parsed versions of the elements of
   // |ca_names|. This pointer is left non-owning so only
   // |ssl_crypto_x509_method| needs to link against crypto/x509.
@@ -2413,6 +2424,10 @@ struct SSL_HANDSHAKE {
   // received_hello_verify_request is true if we received a HelloVerifyRequest
   // message from the server.
   bool received_hello_verify_request : 1;
+
+  // matched_peer_trust_anchor indicates that we have matched a trust anchor
+  // the peer requested in the trust anchors extension.
+  bool matched_peer_trust_anchor : 1;
 
   // client_version is the value sent or received in the ClientHello version.
   uint16_t client_version = 0;
@@ -2625,6 +2640,10 @@ bool ssl_get_local_application_settings(const SSL_HANDSHAKE *hs,
 // and sets |*out_alert| to an alert on error.
 bool ssl_negotiate_alps(SSL_HANDSHAKE *hs, uint8_t *out_alert,
                         const SSL_CLIENT_HELLO *client_hello);
+
+// ssl_is_valid_trust_anchor_list returns whether |in| is a valid trust anchor
+// identifiers list.
+bool ssl_is_valid_trust_anchor_list(Span<const uint8_t> in);
 
 struct SSLExtension {
   SSLExtension(uint16_t type_arg, bool allowed_arg = true)
@@ -3107,6 +3126,10 @@ struct SSL3_STATE {
   // initial_handshake_complete is true if the initial handshake has
   // completed.
   bool initial_handshake_complete : 1;
+
+  // |peer_matched_tai| indicates the peer chose a certificate path
+  // matching a trust anchor we sent with the trust anchors extension.
+  bool peer_matched_tai : 1;
 
   // session_reused indicates whether a session was resumed.
   bool session_reused : 1;
@@ -3614,6 +3637,9 @@ struct SSL_CONFIG {
   // silly, but OpenSSL has *_client_CA API's for this exposed, and for the
   // moment we are not crossing those streams.
   UniquePtr<STACK_OF(CRYPTO_BUFFER)> CA_names;
+
+  // Trust anchor identifiers we can use for the trust anchors extension.
+  Array<uint8_t> trust_anchors_list;
 
   Array<uint16_t> supported_group_list;  // our list
 
@@ -4147,6 +4173,9 @@ struct ssl_ctx_st : public bssl::RefCounted<ssl_ctx_st> {
 
   // What we put in client hello in the CA extension.
   bssl::UniquePtr<STACK_OF(CRYPTO_BUFFER)> CA_names;
+
+  // What we put in the trust anchors extension.
+  bssl::Array<uint8_t> trust_anchors_list;
 
   // Default values to use in SSL structures follow (these are copied by
   // SSL_new)

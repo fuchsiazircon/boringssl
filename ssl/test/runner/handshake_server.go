@@ -1160,6 +1160,17 @@ func (hs *serverHandshakeState) doTLS13Handshake() error {
 		certMsg := &certificateMsg{
 			hasRequestContext: true,
 		}
+		if config.Bugs.AlwaysMatchTrushAnchorID {
+			certMsg.matchedTAI = true
+		} else {
+			if hs.clientHello.trustAnchorIDs != nil && useCert.TrustAnchorID != nil {
+				for _, tai := range hs.clientHello.trustAnchorIDs {
+					if bytes.Equal(useCert.TrustAnchorID, tai) {
+						certMsg.matchedTAI = true
+					}
+				}
+			}
+		}
 		if !config.Bugs.EmptyCertificateList {
 			for i, certData := range useCert.Certificate {
 				cert := certificateEntry{
@@ -1749,6 +1760,10 @@ func (hs *serverHandshakeState) processClientExtensions(serverExtensions *server
 
 	if !hs.clientHello.hasGREASEExtension && config.Bugs.ExpectGREASE {
 		return errors.New("tls: no GREASE extension found")
+	}
+
+	if c.config.Bugs.SendTrustAnchorIDs != nil {
+		serverExtensions.trustAnchorIDs = c.config.Bugs.SendTrustAnchorIDs
 	}
 
 	serverExtensions.serverNameAck = c.config.Bugs.SendServerNameAck

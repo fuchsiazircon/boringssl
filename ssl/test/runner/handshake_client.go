@@ -752,6 +752,10 @@ func (hs *clientHandshakeState) createClientHello(innerHello *clientHelloMsg, ec
 		hello.ticketSupported = !c.config.SessionTicketsDisabled
 	}
 
+	if c.config.Bugs.SendTrustAnchorIDs != nil {
+		hello.trustAnchorIDs = c.config.Bugs.SendTrustAnchorIDs
+	}
+
 	session := hs.session
 
 	// ClientHelloOuter cannot offer sessions.
@@ -2036,6 +2040,10 @@ func (hs *clientHandshakeState) processServerExtensions(serverExtensions *server
 
 	if len(serverExtensions.sctList) > 0 && c.config.Bugs.NoSignedCertificateTimestamps {
 		return errors.New("tls: server advertised unrequested SCTs")
+	}
+
+	if len(serverExtensions.trustAnchorIDs) > 0 && c.config.Bugs.SendTrustAnchorIDs == nil {
+		return errors.New("tls: server advertised unrequested Trust Anchor Identifiers")
 	}
 
 	if serverExtensions.srtpProtectionProfile != 0 {
