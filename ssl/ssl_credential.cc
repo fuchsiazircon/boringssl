@@ -79,6 +79,26 @@ bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
       }
     }
   }
+  // If the credential has a trust anchor identitfier,
+  // and it matches one sent by the peer, it is good.
+  if (cred->trust_anchor_identifier != nullptr) {
+    CBS cbs = Span<const uint8_t>(hs->trust_anchors_list), candidate;
+    while (CBS_len(&cbs) > 0) {
+      if (!CBS_get_u8_length_prefixed(&cbs, &candidate)) {
+        return false;
+      }
+      if (CBS_len(&candidate) > 0 &&
+          CBS_len(&candidate) ==
+              CRYPTO_BUFFER_len(cred->trust_anchor_identifier.get()) &&
+          OPENSSL_memcmp(
+              CBS_data(&candidate),
+              CRYPTO_BUFFER_data(cred->trust_anchor_identifier.get()),
+              CBS_len(&candidate)) == 0) {
+        hs->matched_peer_tai = true;
+        return true;
+      }
+    }
+  }
   // TODO(bbe): Other forms of issuer matching go here.
 
   OPENSSL_PUT_ERROR(SSL, SSL_R_NO_MATCHING_ISSUER);
@@ -605,4 +625,16 @@ void SSL_CREDENTIAL_clear_must_match_issuer(SSL_CREDENTIAL *cred) {
 
 int SSL_CREDENTIAL_must_match_issuer(const SSL_CREDENTIAL *cred) {
   return cred->must_match_issuer ? 1 : 0;
+}
+
+int SSL_CREDENTIAL_set1_trust_anchor_identifier(SSL_CREDENTIAL *cred,
+                                                CRYPTO_BUFFER *tai) {
+  // For now, this is only valid for X509
+  if (!cred->UsesX509()) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->trust_anchor_identifier = UpRef(tai);
+  return 1;
 }
