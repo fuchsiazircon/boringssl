@@ -2542,6 +2542,134 @@ static bool ext_certificate_authorities_parse_clienthello(SSL_HANDSHAKE *hs,
 }
 
 
+// Trust Anchor Identifiers
+//
+// https://datatracker.ietf.org/doc/draft-beck-tls-trust-anchor-ids/
+
+bool ssl_is_valid_tai_list(Span<const uint8_t> in) {
+  CBS tai_list = in;
+  if (CBS_len(&tai_list) == 0) {
+    return false;
+  }
+  while (CBS_len(&tai_list) > 0) {
+    CBS tai;
+    if (!CBS_get_u8_length_prefixed(&tai_list, &tai) ||
+        // Trust anchor identifiers should be an enterprise OID. They should be
+        // at least 3 bytes long, and can not be bigger than an OID.
+        CBS_len(&tai) < 3 || CBS_len(&tai) > 32) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
+                                              CBB *out_compressible,
+                                              ssl_client_hello_type_t type) {
+  if (hs->config->trust_anchors_list.empty()) {
+    return true;
+  }
+  CBB tai_contents, tai_list;
+  if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) ||            //
+      !CBB_add_u16_length_prefixed(out, &tai_contents) ||        //
+      !CBB_add_u16_length_prefixed(&tai_contents, &tai_list) ||  //
+      !CBB_add_bytes(&tai_list, hs->config->trust_anchors_list.data(),
+                     hs->config->trust_anchors_list.size()) ||
+      !CBB_flush(out)) {
+    return false;
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_parse(SSL_HANDSHAKE *hs, uint8_t *out_alert,
+                                    CBS *contents) {
+  if (contents == NULL) {
+    return true;
+  }
+
+  if (CBS_len(contents) == 0) {
+    return false;
+  }
+
+  CBS child;
+  if (!CBS_get_u16_length_prefixed(contents, &child)) {
+    *out_alert = SSL_AD_DECODE_ERROR;
+    OPENSSL_PUT_ERROR(SSL, SSL_R_LENGTH_MISMATCH);
+    return false;
+  }
+  auto span = Span(CBS_data(&child), CBS_len(&child));
+  if (span.empty()) {
+    *out_alert = SSL_AD_DECODE_ERROR;
+    OPENSSL_PUT_ERROR(SSL, SSL_R_LENGTH_MISMATCH);
+    return false;
+  }
+  if (!ssl_is_valid_tai_list(span)) {
+    *out_alert = SSL_AD_DECODE_ERROR;
+    OPENSSL_PUT_ERROR(SSL, SSL_R_INVALID_TRUST_ANCHOR_LIST);
+    return false;
+  }
+  if (!hs->trust_anchors_list.CopyFrom(span)) {
+    *out_alert = SSL_AD_INTERNAL_ERROR;
+    return false;
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_parse_clienthello(SSL_HANDSHAKE *hs,
+                                                uint8_t *out_alert,
+                                                CBS *contents) {
+  return ext_trust_anchors_parse(hs, out_alert, contents);
+}
+
+static bool ext_trust_anchors_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
+  //  UniquePtr<STACK_OF(CRYPTO_BUFFER)> tais(
+  //      ssl_get1_trust_anchor_identifiers(hs->ssl));
+  // Add our trust anchors if we have them.
+  //  return add_trust_anchors_extension(tais.get(), out);
+  Array<SSL_CREDENTIAL *> creds;
+
+  if (!ssl_get_credential_list(hs, &creds) ||  //
+      creds.empty()) {
+    return true;
+  }
+  // Find any configured trust anchor identifiers in our credentials.
+  Vector<CRYPTO_BUFFER *> trust_anchors;
+  for (SSL_CREDENTIAL *cred : creds) {
+    if (cred->trust_anchor_identifier != nullptr) {
+      if (!trust_anchors.Push(cred->trust_anchor_identifier.get())) {
+        return false;
+      }
+    }
+  }
+  // If we have trust anchor identifiers, send the extension.
+  if (!trust_anchors.empty()) {
+    CBB tai_contents, tai_list;
+    if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) ||      //
+        !CBB_add_u16_length_prefixed(out, &tai_contents) ||  //
+        !CBB_add_u16_length_prefixed(&tai_contents, &tai_list)) {
+      return false;
+    }
+    CBB child;
+    for (const CRYPTO_BUFFER *tai : trust_anchors) {
+      if (!CBB_add_u8_length_prefixed(&tai_list, &child) ||  //
+          !CBB_add_bytes(&child, CRYPTO_BUFFER_data(tai),
+                         CRYPTO_BUFFER_len(tai))) {
+        return false;
+      }
+    }
+    if (!CBB_flush(out)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_parse_serverhello(SSL_HANDSHAKE *hs,
+                                                 uint8_t *out_alert,
+                                                 CBS *contents) {
+  return ext_trust_anchors_parse(hs, out_alert, contents);
+}
+
 // QUIC Transport Parameters
 
 static bool ext_quic_transport_params_add_clienthello_impl(
@@ -2748,8 +2876,8 @@ static bool ext_delegated_credential_parse_clienthello(SSL_HANDSHAKE *hs,
     return true;
   }
 
-  // The contents of the extension are the signature algorithms the client will
-  // accept for a delegated credential.
+  // The contents of the extension are the signature algorithms the client
+  // will accept for a delegated credential.
   CBS sigalg_list;
   if (!CBS_get_u16_length_prefixed(contents, &sigalg_list) ||  //
       CBS_len(&sigalg_list) == 0 ||                            //
@@ -2796,8 +2924,8 @@ static bool cert_compression_parse_serverhello(SSL_HANDSHAKE *hs,
     return true;
   }
 
-  // The server may not echo this extension. Any server to client negotiation is
-  // advertised in the CertificateRequest message.
+  // The server may not echo this extension. Any server to client negotiation
+  // is advertised in the CertificateRequest message.
   return false;
 }
 
@@ -3489,6 +3617,13 @@ static const struct tls_extension kExtensions[] = {
         forbid_parse_serverhello,
         ext_pake_parse_clienthello,
         dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_trust_anchors,
+        ext_trust_anchors_add_clienthello,
+        ext_trust_anchors_parse_serverhello,
+        ext_trust_anchors_parse_clienthello,
+        ext_trust_anchors_add_serverhello,
     },
 };
 
