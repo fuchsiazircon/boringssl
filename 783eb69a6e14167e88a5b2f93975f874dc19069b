@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91506650_2551f517",
+        "filename": "ssl/dtls_method.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 0,
+      "message": "I\u0027m assuming this line wasn\u0027t needed earlier and that the DTLSReadEpoch ctor initializes the bitmap.",
+      "revId": "783eb69a6e14167e88a5b2f93975f874dc19069b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

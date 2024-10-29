@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c817e3_a41e94d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 1,
+      "message": "Maybe I\u0027m reading it out of context, but \"This is good because it doesn\u0027t work very well.\" doesn\u0027t seem to make sense.",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957587e5_9548357c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 1,
+      "message": "what does \"protrusion\" mean in this context?",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685dd524_8f573a64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 1,
+      "message": "nit: accommodate (2 \"m\"s) here and line 76",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

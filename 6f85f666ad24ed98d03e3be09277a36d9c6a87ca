@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3189cb4b_3b9cc229",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 1,
+      "message": "I think I understand what\u0027s happening here, but this comment might not be enough context when reading this in the future. How about this:\n\n\u003e When processing handshake messages, there is only a single epoch we expect to receive those messages in. If |next_read_epoch| is set, then we\u0027ve derived keys for a new epoch and are expecting handshake messages to be received at that epoch, but we haven\u0027t received any messages at that epoch yet. (Once a record is received at the new epoch, |next_read_epoch| is moved to the current read epoch.) Thus, the handshake fragment we\u0027re processing is at the old epoch, but we expect handshake messages to be at the next epoch, meaning this handshake fragment is unexpected.",
+      "revId": "6f85f666ad24ed98d03e3be09277a36d9c6a87ca",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16733a75_921f0541",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T20:47:58Z",
+      "side": 1,
+      "message": "I love this name (:",
+      "revId": "6f85f666ad24ed98d03e3be09277a36d9c6a87ca",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
