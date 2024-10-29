@@ -73,6 +73,21 @@ bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
         }
       }
     }
+    if (cred->trust_anchor_identifier != nullptr &&
+        hs->trust_anchor_identifiers != nullptr) {
+      for (const CRYPTO_BUFFER *tai : hs->trust_anchor_identifiers.get()) {
+        if (CRYPTO_BUFFER_len(tai) > 0 &&
+            CRYPTO_BUFFER_len(tai) ==
+                CRYPTO_BUFFER_len(cred->trust_anchor_identifier.get()) &&
+            OPENSSL_memcmp(
+                CRYPTO_BUFFER_data(tai),
+                CRYPTO_BUFFER_data(cred->trust_anchor_identifier.get()),
+                CRYPTO_BUFFER_len(tai)) == 0) {
+          hs->matched_peer_tai = true;
+          return true;
+        }
+      }
+    }
     // TODO(bbe): Other forms of issuer matching go here.
 
     // If this cred must match a requested issuer and we
@@ -478,4 +493,16 @@ void SSL_CREDENTIAL_clear_must_match_issuer(SSL_CREDENTIAL *cred) {
 
 int SSL_CREDENTIAL_must_match_issuer(const SSL_CREDENTIAL *cred) {
   return cred->must_match_issuer ? 1 : 0;
+}
+
+int SSL_CREDENTIAL_set1_trust_anchor_identifier(SSL_CREDENTIAL *cred,
+                                                CRYPTO_BUFFER *tai) {
+  // For now, this is only valid for X509
+  if (!cred->UsesX509()) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->trust_anchor_identifier = UpRef(tai);
+  return 1;
 }

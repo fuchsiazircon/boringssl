@@ -2649,9 +2649,10 @@ static bool ext_trust_anchors_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
     }
     return true;
   }
-  // TODO(bbe): Send our list of trust anchor identifiers
-  // once we have them in credentials to gather up.
-  return true;
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> tais(
+      SSL_get0_trust_anchor_identifiers(hs->ssl));
+  // Otherwise add our trust sanchors if we have them.
+  return add_trust_anchors_extension(tais.get(), out);
 }
 
 static bool ext_trust_anchors_parse_serverhello(SSL_HANDSHAKE *hs,
