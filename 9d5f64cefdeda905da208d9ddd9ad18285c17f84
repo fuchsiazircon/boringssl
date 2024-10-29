@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69def11_2c2fd126",
+        "filename": "ssl/ssl_aead_ctx.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T21:32:56Z",
+      "side": 1,
+      "message": "Is this the inverse of CiphertextLen? How hard would it be to add some unit tests that check calling CiphertextLen with an in_len of the return value of MaxSealInputLen sets out_len to the same value as the max_out passed to MaxSealInputLen?",
+      "revId": "9d5f64cefdeda905da208d9ddd9ad18285c17f84",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

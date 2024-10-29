@@ -226,6 +226,24 @@
       "parentUuid": "81277a59_8278fc56",
       "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f1d443_547a16c7",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-29T21:32:56Z",
+      "side": 1,
+      "message": "Yes, this looks cleaner.",
+      "parentUuid": "5dccc667_8933a7fd",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
