@@ -491,6 +491,26 @@ void SSL_set_aes_hw_override_for_testing(SSL *ssl, bool override_value) {
   ssl->config->aes_hw_override_value = override_value;
 }
 
+UniquePtr<STACK_OF(CRYPTO_BUFFER)> ssl_get1_trust_anchor_identifiers(SSL *ssl) {
+  Array<SSL_CREDENTIAL *> creds;
+
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> tais(sk_CRYPTO_BUFFER_new_null());
+  if (!tais ||
+      !ssl_get_credential_list(ssl->s3->hs.get(), &creds) ||
+      creds.empty()) {
+    return nullptr;
+  }
+  // Our preference order of trust anchors is the order of the credentials.
+  for (SSL_CREDENTIAL *cred : creds) {
+    if (cred->trust_anchor_identifier != nullptr) {
+      if (!PushToStack(tais.get(), UpRef(cred->trust_anchor_identifier))) {
+        return nullptr;
+      }
+    }
+  }
+  return tais;
+}
+
 BSSL_NAMESPACE_END
 
 using namespace bssl;
@@ -3414,4 +3434,16 @@ int SSL_set_compliance_policy(SSL *ssl, enum ssl_compliance_policy_t policy) {
     default:
       return 0;
   }
+}
+
+int SSL_peer_matched_trust_anchor(const SSL *ssl) {
+  return (ssl->s3->peer_matched_tai);
+}
+
+const STACK_OF(CRYPTO_BUFFER) *SSL_get0_peer_trust_anchor_identifiers(
+    const SSL *ssl) {
+  if (ssl->s3->peer_tais == nullptr) {
+    return nullptr;
+  }
+  return ssl->s3->peer_tais.get();
 }

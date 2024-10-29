@@ -954,6 +954,14 @@ OPENSSL_EXPORT int SSL_CREDENTIAL_set1_cert_chain(SSL_CREDENTIAL *cred,
 OPENSSL_EXPORT int SSL_CREDENTIAL_set1_ocsp_response(SSL_CREDENTIAL *cred,
                                                      CRYPTO_BUFFER *ocsp);
 
+// SSL_CREDENTIAL_set1_trust_anchor_identifier sets |cred|'s trust anchor
+// identifier to |tai|. |tai| must be a binary format trust anchor identifier
+// corresponding to the trust anchor identifier of the issuer of the last
+// certificate in the credential's |chain|. On success it returns one. Zero is
+// returned on error.
+OPENSSL_EXPORT int SSL_CREDENTIAL_set1_trust_anchor_identifier(
+    SSL_CREDENTIAL *cred, CRYPTO_BUFFER *tai);
+
 // SSL_CREDENTIAL_set1_signed_cert_timestamp_list sets |cred|'s list of signed
 // certificate timestamps |sct_list|. |sct_list| must contain one or more SCT
 // structures serialised as a SignedCertificateTimestampList (see
@@ -3078,6 +3086,35 @@ OPENSSL_EXPORT int SSL_add_file_cert_subjects_to_stack(STACK_OF(X509_NAME) *out,
 // |SSL_add_file_cert_subjects_to_stack| but reads from |bio|.
 OPENSSL_EXPORT int SSL_add_bio_cert_subjects_to_stack(STACK_OF(X509_NAME) *out,
                                                       BIO *bio);
+
+
+// Trust Anchor Identifiers
+//
+// https://datatracker.ietf.org/doc/draft-beck-tls-trust-anchor-ids/
+
+// SSL_CTX_set0_trust_anchor_identifiers sets |ctx|'s trust_anchor_identifier
+// list for the trust_anchors extension to |tai_list|.  It takes ownership of
+// |tai_list|.
+OPENSSL_EXPORT void SSL_CTX_set0_trust_anchor_identifiers(
+    SSL_CTX *ctx, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
+// SSL_set0_trust_anchor_identifiers sets |ssl|'s trust_anchor_identifier list
+// for the trust_anchors extension to |tai_list|.  It takes ownership of
+// |tai_list|.
+OPENSSL_EXPORT void SSL_set0_trust_anchor_identifiers(
+    SSL *ssl, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
+// SSL_peer_matched_trust_anchor returns one if the connection peer has
+// returned a certificate path matching a trust anchor we requested
+// via the trust anchors extension, zero otherwise.
+OPENSSL_EXPORT int SSL_peer_matched_trust_anchor(const SSL *ssl);
+
+// SSL_get0_peer_trust_anchor_identifiers returns a list of the
+// trust anchor identifiers the peer claimed to support via the
+// trust anchors extension. It returns NULL if no trust anchor
+// identifiers were provided by the peer.
+OPENSSL_EXPORT const STACK_OF(CRYPTO_BUFFER) *
+SSL_get0_peer_trust_anchor_identifiers(const SSL *ssl);
 
 
 // Server name indication.

@@ -2591,6 +2591,72 @@ static bool ext_certificate_authorities_parse_clienthello(SSL_HANDSHAKE *hs,
 }
 
 
+// Trust Anchor Identifiers
+//
+// https://datatracker.ietf.org/doc/draft-beck-tls-trust-anchor-ids/
+
+static bool add_trust_anchors_extension(const STACK_OF(CRYPTO_BUFFER) *tais,
+                                        CBB *out) {
+  if (tais != nullptr) {
+    CBB tai_contents;
+    if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) ||            //
+        !CBB_add_u16_length_prefixed(out, &tai_contents) ||        //
+        !ssl_add_trust_anchor_identifiers(tais, &tai_contents) ||  //
+        !CBB_flush(out)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
+                                              CBB *out_compressible,
+                                              ssl_client_hello_type_t type) {
+  const STACK_OF(CRYPTO_BUFFER) *tais =
+      ssl_get_trust_anchor_identifiers(hs->config);
+  return add_trust_anchors_extension(tais, out);
+}
+
+static bool ext_trust_anchors_parse_clienthello(SSL_HANDSHAKE *hs,
+                                                uint8_t *out_alert,
+                                                CBS *contents) {
+  if (contents == NULL) {
+    return true;
+  }
+
+  if (CBS_len(contents) == 0) {
+    return false;
+  }
+
+  hs->trust_anchor_identifiers =
+      ssl_parse_trust_anchor_identifiers(hs->ssl, out_alert, contents);
+  if (!hs->trust_anchor_identifiers) {
+    return false;
+  }
+
+  return true;
+}
+
+static bool ext_trust_anchors_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> tais(
+      ssl_get1_trust_anchor_identifiers(hs->ssl));
+  // Add our trust anchors if we have them.
+  return add_trust_anchors_extension(tais.get(), out);
+}
+
+static bool ext_trust_anchors_parse_serverhello(SSL_HANDSHAKE *hs,
+                                                uint8_t *out_alert,
+                                                CBS *contents) {
+  if (contents == NULL) {
+    return true;
+  }
+  hs->ssl->s3->peer_tais =
+      ssl_parse_trust_anchor_identifiers(hs->ssl, out_alert, contents);
+  if (!hs->ssl->s3->peer_tais) {
+    return false;
+  }
+  return true;
+}
 // QUIC Transport Parameters
 
 static bool ext_quic_transport_params_add_clienthello_impl(
@@ -3319,6 +3385,13 @@ static const struct tls_extension kExtensions[] = {
         forbid_parse_serverhello,
         ext_certificate_authorities_parse_clienthello,
         dont_add_serverhello,
+    },
+    {
+        TLSEXT_TYPE_trust_anchors,
+        ext_trust_anchors_add_clienthello,
+        ext_trust_anchors_parse_serverhello,
+        ext_trust_anchors_parse_clienthello,
+        ext_trust_anchors_add_serverhello,
     },
 };
 

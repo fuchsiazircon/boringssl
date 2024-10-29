@@ -1614,6 +1614,7 @@ static bool CreateClientAndServer(bssl::UniquePtr<SSL> *out_client,
 struct ClientConfig {
   SSL_SESSION *session = nullptr;
   STACK_OF(CRYPTO_BUFFER) *ca_names = nullptr;
+  STACK_OF(CRYPTO_BUFFER) *tais = nullptr;
   std::string servername;
   std::string verify_hostname;
   unsigned hostflags = 0;
@@ -1648,6 +1649,10 @@ static bool ConnectClientAndServer(bssl::UniquePtr<SSL> *out_client,
 
   if (config.ca_names) {
     SSL_set0_CA_names(client.get(), config.ca_names);
+  }
+
+  if (config.tais) {
+    SSL_set0_trust_anchor_identifiers(client.get(), config.tais);
   }
 
   SSL_set_shed_handshake_config(client.get(), shed_handshake_config);
@@ -4853,6 +4858,8 @@ TEST(SSLTest, CredentialChains) {
   ASSERT_TRUE(
       SSL_CREDENTIAL_set1_cert_chain(cred.get(), chain.data(), chain.size()));
 
+  SSL_CREDENTIAL_set1_cert_chain(cred.get(), chain.data(), chain.size());
+
 #if !defined(BORINGSSL_SHARED_LIBRARY)
   ASSERT_TRUE(cred->ChainContainsIssuer(
       MakeConstSpan(CRYPTO_BUFFER_data(subject_buf.get()),
@@ -4861,6 +4868,13 @@ TEST(SSLTest, CredentialChains) {
 
   ASSERT_TRUE(SSL_CREDENTIAL_set1_cert_chain(cred2.get(), test_chain.data(),
                                              test_chain.size()));
+
+  // Give cred2 a trust anchor identifier.
+  static const uint8_t ktestTAI[3] = {0xba, 0xdb, 0x0b};
+  bssl::UniquePtr<CRYPTO_BUFFER> testTAI(
+      CRYPTO_BUFFER_new(ktestTAI, sizeof(ktestTAI), nullptr));
+  ASSERT_TRUE(
+      SSL_CREDENTIAL_set1_trust_anchor_identifier(cred2.get(), testTAI.get()));
 
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred.get(), key.get()));
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred2.get(), testkey.get()));
@@ -4923,6 +4937,10 @@ TEST(SSLTest, CredentialChains) {
                                      test_subject_config));
   EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client4.get()),
                            {testcert.get()}));
+  // Even though the test CA has a trust anchor identifier, we do
+  // not expect to be told about it, because we did not send the
+  // trust anchors extension.
+  ASSERT_FALSE(SSL_peer_matched_trust_anchor(client4.get()));
 
   // Add cred3 to the CTX so we have an ubiquitous credential
   bssl::UniquePtr<SSL_CREDENTIAL> cred3(SSL_CREDENTIAL_new_x509());
@@ -4937,6 +4955,54 @@ TEST(SSLTest, CredentialChains) {
   ASSERT_TRUE(ConnectClientAndServer(&client5, &server5, ctx.get(), ctx.get()));
   EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client5.get()),
                            {leaf.get(), ca.get()}));
+
+
+  // We do not expect to have recieved trust anchor identifiers
+  // because we did not send the extension.
+  ASSERT_TRUE(SSL_get0_peer_trust_anchor_identifiers(client5.get()) == nullptr);
+
+  // Have the client request a bogus trust anchor identifier
+  bssl::UniquePtr<SSL> client6, server6;
+  ClientConfig bogus_tai_config;
+  bssl::UniquePtr<STACK_OF(CRYPTO_BUFFER)> bogus_tais(
+      sk_CRYPTO_BUFFER_new_null());
+  ASSERT_TRUE(bogus_tais);
+  static const uint8_t bogusTAI[3] = {0xba, 0xdb, 0xad};
+  bssl::UniquePtr<CRYPTO_BUFFER> bogus_tai(
+      CRYPTO_BUFFER_new(bogusTAI, sizeof(bogusTAI), nullptr));
+  ASSERT_TRUE(PushToStack(bogus_tais.get(), std::move(bogus_tai)));
+  bogus_tai_config.tais = bogus_tais.get();
+  bogus_tais.release();
+  ASSERT_TRUE(ConnectClientAndServer(&client6, &server6, ctx.get(), ctx.get(),
+                                     bogus_tai_config));
+  EXPECT_FALSE(SSL_peer_matched_trust_anchor(client6.get()));
+  // We should get trust anchors, because we sent the extension, and cred2
+  // has one.
+  EXPECT_TRUE(SSL_get0_peer_trust_anchor_identifiers(client6.get()) != nullptr);
+  // We should get the the ubiquitous cert, not cred2 because we did not send a
+  // matching tai.
+  EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client6.get()),
+                           {leaf.get(), ca.get()}));
+
+  // Have the client request the trust anchor id for cred2
+  bssl::UniquePtr<SSL> client7, server7;
+  ClientConfig test_tai_config;
+  bssl::UniquePtr<STACK_OF(CRYPTO_BUFFER)> test_tais(
+      sk_CRYPTO_BUFFER_new_null());
+  ASSERT_TRUE(test_tais);
+  bssl::UniquePtr<CRYPTO_BUFFER> tai2(
+      CRYPTO_BUFFER_new(ktestTAI, sizeof(ktestTAI), nullptr));
+  ASSERT_TRUE(PushToStack(test_tais.get(), std::move(tai2)));
+  test_tai_config.tais = test_tais.get();
+  test_tais.release();
+  ASSERT_TRUE(ConnectClientAndServer(&client7, &server7, ctx.get(), ctx.get(),
+                                     test_tai_config));
+  // We should know we matched a trust anchor id.
+  EXPECT_TRUE(SSL_peer_matched_trust_anchor(client7.get()));
+  EXPECT_TRUE(SSL_get0_peer_trust_anchor_identifiers(client7.get()) != nullptr);
+  // We should get the testcert chain from cred2, not the ubiquitous cred.
+  EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client7.get()),
+                           {testcert.get()}));
 }
 
 TEST(SSLTest, SetChainAndKeyCtx) {
