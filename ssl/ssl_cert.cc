@@ -514,6 +514,43 @@ UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_CA_list(SSL *ssl,
   return ret;
 }
 
+UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_trust_anchor_identifiers(
+    SSL *ssl, uint8_t *out_alert, CBS *cbs) {
+  CRYPTO_BUFFER_POOL *const pool = ssl->ctx->pool;
+
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> ret(sk_CRYPTO_BUFFER_new_null());
+  if (!ret) {
+    *out_alert = SSL_AD_INTERNAL_ERROR;
+    return nullptr;
+  }
+
+  CBS child;
+  if (!CBS_get_u16_length_prefixed(cbs, &child)) {
+    *out_alert = SSL_AD_DECODE_ERROR;
+    OPENSSL_PUT_ERROR(SSL, SSL_R_LENGTH_MISMATCH);
+    return nullptr;
+  }
+
+  while (CBS_len(&child) > 0) {
+    CBS trust_anchor_identifier;
+    if (!CBS_get_u8_length_prefixed(&child, &trust_anchor_identifier)) {
+      *out_alert = SSL_AD_DECODE_ERROR;
+      OPENSSL_PUT_ERROR(SSL, SSL_R_DATA_LENGTH_TOO_LONG);
+      return nullptr;
+    }
+
+    UniquePtr<CRYPTO_BUFFER> buffer(
+        CRYPTO_BUFFER_new_from_CBS(&trust_anchor_identifier, pool));
+    if (!buffer ||
+        !PushToStack(ret.get(), std::move(buffer))) {
+      *out_alert = SSL_AD_INTERNAL_ERROR;
+      return nullptr;
+    }
+  }
+
+  return ret;
+}
+
 static bool CA_names_non_empty(const STACK_OF(CRYPTO_BUFFER) *config_names,
                                const STACK_OF(CRYPTO_BUFFER) *ctx_names) {
   if (config_names != nullptr) {
@@ -569,6 +606,46 @@ bool ssl_add_client_CA_list(const SSL_HANDSHAKE *hs, CBB *cbb) {
 bool ssl_add_CA_names(const SSL_HANDSHAKE *hs, CBB *cbb) {
   return marshal_CA_names(hs->config->CA_names.get(),
                           hs->ssl->ctx->CA_names.get(), cbb);
+}
+
+const STACK_OF(CRYPTO_BUFFER) *ssl_get_trust_anchor_identifiers(
+    const SSL_CONFIG *cfg) {
+  const STACK_OF(CRYPTO_BUFFER) *config_tais =
+      cfg->trust_anchor_identifiers.get();
+  const STACK_OF(CRYPTO_BUFFER) *ctx_tais =
+      cfg->ssl->ctx->trust_anchor_identifiers.get();
+  if (config_tais != nullptr &&
+      sk_CRYPTO_BUFFER_num(config_tais) > 0) {
+    return config_tais;
+  }
+  if (ctx_tais != nullptr &&
+      sk_CRYPTO_BUFFER_num(ctx_tais) > 0) {
+    return ctx_tais;
+  }
+  return nullptr;
+}
+
+bool ssl_add_trust_anchor_identifiers(const STACK_OF(CRYPTO_BUFFER) *tais,
+                                      CBB *cbb) {
+  CBB child, tais_cbb;
+
+  if (!CBB_add_u16_length_prefixed(cbb, &child)) {
+    return false;
+  }
+
+  if (tais == nullptr) {
+    return CBB_flush(cbb);
+  }
+
+  for (const CRYPTO_BUFFER *tai: tais) {
+    if (!CBB_add_u8_length_prefixed(&child, &tais_cbb) ||
+        !CBB_add_bytes(&tais_cbb, CRYPTO_BUFFER_data(tai),
+                       CRYPTO_BUFFER_len(tai))) {
+      return false;
+    }
+  }
+
+  return CBB_flush(cbb);
 }
 
 bool ssl_check_leaf_certificate(SSL_HANDSHAKE *hs, EVP_PKEY *pkey,
@@ -747,4 +824,17 @@ void SSL_set0_CA_names(SSL *ssl, STACK_OF(CRYPTO_BUFFER) *name_list) {
     return;
   }
   ssl->config->CA_names.reset(name_list);
+}
+
+void SSL_CTX_set0_trust_anchor_identifiers(SSL_CTX *ctx,
+                                       STACK_OF(CRYPTO_BUFFER) *tai_list) {
+  ctx->trust_anchor_identifiers.reset(tai_list);
+}
+
+void SSL_set0_trust_anchor_identifiers(SSL *ssl,
+                                       STACK_OF(CRYPTO_BUFFER) *tai_list) {
+  if (!ssl->config) {
+    return;
+  }
+  ssl->config->trust_anchor_identifiers.reset(tai_list);
 }

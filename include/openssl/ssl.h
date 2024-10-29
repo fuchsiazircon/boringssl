@@ -3080,6 +3080,28 @@ OPENSSL_EXPORT int SSL_add_bio_cert_subjects_to_stack(STACK_OF(X509_NAME) *out,
                                                       BIO *bio);
 
 
+// Trust Anchor Identifiers
+//
+// https://datatracker.ietf.org/doc/draft-beck-tls-trust-anchor-ids/
+
+// SSL_CTX_set0_trust_anchor_identifiers sets |ctx|'s trust_anchor_identifier list
+// for the trust_anchors extension to |tai_list|, which should
+// It takes ownership of |tai_list|.
+OPENSSL_EXPORT void SSL_CTX_set0_trust_anchor_identifiers(
+    SSL_CTX *ctx, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
+// SSL_set0_trust_anchor_identifiers sets |ssl|'s trust_anchor_identifier list
+// for the trust_anchors extension to |tai_list|, which should
+// It takes ownership of |tai_list|.
+OPENSSL_EXPORT void SSL_set0_trust_anchor_identifiers(
+    SSL *ssl, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
+// SSL_peer_matched_trust_anchor returns one if the connection peer has
+// returned a certificate path matching a trust anchor we requested
+// via the trust anchors extension, zero otherwise.
+OPENSSL_EXPORT int SSL_peer_matched_trust_anchor(const SSL *ssl);
+
+
 // Server name indication.
 //
 // The server_name extension (RFC 3546) allows the client to advertise the name
