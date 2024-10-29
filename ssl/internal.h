@@ -1770,6 +1770,11 @@ UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_CA_list(SSL *ssl,
 UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_trust_anchor_identifiers(
     SSL *ssl, uint8_t *out_alert, CBS *cbs);
 
+// SSL_get0_trust_anchor_identifiers returns a list of trust anchor identifiers
+// from the configured credentials of |ssl|.  nullptr is returned if there are
+// no trust anchor idenfifiers or an error occurs.
+UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_get0_trust_anchor_identifiers(SSL *ssl);
+
 // ssl_has_client_CAs returns whether there are configured CAs.
 bool ssl_has_client_CAs(const SSL_CONFIG *cfg);
 
@@ -2108,6 +2113,12 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
 
   // OCSP response to be sent to the client, if requested.
   bssl::UniquePtr<CRYPTO_BUFFER> ocsp_response;
+
+  // trust_anchor_identifier, if non-empty, is the trust anchor identifier
+  // for the root of the chain in |chain|. This also implies that chain
+  // is a certificate path ending in a certificate issued by the certificate
+  // with that trust anchor identifier.
+  bssl::UniquePtr<CRYPTO_BUFFER> trust_anchor_identifier;
 
   CRYPTO_EX_DATA ex_data;
 
