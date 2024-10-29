@@ -3019,6 +3019,18 @@ OPENSSL_EXPORT void SSL_set0_client_CAs(SSL *ssl,
 OPENSSL_EXPORT void SSL_set0_CA_names(SSL *ssl,
                                         STACK_OF(CRYPTO_BUFFER) *name_list);
 
+// SSL_CTX_set0_trust_anchor_identifiers sets |ctx|'s trust_anchor_identifier list
+// for the trust_anchors extension to |tai_list|, which should
+// It takes ownership of |tai_list|.
+OPENSSL_EXPORT void SSL_CTX_set0_trust_anchor_identifiers(
+    SSL_CTX *ctx, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
+// SSL_set0_trust_anchor_identifiers sets |ssl|'s trust_anchor_identifier list
+// for the trust_anchors extension to |tai_list|, which should
+// It takes ownership of |tai_list|.
+OPENSSL_EXPORT void SSL_set0_trust_anchor_identifiers(
+    SSL *ssl, STACK_OF(CRYPTO_BUFFER) *tai_list);
+
 // SSL_CTX_set0_client_CAs sets |ctx|'s client certificate CA list to
 // |name_list|, which should contain DER-encoded distinguished names (RFC 5280).
 // It takes ownership of |name_list|.
@@ -4521,6 +4533,11 @@ OPENSSL_EXPORT void SSL_CTX_set_current_time_cb(
 // be useful for clients which support renegotiation with some ALPN protocols,
 // such as HTTP/1.1, and not others, such as HTTP/2.
 OPENSSL_EXPORT void SSL_set_shed_handshake_config(SSL *ssl, int enable);
+
+// SSL_peer_matched_trust_anchor returns one if the connection peer has
+// returned a certificate path matching a trust anchor we requested
+// via the trust anchors extension, zero otherwise.
+OPENSSL_EXPORT int SSL_peer_matched_trust_anchor(const SSL *ssl);
 
 enum ssl_renegotiate_mode_t BORINGSSL_ENUM_INT {
   ssl_renegotiate_never = 0,

@@ -2591,6 +2591,88 @@ static bool ext_certificate_authorities_parse_clienthello(SSL_HANDSHAKE *hs,
 }
 
 
+// Trust Anchor Identifiers
+//
+// RFC TBD
+
+static bool add_trust_anchors_extension(const STACK_OF(CRYPTO_BUFFER) *tais, CBB *out) {
+  if (tais != nullptr) {
+    CBB tai_contents;
+    if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) || //
+        !CBB_add_u16_length_prefixed(out, &tai_contents) || //
+        !ssl_add_trust_anchor_identifiers(tais, &tai_contents) || //
+        !CBB_flush(out)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool ext_trust_anchors_add_clienthello(
+    const SSL_HANDSHAKE *hs, CBB *out, CBB *out_compressible,
+    ssl_client_hello_type_t type) {
+  const STACK_OF(CRYPTO_BUFFER) *tais =
+      ssl_get_trust_anchor_identifiers(hs->config);
+  return add_trust_anchors_extension(tais, out);
+}
+
+static bool ext_trust_anchors_parse_clienthello(SSL_HANDSHAKE *hs,
+                                                          uint8_t *out_alert,
+                                                          CBS *contents) {
+  if (contents == NULL) {
+    return true;
+  }
+
+  if (CBS_len(contents) == 0) {
+    return false;
+  }
+
+  hs->trust_anchor_identifiers =
+      SSL_parse_trust_anchor_identifiers(hs->ssl, out_alert, contents);
+  if (!hs->trust_anchor_identifiers) {
+    return false;
+  }
+
+  return true;
+}
+
+static bool ext_trust_anchors_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
+  if (hs->matched_peer_tai) {
+    // We must send an empty trust anchors extension if we are matching a tai
+    // sent by the client.
+    CBB empty_contents;
+    CBB_zero(&empty_contents);
+    if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) || //
+        !CBB_add_u16_length_prefixed(out, &empty_contents) || //
+        !CBB_flush(out)) {
+      return false;
+    }
+    return true;
+  }
+  // TODO(bbe): Send our list of trust anchor identifiers
+  // once we have them in credentials to gather up.
+  return true;
+}
+
+static bool ext_trust_anchors_parse_serverhello(SSL_HANDSHAKE *hs,
+                                                uint8_t *out_alert,
+                                                CBS *contents) {
+  if (contents == NULL) {
+    return true;
+  }
+  if (CBS_len(contents) == 0) {
+    // The peer will acknowledge a trust anchors match with an empty extension
+    hs->ssl->s3->peer_matched_tai = true;
+  } else {
+    // Otherwise, The peer has sent a list of trust anchors it has available.
+    hs->ssl->s3->peer_tais =
+        SSL_parse_trust_anchor_identifiers(hs->ssl, out_alert, contents);
+    if (!hs->ssl->s3->peer_tais) {
+      return false;
+    }
+  }
+  return true;
+}
 // QUIC Transport Parameters
 
 static bool ext_quic_transport_params_add_clienthello_impl(
@@ -3320,6 +3402,13 @@ static const struct tls_extension kExtensions[] = {
         ext_certificate_authorities_parse_clienthello,
         dont_add_serverhello,
     },
+    {
+        TLSEXT_TYPE_trust_anchors,
+        ext_trust_anchors_add_clienthello,
+        ext_trust_anchors_parse_serverhello,
+        ext_trust_anchors_parse_clienthello,
+        ext_trust_anchors_add_serverhello,
+    },
 };
 
 #define kNumExtensions (sizeof(kExtensions) / sizeof(struct tls_extension))
@@ -3625,7 +3714,6 @@ bool ssl_add_serverhello_tlsext(SSL_HANDSHAKE *hs, CBB *out) {
       // Don't send extensions that were not received.
       continue;
     }
-
     if (!kExtensions[i].add_serverhello(hs, &extensions)) {
       OPENSSL_PUT_ERROR(SSL, SSL_R_ERROR_ADDING_EXTENSION);
       ERR_add_error_dataf("extension %u", (unsigned)kExtensions[i].value);

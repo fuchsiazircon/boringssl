@@ -1763,6 +1763,13 @@ UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_CA_list(SSL *ssl,
                                                      uint8_t *out_alert,
                                                      CBS *cbs);
 
+// SSL_parse_trust_anchor_idenfifiers parses a trust anchor identifierlist from
+// |cbs| in the format used by the TLS Trust Anchors extension. On success, it
+// returns a newly-allocated |CRYPTO_BUFFER| list and advances |cbs|. Otherwise,
+// it returns nullptr and sets |*out_alert| to an alert to send to the peer.
+UniquePtr<STACK_OF(CRYPTO_BUFFER)> SSL_parse_trust_anchor_identifiers(
+    SSL *ssl, uint8_t *out_alert, CBS *cbs);
+
 // ssl_has_client_CAs returns whether there are configured CAs.
 bool ssl_has_client_CAs(const SSL_CONFIG *cfg);
 
@@ -1774,10 +1781,19 @@ bool ssl_add_client_CA_list(const SSL_HANDSHAKE *hs, CBB *cbb);
 // ssl_has_CA_names returns whether there are configured CA names.
 bool ssl_has_CA_names(const SSL_CONFIG *cfg);
 
+// ssl_get_trust_anchor_identifiers returns the configured trust anchor identifiers,
+// or nullptr if there are none.
+const STACK_OF(CRYPTO_BUFFER) *ssl_get_trust_anchor_identifiers(const SSL_CONFIG *cfg);
+
 // ssl_add_CA_names adds the configured CA_names list to |cbb| in the format
 // used by a TLS Certificate Authorities extension. It returns true on success
 // and false on error.
 bool ssl_add_CA_names(const SSL_HANDSHAKE *hs, CBB *cbb);
+
+// ssl_add_trust_anchor_identifiers adds the configured trust anchor identifier
+// list to |cbb| in the format used by a TLS Trust Anchors extension. It returns
+// true on success and false on error.
+bool ssl_add_trust_anchor_identifiers(const STACK_OF(CRYPTO_BUFFER) *tais, CBB *cbb);
 
 // ssl_check_leaf_certificate returns one if |pkey| and |leaf| are suitable as
 // a server's leaf certificate for |hs|. Otherwise, it returns zero and pushes
@@ -2403,6 +2419,11 @@ struct SSL_HANDSHAKE {
   // extension in our peer's CertificateRequest or ClientHello message
   UniquePtr<STACK_OF(CRYPTO_BUFFER)> ca_names;
 
+  // trust_anchor_identifiers contains the list of trust_anchor_identifiers
+  // received via the Trust Anchors extension in our peer's Encrypted Extensions
+  // or ClientHello message
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> trust_anchor_identifiers;
+
   // cached_x509_ca_names contains a cache of parsed versions of the elements of
   // |ca_names|. This pointer is left non-owning so only
   // |ssl_crypto_x509_method| needs to link against crypto/x509.
@@ -2550,6 +2571,10 @@ struct SSL_HANDSHAKE {
   // received_hello_verify_request is true if we received a HelloVerifyRequest
   // message from the server.
   bool received_hello_verify_request : 1;
+
+  // |matched_peer_tai| indicates that we have matched a trust anchor
+  // the peer sent to us in the trust anchors extension.
+  bool matched_peer_tai : 1;
 
   // client_version is the value sent or received in the ClientHello version.
   uint16_t client_version = 0;
@@ -3229,6 +3254,10 @@ struct SSL3_STATE {
   // completed.
   bool initial_handshake_complete : 1;
 
+  // |peer_matched_tai| indicates the peer chose a certificate path
+  // matching a trust anchor we sent with the trust anchors extension.
+  bool peer_matched_tai : 1;
+
   // session_reused indicates whether a session was resumed.
   bool session_reused : 1;
 
@@ -3342,6 +3371,10 @@ struct SSL3_STATE {
   // srtp_profile is the selected SRTP protection profile for
   // DTLS-SRTP.
   const SRTP_PROTECTION_PROFILE *srtp_profile = nullptr;
+
+  // peer_tais is the trust anchor identifiers sent by our peer to indicate what
+  // they support via the trust anchors extension.
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> peer_tais;
 };
 
 // lengths of messages
@@ -3689,6 +3722,9 @@ struct SSL_CONFIG {
   // silly, but OpenSSL has *_client_CA API's for this exposed, and for the
   // moment we are not crossing those streams.
   UniquePtr<STACK_OF(CRYPTO_BUFFER)> CA_names;
+
+  // Trust anchor identifiers we can use for the trust anchors extension.
+  UniquePtr<STACK_OF(CRYPTO_BUFFER)> trust_anchor_identifiers;
 
   Array<uint16_t> supported_group_list;  // our list
 
@@ -4224,6 +4260,9 @@ struct ssl_ctx_st : public bssl::RefCounted<ssl_ctx_st> {
 
   // What we put in client hello in the CA extension.
   bssl::UniquePtr<STACK_OF(CRYPTO_BUFFER)> CA_names;
+
+  // What we put in the trust anchors extension.
+  bssl::UniquePtr<STACK_OF(CRYPTO_BUFFER)> trust_anchor_identifiers;
 
   // Default values to use in SSL structures follow (these are copied by
   // SSL_new)
