@@ -944,6 +944,12 @@ static void InfoCallback(const SSL *ssl, int type, int val) {
         cred != nullptr ? GetCredentialInfo(cred) : nullptr;
     test_state->selected_credential =
         cred_info != nullptr ? cred_info->number : -1;
+
+    test_state->peer_matched_trust_anchor = SSL_peer_matched_trust_anchor(ssl);
+    const uint8_t *peer_tais;
+    size_t peer_tais_len;
+    test_state->peer_sent_trust_anchors =
+        SSL_get0_peer_trust_anchor_identifiers(ssl, &peer_tais, &peer_tais_len);
   }
 }
 

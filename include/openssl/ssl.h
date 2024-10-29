@@ -829,6 +829,14 @@ OPENSSL_EXPORT int SSL_CREDENTIAL_set1_cert_chain(SSL_CREDENTIAL *cred,
 OPENSSL_EXPORT int SSL_CREDENTIAL_set1_ocsp_response(SSL_CREDENTIAL *cred,
                                                      CRYPTO_BUFFER *ocsp);
 
+// SSL_CREDENTIAL_set1_trust_anchor_identifier sets |cred|'s trust anchor
+// identifier to |tai|. |tai| must be a binary format trust anchor identifier
+// corresponding to the trust anchor identifier of the issuer of the last
+// certificate in the credential's |chain|. On success it returns one. Zero is
+// returned on error.
+OPENSSL_EXPORT int SSL_CREDENTIAL_set1_trust_anchor_identifier(
+    SSL_CREDENTIAL *cred, CRYPTO_BUFFER *tai);
+
 // SSL_CREDENTIAL_set1_signed_cert_timestamp_list sets |cred|'s list of signed
 // certificate timestamps |sct_list|. |sct_list| must contain one or more SCT
 // structures serialised as a SignedCertificateTimestampList (see
@@ -2976,12 +2984,52 @@ OPENSSL_EXPORT int SSL_add_bio_cert_subjects_to_stack(STACK_OF(X509_NAME) *out,
                                                       BIO *bio);
 
 
+// Trust Anchor Identifiers
+//
+// https://datatracker.ietf.org/doc/draft-beck-tls-trust-anchor-ids/
+
+// SSL_CTX_set_trust_anchor_identifiers sets the trust anchor identifier list on
+// |ctx| to |tais|. |tais| must be in wire-format (i.e. a series of non-empty,
+// 8-bit length-prefixed strings), or the empty string to disable sending the
+// trust anchors extension.  It returns one on success and zero on
+// failure. Configuring a non-empty string enables sending trust anchor
+// identifiers to a peer.
+OPENSSL_EXPORT int SSL_CTX_set_trust_anchor_identifiers(SSL_CTX *ctx,
+                                                        const uint8_t *tais,
+                                                        size_t tais_len);
+
+// SSL_set_trust_anchor_identifiers sets the trust anchor identifier list on
+// |ssl| to |tais|. |tais| must be in wire-format (i.e. a series of non-empty,
+// 8-bit length-prefixed strings), or the empty string to disable sending the
+// trust anchors extension.  It returns one on success and zero on
+// failure. Configuring a non-empty string enables sending trust anchor
+// identifiers to a peer.
+OPENSSL_EXPORT int SSL_set_trust_anchor_identifiers(SSL *ssl,
+                                                    const uint8_t *tais,
+                                                    size_t tais_len);
+
+// SSL_peer_matched_trust_anchor returns one if the connection peer has
+// returned a certificate path matching a trust anchor we requested
+// via the trust anchors extension, zero otherwise.
+OPENSSL_EXPORT int SSL_peer_matched_trust_anchor(const SSL *ssl);
+
+// SSL_get0_peer_trust_anchor_identifiers returns a list of the
+// trust anchor identifiers the peer claimed to support via the
+// trust anchors extension in |out| with the length in |out_len|.
+// It returns 1 if identifiers were provided by the peer. It returns
+// 0 if none were provided, or if the handshake is not ongoing.
+// It is meant to be called from the info_callback.
+OPENSSL_EXPORT int SSL_get0_peer_trust_anchor_identifiers(const SSL *ssl,
+                                                          const uint8_t **out,
+                                                          size_t *out_len);
+
+
 // Server name indication.
 //
-// The server_name extension (RFC 3546) allows the client to advertise the name
-// of the server it is connecting to. This is used in virtual hosting
-// deployments to select one of a several certificates on a single IP. Only the
-// host_name name type is supported.
+// The server_name extension (RFC 3546) allows the client to advertise the
+// name of the server it is connecting to. This is used in virtual hosting
+// deployments to select one of a several certificates on a single IP. Only
+// the host_name name type is supported.
 
 #define TLSEXT_NAMETYPE_host_name 0
 
