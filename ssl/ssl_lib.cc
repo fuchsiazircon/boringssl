@@ -527,6 +527,8 @@ SSL *SSL_new(SSL_CTX *ctx) {
   if (!ssl->config->supported_group_list.CopyFrom(ctx->supported_group_list) ||
       !ssl->config->alpn_client_proto_list.CopyFrom(
           ctx->alpn_client_proto_list) ||
+      !ssl->config->trust_anchors_list.CopyFrom(
+          ctx->trust_anchors_list) ||
       !ssl->config->verify_sigalgs.CopyFrom(ctx->verify_sigalgs)) {
     return nullptr;
   }
@@ -3287,4 +3289,41 @@ int SSL_set_compliance_policy(SSL *ssl, enum ssl_compliance_policy_t policy) {
 
 enum ssl_compliance_policy_t SSL_get_compliance_policy(const SSL *ssl) {
   return ssl->config->compliance_policy;
+}
+
+int SSL_peer_matched_trust_anchor(const SSL *ssl) {
+  return (ssl->s3->peer_matched_tai);
+}
+
+int SSL_get0_peer_trust_anchor_identifiers(const SSL *ssl, const uint8_t **out,
+                                           size_t *out_len) {
+  SSL_HANDSHAKE *hs = ssl->s3->hs.get();
+  if (hs != nullptr && !hs->trust_anchors_list.empty()) {
+    *out = hs->trust_anchors_list.data();
+    *out_len = hs->trust_anchors_list.size();
+    return 1;
+  }
+  return 0;
+}
+
+int SSL_CTX_set_trust_anchor_identifiers(SSL_CTX *ctx, const uint8_t *tais,
+                            size_t tais_len) {
+  auto span = Span(tais, tais_len);
+  if (!span.empty() && !ssl_is_valid_tai_list(span)) {
+    OPENSSL_PUT_ERROR(SSL, SSL_R_INVALID_ALPN_PROTOCOL_LIST);
+    return 0;
+  }
+  return ctx->trust_anchors_list.CopyFrom(span) ? 1 : 0;
+}
+
+int SSL_set_trust_anchor_identifiers(SSL *ssl, const uint8_t *tais, size_t tais_len) {
+  if (!ssl->config) {
+    return 0;
+  }
+  auto span = Span(tais, tais_len);
+  if (!span.empty() && !ssl_is_valid_tai_list(span)) {
+    OPENSSL_PUT_ERROR(SSL, SSL_R_INVALID_ALPN_PROTOCOL_LIST);
+    return 0;
+  }
+  return ssl->config->trust_anchors_list.CopyFrom(span) ? 1 : 0;
 }
