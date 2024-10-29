@@ -1503,6 +1503,10 @@ func appendCredentialFlags(flags []string, cred *Credential, prefix string, newC
 	if cred.WrongPAKERole {
 		flags = append(flags, prefix+"-wrong-pake-role")
 	}
+	handleBase64Field("trust-anchor-id", cred.TrustAnchorIdentifier)
+	if cred.MustMatchIssuer {
+		flags = append(flags, prefix+"-must-match-issuer")
+	}
 	return flags
 }
 
@@ -18423,6 +18427,207 @@ func addJDK11WorkaroundTests() {
 	}
 }
 
+func addTAICredentialTests() {
+
+	testCases = append(testCases, testCase{
+		name: "TrustANchorUnsolicitedMatch",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				AlwaysMatchTAI: true,
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
+	})
+
+	testCases = append(testCases, testCase{
+		name: "TrustAnchorUnsoliciedList",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
+	})
+	testCases = append(testCases, testCase{
+		name: "TrustAnchorClientMatch",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+			Credential: rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+		},
+		flags: []string{"-trust-anchor-identifiers", "\x03\x01\x02\x03",
+			"-should_match_trust_anchor",
+			"-expect-peer-trust-anchors"},
+	})
+	testCases = append(testCases, testCase{
+		name: "TrustAnchorClientNoMatch",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+		flags: []string{"-trust-anchor-identifiers", "\x03\x01\x02\x03",
+			"-expect-peer-trust-anchors"},
+	})
+	testCases = append(testCases, testCase{
+		name: "TrustAnchorClientTooShort",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2}},
+			},
+		},
+		flags: []string{"-trust-anchor-identifiers", "\x03\x01\x02\x03",
+			"-expect-peer-trust-anchors"},
+		shouldFail:    true,
+		expectedError: ":INVALID_TRUST_ANCHOR_LIST:",
+	})
+	testCases = append(testCases, testCase{
+		name: "TrustAnchorClientTooLong",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3, 4,
+					5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+					16, 17, 18, 19, 20, 21, 22, 23, 24,
+					25, 26, 27, 28, 29, 30, 31, 32, 33}},
+			},
+		},
+		flags: []string{"-trust-anchor-identifiers", "\x03\x01\x02\x03",
+			"-expect-peer-trust-anchors"},
+		shouldFail:    true,
+		expectedError: ":INVALID_TRUST_ANCHOR_LIST:",
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorCredentialMatch",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{3, 2, 1}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "1"},
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorTooShort",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{2, 1}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		shouldFail:    true,
+		expectedError: ":INVALID_TRUST_ANCHOR_LIST:",
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorTooLong",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3, 4,
+					5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+					16, 17, 18, 19, 20, 21, 22, 23, 24,
+					25, 26, 27, 28, 29, 30, 31, 32, 33}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		shouldFail:    true,
+		expectedError: ":INVALID_TRUST_ANCHOR_LIST:",
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorMisMatchNoDefault",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		shouldFail:    true,
+		expectedError: ":NO_MATCHING_ISSUER:",
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorMisMatchWithDefault",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}},
+			},
+		},
+		shimCertificate: &rsaCertificate,
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "-1"},
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorMisMatchWithOtherCred",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1}),
+			&rsaCertificate},
+		flags: []string{"-expect-selected-credential", "-2"},
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorMatchWithDefault",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{3, 2, 1}},
+			},
+		},
+		shimCertificate: &rsaCertificate,
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "1"},
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TrustAnchorMatchServerPreference",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}, {3, 2, 1}, {1, 2, 3}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "0"},
+	})
+}
+
 func addDelegatedCredentialTests() {
 	p256DC := createDelegatedCredential(&rsaCertificate, delegatedCredentialConfig{
 		dcAlgo: signatureECDSAWithP256AndSHA256,
@@ -23636,6 +23841,7 @@ func main() {
 	addCertificateSelectionTests()
 	addKeyUpdateTests()
 	addPAKETests()
+	addTAICredentialTests()
 
 	toAppend, err := convertToSplitHandshakeTests(testCases)
 	if err != nil {
