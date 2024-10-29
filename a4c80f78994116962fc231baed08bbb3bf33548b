@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895ff2bb_162c080d",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ab3488_ae4b8000",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06857274_34cba990",
@@ -31,6 +49,41 @@
       "writtenOn": "2024-10-28T22:48:23Z",
       "side": 1,
       "message": "optional nit: `prefix_len` instead of `prefix`.",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab635ee_303cf7b5",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06857274_34cba990",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab4c27a_fe199eeb",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Removed this check because it was actually redundant with the check in line 716, once we switched from `\u003c` to `\u003c\u003d`.",
       "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -69,6 +122,42 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe795fd_961e4244",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8a2a8121_865d4663",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0892bc6f_7f1648de",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2a8121_865d4663",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abdb20d2_cdfb5223",
@@ -86,6 +175,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47860e95_663011c8",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdb20d2_cdfb5223",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81277a59_8278fc56",
@@ -99,6 +206,24 @@
       "writtenOn": "2024-10-28T22:48:23Z",
       "side": 1,
       "message": "Both of these variable names are confusing. After reading the code, I figured out that they\u0027re both bits of state from the last (DTLS) packet that was read. Could these be replaced by a `lastReceivedPacket` variable of some struct type (either something that already exists or something new)?",
+      "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dccc667_8933a7fd",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 1,
+      "message": "It\u0027s a bit tricky because these are all subtly different notions of bytes available:\n\n- Can I fit more content bytes into this fragment? (zero header cost)\n- Can I fit another fragment into this record? (pay for fragment headers)\n- Can I fit another record into this packet? (pay for record header and fragment header, but only if CCS)\n\nAnd then that all needs to be care about the \"previous\" packet being part of a different flight. I rearranged things a bit so that the \"last record\" tracker is the one that\u0027s sensitive to the flight while the \"bytes available\" tracker is more dumb.\n\nTake another look. Is this any clearer?",
+      "parentUuid": "81277a59_8278fc56",
       "revId": "a4c80f78994116962fc231baed08bbb3bf33548b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

@@ -16,6 +16,24 @@
       "message": "why no more MTUExceeded test?",
       "revId": "9ccc8a02d9dd3f0c0f70357c0d2736945daf474a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fd1309_c26cb8ac",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T19:50:38Z",
+      "side": 0,
+      "message": "It\u0027s because we used to not check that the shim filled the packet. This implicitly checked it by asserting that *some* packet was equal to exactly the MTU. Now we check more accurately. Added a note about this to the commit message.",
+      "parentUuid": "04d8cbf8_575427a4",
+      "revId": "9ccc8a02d9dd3f0c0f70357c0d2736945daf474a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
