@@ -37,6 +37,7 @@ SSL3_STATE::SSL3_STATE()
       is_v2_hello(false),
       has_message(false),
       initial_handshake_complete(false),
+      peer_matched_tai(false),
       session_reused(false),
       send_connection_binding(false),
       channel_id_valid(false),
