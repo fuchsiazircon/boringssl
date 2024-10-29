@@ -221,6 +221,8 @@ struct TestConfig {
   bool cnsa_202407 = false;
   bool no_check_client_certificate_type = false;
   bool no_check_ecdsa_curve = false;
+  bool should_match_trust_anchor = false;
+  bool expect_peer_trust_anchors = false;
   int expect_selected_credential = -1;
   std::vector<CredentialConfig> credentials;
   int private_key_delay_ms = 0;
