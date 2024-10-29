@@ -70,6 +70,8 @@ struct TestState {
   std::function<bool(const SSL_CLIENT_HELLO*)> get_handshake_hints_cb;
   int last_message_received = -1;
   int selected_credential = -1;
+  bool peer_matched_trust_anchor = false;
+  bool peer_sent_trust_anchors = false;
 };
 
 bool SetTestState(SSL *ssl, std::unique_ptr<TestState> state);
