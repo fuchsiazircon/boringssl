@@ -2104,6 +2104,12 @@ struct ssl_credential_st : public bssl::RefCounted<ssl_credential_st> {
   // OCSP response to be sent to the client, if requested.
   bssl::UniquePtr<CRYPTO_BUFFER> ocsp_response;
 
+  // trust_anchor_identifier, if non-empty, is the trust anchor identifier
+  // for the root of the chain in |chain|. This also implies that chain
+  // is a certificate path ending in a certificate issued by the certificate
+  // with that trust anchor identifier.
+  bssl::UniquePtr<CRYPTO_BUFFER> trust_anchor_identifier;
+
   CRYPTO_EX_DATA ex_data;
 
   // must_match_issuer is a flag indicating that this credential should be
