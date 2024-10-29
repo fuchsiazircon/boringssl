@@ -3444,3 +3444,7 @@ int SSL_set_compliance_policy(SSL *ssl, enum ssl_compliance_policy_t policy) {
       return 0;
   }
 }
+
+int SSL_peer_matched_trust_anchor(const SSL *ssl) {
+  return (ssl->s3->peer_matched_tai) ? 1 : 0;
+}
