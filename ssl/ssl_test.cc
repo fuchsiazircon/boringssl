@@ -1615,6 +1615,7 @@ struct ClientConfig {
   SSL_SESSION *session = nullptr;
   STACK_OF(CRYPTO_BUFFER) *ca_names = nullptr;
   std::string servername;
+  CRYPTO_BUFFER *trust_anchors = nullptr;
   std::string verify_hostname;
   unsigned hostflags = 0;
   bool early_data = false;
@@ -1648,6 +1649,14 @@ static bool ConnectClientAndServer(bssl::UniquePtr<SSL> *out_client,
 
   if (config.ca_names) {
     SSL_set0_CA_names(client.get(), config.ca_names);
+  }
+
+  if (config.trust_anchors) {
+    if (!SSL_set1_requested_trust_anchors(
+            client.get(), CRYPTO_BUFFER_data(config.trust_anchors),
+            CRYPTO_BUFFER_len(config.trust_anchors))) {
+      return false;
+    }
   }
 
   SSL_set_shed_handshake_config(client.get(), shed_handshake_config);
@@ -4874,6 +4883,13 @@ TEST(SSLTest, CredentialChains) {
   ASSERT_TRUE(SSL_CREDENTIAL_set1_cert_chain(cred2.get(), test_chain.data(),
                                              test_chain.size()));
 
+  // Give cred2 a trust anchor identifier.
+  static const uint8_t ktestTAI[3] = {0xba, 0xdb, 0x0b};
+  static const uint8_t ktestTAIlist[4] = {0x03, 0xba, 0xdb, 0x0b};
+  bssl::UniquePtr<CRYPTO_BUFFER> testTAI(
+      CRYPTO_BUFFER_new(ktestTAI, sizeof(ktestTAI), nullptr));
+  ASSERT_TRUE(SSL_CREDENTIAL_set1_trust_anchor_id(cred2.get(), testTAI.get()));
+
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred.get(), key.get()));
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred2.get(), testkey.get()));
   SSL_CREDENTIAL_set_must_match_issuer(cred.get(), 1);
@@ -4935,6 +4951,10 @@ TEST(SSLTest, CredentialChains) {
                                      test_subject_config));
   EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client4.get()),
                            {testcert.get()}));
+  // Even though the test CA has a trust anchor identifier, we do
+  // not expect to be told about it, because we did not send the
+  // trust anchors extension.
+  ASSERT_FALSE(SSL_peer_matched_trust_anchor(client4.get()));
 
   // Add cred3 to the CTX so we have an ubiquitous credential
   bssl::UniquePtr<SSL_CREDENTIAL> cred3(SSL_CREDENTIAL_new_x509());
@@ -4949,6 +4969,110 @@ TEST(SSLTest, CredentialChains) {
   ASSERT_TRUE(ConnectClientAndServer(&client5, &server5, ctx.get(), ctx.get()));
   EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client5.get()),
                            {leaf.get(), ca.get()}));
+
+  // Have the client request a bogus trust anchor identifier
+  bssl::UniquePtr<SSL> client6, server6;
+  ClientConfig bogus_tai_config;
+  static const uint8_t bogusTAIlist[4] = {0x03, 0xba, 0xdb, 0xad};
+  bssl::UniquePtr<CRYPTO_BUFFER> bogus_tai_list(
+      CRYPTO_BUFFER_new(bogusTAIlist, sizeof(bogusTAIlist), nullptr));
+  bogus_tai_config.trust_anchors = bogus_tai_list.get();
+  ASSERT_TRUE(ConnectClientAndServer(&client6, &server6, ctx.get(), ctx.get(),
+                                     bogus_tai_config));
+  EXPECT_FALSE(SSL_peer_matched_trust_anchor(client6.get()));
+  EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client6.get()),
+                           {leaf.get(), ca.get()}));
+
+  // Have the client request the trust anchor id for cred2
+  bssl::UniquePtr<SSL> client7, server7;
+  ClientConfig test_tai_config;
+  bssl::UniquePtr<CRYPTO_BUFFER> tai2_list(
+      CRYPTO_BUFFER_new(ktestTAIlist, sizeof(ktestTAIlist), nullptr));
+  test_tai_config.trust_anchors = tai2_list.get();
+  ASSERT_TRUE(ConnectClientAndServer(&client7, &server7, ctx.get(), ctx.get(),
+                                     test_tai_config));
+  // We should know we matched a trust anchor id.
+  EXPECT_TRUE(SSL_peer_matched_trust_anchor(client7.get()));
+  // We should get the testcert chain from cred2, not the ubiquitous cred.
+  EXPECT_TRUE(BuffersEqual(SSL_get0_peer_certificates(client7.get()),
+                           {testcert.get()}));
+}
+
+TEST(SSLTest, CredentialCertProperties) {
+  // A CPL contaning a trust anchor identifier property, and an unknown property
+  // 0xbb with 0 bytes of data
+  bssl::UniquePtr<SSL_CREDENTIAL> cred1(SSL_CREDENTIAL_new_x509());
+  static const uint8_t ktestCPL1[] = {0x00, 0x0b, 0x00, 0x00, 0x00, 0x03, 0xba,
+                                      0xdb, 0x0b, 0x00, 0xbb, 0x00, 0x00};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl1(
+      CRYPTO_BUFFER_new(ktestCPL1, sizeof(ktestCPL1), nullptr));
+  EXPECT_TRUE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred1.get(), cpl1.get()));
+
+  // A CPL contaning a trust anchor identifier property, and an unknown property
+  // 0xbb with 1 byts of data
+  bssl::UniquePtr<SSL_CREDENTIAL> cred2(SSL_CREDENTIAL_new_x509());
+  static const uint8_t ktestCPL2[] = {0x00, 0x0c, 0x00, 0x00, 0x00, 0x03, 0xba,
+                                      0xdb, 0x0b, 0x00, 0xbb, 0x00, 0x01, 0xba};
+
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl2(
+      CRYPTO_BUFFER_new(ktestCPL2, sizeof(ktestCPL2), nullptr));
+  // Cred with previously set trust anchors should fail.
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred1.get(), cpl2.get()));
+  EXPECT_TRUE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred2.get(), cpl2.get()));
+
+
+  // A CPL contaning a trust anchor identifier property, and an unknown but
+  // malformed property 0xbb with missing data
+  bssl::UniquePtr<SSL_CREDENTIAL> cred3(SSL_CREDENTIAL_new_x509());
+  static const uint8_t ktestCPL3[] = {0x00, 0x09, 0x00, 0x00, 0x00, 0x03,
+                                      0xba, 0xdb, 0x0b, 0x00, 0xbb};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl3(
+      CRYPTO_BUFFER_new(ktestCPL3, sizeof(ktestCPL3), nullptr));
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl3.get()));
+
+  // A CPL contaning a trust anchor identifier property, and an unknown but
+  // malformed property 0xbb with incorrect length data
+  static const uint8_t ktestCPL4[] = {0x00, 0x0c, 0x00, 0x00, 0x00, 0x03, 0xba,
+                                      0xdb, 0x0b, 0x00, 0xbb, 0x00, 0x03, 0xba};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl4(
+      CRYPTO_BUFFER_new(ktestCPL4, sizeof(ktestCPL4), nullptr));
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl4.get()));
+
+  // A CPL contaning a trust anchor identifier property with 0 bytes of data
+  static const uint8_t ktestCPL5[] = {0x00, 0x04, 0x00, 0x00, 0x00, 0x00};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl5(
+      CRYPTO_BUFFER_new(ktestCPL5, sizeof(ktestCPL5), nullptr));
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl5.get()));
+
+  // A CPL contaning a trust anchor identifier property with extra data
+  static const uint8_t ktestCPL6[] = {0x00, 0x08, 0x00, 0x00, 0x00,
+                                      0x03, 0xba, 0xdb, 0x0b, 0xbb};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl6(
+      CRYPTO_BUFFER_new(ktestCPL6, sizeof(ktestCPL6), nullptr));
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl6.get()));
+
+  // A CPL contaning a trust anchor identifier property with missing data
+  static const uint8_t ktestCPL7[] = {0x00, 0x06, 0x00, 0x00,
+                                      0x00, 0x03, 0xba, 0xdb};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl7(
+      CRYPTO_BUFFER_new(ktestCPL7, sizeof(ktestCPL7), nullptr));
+  EXPECT_FALSE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl7.get()));
+
+  // A CPL contaning only a trust anchor identifier
+  static const uint8_t ktestCPL8[] = {0x00, 0x07, 0x00, 0x00, 0x00,
+                                      0x03, 0xba, 0xdb, 0x0b};
+  bssl::UniquePtr<CRYPTO_BUFFER> cpl8(
+      CRYPTO_BUFFER_new(ktestCPL8, sizeof(ktestCPL8), nullptr));
+  EXPECT_TRUE(
+      SSL_CREDENTIAL_set1_certificate_properties(cred3.get(), cpl8.get()));
 }
 
 TEST(SSLTest, SetChainAndKeyCtx) {

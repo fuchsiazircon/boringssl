@@ -80,7 +80,23 @@ bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
       }
     }
   }
-  // TODO(bbe): Other forms of issuer matching go here.
+  // If the credential has a trust anchor ID and it matches one sent by the
+  // peer, it is good.
+  if (cred->trust_anchor_id != nullptr && hs->peer_requested_trust_anchors) {
+    CBS cbs = CBS(*hs->peer_requested_trust_anchors), candidate;
+    while (CBS_len(&cbs) > 0) {
+      if (!CBS_get_u8_length_prefixed(&cbs, &candidate) ||
+          CBS_len(&candidate) == 0) {
+        OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
+        return false;
+      }
+      if (candidate == Span(CRYPTO_BUFFER_data(cred->trust_anchor_id.get()),
+                            CRYPTO_BUFFER_len(cred->trust_anchor_id.get()))) {
+        hs->matched_peer_trust_anchor = true;
+        return true;
+      }
+    }
+  }
 
   OPENSSL_PUT_ERROR(SSL, SSL_R_NO_MATCHING_ISSUER);
   return false;
@@ -598,4 +614,59 @@ void *SSL_CREDENTIAL_get_ex_data(const SSL_CREDENTIAL *cred, int idx) {
 
 void SSL_CREDENTIAL_set_must_match_issuer(SSL_CREDENTIAL *cred, int match) {
   cred->must_match_issuer = !!match;
+}
+
+int SSL_CREDENTIAL_set1_trust_anchor_id(SSL_CREDENTIAL *cred,
+                                        CRYPTO_BUFFER *id) {
+  // For now, this is only valid for X.509.
+  if (!cred->UsesX509()) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->trust_anchor_id = UpRef(id);
+  return 1;
+}
+
+int SSL_CREDENTIAL_set1_certificate_properties(
+    SSL_CREDENTIAL *cred, CRYPTO_BUFFER *cert_property_list) {
+  bool seen_trust_anchor = false;
+  CBS cbs, cpl, trust_anchor;
+  CRYPTO_BUFFER_init_CBS(cert_property_list, &cbs);
+
+  if (!CBS_get_u16_length_prefixed(&cbs, &cpl)) {
+    return 0;
+  }
+  while (CBS_len(&cpl) != 0) {
+    uint16_t cp_type;
+    CBS cp_data;
+    if (!CBS_get_u16(&cpl, &cp_type) ||
+        !CBS_get_u16_length_prefixed(&cpl, &cp_data)) {
+      return 0;
+    }
+    switch (cp_type) {
+      case 0:  // trust anchor identifier.
+        if (seen_trust_anchor || CBS_len(&cp_data) == 0) {
+          return 0;
+        }
+        seen_trust_anchor = true;
+        CBS_init(&trust_anchor, CBS_data(&cp_data), CBS_len(&cp_data));
+        break;
+      default:
+        break;
+    }
+  }
+  if (CBS_len(&cbs) != 0) {
+    return 0;
+  }
+  // Certificate property list has parsed correctly.
+  if (seen_trust_anchor) {
+    UniquePtr<CRYPTO_BUFFER> id(
+        CRYPTO_BUFFER_new_from_CBS(&trust_anchor, NULL));
+    if (id == nullptr || CRYPTO_BUFFER_len(id.get()) == 0 ||
+        !SSL_CREDENTIAL_set1_trust_anchor_id(cred, id.get())) {
+      return 0;
+    }
+  }
+  return 1;
 }
