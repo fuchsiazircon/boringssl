@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70c56cc_a8fc4213",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T17:32:33Z",
+      "side": 1,
+      "message": "Meant to say \"in order to pack or reorder them\" 😊",
+      "parentUuid": "693028fc_4a09daca",
+      "revId": "783eb69a6e14167e88a5b2f93975f874dc19069b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b98272_9dcb3e2d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-28T23:09:35Z",
       "side": 1,
       "message": "Maybe add https://boringssl-review.googlesource.com/c/boringssl/+/69947 as a reference for disabling compatibility mode in DTLS 1.3 (which only disabled sending CCS - it missed the check to reject unwanted CCS).",
+      "revId": "783eb69a6e14167e88a5b2f93975f874dc19069b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3bcb53_7b35b7a5",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-29T17:32:33Z",
+      "side": 1,
+      "message": "Added a note to CL description.",
+      "parentUuid": "99b98272_9dcb3e2d",
       "revId": "783eb69a6e14167e88a5b2f93975f874dc19069b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
