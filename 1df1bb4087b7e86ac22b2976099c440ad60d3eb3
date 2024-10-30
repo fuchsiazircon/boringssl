@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c8b4897_b535ac0b",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-30T20:12:06Z",
+      "side": 1,
+      "message": "Done. (Used the same bug - at some later point I can do a bulk edit and move the 0-RTT TODOs to a new bug.)",
+      "parentUuid": "11828c45_ea3687ed",
+      "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81575de8_2fdb4496",
         "filename": "ssl/tls13_server.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-30T05:24:39Z",
       "side": 1,
       "message": "Huh, I wonder if DTLS should have done the same thing. I\u0027m not sure what the limit means in an unreliable transport with rexmits. Might be too late though.",
+      "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51551d27_0739e3e3",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-10-30T20:12:06Z",
+      "side": 1,
+      "message": "It probably should\u0027ve. IIRC the reason for the limit was to prevent servers from needing to buffer unbounded amounts of early data, whereas in DTLS we can drop packets on the floor instead of buffering them if needed. For our implementation, we can honor the limit as a client and ignore the limit as a server and we should be fine.",
+      "parentUuid": "81575de8_2fdb4496",
       "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
