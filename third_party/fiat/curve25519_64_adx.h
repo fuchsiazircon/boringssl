@@ -1,9 +1,9 @@
 #include <openssl/base.h>
 #include "../../crypto/internal.h"
 
+#include <immintrin.h>
 #include <stdbool.h>
 #include <stdint.h>
-#include <immintrin.h>
 
 typedef uint64_t fe4[4];
 typedef uint8_t fiat_uint1;
@@ -14,14 +14,20 @@ static __inline__ uint64_t fiat_value_barrier_u64(uint64_t a) {
   return a;
 }
 
-__attribute__((target("adx,bmi2")))
-static inline void fe4_mul(fe4 out, const fe4 x, const fe4 y) { fiat_curve25519_adx_mul(out, x, y); }
+__attribute__((target("adx,bmi2"))) static inline void fe4_mul(fe4 out,
+                                                               const fe4 x,
+                                                               const fe4 y) {
+  fiat_curve25519_adx_mul(out, x, y);
+}
 
-__attribute__((target("adx,bmi2")))
-static inline void fe4_sq(fe4 out, const fe4 x) { fiat_curve25519_adx_square(out, x); }
+__attribute__((target("adx,bmi2"))) static inline void fe4_sq(fe4 out,
+                                                              const fe4 x) {
+  fiat_curve25519_adx_square(out, x);
+}
 
 /*
- * The function fiat_mulx_u64 is a multiplication, returning the full double-width result.
+ * The function fiat_mulx_u64 is a multiplication, returning the full
+ * double-width result.
  *
  * Postconditions:
  *   out1 = (arg1 * arg2) mod 2^64
@@ -34,8 +40,8 @@ static inline void fe4_sq(fe4 out, const fe4 x) { fiat_curve25519_adx_square(out
  *   out1: [0x0 ~> 0xffffffffffffffff]
  *   out2: [0x0 ~> 0xffffffffffffffff]
  */
-__attribute__((target("adx,bmi2")))
-static inline void fiat_mulx_u64(uint64_t* out1, uint64_t* out2, uint64_t arg1, uint64_t arg2) {
+__attribute__((target("adx,bmi2"))) static inline void fiat_mulx_u64(
+    uint64_t *out1, uint64_t *out2, uint64_t arg1, uint64_t arg2) {
 // NOTE: edited after generation
 #if defined(_M_X64)
   unsigned long long t;
@@ -66,13 +72,14 @@ static inline void fiat_mulx_u64(uint64_t* out1, uint64_t* out2, uint64_t arg1, 
  *   out1: [0x0 ~> 0xffffffffffffffff]
  *   out2: [0x0 ~> 0x1]
  */
-__attribute__((target("adx,bmi2")))
-static inline void fiat_addcarryx_u64(uint64_t* out1, fiat_uint1* out2, fiat_uint1 arg1, uint64_t arg2, uint64_t arg3) {
+__attribute__((target("adx,bmi2"))) static inline void fiat_addcarryx_u64(
+    uint64_t *out1, fiat_uint1 *out2, fiat_uint1 arg1, uint64_t arg2,
+    uint64_t arg3) {
 // NOTE: edited after generation
 #if defined(__has_builtin)
-#  if __has_builtin(__builtin_ia32_addcarryx_u64)
-#    define addcarry64 __builtin_ia32_addcarryx_u64
-#  endif
+#if __has_builtin(__builtin_ia32_addcarryx_u64)
+#define addcarry64 __builtin_ia32_addcarryx_u64
+#endif
 #endif
 #if defined(addcarry64)
   long long unsigned int t;
@@ -108,12 +115,13 @@ static inline void fiat_addcarryx_u64(uint64_t* out1, fiat_uint1* out2, fiat_uin
  *   out1: [0x0 ~> 0xffffffffffffffff]
  *   out2: [0x0 ~> 0x1]
  */
-__attribute__((target("adx,bmi2")))
-static inline void fiat_subborrowx_u64(uint64_t* out1, fiat_uint1* out2, fiat_uint1 arg1, uint64_t arg2, uint64_t arg3) {
+__attribute__((target("adx,bmi2"))) static inline void fiat_subborrowx_u64(
+    uint64_t *out1, fiat_uint1 *out2, fiat_uint1 arg1, uint64_t arg2,
+    uint64_t arg3) {
 #if defined(__has_builtin)
-#  if __has_builtin(__builtin_ia32_subborrow_u64)
-#    define subborrow64 __builtin_ia32_subborrow_u64
-#  endif
+#if __has_builtin(__builtin_ia32_subborrow_u64)
+#define subborrow64 __builtin_ia32_subborrow_u64
+#endif
 #endif
 #if defined(subborrow64)
   long long unsigned int t;
@@ -121,7 +129,8 @@ static inline void fiat_subborrowx_u64(uint64_t* out1, fiat_uint1* out2, fiat_ui
   *out1 = t;
 #elif defined(_M_X64)
   long long unsigned int t;
-  *out2 = _subborrow_u64(arg1, arg2, arg3, &t); // NOTE: edited after generation
+  *out2 =
+      _subborrow_u64(arg1, arg2, arg3, &t);  // NOTE: edited after generation
   *out1 = t;
 #else
   *out1 = arg2 - arg3 - arg1;
@@ -143,26 +152,29 @@ static inline void fiat_subborrowx_u64(uint64_t* out1, fiat_uint1* out2, fiat_ui
  * Output Bounds:
  *   out1: [0x0 ~> 0xffffffffffffffff]
  */
-__attribute__((target("adx,bmi2")))
-static inline void fiat_cmovznz_u64(uint64_t* out1, fiat_uint1 arg1, uint64_t arg2, uint64_t arg3) {
+__attribute__((target("adx,bmi2"))) static inline void fiat_cmovznz_u64(
+    uint64_t *out1, fiat_uint1 arg1, uint64_t arg2, uint64_t arg3) {
   fiat_uint1 x1;
   uint64_t x2;
   uint64_t x3;
   x1 = (!(!arg1));
   x2 = ((fiat_int1)(0x0 - x1) & UINT64_C(0xffffffffffffffff));
-  x3 = ((fiat_value_barrier_u64(x2) & arg3) | (fiat_value_barrier_u64((~x2)) & arg2));
+  x3 = ((fiat_value_barrier_u64(x2) & arg3) |
+        (fiat_value_barrier_u64((~x2)) & arg2));
   *out1 = x3;
 }
 
 /*
  * Input Bounds:
- *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- *   arg2: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- * Output Bounds:
- *   out1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
+ *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] arg2: [[0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] Output Bounds: out1: [[0x0
+ * ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
  */
-__attribute__((target("adx,bmi2")))
-static void fe4_add(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg2[4]) {
+__attribute__((target("adx,bmi2"))) static void fe4_add(
+    uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg2[4]) {
   uint64_t x1;
   fiat_uint1 x2;
   uint64_t x3;
@@ -187,12 +199,14 @@ static void fe4_add(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg
   fiat_addcarryx_u64(&x3, &x4, x2, (arg1[1]), (arg2[1]));
   fiat_addcarryx_u64(&x5, &x6, x4, (arg1[2]), (arg2[2]));
   fiat_addcarryx_u64(&x7, &x8, x6, (arg1[3]), (arg2[3]));
-  fiat_cmovznz_u64(&x9, x8, 0x0, UINT8_C(0x26)); // NOTE: clang 14 for Zen 2 uses sbb, and
+  fiat_cmovznz_u64(&x9, x8, 0x0,
+                   UINT8_C(0x26));  // NOTE: clang 14 for Zen 2 uses sbb, and
   fiat_addcarryx_u64(&x10, &x11, 0x0, x1, x9);
   fiat_addcarryx_u64(&x12, &x13, x11, x3, 0x0);
   fiat_addcarryx_u64(&x14, &x15, x13, x5, 0x0);
   fiat_addcarryx_u64(&x16, &x17, x15, x7, 0x0);
-  fiat_cmovznz_u64(&x18, x17, 0x0, UINT8_C(0x26)); // NOTE: clang 14 for Zen 2 uses sbb, and
+  fiat_cmovznz_u64(&x18, x17, 0x0,
+                   UINT8_C(0x26));  // NOTE: clang 14 for Zen 2 uses sbb, and
   fiat_addcarryx_u64(&x19, &x20, 0x0, x10, x18);
   out1[0] = x19;
   out1[1] = x12;
@@ -202,13 +216,15 @@ static void fe4_add(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg
 
 /*
  * Input Bounds:
- *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- *   arg2: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- * Output Bounds:
- *   out1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
+ *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] arg2: [[0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] Output Bounds: out1: [[0x0
+ * ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
  */
-__attribute__((target("adx,bmi2")))
-static void fe4_sub(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg2[4]) {
+__attribute__((target("adx,bmi2"))) static void fe4_sub(
+    uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg2[4]) {
   uint64_t x1;
   uint64_t x2;
   fiat_uint1 x3;
@@ -241,12 +257,14 @@ static void fe4_sub(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg
   fiat_subborrowx_u64(&x8, &x9, x6, (arg1[2]), x7);
   x10 = (arg2[3]);
   fiat_subborrowx_u64(&x11, &x12, x9, (arg1[3]), x10);
-  fiat_cmovznz_u64(&x13, x12, 0x0, UINT8_C(0x26)); // NOTE: clang 14 for Zen 2 uses sbb, and
+  fiat_cmovznz_u64(&x13, x12, 0x0,
+                   UINT8_C(0x26));  // NOTE: clang 14 for Zen 2 uses sbb, and
   fiat_subborrowx_u64(&x14, &x15, 0x0, x2, x13);
   fiat_subborrowx_u64(&x16, &x17, x15, x5, 0x0);
   fiat_subborrowx_u64(&x18, &x19, x17, x8, 0x0);
   fiat_subborrowx_u64(&x20, &x21, x19, x11, 0x0);
-  fiat_cmovznz_u64(&x22, x21, 0x0, UINT8_C(0x26)); // NOTE: clang 14 for Zen 2 uses sbb, and
+  fiat_cmovznz_u64(&x22, x21, 0x0,
+                   UINT8_C(0x26));  // NOTE: clang 14 for Zen 2 uses sbb, and
   fiat_subborrowx_u64(&x23, &x24, 0x0, x14, x22);
   out1[0] = x23;
   out1[1] = x16;
@@ -256,13 +274,14 @@ static void fe4_sub(uint64_t out1[4], const uint64_t arg1[4], const uint64_t arg
 
 /*
  * Input Bounds:
- *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- *   arg2: [0x0 ~> 0x3ffffffffffffff] // NOTE: this is not any uint64!
- * Output Bounds:
- *   out1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
+ *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] arg2: [0x0 ~>
+ * 0x3ffffffffffffff] // NOTE: this is not any uint64! Output Bounds: out1:
+ * [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
  */
-__attribute__((target("adx,bmi2")))
-static void fe4_scmul(uint64_t out1[4], const uint64_t arg1[4], uint64_t arg2) {
+__attribute__((target("adx,bmi2"))) static void fe4_scmul(
+    uint64_t out1[4], const uint64_t arg1[4], uint64_t arg2) {
   uint64_t x1;
   uint64_t x2;
   uint64_t x3;
@@ -302,7 +321,8 @@ static void fe4_scmul(uint64_t out1[4], const uint64_t arg1[4], uint64_t arg2) {
   fiat_addcarryx_u64(&x19, &x20, x18, x5, 0x0);
   fiat_addcarryx_u64(&x21, &x22, x20, x9, 0x0);
   fiat_addcarryx_u64(&x23, &x24, x22, x13, 0x0);
-  fiat_cmovznz_u64(&x25, x24, 0x0, UINT8_C(0x26)); // NOTE: clang 14 for Zen 2 uses sbb, and
+  fiat_cmovznz_u64(&x25, x24, 0x0,
+                   UINT8_C(0x26));  // NOTE: clang 14 for Zen 2 uses sbb, and
   fiat_addcarryx_u64(&x26, &x27, 0x0, x17, x25);
   out1[0] = x26;
   out1[1] = x19;
@@ -312,12 +332,13 @@ static void fe4_scmul(uint64_t out1[4], const uint64_t arg1[4], uint64_t arg2) {
 
 /*
  * Input Bounds:
- *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- * Output Bounds:
- *   out1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
+ *   arg1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] Output Bounds: out1: [[0x0
+ * ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
  */
-__attribute__((target("adx,bmi2")))
-static void fe4_canon(uint64_t out1[4], const uint64_t arg1[4]) {
+__attribute__((target("adx,bmi2"))) static void fe4_canon(
+    uint64_t out1[4], const uint64_t arg1[4]) {
   uint64_t x1;
   fiat_uint1 x2;
   uint64_t x3;
@@ -367,14 +388,18 @@ static void fe4_canon(uint64_t out1[4], const uint64_t arg1[4]) {
 /*
  * Input Bounds:
  *   arg1: [0x0 ~> 0x1]
- *   arg2: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- *   arg3: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- * Output Bounds:
- *   out1: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
- *   out2: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
+ *   arg2: [[0x0 ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] arg3: [[0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] Output Bounds: out1: [[0x0
+ * ~> 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]] out2: [[0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff], [0x0 ~>
+ * 0xffffffffffffffff], [0x0 ~> 0xffffffffffffffff]]
  */
-__attribute__((target("adx,bmi2")))
-static void fe4_cswap(uint64_t out1[4], uint64_t out2[4], fiat_uint1 arg1, const uint64_t arg2[4], const uint64_t arg3[4]) {
+__attribute__((target("adx,bmi2"))) static void fe4_cswap(
+    uint64_t out1[4], uint64_t out2[4], fiat_uint1 arg1, const uint64_t arg2[4],
+    const uint64_t arg3[4]) {
   uint64_t x1;
   uint64_t x2;
   uint64_t x3;
@@ -407,8 +432,8 @@ static void fe4_cswap(uint64_t out1[4], uint64_t out2[4], fiat_uint1 arg1, const
 // implementations both 4-limb and 5-limb versions of the curve-level code need
 // to be included in builds targetting an unknown variant of x86_64.
 
-__attribute__((target("adx,bmi2")))
-static void fe4_invert(fe4 out, const fe4 z) {
+__attribute__((target("adx,bmi2"))) static void fe4_invert(fe4 out,
+                                                           const fe4 z) {
   fe4 t0;
   fe4 t1;
   fe4 t2;
@@ -466,9 +491,8 @@ static void fe4_invert(fe4 out, const fe4 z) {
   fe4_mul(out, t1, t0);
 }
 
-__attribute__((target("adx,bmi2")))
-void x25519_scalar_mult_adx(uint8_t out[32], const uint8_t scalar[32],
-                            const uint8_t point[32]) {
+__attribute__((target("adx,bmi2"))) void x25519_scalar_mult_adx(
+    uint8_t out[32], const uint8_t scalar[32], const uint8_t point[32]) {
   uint8_t e[32];
   OPENSSL_memcpy(e, scalar, 32);
   e[0] &= 248;
@@ -494,7 +518,7 @@ void x25519_scalar_mult_adx(uint8_t out[32], const uint8_t scalar[32],
   // preconditions: 0 <= e < 2^255 (not necessarily e < order), fe_invert(0) = 0
   fe4 x1, x2 = {1}, z2 = {0}, x3, z3 = {1}, tmp0, tmp1;
   OPENSSL_memcpy(x1, point, sizeof(fe4));
-  x1[3] &= (uint64_t)(-1)>>1;
+  x1[3] &= (uint64_t)(-1) >> 1;
   OPENSSL_memcpy(x3, x1, sizeof(fe4));
 
   unsigned swap = 0;
@@ -514,8 +538,10 @@ void x25519_scalar_mult_adx(uint8_t out[32], const uint8_t scalar[32],
     // Coq transcription of ladderstep formula (called from transcribed loop):
     // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZ.v#L89>
     // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L131>
-    // x1 != 0 <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L217>
-    // x1  = 0 <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L147>
+    // x1 != 0
+    // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L217>
+    // x1  = 0
+    // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L147>
     fe4_sub(tmp0, x3, z3);
     fe4_sub(tmp1, x2, z2);
     fe4_add(x2, x2, z2);
@@ -558,8 +584,8 @@ typedef struct {
   fe4 xy2d;
 } ge_precomp_4;
 
-__attribute__((target("adx,bmi2")))
-static void inline_x25519_ge_dbl_4(ge_p3_4 *r, const ge_p3_4 *p, bool skip_t) {
+__attribute__((target("adx,bmi2"))) static void inline_x25519_ge_dbl_4(
+    ge_p3_4 *r, const ge_p3_4 *p, bool skip_t) {
   // Transcribed from a Coq function proven against affine coordinates.
   // https://github.com/mit-plv/fiat-crypto/blob/9943ba9e7d8f3e1c0054b2c94a5edca46ea73ef8/src/Curves/Edwards/XYZT/Basic.v#L136-L165
   fe4 trX, trZ, trT, t0, cX, cY, cZ, cT;
@@ -582,7 +608,7 @@ static void inline_x25519_ge_dbl_4(ge_p3_4 *r, const ge_p3_4 *p, bool skip_t) {
 }
 
 __attribute__((target("adx,bmi2")))
-__attribute__((always_inline)) // 4% speedup with clang14 and zen2
+__attribute__((always_inline))  // 4% speedup with clang14 and zen2
 static inline void
 ge_p3_add_p3_precomp_4(ge_p3_4 *r, const ge_p3_4 *p, const ge_precomp_4 *q) {
   fe4 A, B, C, YplusX, YminusX, D, X3, Y3, Z3, T3;
@@ -604,16 +630,18 @@ ge_p3_add_p3_precomp_4(ge_p3_4 *r, const ge_p3_4 *p, const ge_precomp_4 *q) {
   fe4_mul(r->T, X3, Y3);
 }
 
-__attribute__((always_inline)) // 25% speedup with clang14 and zen2
-static inline void table_select_4(ge_precomp_4 *t, const int pos,
-                                  const signed char b) {
+__attribute__((always_inline))  // 25% speedup with clang14 and zen2
+static inline void
+table_select_4(ge_precomp_4 *t, const int pos, const signed char b) {
   uint8_t bnegative = constant_time_msb_w(b);
   uint8_t babs = b - ((bnegative & b) << 1);
 
   uint8_t t_bytes[3][32] = {
-      {constant_time_is_zero_w(b) & 1}, {constant_time_is_zero_w(b) & 1}, {0}};
+      {static_cast<uint8_t>(constant_time_is_zero_w(b) & 1)},
+      {static_cast<uint8_t>(constant_time_is_zero_w(b) & 1)},
+      {0}};
 #if defined(__clang__)
-  __asm__("" : "+m" (t_bytes) : /*no inputs*/);
+  __asm__("" : "+m"(t_bytes) : /*no inputs*/);
 #endif
   static_assert(sizeof(t_bytes) == sizeof(k25519Precomp[pos][0]), "");
   for (int i = 0; i < 8; i++) {
@@ -642,8 +670,8 @@ static inline void table_select_4(ge_precomp_4 *t, const int pos,
 //
 // Preconditions:
 //   a[31] <= 127
-__attribute__((target("adx,bmi2")))
-void x25519_ge_scalarmult_base_adx(uint8_t h[4][32], const uint8_t a[32]) {
+__attribute__((target("adx,bmi2"))) void x25519_ge_scalarmult_base_adx(
+    uint8_t h[4][32], const uint8_t a[32]) {
   signed char e[64];
   signed char carry;
 
