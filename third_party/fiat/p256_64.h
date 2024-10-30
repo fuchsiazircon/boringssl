@@ -1,5 +1,8 @@
 #include <openssl/base.h>
 #include "../../crypto/internal.h"
+
+extern "C" {
+
 #if !defined(OPENSSL_NO_ASM) && defined(__GNUC__) && defined(__x86_64__)
 void fiat_p256_adx_mul(uint64_t*, const uint64_t*, const uint64_t*);
 void fiat_p256_adx_sqr(uint64_t*, const uint64_t*);
@@ -2029,4 +2032,6 @@ static FIAT_P256_FIAT_INLINE void fiat_p256_divstep_precomp(uint64_t out1[4]) {
   out1[1] = UINT64_C(0xc000000038000000);
   out1[2] = UINT64_C(0xd80000007fffffff);
   out1[3] = UINT64_C(0x2fffffffffffffff);
+}
+
 }
