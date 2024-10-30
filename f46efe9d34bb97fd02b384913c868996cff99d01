@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab720fe_82cdb3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-30T15:20:58Z",
+      "side": 1,
+      "message": "What, not going to see if we\u0027ll merge it? :)\n\nFor reference these are fine, please avoid mucking with real CL\u0027s in your exploration.",
+      "revId": "f46efe9d34bb97fd02b384913c868996cff99d01",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
