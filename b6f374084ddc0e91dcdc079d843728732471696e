@@ -16,6 +16,24 @@
       "message": "nit: as a follow-up cleanup, what do you think about replacing the `encryptionLevel` \"enum\" with uint16 epoch constants? I can write that CL.",
       "revId": "b6f374084ddc0e91dcdc079d843728732471696e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79b20a2_6cbc49ad",
+        "filename": "ssl/test/runner/handshake_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-30T05:20:59Z",
+      "side": 1,
+      "message": "SGTM. Yeah, I wasn\u0027t sure what the best way was to handle the relationship here.",
+      "parentUuid": "d96fac6f_c41d6f94",
+      "revId": "b6f374084ddc0e91dcdc079d843728732471696e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
