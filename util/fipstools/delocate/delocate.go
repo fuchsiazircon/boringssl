@@ -128,6 +128,7 @@ func (d *delocation) processInput(input inputFile) (err error) {
 		}
 	}()
 
+	skippingFunction := false
 	for statement := input.ast.up; statement != nil; statement = statement.next {
 		assertNodeType(statement, ruleStatement)
 		origStatement = statement
@@ -142,19 +143,23 @@ func (d *delocation) processInput(input inputFile) (err error) {
 		case ruleGlobalDirective, ruleComment, ruleLocationDirective:
 			d.writeNode(statement)
 		case ruleDirective:
-			statement, err = d.processDirective(statement, node.up)
+			statement, skippingFunction, err = d.processDirective(statement, node.up, skippingFunction)
 		case ruleLabelContainingDirective:
 			statement, err = d.processLabelContainingDirective(statement, node.up)
 		case ruleLabel:
-			statement, err = d.processLabel(statement, node.up)
+			statement, skippingFunction, err = d.processLabel(statement, node.up, skippingFunction)
 		case ruleInstruction:
-			switch d.processor {
-			case x86_64:
-				statement, err = d.processIntelInstruction(statement, node.up)
-			case aarch64:
-				statement, err = d.processAarch64Instruction(statement, node.up)
-			default:
-				panic("unknown processor")
+			if skippingFunction {
+				statement, err = d.processSkippedInstruction(statement, node.up)
+			} else {
+				switch d.processor {
+				case x86_64:
+					statement, err = d.processIntelInstruction(statement, node.up)
+				case aarch64:
+					statement, err = d.processAarch64Instruction(statement, node.up)
+				default:
+					panic("unknown processor")
+				}
 			}
 		default:
 			panic(fmt.Sprintf("unknown top-level statement type %q", rul3s[node.pegRule]))
@@ -168,7 +173,7 @@ func (d *delocation) processInput(input inputFile) (err error) {
 	return nil
 }
 
-func (d *delocation) processDirective(statement, directive *node32) (*node32, error) {
+func (d *delocation) processDirective(statement, directive *node32, skippingFunction bool) (*node32, bool, error) {
 	assertNodeType(directive, ruleDirectiveName)
 	directiveName := d.contents(directive)
 
@@ -193,16 +198,16 @@ func (d *delocation) processDirective(statement, directive *node32) (*node32, er
 	switch directiveName {
 	case "comm", "lcomm":
 		if len(args) < 1 {
-			return nil, errors.New("comm directive has no arguments")
+			return nil, false, errors.New("comm directive has no arguments")
 		}
-		d.bssAccessorsNeeded[args[0]] = args[0]
+		d.bssAccessorsNeeded[demangle(args[0])] = args[0]
 		d.writeNode(statement)
 
 	case "data":
 		// ASAN and some versions of MSAN are adding a .data section,
 		// and adding references to symbols within it to the code. We
 		// will have to work around this in the future.
-		return nil, errors.New(".data section found in module")
+		return nil, false, errors.New(".data section found in module")
 
 	case "section":
 		section := args[0]
@@ -214,7 +219,7 @@ func (d *delocation) processDirective(statement, directive *node32) (*node32, er
 			// break the integrity check. ASAN can generate these
 			// sections and so we will likely have to work around
 			// that in the future.
-			return nil, errors.New(".data.rel.ro section found in module")
+			return nil, false, errors.New(".data.rel.ro section found in module")
 		}
 
 		sectionType, ok := sectionType(section)
@@ -237,7 +242,7 @@ func (d *delocation) processDirective(statement, directive *node32) (*node32, er
 
 		case ".data":
 			// See above about .data
-			return nil, errors.New(".data section found in module")
+			return nil, false, errors.New(".data section found in module")
 
 		case ".init_array", ".fini_array", ".ctors", ".dtors":
 			// init_array/ctors/dtors contains function
@@ -256,11 +261,15 @@ func (d *delocation) processDirective(statement, directive *node32) (*node32, er
 			return d.handleBSS(statement)
 		}
 
+	case "cfi_endproc":
+		skippingFunction = false
+		fallthrough
+
 	default:
 		d.writeNode(statement)
 	}
 
-	return statement, nil
+	return statement, skippingFunction, nil
 }
 
 func (d *delocation) processSymbolExpr(expr *node32, b *strings.Builder) bool {
@@ -339,7 +348,7 @@ func (d *delocation) processLabelContainingDirective(statement, directive *node3
 	return statement, nil
 }
 
-func (d *delocation) processLabel(statement, label *node32) (*node32, error) {
+func (d *delocation) processLabel(statement, label *node32, skippingFunction bool) (*node32, bool, error) {
 	symbol := d.contents(label)
 
 	switch label.pegRule {
@@ -350,13 +359,24 @@ func (d *delocation) processLabel(statement, label *node32) (*node32, error) {
 		// different .s inputs don't collide.
 		d.output.WriteString(d.mapLocalSymbol(symbol) + ":\n")
 	case ruleSymbolName:
+		if strings.HasPrefix(symbol, "__cxx_global_var_init") {
+			// This is a C++ global constructor. These can be emitted for stuctures that
+			// contain reference counts when the compiler hasn't eliminated the
+			// constructor. These are a problem because the constructor needs a `this`
+			// pointer, which points into the BSS, and resolving that address will cause
+			// a relocation. Thus these functions are removed.
+			if skippingFunction {
+				return nil, false, errors.New("seemingly nested C++ global constructors")
+			}
+			skippingFunction = true
+		}
 		d.output.WriteString(localTargetName(symbol) + ":\n")
 		d.writeNode(statement)
 	default:
-		return nil, fmt.Errorf("unknown label type %q", rul3s[label.pegRule])
+		return nil, false, fmt.Errorf("unknown label type %q", rul3s[label.pegRule])
 	}
 
-	return statement, nil
+	return statement, skippingFunction, nil
 }
 
 // instructionArgs collects all the arguments to an instruction.
@@ -935,6 +955,41 @@ func (d *delocation) isRIPRelative(node *node32) bool {
 	return node != nil && node.pegRule == ruleBaseIndexScale && d.contents(node) == "(%rip)"
 }
 
+func (d *delocation) processSkippedInstruction(statement, instruction *node32) (*node32, error) {
+	if instruction.pegRule == ruleInstructionPrefix {
+		instruction = skipWS(instruction.next)
+	}
+
+	assertNodeType(instruction, ruleInstructionName)
+	switch d.contents(instruction) {
+	case "callq", "bl":
+		argNodes := instructionArgs(instruction.next)
+
+		if len(argNodes) == 0 {
+			return nil, errors.New("Unexpected number of arguments in call inside C++ global constructor")
+		}
+		arg := argNodes[0]
+
+		switch arg.pegRule {
+		case ruleMemoryRef:
+			symbol, _, _, _, _, _ := d.parseMemRef(arg.up)
+			// Erasing a global constructor is a bit sharp so we only allow calls to expected functions.
+			if !strings.Contains(symbol, "CRYPTO_EX_DATA_CLASS") {
+				return nil, fmt.Errorf("C++ global constructor contains call to unexpected function %q", symbol)
+			}
+		default:
+			return nil, errors.New("Unexpected arguments in call inside C++ global constructor")
+		}
+
+	case "retq", "b":
+		d.writeNode(statement)
+		return statement, nil
+	}
+
+	d.writeCommentedNode(statement)
+	return statement, nil
+}
+
 func (d *delocation) processIntelInstruction(statement, instruction *node32) (*node32, error) {
 	var prefix string
 	if instruction.pegRule == ruleInstructionPrefix {
@@ -1272,7 +1327,7 @@ Args:
 	return statement, nil
 }
 
-func (d *delocation) handleBSS(statement *node32) (*node32, error) {
+func (d *delocation) handleBSS(statement *node32) (*node32, bool, error) {
 	lastStatement := statement
 	for statement = statement.next; statement != nil; lastStatement, statement = statement, statement.next {
 		node := skipWS(statement.up)
@@ -1290,7 +1345,7 @@ func (d *delocation) handleBSS(statement *node32) (*node32, error) {
 			assertNodeType(directive, ruleDirectiveName)
 			directiveName := d.contents(directive)
 			if directiveName == "text" || directiveName == "section" || directiveName == "data" {
-				return lastStatement, nil
+				return lastStatement, false, nil
 			}
 			d.writeNode(statement)
 
@@ -1303,22 +1358,22 @@ func (d *delocation) handleBSS(statement *node32) (*node32, error) {
 				localSymbol := localTargetName(symbol)
 				d.output.WriteString(fmt.Sprintf("\n%s:\n", localSymbol))
 
-				d.bssAccessorsNeeded[symbol] = localSymbol
+				d.bssAccessorsNeeded[demangle(symbol)] = localSymbol
 			}
 
 		case ruleLabelContainingDirective:
 			var err error
 			statement, err = d.processLabelContainingDirective(statement, node.up)
 			if err != nil {
-				return nil, err
+				return nil, false, err
 			}
 
 		default:
-			return nil, fmt.Errorf("unknown BSS statement type %q in %q", rul3s[node.pegRule], d.contents(statement))
+			return nil, false, fmt.Errorf("unknown BSS statement type %q in %q", rul3s[node.pegRule], d.contents(statement))
 		}
 	}
 
-	return lastStatement, nil
+	return lastStatement, false, nil
 }
 
 func writeAarch64Function(w stringWriter, funcName string, writeContents func(stringWriter)) {
@@ -1811,6 +1866,42 @@ func isSynthesized(symbol string) bool {
 
 func redirectorName(symbol string) string {
 	return "bcm_redirector_" + symbol
+}
+
+// Optionally demangle C++ local variable names.
+func demangle(symbol string) string {
+	if !strings.HasPrefix(symbol, "_Z") {
+		return symbol
+	}
+
+	// The names must have the form "_ZL", followed by the length of the name
+	// in base 10, followed by the name.
+	if !strings.HasPrefix(symbol, "_ZL") {
+		panic("malformed symbol: starts with _Z but not _ZL")
+	}
+
+	if len(symbol) < 4 {
+		panic("malformed symbol: too short")
+	}
+
+	pos := 3
+	for pos < len(symbol) && '0' <= symbol[pos] && symbol[pos] <= '9' {
+		pos++
+	}
+	if pos == 3 {
+		panic("malformed symbol: no length digits")
+	}
+
+	length, err := strconv.Atoi(symbol[3:pos])
+	if err != nil {
+		panic("malformed symbol: invalid length")
+	}
+
+	if len(symbol[pos:]) != length {
+		panic("malformed symbol: length mismatch")
+	}
+
+	return symbol[pos:]
 }
 
 // sectionType returns the type of a section. I.e. a section called “.text.foo”

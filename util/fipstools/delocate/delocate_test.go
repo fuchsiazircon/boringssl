@@ -46,6 +46,7 @@ var delocateTests = []delocateTest{
 	{"x86_64-LabelRewrite", []string{"in1.s", "in2.s"}, "out.s"},
 	{"x86_64-Sections", []string{"in.s"}, "out.s"},
 	{"x86_64-ThreeArg", []string{"in.s"}, "out.s"},
+	{"x86_64-CppGlobalConstructor", []string{"in.s"}, "out.s"},
 	{"aarch64-Basic", []string{"in.s"}, "out.s"},
 }
 
