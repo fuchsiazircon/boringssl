@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11828c45_ea3687ed",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-30T05:22:50Z",
+      "side": 1,
+      "message": "Mind adding a TODO (usual bug I guess? unless we want a new one) to restore this when/if we support 0-RTT for DTLS 1.3?",
+      "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
