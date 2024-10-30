@@ -16,6 +16,23 @@
       "message": "Mind adding a TODO (usual bug I guess? unless we want a new one) to restore this when/if we support 0-RTT for DTLS 1.3?",
       "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81575de8_2fdb4496",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-10-30T05:24:39Z",
+      "side": 1,
+      "message": "Huh, I wonder if DTLS should have done the same thing. I\u0027m not sure what the limit means in an unreliable transport with rexmits. Might be too late though.",
+      "revId": "1df1bb4087b7e86ac22b2976099c440ad60d3eb3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
