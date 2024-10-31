@@ -16,6 +16,80 @@
       "message": "note: there\u0027s not obviously any external test vectors for this mode and NIST doesn\u0027t provide them either.",
       "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55324bf1_ff927746",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-31T21:35:52Z",
+      "side": 1,
+      "message": "if you move these out, you don\u0027t need a magic \"11\" (see comment below) and can just use sizeof",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706a06ee_003e967a",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-31T21:35:52Z",
+      "side": 1,
+      "message": "Nit: It almost feels like the _internal functions should just take a nid that is NID_undef in the normal case, and a specific NID for this and do this magic\nin there, but I don\u0027t feel that strongly about it. Would just avoid passing around\nM_prime_header and the like and we could just make it be the right thing in there.\n(since everyone gets context_len)",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a4f990_99463770",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-31T21:35:52Z",
+      "side": 1,
+      "message": "unless I\u0027m incorrect this is one extra byte because context is limited to 255 and we append 11 bytes of nid and object identifier on top, and nothing\u0027s a C string\nhere. \n\nIn any case we\u0027ve now greatly increased the magic numbers in here, it might\nbe time to define something for the max size of the context instead of comparing\nwith something close to 256 so we don\u0027t have 255, 256 and 11 sprinkled everywhere.",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efc0690_a9bd358b",
+        "filename": "include/openssl/slhdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-10-31T21:35:52Z",
+      "side": 1,
+      "message": "```suggestion\n// the signature was generated. It returns 1 if the signature is valid and 0 if\n// the signature is invalid, the hash function is not supported, or if\n// hash_msg| is the wrong length\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 78
+      },
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
