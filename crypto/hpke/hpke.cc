@@ -29,7 +29,9 @@
 #include <openssl/rand.h>
 #include <openssl/sha.h>
 
+#include "../fipsmodule/bcm_interface.h"
 #include "../fipsmodule/ec/internal.h"
+#include "../fipsmodule/keccak/internal.h"
 #include "../internal.h"
 
 
@@ -597,6 +599,217 @@ const EVP_HPKE_KEM *EVP_hpke_p256_hkdf_sha256(void) {
       p256_decap,
       p256_auth_encap_with_seed,
       p256_auth_decap,
+  };
+  return &kKEM;
+}
+
+#define XWING_PRIVATE_KEY_LEN 32
+#define XWING_PUBLIC_KEY_LEN 1216
+#define XWING_PUBLIC_VALUE_LEN 1120
+#define XWING_SEED_LEN 64
+#define XWING_SHARED_KEY_LEN 32
+
+static void xwing_public_from_private(
+    uint8_t public_key[XWING_PUBLIC_KEY_LEN],
+    const uint8_t private_key[XWING_PRIVATE_KEY_LEN]) {
+  uint8_t expanded_seed[96];
+  struct BORINGSSL_keccak_st keccak_ctx;
+  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
+  BORINGSSL_keccak_absorb(&keccak_ctx, private_key, XWING_PRIVATE_KEY_LEN);
+  BORINGSSL_keccak_squeeze(&keccak_ctx, expanded_seed, 96);
+
+  uint8_t *mlkem_public_key = public_key;
+  BCM_mlkem768_generate_key_external_seed(mlkem_public_key, NULL,
+                                          expanded_seed);
+
+  uint8_t *x25519_public_key = public_key + BCM_MLKEM768_PUBLIC_KEY_BYTES;
+  X25519_public_from_private(x25519_public_key,
+                             expanded_seed + BCM_MLKEM_SEED_BYTES);
+}
+
+static void xwing_expand_decapsulation_key(
+    struct BCM_mlkem768_private_key *mlkem_private_key,
+    uint8_t x25519_private_key[32], uint8_t x25519_public_key[32],
+    const uint8_t private_key[XWING_PRIVATE_KEY_LEN]) {
+  uint8_t mlkem_seed[64];
+  struct BORINGSSL_keccak_st keccak_ctx;
+  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
+  BORINGSSL_keccak_absorb(&keccak_ctx, private_key, XWING_PRIVATE_KEY_LEN);
+  BORINGSSL_keccak_squeeze(&keccak_ctx, mlkem_seed, 64);
+  BORINGSSL_keccak_squeeze(&keccak_ctx, x25519_private_key, 32);
+
+  BCM_mlkem768_generate_key_external_seed(NULL, mlkem_private_key, mlkem_seed);
+
+  X25519_public_from_private(x25519_public_key, x25519_private_key);
+}
+
+static int xwing_init_key(EVP_HPKE_KEY *key, const uint8_t *priv_key,
+                          size_t priv_key_len) {
+  if (priv_key_len != XWING_PRIVATE_KEY_LEN) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
+    return 0;
+  }
+
+  OPENSSL_memcpy(key->private_key, priv_key, priv_key_len);
+  xwing_public_from_private(key->public_key, key->private_key);
+  return 1;
+}
+
+static int xwing_generate_key(EVP_HPKE_KEY *key) {
+  RAND_bytes(key->private_key, XWING_PRIVATE_KEY_LEN);
+  xwing_public_from_private(key->public_key, key->private_key);
+  return 1;
+}
+
+static void xwing_combiner(
+    uint8_t out_shared_secret[XWING_SHARED_KEY_LEN],
+    const uint8_t mlkem_shared_secret[BCM_MLKEM_SHARED_SECRET_BYTES],
+    const uint8_t x25519_shared_secret[32], const uint8_t x25519_ciphertext[32],
+    const uint8_t x25519_public_key[32]) {
+  struct BORINGSSL_keccak_st keccak_ctx;
+  BORINGSSL_keccak_init(&keccak_ctx, boringssl_sha3_256);
+
+  BORINGSSL_keccak_absorb(&keccak_ctx, mlkem_shared_secret,
+                          BCM_MLKEM_SHARED_SECRET_BYTES);
+  BORINGSSL_keccak_absorb(&keccak_ctx, x25519_shared_secret, 32);
+  BORINGSSL_keccak_absorb(&keccak_ctx, x25519_ciphertext, 32);
+  BORINGSSL_keccak_absorb(&keccak_ctx, x25519_public_key, 32);
+  // https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-06.html#name-combiner
+  const uint8_t xwing_label[6] = {0x5c, 0x2e, 0x2f, 0x2f, 0x5e, 0x5c};
+  BORINGSSL_keccak_absorb(&keccak_ctx, xwing_label, 6);
+
+  BORINGSSL_keccak_squeeze(&keccak_ctx, out_shared_secret,
+                           XWING_SHARED_KEY_LEN);
+}
+
+static int xwing_encap_with_seed(const EVP_HPKE_KEM *kem,
+                                 uint8_t *out_shared_secret,
+                                 size_t *out_shared_secret_len,
+                                 uint8_t *out_enc, size_t *out_enc_len,
+                                 size_t max_enc, const uint8_t *peer_public_key,
+                                 size_t peer_public_key_len,
+                                 const uint8_t *seed, size_t seed_len) {
+  if (max_enc < XWING_PUBLIC_VALUE_LEN) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_INVALID_BUFFER_SIZE);
+    return 0;
+  }
+  if (seed_len != XWING_SEED_LEN) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
+    return 0;
+  }
+
+  const uint8_t *mlkem_peer_public_key_bytes = peer_public_key;
+  const uint8_t *x25519_peer_public_key =
+      peer_public_key + BCM_MLKEM768_PUBLIC_KEY_BYTES;
+
+  const uint8_t *mlkem_seed = seed;
+  const uint8_t *x25519_seed = seed + 32;
+
+  uint8_t *mlkem_out_enc = out_enc;
+  uint8_t *x25519_out_enc = out_enc + BCM_MLKEM768_CIPHERTEXT_BYTES;
+
+  X25519_public_from_private(x25519_out_enc, x25519_seed);
+
+  uint8_t x25519_shared_secret[X25519_SHARED_KEY_LEN];
+  if (peer_public_key_len != XWING_PUBLIC_KEY_LEN ||
+      !X25519(x25519_shared_secret, x25519_seed,
+              peer_public_key + BCM_MLKEM768_PUBLIC_KEY_BYTES)) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_INVALID_PEER_KEY);
+    return 0;
+  }
+
+  struct BCM_mlkem768_public_key mlkem_peer_public_key;
+  CBS peer_key_cbs;
+  CBS_init(&peer_key_cbs, mlkem_peer_public_key_bytes,
+           BCM_MLKEM768_PUBLIC_KEY_BYTES);
+  if (bcm_success(BCM_mlkem768_parse_public_key(&mlkem_peer_public_key,
+                                                &peer_key_cbs))) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_INVALID_PEER_KEY);
+    return 0;
+  }
+
+  uint8_t mlkem_shared_secret[BCM_MLKEM_SHARED_SECRET_BYTES];
+  BCM_mlkem768_encap_external_entropy(mlkem_out_enc, mlkem_shared_secret,
+                                      &mlkem_peer_public_key, mlkem_seed);
+
+  xwing_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
+                 x25519_out_enc, x25519_peer_public_key);
+
+  // TODO: Extract and expand?
+
+  *out_enc_len = XWING_PUBLIC_VALUE_LEN;
+  *out_shared_secret_len = XWING_SHARED_KEY_LEN;
+  return 1;
+}
+
+static int xwing_decap(const EVP_HPKE_KEY *key, uint8_t *out_shared_secret,
+                       size_t *out_shared_secret_len, const uint8_t *enc,
+                       size_t enc_len) {
+  if (enc_len != XWING_PUBLIC_VALUE_LEN) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_INVALID_PEER_KEY);
+    return 0;
+  }
+
+  struct BCM_mlkem768_private_key mlkem_private_key;
+  uint8_t x25519_private_key[32];
+  uint8_t x25519_public_key[32];
+  xwing_expand_decapsulation_key(&mlkem_private_key, x25519_private_key,
+                                 x25519_public_key, key->private_key);
+
+  const uint8_t *mlkem_enc = enc;
+  const uint8_t *x25519_enc = enc + BCM_MLKEM768_CIPHERTEXT_BYTES;
+
+  uint8_t mlkem_shared_secret[BCM_MLKEM_SHARED_SECRET_BYTES];
+  BCM_mlkem768_decap(mlkem_shared_secret, mlkem_enc,
+                     BCM_MLKEM768_CIPHERTEXT_BYTES, &mlkem_private_key);
+
+  uint8_t x25519_shared_secret[X25519_SHARED_KEY_LEN];
+  if (!X25519(x25519_shared_secret, x25519_private_key, x25519_enc)) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_INVALID_PEER_KEY);
+    return 0;
+  }
+
+  xwing_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
+                 x25519_enc, x25519_public_key);
+
+  // TODO: Extract and expand?
+
+  *out_shared_secret_len = XWING_SHARED_KEY_LEN;
+  return 1;
+}
+
+static int xwing_auth_encap_with_seed(
+    const EVP_HPKE_KEY *key, uint8_t *out_shared_secret,
+    size_t *out_shared_secret_len, uint8_t *out_enc, size_t *out_enc_len,
+    size_t max_enc, const uint8_t *peer_public_key, size_t peer_public_key_len,
+    const uint8_t *seed, size_t seed_len) {
+  // Not supported by X-Wing:
+  // https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-06.html#name-use-in-hpke.
+  return 0;
+}
+
+static int xwing_auth_decap(const EVP_HPKE_KEY *key, uint8_t *out_shared_secret,
+                            size_t *out_shared_secret_len, const uint8_t *enc,
+                            size_t enc_len, const uint8_t *peer_public_key,
+                            size_t peer_public_key_len) {
+  // Not supported by X-Wing:
+  // https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-06.html#name-use-in-hpke.
+  return 0;
+}
+
+const EVP_HPKE_KEM *EVP_hpke_xwing(void) {
+  static const EVP_HPKE_KEM kKEM = {
+      /*id=*/EVP_HPKE_DHKEM_XWING,
+      /*public_key_len=*/XWING_PUBLIC_VALUE_LEN,
+      /*private_key_len=*/XWING_PRIVATE_KEY_LEN,
+      /*seed_len=*/XWING_PRIVATE_KEY_LEN,
+      /*enc_len=*/XWING_PUBLIC_VALUE_LEN,
+      xwing_init_key,
+      xwing_generate_key,
+      xwing_encap_with_seed,
+      xwing_decap,
+      xwing_auth_encap_with_seed,
+      xwing_auth_decap,
   };
   return &kKEM;
 }
