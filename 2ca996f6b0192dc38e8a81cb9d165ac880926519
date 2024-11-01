@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7897a88c_8a8e4910",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T18:45:34Z",
+      "side": 1,
+      "message": "This is actually kinda broken right now (if we actually send an ACK, we\u0027ll `dtlsFlushPacket`, which will then wipe the data about the most recent record.) Post-handshake messages are gnarly.",
+      "revId": "2ca996f6b0192dc38e8a81cb9d165ac880926519",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
