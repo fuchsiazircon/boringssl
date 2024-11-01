@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12be9392_f71666ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-01T22:51:07Z",
+      "side": 1,
+      "message": "The Android FIPS build still needs tweaking but this is a rather large change so I think an inter-diff review with followup changes will be best once I\u0027ve figured that out.\n\nApart from the search-and-replace in build.json, these are all manual changes I\u0027m afraid!",
+      "revId": "68be5367bfb81746a947c8a5389d80ed5f2d8c4a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
