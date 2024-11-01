@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a73977a1_5e46125a",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T18:42:50Z",
+      "side": 1,
+      "message": "Ah yeah that\u0027s much better. Replaced it with that and then made it a little less verbose.",
+      "parentUuid": "3189cb4b_3b9cc229",
+      "revId": "6f85f666ad24ed98d03e3be09277a36d9c6a87ca",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "16733a75_921f0541",
         "filename": "ssl/test/runner/common.go",
         "patchSetId": 9

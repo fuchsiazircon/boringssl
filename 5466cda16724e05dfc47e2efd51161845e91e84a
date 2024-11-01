@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f260fec_3a951b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T18:42:50Z",
+      "side": 1,
+      "message": "I meant the unimportance is fortunate, because the mechanism doesn\u0027t work well. But on-rereading, I think it\u0027s just clearer with this digression removed, so I trimmed it.",
+      "parentUuid": "93c817e3_a41e94d3",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "957587e5_9548357c",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fac0f2d_251ca816",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T18:42:50Z",
+      "side": 1,
+      "message": "I meant whether there was a record in the retransmit at a flight we pay attention to, but opted to just remove this text.",
+      "parentUuid": "957587e5_9548357c",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "685dd524_8f573a64",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-10-29T20:47:58Z",
       "side": 1,
       "message": "nit: accommodate (2 \"m\"s) here and line 76",
+      "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4fa48d_75186e08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T18:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "685dd524_8f573a64",
       "revId": "5466cda16724e05dfc47e2efd51161845e91e84a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
