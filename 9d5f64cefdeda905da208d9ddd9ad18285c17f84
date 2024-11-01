@@ -16,6 +16,24 @@
       "message": "Is this the inverse of CiphertextLen? How hard would it be to add some unit tests that check calling CiphertextLen with an in_len of the return value of MaxSealInputLen sets out_len to the same value as the max_out passed to MaxSealInputLen?",
       "revId": "9d5f64cefdeda905da208d9ddd9ad18285c17f84",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2df679a_45786cbb",
+        "filename": "ssl/ssl_aead_ctx.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-01T17:55:27Z",
+      "side": 1,
+      "message": "It\u0027s not quite the inverse of CiphertextLen because CiphertextLen isn\u0027t injective. It\u0027s the largest pre-image of CiphertextLen. But yeah added a test.",
+      "parentUuid": "a69def11_2c2fd126",
+      "revId": "9d5f64cefdeda905da208d9ddd9ad18285c17f84",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
