@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7d60ff_6e5ccb36",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-01T17:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55324bf1_ff927746",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "706a06ee_003e967a",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-31T21:35:52Z",
       "side": 1,
       "message": "Nit: It almost feels like the _internal functions should just take a nid that is NID_undef in the normal case, and a specific NID for this and do this magic\nin there, but I don\u0027t feel that strongly about it. Would just avoid passing around\nM_prime_header and the like and we could just make it be the right thing in there.\n(since everyone gets context_len)",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd91768_92412cad",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-01T17:23:37Z",
+      "side": 1,
+      "message": "(I\u0027m trying to keep the `_internal` interface at roughly the same level as NIST\u0027s spec since their ACVP tests exercise that interface directly.)",
+      "parentUuid": "706a06ee_003e967a",
       "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -69,6 +105,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7777844e_3423b69f",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-01T17:23:37Z",
+      "side": 1,
+      "message": "Yep, you\u0027re correct, thanks! I\u0027ve moved this around and created a constant for the maximum context length.",
+      "parentUuid": "d9a4f990_99463770",
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9efc0690_a9bd358b",
@@ -82,6 +136,30 @@
       "writtenOn": "2024-10-31T21:35:52Z",
       "side": 1,
       "message": "```suggestion\n// the signature was generated. It returns 1 if the signature is valid and 0 if\n// the signature is invalid, the hash function is not supported, or if\n// hash_msg| is the wrong length\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 78
+      },
+      "revId": "869ab75a9215a23e205bdb8fd74665ca82302967",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df0dd01_3ab4ce75",
+        "filename": "include/openssl/slhdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-01T17:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efc0690_a9bd358b",
       "range": {
         "startLine": 107,
         "startChar": 0,
