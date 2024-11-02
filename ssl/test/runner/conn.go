@@ -125,6 +125,7 @@ type Conn struct {
 	receivedFlight        []DTLSMessage
 	receivedFlightRecords []DTLSRecordNumberInfo
 	nextFlight            []DTLSMessage
+	expectedACK           []DTLSRecordNumber
 
 	keyUpdateSeen      bool
 	keyUpdateRequested bool
@@ -373,6 +374,16 @@ func (hc *halfConn) incSeq(epoch *epochState) {
 	if increment != 0 {
 		panic("TLS: sequence number wraparound")
 	}
+}
+
+func (hc *halfConn) lastRecordNumber(epoch *epochState) DTLSRecordNumber {
+	// We maintain the next record number, so undo the increment.
+	seq := binary.BigEndian.Uint64(epoch.seq[:]) - 1
+	if hc.isDTLS {
+		// Remove the embedded epoch number.
+		seq &= 1<<48 - 1
+	}
+	return DTLSRecordNumber{Epoch: uint64(epoch.epoch), Sequence: seq}
 }
 
 func (hc *halfConn) sequenceNumberForOutput(epoch *epochState) []byte {
@@ -1060,7 +1071,7 @@ func (c *Conn) readRecord(want recordType) error {
 			c.sendAlert(alertInternalError)
 			return c.in.setErrorLocked(errors.New("tls: ChangeCipherSpec requested after handshake complete"))
 		}
-	case recordTypeApplicationData, recordTypeAlert, recordTypeHandshake:
+	case recordTypeApplicationData, recordTypeAlert, recordTypeHandshake, recordTypeACK:
 		break
 	}
 
@@ -1155,6 +1166,17 @@ Again:
 		c.hand.Write(data)
 		if pack := c.config.Bugs.ExpectPackedEncryptedHandshake; pack > 0 && len(data) < pack && c.out.epoch.cipher != nil {
 			c.seenHandshakePackEnd = true
+		}
+
+	case recordTypeACK:
+		if typ != want || !c.isDTLS {
+			c.in.setErrorLocked(c.sendAlert(alertUnexpectedMessage))
+			break
+		}
+
+		if err := c.checkACK(data); err != nil {
+			c.in.setErrorLocked(err)
+			break
 		}
 	}
 
