@@ -388,7 +388,8 @@ OPENSSL_timeval ssl_ctx_get_current_time(const SSL_CTX *ctx) {
     assert(0);
     return {0, 0};
   } else {
-    return {time.time, time.millitm * 1000};
+    return {static_cast<uint64_t>(time.time),
+            static_cast<uint32_t>(time.millitm * 1000)};
   }
 #else
   struct timeval clock;
