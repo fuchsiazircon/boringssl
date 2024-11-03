@@ -87,6 +87,30 @@
       },
       "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9539eba0_c40758d0",
+        "filename": "crypto/fipsmodule/modes/gcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-03T05:01:25Z",
+      "side": 1,
+      "message": "I was kinda hoping replacing delocate would be quick, but then got preempted by some higher priority work.\n\nThat said, I can\u0027t figure out what it was about delocate that broke function pointers in https://boringssl-review.googlesource.com/c/boringssl/+/15064. ppc64le delocate broke it, but this isn\u0027t ppc64le. (But neither was that CL.) delocate does have to do weird things like replacing functions with wrappers to them some of the time, but so will the new pass, and that only happens when referencing functions outside the module.\n\nSo... if this works in the delocate build, let\u0027s just keep it at the function pointer comparison if that ends up clearest. Sorry for the back and forth. 😞\n\nI\u0027m out this week for IETF but will try to get to this one.",
+      "parentUuid": "aa8e08d7_e3ee9510",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
