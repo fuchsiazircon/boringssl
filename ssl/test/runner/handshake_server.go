@@ -1220,11 +1220,11 @@ ResendHelloRetryRequest:
 	// from the client certificate are sent over these keys.
 	c.useOutTrafficSecret(uint16(encryptionApplication), c.wireVersion, hs.suite, serverTrafficSecret)
 
-	if err := c.flushHandshake(); err != nil {
-		return err
-	}
-
-	if encryptedExtensions.extensions.hasEarlyData {
+	// In TLS (but not DTLS), we need to account for FIXME
+	if encryptedExtensions.extensions.hasEarlyData && !c.isDTLS {
+		if err := c.flushHandshake(); err != nil {
+			return err
+		}
 		for _, expectedMsg := range config.Bugs.ExpectLateEarlyData {
 			if err := c.readRecord(recordTypeApplicationData); err != nil {
 				return err
@@ -1245,6 +1245,12 @@ ResendHelloRetryRequest:
 
 	// Switch input stream to handshake traffic keys.
 	if err := c.useInTrafficSecret(uint16(encryptionHandshake), c.wireVersion, hs.suite, clientHandshakeTrafficSecret); err != nil {
+		return err
+	}
+
+	// DTLS testing requires this flush occur after installing handshake keys,
+	// so tha we can process ACKs.
+	if err := c.flushHandshake(); err != nil {
 		return err
 	}
 
