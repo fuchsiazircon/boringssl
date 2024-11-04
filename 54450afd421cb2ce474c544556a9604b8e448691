@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037ec0c8_f80c85d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-04T18:25:11Z",
+      "side": 1,
+      "message": "So typically this sort of churn would be fantastic to pre-test with a non-submitted g3 change and a tap-train run.. is that even possible here to see if we can get away with this? \n\nI\u0027m concerned that we\u0027ll have a pile of people building libcrypto\nthings only as C that will explode when we do this.",
+      "revId": "54450afd421cb2ce474c544556a9604b8e448691",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
