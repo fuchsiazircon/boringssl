@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "9121be1ce9497cd9f882418c8628219b9f3a50d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfdf1ec_5d7f275b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-05T16:00:53Z",
+      "side": 1,
+      "message": "Ah right, the new review rules. Hey, Bob would you mind asserting that Filippo is not me? 😊",
+      "revId": "9121be1ce9497cd9f882418c8628219b9f3a50d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
