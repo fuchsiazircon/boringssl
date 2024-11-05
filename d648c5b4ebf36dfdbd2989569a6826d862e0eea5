@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1616e8_f3e1e7b3",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-05T21:15:19Z",
+      "side": 1,
+      "message": "should this be moved into dtlsACKHandshake?",
+      "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93ca879_6f0cd90a",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-05T21:15:19Z",
+      "side": 1,
+      "message": "this name sounds wrong now - packing the handshake is done by DTLSController.WriteFlight.",
+      "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

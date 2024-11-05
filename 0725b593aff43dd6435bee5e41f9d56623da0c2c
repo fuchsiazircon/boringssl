@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15774d55_e0fa8fa9",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13492,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-05T21:15:19Z",
+      "side": 0,
+      "message": "(maybe I skimmed the rest of runner.go too quickly) did we lose coverage for these reordering tests?",
+      "revId": "0725b593aff43dd6435bee5e41f9d56623da0c2c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
