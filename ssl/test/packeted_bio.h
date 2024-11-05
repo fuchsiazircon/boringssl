@@ -36,8 +36,9 @@ OPENSSL_MSVC_PRAGMA(warning(pop))
 // During a |BIO_read|, the peer may signal the filter BIO to simulate a
 // timeout. The operation will fail immediately. The caller must then call
 // |PacketedBioAdvanceClock| before retrying |BIO_read|.
-bssl::UniquePtr<BIO> PacketedBioCreate(timeval *clock,
-                                       std::function<bool(uint32_t)> set_mtu);
+bssl::UniquePtr<BIO> PacketedBioCreate(
+    timeval *clock, std::function<bool(timeval *)> get_timeout,
+    std::function<bool(uint32_t)> set_mtu);
 
 // PacketedBioAdvanceClock advances |bio|'s clock and returns true if there is a
 // pending timeout. Otherwise, it returns false.
