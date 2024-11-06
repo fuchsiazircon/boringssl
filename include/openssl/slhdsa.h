@@ -91,9 +91,15 @@ OPENSSL_EXPORT int SLHDSA_SHA2_128S_verify(
 // |hashed_msg|. The same value of |context| must be presented to
 // |SLHDSA_SHA2_128S_prehash_verify| in order for the generated signature to be
 // considered valid. |context| and |context_len| may be |NULL| and 0 to use an
-// empty context (this is common). It returns 1 on success and 0 if
-// |context_len| is larger than 255, if the hash function is not supported, or
-// if |hashed_msg| is the wrong length.
+// empty context (this is common).
+//
+// The |hash_nid| argument must specifiy the hash function that was used to
+// generate |hashed_msg|. Using values other than |NID_sha256| or |NID_sha512|
+// is non-standard and not FIPS compliant.
+//
+// This function returns 1 on success and 0 if |context_len| is larger than 255,
+// if the hash function is not supported, or if |hashed_msg| is the wrong
+// length.
 OPENSSL_EXPORT int SLHDSA_SHA2_128S_prehash_sign(
     uint8_t out_signature[SLHDSA_SHA2_128S_SIGNATURE_BYTES],
     const uint8_t private_key[SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES],
@@ -104,9 +110,12 @@ OPENSSL_EXPORT int SLHDSA_SHA2_128S_prehash_sign(
 // SLH-DSA-SHA2-128s signature of the prehashed |hashed_msg| by |public_key|,
 // using the hash algorithm identified by |hash_nid|. The value of |context|
 // must equal the value that was passed to |SLHDSA_SHA2_128S_prehash_sign| when
-// the signature was generated. It returns 1 if the signature is valid and 0 if
-// the signature is invalid, the hash function is not supported, or if
-// |hashed_msg| is the wrong length
+// the signature was generated. Using |hash_nid| values other than |NID_sha256|
+// or |NID_sha512| is non-standard and not FIPS compliant.
+//
+// This function returns 1 if the signature is valid and 0 if the signature is
+// invalid, the hash function is not supported, or if |hashed_msg| is the wrong
+// length
 OPENSSL_EXPORT int SLHDSA_SHA2_128S_prehash_verify(
     const uint8_t *signature, size_t signature_len,
     const uint8_t public_key[SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
