@@ -642,7 +642,8 @@ mod test {
                 &test.recipient_priv_key,
                 &test.encapsulated_key,
                 &test.info,
-            ).unwrap();
+            )
+            .unwrap();
             assert_eq!(
                 test.exported_value.as_ref(),
                 recipient_ctx.export(&test.exporter_context, test.exported_value.len())
