@@ -16,6 +16,24 @@
       "message": "(maybe I skimmed the rest of runner.go too quickly) did we lose coverage for these reordering tests?",
       "revId": "0725b593aff43dd6435bee5e41f9d56623da0c2c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536a22ce_119678a2",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 13492,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-06T01:41:16Z",
+      "side": 0,
+      "message": "Nah, these are still good. From the (very long) CL description:\n\n\u003e As part of this, ChangeCipherSpec is now implicitly ordered with\n\u003e ReorderHandshakeFragments, so there is no more need to carry\n\u003e ReorderChangeCipherSpec separately.\n\nPart of the history here is that we once didn\u0027t tolerate reordered CCS.",
+      "parentUuid": "15774d55_e0fa8fa9",
+      "revId": "0725b593aff43dd6435bee5e41f9d56623da0c2c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

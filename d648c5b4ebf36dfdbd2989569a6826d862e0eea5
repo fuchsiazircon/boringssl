@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6569e250_acbc1707",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-06T01:41:16Z",
+      "side": 1,
+      "message": "Yeah, this will eventually be removed, but this iteration isn\u0027t able drive ACKs from DTLSController yet, so I\u0027ve left this alone for this CL.",
+      "parentUuid": "9f1616e8_f3e1e7b3",
+      "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93ca879_6f0cd90a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-05T21:15:19Z",
       "side": 1,
       "message": "this name sounds wrong now - packing the handshake is done by DTLSController.WriteFlight.",
+      "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f95bc1_951278ba",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-06T01:41:16Z",
+      "side": 1,
+      "message": "I mean, it kind of does, but with very, very custom packing behavior. 😊 Renamed to `dtlsWriteFlight` to match the callback name. (Though I think one of my conclusions through all this was that the names of all these methods are very confusing.) Thoughts?",
+      "parentUuid": "f93ca879_6f0cd90a",
       "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
