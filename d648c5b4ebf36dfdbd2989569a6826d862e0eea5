@@ -69,6 +69,24 @@
       "parentUuid": "f93ca879_6f0cd90a",
       "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c463ffaf_ed8a9b40",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-06T22:42:04Z",
+      "side": 1,
+      "message": "Looks good.",
+      "parentUuid": "75f95bc1_951278ba",
+      "revId": "d648c5b4ebf36dfdbd2989569a6826d862e0eea5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
