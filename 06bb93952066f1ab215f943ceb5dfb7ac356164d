@@ -16,6 +16,24 @@
       "message": "How do we know that the shim is reacting to MTU changes instead of sending things that are too big and timing out for exceeding the MTU?",
       "revId": "06bb93952066f1ab215f943ceb5dfb7ac356164d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4102d8_8f3b42a4",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11728,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-06T01:41:21Z",
+      "side": 1,
+      "message": "Er whoops, so the answer to your question is that `SetMTU` also updates the enforcement on the runner side. And if a packet doesn\u0027t get through at all, `ReadRetransmit` will notice, since the MTU machinery doesn\u0027t simulate packet drops. It just screams.\n\nBut there\u0027s a bigger issue which is that this test is a copy-pasta. It doesn\u0027t even call `SetMTU`. DTLS-Retransmit-ChangeMTU is the actual test. Deleted this one.",
+      "parentUuid": "17bbd2b2_878ffc24",
+      "revId": "06bb93952066f1ab215f943ceb5dfb7ac356164d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
