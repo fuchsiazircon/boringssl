@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9376b98_33b52eaf",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-07T11:54:14Z",
+      "side": 1,
+      "message": "So this change now means this function will silently accept a non-standard hash nid for everyone that uses it instead of failing when you screw that up. \n\nShould there be a different API where the caller has to consciously ask to use this non-standard version (either via a different function, or a flag saying \"hey let me use a non standardized hash funciton here)",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 36
+      },
+      "revId": "f9a1cd03c7dcdf2e6be66b46dd7ef7075eca4c45",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
