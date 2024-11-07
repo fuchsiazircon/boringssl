@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c62755e_96ede347",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-07T22:15:50Z",
+      "side": 1,
+      "message": "That\u0027s right.",
+      "parentUuid": "8a97c441_165c16a8",
+      "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f32f838_41755e65",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-07T20:12:00Z",
       "side": 1,
       "message": "Is there a way we can drop the sent_record from sent_records?",
+      "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4470a418_96065ee0",
+        "filename": "ssl/d1_pkt.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-07T22:15:50Z",
+      "side": 1,
+      "message": "`MRUQueue` doesn\u0027t support deletion right now. It... could but it\u0027d be mildly annoying because the underlying `InplaceVector` might be rotated and we\u0027d need to unrotate, or update the logic to rotate by a variable size. So I figured, eh, I could just no-op the entry and not think about it too hard.\n\nEven no-oping the entry isn\u0027t particularly important, but it was easy to do.",
+      "parentUuid": "9f32f838_41755e65",
       "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

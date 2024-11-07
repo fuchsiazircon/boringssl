@@ -16,6 +16,24 @@
       "message": "why is this restricted only to ACKs received before the handshake is complete? It doesn\u0027t make sense for an ACK sent at epoch N to ACK a record at N+1, regardless of whether N is pre- or post-handshake. (The proposed text added in the erratum doesn\u0027t doesn\u0027t make this distinction.)",
       "revId": "0f65f072d2dd447c98dc8d8b742d2b19cb4ab51d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f8f51c_7a5f42c7",
+        "filename": "ssl/d1_pkt.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-07T22:15:50Z",
+      "side": 1,
+      "message": "I got the proposed text wrong. 😊\n\nKeyUpdates are unidirectional, so if I initiate 100 KeyUpdates in a row, only my send keys cycle. Your send keys do not. So that means when you ACK stuff, you\u0027ll at arbitrarily old epochs.",
+      "parentUuid": "53044bdb_0c4e2685",
+      "revId": "0f65f072d2dd447c98dc8d8b742d2b19cb4ab51d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
