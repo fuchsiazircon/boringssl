@@ -22,6 +22,30 @@
       },
       "revId": "f9a1cd03c7dcdf2e6be66b46dd7ef7075eca4c45",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35936d13_dd4e6e24",
+        "filename": "crypto/slhdsa/slhdsa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-07T12:39:09Z",
+      "side": 1,
+      "message": "(since there are only three of these, should this be a separate function per hash, and you don\u0027t pass in the hash_nid, and they can each take the correct sized hash_msg instead of pasing in a len?)",
+      "parentUuid": "d9376b98_33b52eaf",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 36
+      },
+      "revId": "f9a1cd03c7dcdf2e6be66b46dd7ef7075eca4c45",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
