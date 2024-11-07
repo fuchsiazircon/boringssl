@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a97c441_165c16a8",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-07T20:12:00Z",
+      "side": 1,
+      "message": "My understanding of how we avoid making behavior changes for DTLS 1.2 is that we effectively treat all messages in DTLS 1.2 as completely unacked. Is that right?",
+      "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f32f838_41755e65",
+        "filename": "ssl/d1_pkt.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-07T20:12:00Z",
+      "side": 1,
+      "message": "Is there a way we can drop the sent_record from sent_records?",
+      "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
