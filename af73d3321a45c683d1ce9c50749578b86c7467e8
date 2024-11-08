@@ -33,6 +33,24 @@
       "message": "This seems to have been added by this change without anything else in here?\n\n(and did this go a bit wonky? Gerrit is showing a very strange patch set 3 on the way to here and so I don\u0027t believe this is showing from the correct base?)",
       "revId": "af73d3321a45c683d1ce9c50749578b86c7467e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856dfd86_0b13a5ac",
+        "filename": "rust/bssl-crypto/src/slhdsa.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-08T14:15:28Z",
+      "side": 1,
+      "message": "Ahh nvm. I see what this is based on.",
+      "parentUuid": "11f41d87_1d405be0",
+      "revId": "af73d3321a45c683d1ce9c50749578b86c7467e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
