@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6fe474_98fbb6e5",
+        "filename": "include/openssl/slhdsa.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-08T10:03:24Z",
+      "side": 1,
+      "message": "Do we think we will support *other* nonstandard hash functions? or should we just drop the hash_nid and hashed_msg_len argument here and make this hashed_msg[48]",
+      "revId": "af73d3321a45c683d1ce9c50749578b86c7467e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f41d87_1d405be0",
+        "filename": "rust/bssl-crypto/src/slhdsa.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-08T10:03:24Z",
+      "side": 1,
+      "message": "This seems to have been added by this change without anything else in here?\n\n(and did this go a bit wonky? Gerrit is showing a very strange patch set 3 on the way to here and so I don\u0027t believe this is showing from the correct base?)",
+      "revId": "af73d3321a45c683d1ce9c50749578b86c7467e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
