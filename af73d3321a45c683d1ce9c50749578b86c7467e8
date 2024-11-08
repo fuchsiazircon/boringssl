@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a5c592_cbd7a6ba",
+        "filename": "include/openssl/slhdsa.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-08T22:27:58Z",
+      "side": 1,
+      "message": "I hope not, but I still don\u0027t feel that a completely single-use API is correct. I\u0027m aiming more for a reasonable API, but with a warning label on it. I.e. if there were one without the warning label, it should have the same shape.",
+      "parentUuid": "ef6fe474_98fbb6e5",
+      "revId": "af73d3321a45c683d1ce9c50749578b86c7467e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f41d87_1d405be0",
