@@ -69,6 +69,24 @@
       "parentUuid": "9f32f838_41755e65",
       "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096941c9_c1d79bc9",
+        "filename": "ssl/d1_pkt.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-11T20:53:32Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "4470a418_96065ee0",
+      "revId": "950ec669abc0f84b62fcc312e649bbcc76307238",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
