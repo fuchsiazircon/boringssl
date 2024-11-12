@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e604cb4b_b5ac51d8",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "Add a comment about what the 2 and the 16 are (2 byte record_numbers length plus room for one RecordNumber which is 16 bytes)",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeaa038_9b322665",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "How about converting the number of bytes available to number of ACKs available and then doing the comparison, e.g.:\n\n```\n// max_acks is the maximum number of ACKs that can fit in a message without\n// overflowing the MTU. An ACK message contains at minimum 2 bytes for the\n// length of the record_numbers field, plus at least one RecordNumber, which\n// is 16 bytes large.\nsize_t max_acks \u003d (max_plaintext - 2) / 16;\nif (max_acks \u003d\u003d 0 || max_acks \u003e max_plaintext / 16) {\n  OPENSSL_PUT_ERROR(SSL, SSL_R_MTU_TOO_SMALL);\n  return -1;\n}\n\nsize_t num_acks \u003d std::min(max_acks, ssl-\u003ed1-\u003erecords_to_ack.size());\n```",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191864b7_903082b7",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "I agree with Ilari that it means sort by epoch and then by sequence_number.",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e358ebda_819abbb8",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "What\u0027s the 1 for? (Edit: I think it\u0027s for the padding/encrypted record type.)",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08c9a16_673e3885",
+        "filename": "ssl/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "comment what return value means",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752f2d52_534a186c",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "If epoch is for the first record of the epoch (i.e. epoch.seq \u003d\u003d 0), then this returns nonsense, as the returned sequence number will be 2^48-1. It appears that this is only called after hc.incSeq, which makes that ok, but this still smells.",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aff320f_e2335c59",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "Can we get the record number from the epoch before the call to encrypt so we don\u0027t need to do the rewinding in lastRecordNumber?",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d174fa_1186b680",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "nit: recordNumbers instead of child",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1419da23_b6a32556",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "There\u0027s a mismatch between the documentation and the behavior. If we expect the shim to send an ACK at an epoch and call ReadACK, but the runner\u0027s internal accounting has an empty expectedACK list, then we do nothing. ISTM the `len(c.conn.expectedACK)` check should be removed (or should result in setting an error).",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa09da8_75daa4b0",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-12T01:43:52Z",
+      "side": 1,
+      "message": "why a separate handshake state for sending DTLS ACKs (and a new function pointer in the SSL_METHOD)?",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
