@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7366cd_734fe4de",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-12T22:29:44Z",
+      "side": 1,
+      "message": "(comment truncated.)",
+      "revId": "de7ecce00d0cbe595f4d39fc4403c2b51fb64095",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670e7269_842d1ba4",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13232,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-12T22:29:44Z",
+      "side": 1,
+      "message": "missing word.",
+      "range": {
+        "startLine": 13232,
+        "startChar": 25,
+        "endLine": 13232,
+        "endChar": 26
+      },
+      "revId": "de7ecce00d0cbe595f4d39fc4403c2b51fb64095",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
