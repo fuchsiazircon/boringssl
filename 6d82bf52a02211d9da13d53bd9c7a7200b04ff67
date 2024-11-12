@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e110d1_477cdfac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-12T23:38:08Z",
+      "side": 1,
+      "message": "double \"from\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 45,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "6d82bf52a02211d9da13d53bd9c7a7200b04ff67",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7ebdef_457a143d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-12T23:38:08Z",
+      "side": 1,
+      "message": "I can only think \"oh god\" about having two malloc implementations in the same dynamic linker symbol space but it does appear that this is a thing that happens, otherwise without disaster.",
+      "revId": "6d82bf52a02211d9da13d53bd9c7a7200b04ff67",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
