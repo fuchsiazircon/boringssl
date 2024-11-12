@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a883d8_3d96bb55",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-12T22:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7366cd_734fe4de",
+      "revId": "de7ecce00d0cbe595f4d39fc4403c2b51fb64095",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670e7269_842d1ba4",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-12T22:29:44Z",
       "side": 1,
       "message": "missing word.",
+      "range": {
+        "startLine": 13232,
+        "startChar": 25,
+        "endLine": 13232,
+        "endChar": 26
+      },
+      "revId": "de7ecce00d0cbe595f4d39fc4403c2b51fb64095",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931b9ca3_0cc8a464",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13232,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-12T22:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670e7269_842d1ba4",
       "range": {
         "startLine": 13232,
         "startChar": 25,
