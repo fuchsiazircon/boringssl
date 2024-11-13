@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d04a9b2_4f1bb6a2",
+        "filename": "ssl/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T23:22:43Z",
+      "side": 1,
+      "message": "This seems to be tracking almost but not quite the same thing as in_early_data. Is there any way to make them be the same thing? (It seems odd for there to be states where one but not the other is true, but maybe there\u0027s value to it, e.g. if reverifying the server cert cares about the early version before we\u0027re in_early_data.)",
+      "revId": "2c4eb115dde76d43ba834a392bf4a0b69c2d91cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2d4fac_4d103ab8",
+        "filename": "ssl/tls_record.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T23:22:43Z",
+      "side": 1,
+      "message": "This is a behavior change when a client receives a warning alert while in early data, to ignore warning alerts in that case.\n\nIf the server negotiates TLS 1.3 (regardless of whether 0-RTT is accepted), we\u0027re now ignoring warning alerts that we previously would\u0027ve errored on.\n\nRFC 8446 (and the draft 8446bis) states \"Upon receiving an error alert, the TLS implementation [...] MUST NOT allow any further data to be sent or received on the connection\", which means that this change isn\u0027t spec compliant. We could ask the WG about a last-minute change to 8446bis to allow ignoring warning alerts in this case, but I don\u0027t think that\u0027s warranted.\n\nIt\u0027s also possible that the server rejects 0-RTT and negotiates TLS 1.2, where a warning alert isn\u0027t fatal to the connection. However, RFC 5246 section 7.2.2 doesn\u0027t require us to keep the connection open on receiving a warning alert and instead suggests not sending warning alerts.\n\nI think this code was correct as it was.",
+      "revId": "2c4eb115dde76d43ba834a392bf4a0b69c2d91cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
