@@ -16,6 +16,23 @@
       "message": "Completely mechanical, all changes via clang-format -i.",
       "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f46dfc_03d6cf00",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T18:15:00Z",
+      "side": 1,
+      "message": "We usually like to put `//`s in places to force these on separate lines. Probably should take a pass to add those here.",
+      "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
