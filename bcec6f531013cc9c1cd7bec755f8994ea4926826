@@ -33,6 +33,24 @@
       "message": "We usually like to put `//`s in places to force these on separate lines. Probably should take a pass to add those here.",
       "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada75836_c3fc0234",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T18:23:14Z",
+      "side": 1,
+      "message": "I\u0027ll pass through and add them on top of this, then land together.",
+      "parentUuid": "36f46dfc_03d6cf00",
+      "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
