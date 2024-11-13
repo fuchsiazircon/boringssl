@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07865aa_122020d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T17:58:11Z",
+      "side": 1,
+      "message": "Completely mechanical, all changes via clang-format -i.",
+      "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
