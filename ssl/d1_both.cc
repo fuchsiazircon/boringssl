@@ -331,8 +331,7 @@ static DTLSIncomingMessage *dtls1_get_incoming_message(
     assert(frag->seq == msg_hdr->seq);
     // The new fragment must be compatible with the previous fragments from this
     // message.
-    if (frag->type != msg_hdr->type ||
-        frag->msg_len() != msg_hdr->msg_len) {
+    if (frag->type != msg_hdr->type || frag->msg_len() != msg_hdr->msg_len) {
       OPENSSL_PUT_ERROR(SSL, SSL_R_FRAGMENT_MISMATCH);
       *out_alert = SSL_AD_ILLEGAL_PARAMETER;
       return NULL;
@@ -616,8 +615,7 @@ void dtls_clear_unused_write_epochs(SSL *ssl) {
 
 bool dtls1_init_message(const SSL *ssl, CBB *cbb, CBB *body, uint8_t type) {
   // Pick a modest size hint to save most of the |realloc| calls.
-  if (!CBB_init(cbb, 64) ||
-      !CBB_add_u8(cbb, type) ||
+  if (!CBB_init(cbb, 64) || !CBB_add_u8(cbb, type) ||
       !CBB_add_u24(cbb, 0 /* length (filled in later) */) ||
       !CBB_add_u16(cbb, ssl->d1->handshake_write_seq) ||
       !CBB_add_u24(cbb, 0 /* offset */) ||
@@ -655,8 +653,7 @@ static bool add_outgoing(SSL *ssl, bool is_ccs, Array<uint8_t> data) {
   if (!is_ccs) {
     // TODO(svaldez): Move this up a layer to fix abstraction for SSLTranscript
     // on hs.
-    if (ssl->s3->hs != NULL &&
-        !ssl->s3->hs->transcript.Update(data)) {
+    if (ssl->s3->hs != NULL && !ssl->s3->hs->transcript.Update(data)) {
       OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
       return false;
     }
@@ -843,8 +840,7 @@ static seal_result_t seal_next_record(SSL *ssl, Span<uint8_t> out,
       CBB child;
       if (!CBB_add_u8(&cbb, hdr.type) ||      //
           !CBB_add_u24(&cbb, hdr.msg_len) ||  //
-          !CBB_add_u16(&cbb, hdr.seq) ||
-          !CBB_add_u24(&cbb, range.start) ||
+          !CBB_add_u16(&cbb, hdr.seq) || !CBB_add_u24(&cbb, range.start) ||
           !CBB_add_u24_length_prefixed(&cbb, &child) ||
           !CBB_add_bytes(&child, frag.data(), frag.size()) ||  //
           !CBB_flush(&cbb)) {
@@ -1005,8 +1001,6 @@ int dtls1_retransmit_outgoing_messages(SSL *ssl) {
   return send_flight(ssl);
 }
 
-unsigned int dtls1_min_mtu(void) {
-  return kMinMTU;
-}
+unsigned int dtls1_min_mtu(void) { return kMinMTU; }
 
 BSSL_NAMESPACE_END
