@@ -51,6 +51,24 @@
       "parentUuid": "36f46dfc_03d6cf00",
       "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169689c6_390b36b4",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T20:38:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "ada75836_c3fc0234",
+      "revId": "bcec6f531013cc9c1cd7bec755f8994ea4926826",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
