@@ -71,6 +71,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5690f1_81d8367b",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T22:51:02Z",
+      "side": 1,
+      "message": "yeah, `max_plaintext - 2` can underflow (in theory), hence the `|| max_acks \u003e max_plaintext / 16` to check for underflow.\n\nI don\u0027t care too strongly about which way we do this check.",
+      "parentUuid": "3fdded96_ce520834",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "191864b7_903082b7",
@@ -246,6 +264,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2d5f0c_e8b71cdd",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T22:51:02Z",
+      "side": 1,
+      "message": "/shrug\n\nas long as lastRecordNumber isn\u0027t called before incSeq, I guess this is fine. Presumably a test will fail if lastRecordNumber underflows",
+      "parentUuid": "c9f4e793_2234fab9",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d174fa_1186b680",
@@ -347,6 +383,24 @@
       "side": 1,
       "message": "The short answer is that the handshake state machine is not supposed to do I/O. The long answer is a combination of silly things:\n\n1. Right now we still try to handle EWOULDBLOCK on writes, which means sending ACKs is actually a pause point. Arguably we shouldn\u0027t, but the tests currently exercise it when you pass `-async` (crbug.com/376718254)\n\n2. Custom BIOs could, in theory, return values like -42 out of `BIO_write` and we currently preserve that. The enum can\u0027t do that. This is dumb and we should stop doing it, but we haven\u0027t yet. (crbug.com/42290372)\n\n3. We need a function pointer because the handshake state machine is shared between TLS and DTLS.\n\n4. We kept wanting to, but never got to, write some kind of `BIO`-less API for libssl where you just encrypted and decrypted buffers in-place and then handshake traffic got handed back to the caller... somewhere. That still has yet to materialize, but that\u0027s why we didn\u0027t have I/O in this state machine.\n\n5. Actually this is a lie: the state machine does one bit of I/O: sending alerts. This is the cause of crbug.com/42290035 and I mean to fix this with crbug.com/42290234",
       "parentUuid": "efa09da8_75daa4b0",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afabc69e_55f3676f",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T22:51:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6e296de_424ae9c6",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
