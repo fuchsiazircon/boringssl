@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87cfe7ee_bd2b2a63",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e604cb4b_b5ac51d8",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eeaa038_9b322665",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-12T01:43:52Z",
       "side": 1,
       "message": "How about converting the number of bytes available to number of ACKs available and then doing the comparison, e.g.:\n\n```\n// max_acks is the maximum number of ACKs that can fit in a message without\n// overflowing the MTU. An ACK message contains at minimum 2 bytes for the\n// length of the record_numbers field, plus at least one RecordNumber, which\n// is 16 bytes large.\nsize_t max_acks \u003d (max_plaintext - 2) / 16;\nif (max_acks \u003d\u003d 0 || max_acks \u003e max_plaintext / 16) {\n  OPENSSL_PUT_ERROR(SSL, SSL_R_MTU_TOO_SMALL);\n  return -1;\n}\n\nsize_t num_acks \u003d std::min(max_acks, ssl-\u003ed1-\u003erecords_to_ack.size());\n```",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdded96_ce520834",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Trouble is `max_plaintext - 2` can, in theory, underflow. (I saw in theory because we don\u0027t accept tiny MTUs. But still.)",
+      "parentUuid": "0eeaa038_9b322665",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a8e7eb_ac870e36",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Went ahead and just implemented sorting because it was easy.",
+      "parentUuid": "191864b7_903082b7",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e358ebda_819abbb8",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-11-12T01:43:52Z",
       "side": 1,
       "message": "What\u0027s the 1 for? (Edit: I think it\u0027s for the padding/encrypted record type.)",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9df41f_57cf7dd1",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "e358ebda_819abbb8",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -86,6 +158,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba4d969_ebbc75ef",
+        "filename": "ssl/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08c9a16_673e3885",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752f2d52_534a186c",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-11-12T01:43:52Z",
       "side": 1,
       "message": "If epoch is for the first record of the epoch (i.e. epoch.seq \u003d\u003d 0), then this returns nonsense, as the returned sequence number will be 2^48-1. It appears that this is only called after hc.incSeq, which makes that ok, but this still smells.",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec8257a_df9523ff",
+        "filename": "ssl/test/runner/conn.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Added a check.",
+      "parentUuid": "752f2d52_534a186c",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9f4e793_2234fab9",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "The problem is that we also need the record number in `makeDTLSRecordNumberInfo` and that is hard to thread just before the call to `decrypt` in `dtlsDoReadHandshake`. In particular, right before `readRecord`, the sequence number is not the next sequence number, but a lower bound on the next sequence number.\n\nThis is all a mess and the Right way to do this is for the record functions to have a DTLS-specific type signature and return the record number, like we did on the C++ side. But that seemed like a really hefty refactor, so I did this gross thing and filed crbug.com/376641666.\n\nHad meant to leave some TODOs, but apparently forgot. Added them in.",
+      "parentUuid": "0aff320f_e2335c59",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8d174fa_1186b680",
         "filename": "ssl/test/runner/dtls.go",
         "patchSetId": 6
@@ -133,6 +259,24 @@
       "writtenOn": "2024-11-12T01:43:52Z",
       "side": 1,
       "message": "nit: recordNumbers instead of child",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32160fc_62abc030",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d174fa_1186b680",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -154,6 +298,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df1dfaa_3260008d",
+        "filename": "ssl/test/runner/dtls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "Removed the check. I was going to make it set an error, but then I realized that sending empty ACKs is a thing in the protocol. We don\u0027t ever do it (and I suspect we won\u0027t), but I think removing the check just makes it work if we ever wanted to test it.\n\nAlso that comment doesn\u0027t make sense now that the code was moved into checkACK.",
+      "parentUuid": "1419da23_b6a32556",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efa09da8_75daa4b0",
@@ -167,6 +329,24 @@
       "writtenOn": "2024-11-12T01:43:52Z",
       "side": 1,
       "message": "why a separate handshake state for sending DTLS ACKs (and a new function pointer in the SSL_METHOD)?",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e296de_424ae9c6",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T19:56:40Z",
+      "side": 1,
+      "message": "The short answer is that the handshake state machine is not supposed to do I/O. The long answer is a combination of silly things:\n\n1. Right now we still try to handle EWOULDBLOCK on writes, which means sending ACKs is actually a pause point. Arguably we shouldn\u0027t, but the tests currently exercise it when you pass `-async` (crbug.com/376718254)\n\n2. Custom BIOs could, in theory, return values like -42 out of `BIO_write` and we currently preserve that. The enum can\u0027t do that. This is dumb and we should stop doing it, but we haven\u0027t yet. (crbug.com/42290372)\n\n3. We need a function pointer because the handshake state machine is shared between TLS and DTLS.\n\n4. We kept wanting to, but never got to, write some kind of `BIO`-less API for libssl where you just encrypted and decrypted buffers in-place and then handshake traffic got handed back to the caller... somewhere. That still has yet to materialize, but that\u0027s why we didn\u0027t have I/O in this state machine.\n\n5. Actually this is a lie: the state machine does one bit of I/O: sending alerts. This is the cause of crbug.com/42290035 and I mean to fix this with crbug.com/42290234",
+      "parentUuid": "efa09da8_75daa4b0",
       "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
