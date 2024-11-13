@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62463d86_73d04c1d",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c93f62_58c598b3",
+      "range": {
+        "startLine": 845,
+        "startChar": 40,
+        "endLine": 845,
+        "endChar": 41
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa261ca9_8ed4ffc1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-13T21:10:28Z",
       "side": 1,
       "message": "Optional: if you delete the trailing comma on the second element in each of this, I believe clang-format will format this much more compactly.",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610522c6_83b83185",
+        "filename": "ssl/d1_srtp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa261ca9_8ed4ffc1",
       "range": {
         "startLine": 132,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae95038a_21ebb6c5",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7ce46c_cff60776",
+      "range": {
+        "startLine": 2053,
+        "startChar": 34,
+        "endLine": 2053,
+        "endChar": 36
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae3e946_4dad3784",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-11-13T21:10:28Z",
       "side": 1,
       "message": "//",
+      "range": {
+        "startLine": 104,
+        "startChar": 54,
+        "endLine": 104,
+        "endChar": 55
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67eff0ca_03dfe639",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae3e946_4dad3784",
       "range": {
         "startLine": 104,
         "startChar": 54,
@@ -116,6 +212,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88402af8_22d6a783",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8015c4b3_cf3d4c7e",
+      "range": {
+        "startLine": 1237,
+        "startChar": 41,
+        "endLine": 1237,
+        "endChar": 43
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b214da3_fc0923a3",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-11-13T21:10:28Z",
       "side": 1,
       "message": "//",
+      "range": {
+        "startLine": 1264,
+        "startChar": 35,
+        "endLine": 1264,
+        "endChar": 38
+      },
+      "revId": "13a17d14ba1b36ea89662cf715ee3e6b459f3145",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8ab1af_d23f5e18",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-13T23:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b214da3_fc0923a3",
       "range": {
         "startLine": 1264,
         "startChar": 35,
