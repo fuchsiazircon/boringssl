@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3d3487c_0f8cf7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-13T20:42:57Z",
+      "side": 1,
+      "message": "Note for myself when we next get to this. I believe the solution for the hidden vs. protected mess in Bazel is to make a `config_setting` that looks for `values \u003d {\"copt\": \"-fvisibility\u003dhidden\"}` and probably same for `cxxopt` and `conlyopt`, and use that to decide whether we mark every symbol as hidden or protected.\n\nThen once we\u0027ve knocked out all public symbols from BCM, make it all hidden.",
+      "parentUuid": "cf3ace12_534bb853",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "667bad12_8d86d983",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
