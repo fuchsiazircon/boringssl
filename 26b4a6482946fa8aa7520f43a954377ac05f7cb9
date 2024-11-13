@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee99060c_a8c32074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-13T22:52:23Z",
+      "side": 1,
+      "message": "This affects the DTLS 1.2 timer as well",
+      "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
