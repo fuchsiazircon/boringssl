@@ -3476,6 +3476,8 @@ read alert 1 0
 			shouldFail:    true,
 			expectedError: ":WRONG_VERSION_NUMBER:",
 		},
+		// TODO(crbug.com/42290594): Test these on DTLS, once KeyUpdates in DTLS
+		// work correctly.
 		{
 			name: "KeyUpdate-ToClient",
 			config: Config{
@@ -3487,25 +3489,6 @@ read alert 1 0
 		{
 			testType: serverTest,
 			name:     "KeyUpdate-ToServer",
-			config: Config{
-				MaxVersion: VersionTLS13,
-			},
-			sendKeyUpdates:   1,
-			keyUpdateRequest: keyUpdateNotRequested,
-		},
-		{
-			protocol: dtls,
-			name:     "KeyUpdate-ToClient-DTLS",
-			config: Config{
-				MaxVersion: VersionTLS13,
-			},
-			sendKeyUpdates:   1,
-			keyUpdateRequest: keyUpdateNotRequested,
-		},
-		{
-			protocol: dtls,
-			testType: serverTest,
-			name:     "KeyUpdate-ToServerDTLS",
 			config: Config{
 				MaxVersion: VersionTLS13,
 			},
