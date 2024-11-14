@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9910aa78_1c09ac82",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T15:38:39Z",
+      "side": 1,
+      "message": "Ah, I see. I agree that check indeed checks for underflow but I had to think about it. 😊 I suspect the compiler also couldn\u0027t see through it and would emit an extra `max_plaintext / 16`. I think I find comparing against the minimum possible byte count to be a bit clearer. *shrug*",
+      "parentUuid": "ba5690f1_81d8367b",
+      "revId": "52872bc973aaa173dbb1168bc84052db6debda57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "191864b7_903082b7",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 6
