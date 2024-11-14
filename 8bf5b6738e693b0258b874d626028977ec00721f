@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45af2992_297d925c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-14T00:00:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this has to do with this CL.",
+      "revId": "8bf5b6738e693b0258b874d626028977ec00721f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba13399_19cf6049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-14T00:00:05Z",
+      "side": 1,
+      "message": "Question on the CL description, otherwise looks good.",
+      "revId": "8bf5b6738e693b0258b874d626028977ec00721f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
