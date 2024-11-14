@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6f2a18f_c8d13ef6",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-14T19:05:51Z",
+      "side": 1,
+      "message": "I\u0027ve now partially converted this to single return to kill some of the leaks, but leaving this here because there are other functions in here to change and this reminds me.",
+      "parentUuid": "69ffbd17_3497a236",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87c4b0a8_c1936b03",
         "filename": "crypto/spake2plus/spake2plus.c",
         "patchSetId": 1
