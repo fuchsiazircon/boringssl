@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81e4e235_4ef46849",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-14T18:43:13Z",
+      "side": 1,
+      "message": "Looks like the change to the commit message got lost.",
+      "parentUuid": "25df067f_6c7d370c",
+      "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8285be2f_02ebbc92",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
