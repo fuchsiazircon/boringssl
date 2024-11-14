@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a194c5f5_d2eac805",
+        "filename": "ssl/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T16:11:05Z",
+      "side": 1,
+      "message": "Yeah, I was very annoyed by all the booleans here with unclear relation between them. So, I\u0027m not sure whether it matters to have `in_early_data` set during the reverify callback. That one struck me as a little weird. But the reason I couldn\u0027t merge is that `in_early_data` actually lasts a bit longer than `is_early_version` does.\n\nAs soon as we read ServerHello, we know the final version and need to kick in all that logic. But we don\u0027t actually stop sending early data until we\u0027ve gotten all the way to server Finished.\n\nThis probably can all be cleaned up a bit, but I didn\u0027t see an obvious way to do it without having to page in all of how 0-RTT was implemented. Probably when/if we do 0-RTT for DTLS, we\u0027ll end up wanting to rethink the record layer vs handshake responsibilities a bit anyway.",
+      "parentUuid": "1d04a9b2_4f1bb6a2",
+      "revId": "2c4eb115dde76d43ba834a392bf4a0b69c2d91cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e2d4fac_4d103ab8",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-13T23:22:43Z",
       "side": 1,
       "message": "This is a behavior change when a client receives a warning alert while in early data, to ignore warning alerts in that case.\n\nIf the server negotiates TLS 1.3 (regardless of whether 0-RTT is accepted), we\u0027re now ignoring warning alerts that we previously would\u0027ve errored on.\n\nRFC 8446 (and the draft 8446bis) states \"Upon receiving an error alert, the TLS implementation [...] MUST NOT allow any further data to be sent or received on the connection\", which means that this change isn\u0027t spec compliant. We could ask the WG about a last-minute change to 8446bis to allow ignoring warning alerts in this case, but I don\u0027t think that\u0027s warranted.\n\nIt\u0027s also possible that the server rejects 0-RTT and negotiates TLS 1.2, where a warning alert isn\u0027t fatal to the connection. However, RFC 5246 section 7.2.2 doesn\u0027t require us to keep the connection open on receiving a warning alert and instead suggests not sending warning alerts.\n\nI think this code was correct as it was.",
+      "revId": "2c4eb115dde76d43ba834a392bf4a0b69c2d91cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e34912_8ce1c58b",
+        "filename": "ssl/tls_record.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T16:11:05Z",
+      "side": 1,
+      "message": "This is undoing an undesirable behavior change from https://boringssl-review.googlesource.com/c/boringssl/+/71534 :-P At the time, we decided we didn\u0027t care enough to avoid the behavior change, but now that we have the tools to avoid it, we should.\n\n\u003e If the server negotiates TLS 1.3 (regardless of whether 0-RTT is accepted), we\u0027re now ignoring warning alerts that we previously would\u0027ve errored on.\n\nWithout 0-RTT, it is already the case that we allow this:\n\n1. warning alert\n2. TLS 1.3 ServerHello\n\nBecause at the time we received a warning alert, we don\u0027t yet know the actual version. With 0-RTT, the behavior *should* be the same because we\u0027re still at the same point w.r.t. what we know about the server. Indeed this matters because...\n\n\u003e It\u0027s also possible that the server rejects 0-RTT and negotiates TLS 1.2, where a warning alert isn\u0027t fatal to the connection. However, RFC 5246 section 7.2.2 doesn\u0027t require us to keep the connection open on receiving a warning alert and instead suggests not sending warning alerts.\n\nWhile we\u0027re not *required* to treat warnings alerts as non-fatal, our intended behavior is that we do. I think that\u0027s what basically everyone does, because treating warning alerts as fatal will likely break someone.\n\nThe practical consequences of this are basically nil, but it would matter if...\n\n* Server\u0027s TLS 1.2 implementation sends this dumb pre-ServerHello warning alert (e.g. unrecognized_name in https://www.rfc-editor.org/rfc/rfc6066.html#section-3 )\n* Server upgrades to TLS 1.3\n* Server enables TLS 1.3 0-RTT\n* Client picks up a 0-RTT session\n* Server operator discovers a problem and has to rollback all the way to before they added TLS 1.3\n* Client offers 0-RTT\n\nWhat should happen is that the client cleanly get to ServerHello so it can trigger the version-mismatch recovery case. Instead what will happen is that the connection fails.\n\nThis is all dumb, which is why we abolished warning alerts in TLS 1.3. And if your TLS implementation completely did not support TLS 1.2 at all, you probably could get away with just carrying that to the version-less state, but it\u0027ll be a while before TLS 1.2 dies.\n\n(The RFCs generally are kind of an unspecified mess when it comes to the version-less point. No one ever coherently writes down how the protocol works there.)",
+      "parentUuid": "4e2d4fac_4d103ab8",
       "revId": "2c4eb115dde76d43ba834a392bf4a0b69c2d91cf",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
