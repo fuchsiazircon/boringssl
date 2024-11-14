@@ -443,7 +443,15 @@ func (c *Conn) dtlsWriteFlight() error {
 		return err
 	}
 
-	return nil
+	if c.receivedFlight != nil || c.receivedFlightRecords != nil || c.nextFlight != nil {
+		panic("tls: flight state changed while writing flight")
+	}
+	if controller.mergeIntoNextFlight {
+		c.previousFlight, c.receivedFlight, c.nextFlight, c.receivedFlightRecords = prev, received, next, records
+	}
+
+	// Flush any ACKs, etc., we may have written.
+	return c.dtlsFlushPacket()
 }
 
 func (c *Conn) dtlsFlushHandshake() error {
@@ -483,7 +491,15 @@ func (c *Conn) dtlsACKHandshake() error {
 		return err
 	}
 
-	return nil
+	if c.previousFlight != nil || c.receivedFlight != nil || c.receivedFlightRecords != nil {
+		panic("tls: flight state changed while ACKing flight")
+	}
+	if controller.mergeIntoNextFlight {
+		c.previousFlight, c.receivedFlight, c.receivedFlightRecords = prev, received, records
+	}
+
+	// Flush any ACKs, etc., we may have written.
+	return c.dtlsFlushPacket()
 }
 
 // appendDTLS13RecordHeader appends to b the record header for a record of length
@@ -858,7 +874,8 @@ type DTLSController struct {
 	err  error
 	// retransmitNeeded contains the list of fragments which the shim must
 	// retransmit.
-	retransmitNeeded []DTLSFragment
+	retransmitNeeded    []DTLSFragment
+	mergeIntoNextFlight bool
 }
 
 func newDTLSController(conn *Conn, received []DTLSMessage) DTLSController {
@@ -1374,4 +1391,11 @@ func (c *DTLSController) ExpectNoNextTimeout() {
 		return
 	}
 	c.err = c.conn.config.Bugs.PacketAdaptor.ExpectNoNextTimeout()
+}
+
+// MergeIntoNextFlight indicates the state from this flight should be merged
+// into the next WriteFlight or ACKFlight call. This allows the test to control
+// two independent post-handshake messages as a single unit.
+func (c *DTLSController) MergeIntoNextFlight() {
+	c.mergeIntoNextFlight = true
 }
