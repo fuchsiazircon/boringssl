@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d9b04b_d12e93a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T19:13:57Z",
+      "side": 1,
+      "message": "Derp. Fixed.",
+      "parentUuid": "81e4e235_4ef46849",
+      "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8285be2f_02ebbc92",
