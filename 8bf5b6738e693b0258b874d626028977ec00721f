@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95cf7a0_38447707",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T16:15:13Z",
+      "side": 1,
+      "message": "It was a very confusing explanation for why I removed the shouldSkipEarlyData() check. Rephrased it. Is that clearer?",
+      "parentUuid": "45af2992_297d925c",
+      "revId": "8bf5b6738e693b0258b874d626028977ec00721f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ba13399_19cf6049",
