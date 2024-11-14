@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326124ac_e6f4f923",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-14T01:30:49Z",
+      "side": 1,
+      "message": "If we end up in a state where records_to_ack is empty but the ack_timer is still set (my understanding is that shouldn\u0027t happen), we\u0027ll end up in a state where DTLSv1_get_timeout/DTLSv1_handle_timeout will continually try to send acks and early return without ever clearing the timer.\n\nIt seems this function should unconditionally stop the timer.",
+      "revId": "6f93849a74d7f6060da62235156a1cd8c12de905",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08072c16_49a93738",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-14T01:30:49Z",
+      "side": 1,
+      "message": "FIXME?",
+      "revId": "6f93849a74d7f6060da62235156a1cd8c12de905",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
