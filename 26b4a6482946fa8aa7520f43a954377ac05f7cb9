@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25df067f_6c7d370c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T16:04:46Z",
+      "side": 1,
+      "message": "Ah yeah, typo. Meant to do it across the board.",
+      "parentUuid": "ee99060c_a8c32074",
+      "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8285be2f_02ebbc92",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-14T01:04:23Z",
       "side": 1,
       "message": "dtls1_start_timer has a comment about a default 1 second timer that should also be updated in this CL",
+      "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c49b77_63e6d405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-14T16:04:46Z",
+      "side": 1,
+      "message": "Good catch. Fixed by just deleting the offending clause 😊",
+      "parentUuid": "8285be2f_02ebbc92",
       "revId": "26b4a6482946fa8aa7520f43a954377ac05f7cb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
