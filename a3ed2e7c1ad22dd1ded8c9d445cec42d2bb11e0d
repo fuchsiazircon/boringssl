@@ -34,6 +34,24 @@
       "parentUuid": "95ac634b_b077d007",
       "revId": "a3ed2e7c1ad22dd1ded8c9d445cec42d2bb11e0d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af66173c_0e3fe7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2024-11-15T20:17:18Z",
+      "side": 1,
+      "message": "Yup after thinking about this more I think it\u0027s reasonable. I believe we\u0027ll just mirror the boring behavior here.\n\nI was going back and forth about if there would ever be a good reason for a caller to want to know if the handshake was a inner ECH one, but I couldn\u0027t come up with a good reason, so I\u0027m not sure there is any good reason to test it either.\n\nWill abandon this change and rebase the others onto master.",
+      "parentUuid": "26677e19_d2737609",
+      "revId": "a3ed2e7c1ad22dd1ded8c9d445cec42d2bb11e0d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
