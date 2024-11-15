@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a12f3e_bc3cc624",
+        "filename": "ssl/test/runner/handshake_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-15T20:18:07Z",
+      "side": 1,
+      "message": "I think this\u0027ll stick TLS 1.3 in the legacy version field, which is probably not what we want. 😊",
+      "revId": "cc07abe1c300ea8de026bd0f0a1befe6e72d2169",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffca6e07_79e5eced",
+        "filename": "ssl/test/runner/handshake_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-15T20:18:07Z",
+      "side": 1,
+      "message": "Looking at the test that uses this, I think we actually want this to be a fake cipher suite. The test says:\n\n\u003e This confirms that the server does not unexpectedly pick up\n\u003e fields from the wrong ClientHello.\n\nI.e. we want to be sure that the implementation didn\u0027t look at anything from the outer one. If we put a real cipher suite in there, and that was the one that was negotiated, we don\u0027t know whether it looked at the right or wrong one. (I think this is because most of our tests will make most of the fields match.)\n\nThis probably could use better comments in the definition of the MinimalClientHelloOuter field.",
+      "range": {
+        "startLine": 877,
+        "startChar": 32,
+        "endLine": 877,
+        "endChar": 38
+      },
+      "revId": "cc07abe1c300ea8de026bd0f0a1befe6e72d2169",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
