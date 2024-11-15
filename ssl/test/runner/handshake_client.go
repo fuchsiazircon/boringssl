@@ -871,10 +871,10 @@ func (hs *clientHandshakeState) encryptClientHello(hello, innerHello *clientHell
 
 	if c.config.Bugs.MinimalClientHelloOuter {
 		*hello = clientHelloMsg{
-			vers:               VersionTLS12,
+			vers:               VersionTLS13,
 			random:             hello.random,
 			sessionID:          hello.sessionID,
-			cipherSuites:       []uint16{0x0a0a},
+			cipherSuites:       []uint16{0xcca9},
 			compressionMethods: hello.compressionMethods,
 		}
 	}
