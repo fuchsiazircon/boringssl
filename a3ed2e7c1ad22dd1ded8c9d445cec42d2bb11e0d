@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ac634b_b077d007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2024-11-15T01:33:11Z",
+      "side": 1,
+      "message": "Oh hm, I did not realize that boringssl does not consider receiving an inner ECH ext \"accepting ECH\". I guess since it\u0027s not actually doing any of the acceptance checking that is... reasonable?",
+      "revId": "a3ed2e7c1ad22dd1ded8c9d445cec42d2bb11e0d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
