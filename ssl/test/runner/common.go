@@ -1001,6 +1001,10 @@ type ProtocolBugs struct {
 	// non-zero byte.
 	BadClientECHPadding bool
 
+	// SwapECHTypeAfterHRR, if true, causes the ECH extension in the second
+	// ClientHello to be an inner type, if the first was an outer type.
+	SwapECHTypeAfterHRR bool
+
 	// OfferSessionInClientHelloOuter, if true, causes the client to offer
 	// sessions in ClientHelloOuter.
 	OfferSessionInClientHelloOuter bool

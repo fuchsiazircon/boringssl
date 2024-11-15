@@ -1008,6 +1008,11 @@ func (hs *clientHandshakeState) doTLS13Handshake(msg any) error {
 		// Reset the encryption state, in case we sent 0-RTT data.
 		c.out.resetCipher()
 
+		if c.config.Bugs.InvertECHTypeAfterHRR && hs.innerHello != nil {
+			hs.hello = hs.innerHello
+			c.echAccepted = false
+		}
+
 		if c.echAccepted {
 			if err := hs.applyHelloRetryRequest(helloRetryRequest, hs.innerHello, hs.hello); err != nil {
 				return err
