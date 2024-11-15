@@ -19210,6 +19210,9 @@ write hs 4
 					AlwaysSendECHInner: true,
 				},
 			},
+			flags: []string{
+				"-expect-ech-accept",
+			},
 			resumeSession: true,
 		})
 		testCases = append(testCases, testCase{
@@ -19225,6 +19228,7 @@ write hs 4
 					AlwaysSendECHInner: true,
 				},
 			},
+			flags:         []string{"-expect-ech-accept"},
 			resumeSession: true,
 		})
 
