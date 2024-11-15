@@ -16,6 +16,24 @@
       "message": "Oh hm, I did not realize that boringssl does not consider receiving an inner ECH ext \"accepting ECH\". I guess since it\u0027s not actually doing any of the acceptance checking that is... reasonable?",
       "revId": "a3ed2e7c1ad22dd1ded8c9d445cec42d2bb11e0d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26677e19_d2737609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-15T20:14:13Z",
+      "side": 1,
+      "message": "Yeah, the model is that inner ECH and outer ECH are actually two separate negotiations.\n\nThere\u0027s the client-facing server logic, which is mostly a preprocessor on the handshake, that takes an outer ECH and decrypts it. Accepting ECH means managing to decrypt that. (Specifically it\u0027s what the `SSL_ech_accepted` API returns. Changing that behavior to also return true on inner ECH seems confusing as it\u0027s not actually getting metrics on callers intuitively care about.)\n\nThen there\u0027s the inner ECH business, which is just a goofy way to trigger a signal. That\u0027s semi-independently processed by the backend server, after the client-facing server preprocesses the handshake (or not, if we were just the backend server). Since we require outer ECHs decrypt to something with the inner ECH extension, one implies the other, but the converse isn\u0027t true.\n\nOf course, we\u0027re usually a combined backend and client-facing server, but logically they\u0027re separate components.",
+      "parentUuid": "95ac634b_b077d007",
+      "revId": "a3ed2e7c1ad22dd1ded8c9d445cec42d2bb11e0d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
