@@ -16,6 +16,24 @@
       "message": "I\u0027m not following why mergeIntoNextFlight is something that the callbacks need to manage, vs it happening internal to the runner implementation.",
       "revId": "080b55f619b3285304fa56f683f4eb00031ea169",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ff62d4_ca248576",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-18T23:49:11Z",
+      "side": 1,
+      "message": "Different tests might artificially merge different flights. For an extreme example, this test needed to interleave receiving Finished with sending NewSessionTicket + KeyUpdate:\nhttps://boringssl-review.googlesource.com/c/boringssl/+/73288/1/ssl/test/runner/runner.go\n\nReally this is equivalent to if we were able to maintain state between callback runs and pushed some info from one call into the next. But then these callbacks would need to be a MakeDTLSDelegate() hook that returned a DTLSDelegate interface that had WriteFlight and ACKFlight as methods. That seemed like a lot more fuss.\n\nOn the receiving side, it could have been possible to instead program runner to know that we always expect exactly two NewSessionTickets (except when we don\u0027t---e.g. `-no-ticket`) and then to just read them, and also to treat them as one flight for ACKing purposes. That seemed a bit more of a headache.",
+      "parentUuid": "48c87a16_936dae4b",
+      "revId": "080b55f619b3285304fa56f683f4eb00031ea169",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
