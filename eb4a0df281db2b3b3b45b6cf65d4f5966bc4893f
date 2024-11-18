@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f20bb75_798ace98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T16:54:29Z",
+      "side": 1,
+      "message": "Assuming we are making it through tap, may as well rip off the bandaid.\n\nNit: Can we update API-CONVENTIONS.md or something like that to indicate what C++isms are permitter in here and in ssl?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
