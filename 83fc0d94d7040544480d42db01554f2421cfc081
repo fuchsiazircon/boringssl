@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dd28de_b56f773c",
+        "filename": "crypto/evp/p_hkdf.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 0,
+      "message": "this is pretty yucky, maybe conver this whole one to /* foo\u003d */, or if not at lease // them.",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b900806_aff690e4",
+        "filename": "crypto/fipsmodule/bn/gcd_extra.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 0,
+      "message": "// this appropriately. seems to be a bit mangled.",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f384534f_7df3757d",
+        "filename": "crypto/fipsmodule/bn/prime.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 0,
+      "message": "//",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

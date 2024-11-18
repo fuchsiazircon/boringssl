@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad2324a_20e76317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "A bunch of nits, and double check that your clang format is something recent, it seems to be doing different things than mine?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f74109_3697be92",
@@ -174,6 +191,346 @@
       "writtenOn": "2024-11-18T17:41:46Z",
       "side": 1,
       "message": "It\u0027s a crying shame if we are breaking everyone anyway we can\u0027t just require C++ 20 and not have this.. sigh.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36787388_8e9aa9f8",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "maybe // here.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f54fa9_15bffb0a",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98127ce9_6a09ffc7",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "I might // this one too",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5740765_e46acbd2",
+        "filename": "crypto/dilithium/dilithium.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "nit: by the time you need this I\u0027d have kept the single return and the goto\u0027s\n\nSeems unrelated to c++ conversion.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec6774d_aecd616f",
+        "filename": "crypto/dsa/dsa.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "This new block appaears unnecessary?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c537111_9e480524",
+        "filename": "crypto/ec_extra/hash_to_curve.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "This new block appears unnecessary?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c3e50a_2f7708e1",
+        "filename": "crypto/evp/p_ed25519.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "maybe // this one with a todo to go fix it to have the same /*foo\u003d*/ init style as the others.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fa53ee_8594fc81",
+        "filename": "crypto/evp/p_ed25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "// this whole thing",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac548601_8b1503d3",
+        "filename": "crypto/evp/p_rsa_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140942e9_81fed270",
+        "filename": "crypto/evp/p_rsa_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df621b5e_cc5e1504",
+        "filename": "crypto/evp/p_x25519.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "yuck. make consistent or //",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60860b96_5f0e1e1a",
+        "filename": "crypto/evp/p_x25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c077df48_18cf753b",
+        "filename": "crypto/evp/p_x25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df42d86_df02db15",
+        "filename": "crypto/fipsmodule/ec/wnaf.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "nit: this is pretty horrible with the dependent initializations all to do one if with a ||, I\u0027d vastly just prefer a goto err for each allocation failure and not\ndepend on some of them being NULL to avoid an uninit value, but this can be for later.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9eff77_d3fd4d4b",
+        "filename": "crypto/fipsmodule/rsa/rsa.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377992bd_255c9dbc",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfbc08c_ad49722c",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d220f07_da52a50c",
+        "filename": "crypto/internal.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "Since we don\u0027t officially care about GCC \u003c 7 anyome, these GCC 7 checks can probably be removed.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0d435a_02635397",
+        "filename": "crypto/obj/obj.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c7065f_c65a632a",
+        "filename": "crypto/obj/obj.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T18:37:37Z",
+      "side": 1,
+      "message": "//",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
