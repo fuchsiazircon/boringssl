@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e61ebe_3019023e",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-18T19:47:41Z",
+      "side": 1,
+      "message": "Ah, good call. That indeed should not happen, but let\u0027s just reorder so it\u0027s not a concern.\n\nAlthough, this actually relates a bit to what went wrong in crbug.com/42290595. Might ponder this some more later.",
+      "parentUuid": "326124ac_e6f4f923",
+      "revId": "6f93849a74d7f6060da62235156a1cd8c12de905",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08072c16_49a93738",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-14T01:30:49Z",
       "side": 1,
       "message": "FIXME?",
+      "revId": "6f93849a74d7f6060da62235156a1cd8c12de905",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f3095d_bedca399",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-18T19:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08072c16_49a93738",
       "revId": "6f93849a74d7f6060da62235156a1cd8c12de905",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
