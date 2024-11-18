@@ -16,6 +16,63 @@
       "message": "Assuming we are making it through tap, may as well rip off the bandaid.\n\nNit: Can we update API-CONVENTIONS.md or something like that to indicate what C++isms are permitter in here and in ssl?",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f74109_3697be92",
+        "filename": "crypto/asn1/a_mbstr.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:08:34Z",
+      "side": 1,
+      "message": "Nit: if the space here is what clang format wants, who am I to argue, but it\u0027s ugly.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16940afc_e3886adb",
+        "filename": "crypto/asn1/a_mbstr.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:08:34Z",
+      "side": 1,
+      "message": "Maybe just use CBB_add_zeros,",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 65
+      },
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6ae85c_f02b6048",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:08:34Z",
+      "side": 1,
+      "message": "Why? we\u0027re allowed to initialize structures to 0 in C++ are we not?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
