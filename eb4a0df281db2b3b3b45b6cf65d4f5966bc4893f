@@ -73,6 +73,109 @@
       "message": "Why? we\u0027re allowed to initialize structures to 0 in C++ are we not?",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9255a2_18b29885",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "Oh yuck. C++14.. never mind.. that\u0027s nasty.",
+      "parentUuid": "2f6ae85c_f02b6048",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91a748d_89a1a7d3",
+        "filename": "crypto/bio/bio.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "Maybe // on the end of these to keep the not ugly format?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23ce2ef_128d31c9",
+        "filename": "crypto/bio/pair.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "This still looks funny with the extra indent. did clang-format pick a bad day to start rehab?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4500e235_9abda06e",
+        "filename": "crypto/bn_extra/convert.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "did clang-format hit these (and others) ? usually these are aligned?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ce4959_e4eef0f2",
+        "filename": "crypto/bytestring/cbs.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "I don\u0027t know why your clang-format inserts *two* spaces in front of this comment, mine only inserts one (IMO both ways are silly, so whatever)",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7f442b_ec98fd77",
+        "filename": "crypto/cipher_extra/e_des.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-18T17:41:46Z",
+      "side": 1,
+      "message": "It\u0027s a crying shame if we are breaking everyone anyway we can\u0027t just require C++ 20 and not have this.. sigh.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
