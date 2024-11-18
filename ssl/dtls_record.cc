@@ -243,9 +243,11 @@ static bool parse_dtls13_record(SSL *ssl, CBS *in, ParsedDTLSRecord *out) {
     return false;
   }
 
-  // TODO(crbug.com/42290594): Add a runner test that performs many
-  // key updates to verify epoch reconstruction works for epochs larger than 3.
-  uint16_t epoch = reconstruct_epoch(out->type, ssl->d1->read_epoch.epoch);
+  uint16_t max_epoch = ssl->d1->read_epoch.epoch;
+  if (ssl->d1->next_read_epoch != nullptr) {
+    max_epoch = std::max(max_epoch, ssl->d1->next_read_epoch->epoch);
+  }
+  uint16_t epoch = reconstruct_epoch(out->type, max_epoch);
   size_t seq_len = (out->type & 0x08) ? 2 : 1;
   CBS seq_bytes;
   if (!CBS_get_bytes(in, &seq_bytes, seq_len)) {
@@ -380,8 +382,11 @@ enum ssl_open_record_t dtls_open_record(SSL *ssl, uint8_t *out_type,
 
   ssl_do_msg_callback(ssl, 0 /* read */, SSL3_RT_HEADER, record.header);
 
-  if (record.read_epoch == nullptr ||
-      record.read_epoch->bitmap.ShouldDiscard(record.number.sequence())) {
+  if (record.read_epoch == nullptr) {
+    *out_consumed = in.size() - CBS_len(&cbs);
+    return ssl_open_record_discard;
+  }
+  if (record.read_epoch->bitmap.ShouldDiscard(record.number.sequence())) {
     // Drop this record. It's from an unknown epoch or is a replay. Note that if
     // the record is from next epoch, it could be buffered for later. For
     // simplicity, drop it and expect retransmit to handle it later; DTLS must
