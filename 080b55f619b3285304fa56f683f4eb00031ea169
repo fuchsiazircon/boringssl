@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c87a16_936dae4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-18T22:13:44Z",
+      "side": 1,
+      "message": "I\u0027m not following why mergeIntoNextFlight is something that the callbacks need to manage, vs it happening internal to the runner implementation.",
+      "revId": "080b55f619b3285304fa56f683f4eb00031ea169",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
