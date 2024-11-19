@@ -148,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e5b5922_00f6f805",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-19T19:01:22Z",
+      "side": 1,
+      "message": "almost all of these seem to be arrays, so {0} is fine in C++14. they could also be initialized as {} in C++ which sort of then removes the need to think about what is actually being initialized. This is illegal in C until C23. \n\nShould we convert them all to {} for C++?",
+      "parentUuid": "1441b7db_c2628abd",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d91a748d_89a1a7d3",
         "filename": "crypto/bio/bio.cc",
         "patchSetId": 45
