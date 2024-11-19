@@ -52,6 +52,24 @@
       "parentUuid": "07061d1b_de83c64d",
       "revId": "54450afd421cb2ce474c544556a9604b8e448691",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c591096_a22417a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Another TAP run is starting now.",
+      "parentUuid": "b9661c30_2bb42d72",
+      "revId": "54450afd421cb2ce474c544556a9604b8e448691",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

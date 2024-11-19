@@ -52,6 +52,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720c01f6_f694b64a",
+        "filename": "crypto/asn1/a_mbstr.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Fixed by using different comment style.",
+      "parentUuid": "e7f74109_3697be92",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16940afc_e3886adb",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-11-18T17:08:34Z",
       "side": 1,
       "message": "Maybe just use CBB_add_zeros,",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 65
+      },
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d527d0b_ac916a95",
+        "filename": "crypto/asn1/a_mbstr.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Reformatted, but I think I prefer a `0` to appear here since that\u0027s what\u0027s getting added. Otherwise there\u0027s an extra mental step to translate `1` into a single zero.",
+      "parentUuid": "16940afc_e3886adb",
       "range": {
         "startLine": 252,
         "startChar": 7,
@@ -182,6 +224,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03faf19_ba9b5887",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "For the record:\n\n```\nposix_time.cc:157:24: error: missing field \u0027tm_min\u0027 initializer [-Werror,-Wmissing-field-initializers]\n  struct tm tmp_tm \u003d {0};\n```\n\nBut `\u003d {}` is ok so I\u0027ve done that.",
+      "parentUuid": "acb35672_ca57876c",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91a748d_89a1a7d3",
@@ -195,6 +255,24 @@
       "writtenOn": "2024-11-18T17:41:46Z",
       "side": 1,
       "message": "Maybe // on the end of these to keep the not ugly format?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d28471_56b1773d",
+        "filename": "crypto/bio/bio.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91a748d_89a1a7d3",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -218,6 +296,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f0aa989_f366bfa1",
+        "filename": "crypto/bio/pair.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Agreed that clang-format isn\u0027t doing well here. I\u0027ve shuffled things around to hopefully be better.",
+      "parentUuid": "c23ce2ef_128d31c9",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4500e235_9abda06e",
         "filename": "crypto/bn_extra/convert.cc",
         "patchSetId": 45
@@ -229,6 +325,24 @@
       "writtenOn": "2024-11-18T17:41:46Z",
       "side": 1,
       "message": "did clang-format hit these (and others) ? usually these are aligned?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12065de_fb4b93e6",
+        "filename": "crypto/bn_extra/convert.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Yes, if I\u0027ve added any `//` it\u0027s to keep a specific formatting.",
+      "parentUuid": "4500e235_9abda06e",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -250,6 +364,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a564c88_ac87f870",
+        "filename": "crypto/bytestring/cbs.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Have tweaked the comment style to fix this.",
+      "parentUuid": "e4ce4959_e4eef0f2",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a7f442b_ec98fd77",
@@ -263,6 +395,24 @@
       "writtenOn": "2024-11-18T17:41:46Z",
       "side": 1,
       "message": "It\u0027s a crying shame if we are breaking everyone anyway we can\u0027t just require C++ 20 and not have this.. sigh.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90db67b9_f0a04b37",
+        "filename": "crypto/cipher_extra/e_des.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Hopefully in the future we can, but MSVC builders need it and a switch to C++ will be big enough as it is!",
+      "parentUuid": "8a7f442b_ec98fd77",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -284,6 +434,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bb1c58_35a822d6",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36787388_8e9aa9f8",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f54fa9_15bffb0a",
@@ -301,6 +469,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "645336c5_dbc706a8",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7f54fa9_15bffb0a",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98127ce9_6a09ffc7",
@@ -314,6 +500,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "I might // this one too",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c26199c_4abf1aef",
+        "filename": "crypto/digest_extra/digest_extra.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98127ce9_6a09ffc7",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -337,6 +541,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "668ea286_2e88c5aa",
+        "filename": "crypto/dilithium/dilithium.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "C++ does not allow a `goto` to jump over a variable declaration so I think this is needed. (Leaving open in case anyone objects.)",
+      "parentUuid": "b5740765_e46acbd2",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dec6774d_aecd616f",
         "filename": "crypto/dsa/dsa.cc",
         "patchSetId": 45
@@ -348,6 +570,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "This new block appaears unnecessary?",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0e9aa7_de742ad4",
+        "filename": "crypto/dsa/dsa.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "This block avoids `goto` jumping variable declarations and I think it\u0027s preferable to moving lots of declarations up?",
+      "parentUuid": "dec6774d_aecd616f",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -371,6 +611,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86b14dba_6e4d790b",
+        "filename": "crypto/ec_extra/hash_to_curve.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Ditto about C++ `goto` rules.",
+      "parentUuid": "2c537111_9e480524",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3c3e50a_2f7708e1",
         "filename": "crypto/evp/p_ed25519.cc",
         "patchSetId": 45
@@ -382,6 +640,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "maybe // this one with a todo to go fix it to have the same /*foo\u003d*/ init style as the others.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4d08d6_ee7d8adc",
+        "filename": "crypto/evp/p_ed25519.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c3e50a_2f7708e1",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -405,6 +681,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c4beeb3_349ee7fa",
+        "filename": "crypto/evp/p_ed25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Have added one `//`. I don\u0027t think they\u0027re needed on lines that are already long enough.",
+      "parentUuid": "28fa53ee_8594fc81",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac548601_8b1503d3",
         "filename": "crypto/evp/p_rsa_asn1.cc",
         "patchSetId": 45
@@ -416,6 +710,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f806be9a_99a2388b",
+        "filename": "crypto/evp/p_rsa_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac548601_8b1503d3",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -437,6 +749,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c5d219_b12648e1",
+        "filename": "crypto/evp/p_rsa_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140942e9_81fed270",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df621b5e_cc5e1504",
@@ -450,6 +780,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "yuck. make consistent or //",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b1dc53_8d2f026d",
+        "filename": "crypto/evp/p_x25519.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df621b5e_cc5e1504",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -471,6 +819,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065ed1d4_2728f1f5",
+        "filename": "crypto/evp/p_x25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60860b96_5f0e1e1a",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c077df48_18cf753b",
@@ -484,6 +850,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0a14c3_ca3cc523",
+        "filename": "crypto/evp/p_x25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c077df48_18cf753b",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -505,6 +889,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973d7fe8_edefa8b2",
+        "filename": "crypto/fipsmodule/ec/wnaf.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "I don\u0027t hate this code? I\u0027ve reordered some things and added some comments to try and make it a bit nicer, but resolving since you indicated that you didn\u0027t need to see concrete changes at this time.",
+      "parentUuid": "6df42d86_df02db15",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d9eff77_d3fd4d4b",
@@ -518,6 +920,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3b1eb8_79665c27",
+        "filename": "crypto/fipsmodule/rsa/rsa.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d9eff77_d3fd4d4b",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -539,6 +959,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "011247cc_e2727594",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377992bd_255c9dbc",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfbc08c_ad49722c",
@@ -556,6 +994,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261d6762_0065cd50",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cfbc08c_ad49722c",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d220f07_da52a50c",
@@ -569,6 +1025,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "Since we don\u0027t officially care about GCC \u003c 7 anyome, these GCC 7 checks can probably be removed.",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0125b0c_5401d2a7",
+        "filename": "crypto/internal.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d220f07_da52a50c",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -592,6 +1066,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c411800_f263b645",
+        "filename": "crypto/obj/obj.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Unclear what you intended here. (The line was overlong previously.)",
+      "parentUuid": "9a0d435a_02635397",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5c7065f_c65a632a",
         "filename": "crypto/obj/obj.cc",
         "patchSetId": 45
@@ -603,6 +1095,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 1,
       "message": "//",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce7b820_885c4d62",
+        "filename": "crypto/obj/obj.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c7065f_c65a632a",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

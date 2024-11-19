@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37935565_23f46086",
+        "filename": "crypto/evp/p_hkdf.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "54dd28de_b56f773c",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b900806_aff690e4",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2e92b4_d2741c85",
+        "filename": "crypto/fipsmodule/bn/gcd_extra.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7b900806_aff690e4",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f384534f_7df3757d",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-18T18:37:37Z",
       "side": 0,
       "message": "//",
+      "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2388472_fd640ef9",
+        "filename": "crypto/fipsmodule/bn/prime.cc.inc",
+        "patchSetId": 45
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-19T23:48:49Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f384534f_7df3757d",
       "revId": "83fc0d94d7040544480d42db01554f2421cfc081",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
