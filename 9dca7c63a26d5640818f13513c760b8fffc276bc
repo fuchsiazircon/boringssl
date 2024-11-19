@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e18c48e_4a6da373",
+        "filename": "ssl/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 3709859
+      },
+      "writtenOn": "2024-11-19T02:58:17Z",
+      "side": 1,
+      "message": "Some basic questions:\n1) client_identity is provided by the client. Does the server also need to know it beforehand? In the other word, both the client and server need to agree the definition of client_identity beforehand, right?\n\n2) Is it OK to use a fixed value for server_identity and a random value for client_identity?",
+      "range": {
+        "startLine": 2095,
+        "startChar": 0,
+        "endLine": 2096,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "724338eb_1e676207",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/internal.h",
+              "range": {
+                "startLine": 2095,
+                "startChar": 0,
+                "endLine": 2097,
+                "endChar": 0
+              },
+              "replacement": "  bssl::Array\u003cuint8_t\u003e client_identity_hint;\n  bssl::Array\u003cuint8_t\u003e server_identity_hint;\n"
+            },
+            {
+              "path": "ssl/internal.h",
+              "range": {
+                "startLine": 2252,
+                "startChar": 0,
+                "endLine": 2256,
+                "endChar": 0
+              },
+              "replacement": "  SSLPAKEShare(uint16_t name, const uint8_t *ci, size_t ci_len,\n                  const uint8_t *si, size_t si_len, const uint8_t *pm,\n                  size_t pm_len) {\n"
+            },
+            {
+              "path": "ssl/internal.h",
+              "range": {
+                "startLine": 2257,
+                "startChar": 0,
+                "endLine": 2261,
+                "endChar": 0
+              },
+              "replacement": "    this-\u003eclient_identity_hint.CopyFrom(MakeConstSpan(ci, ci_len));\n    this-\u003eserver_identity_hint.CopyFrom(MakeConstSpan(si, si_len));\n"
+            },
+            {
+              "path": "ssl/internal.h",
+              "range": {
+                "startLine": 2268,
+                "startChar": 0,
+                "endLine": 2270,
+                "endChar": 0
+              },
+              "replacement": "  Array\u003cuint8_t\u003e client_identity_hint;\n  Array\u003cuint8_t\u003e server_identity_hint;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9dca7c63a26d5640818f13513c760b8fffc276bc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
