@@ -130,6 +130,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1441b7db_c2628abd",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-19T17:58:02Z",
+      "side": 1,
+      "message": "However, a quick grep seems to show we do have a fair bit of {0} based initializers in here. when those are actually intended to initialize the first element of the structure to 0 and leave the rest uninitialized I suppose \"this is fine\" - but since currently they will be initializing the entire structure to 0, these probably need to all be looked at before this can land.",
+      "parentUuid": "2f561deb_e00f5409",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d91a748d_89a1a7d3",
         "filename": "crypto/bio/bio.cc",
         "patchSetId": 45
