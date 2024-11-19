@@ -112,6 +112,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f561deb_e00f5409",
+        "filename": "crypto/asn1/posix_time.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-19T17:43:58Z",
+      "side": 1,
+      "message": "wait. we can just use {}. please use that instead of the memset.",
+      "parentUuid": "cf9255a2_18b29885",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d91a748d_89a1a7d3",
         "filename": "crypto/bio/bio.cc",
         "patchSetId": 45
