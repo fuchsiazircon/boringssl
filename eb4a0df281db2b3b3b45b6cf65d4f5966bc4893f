@@ -312,6 +312,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a91a142_1deeb617",
+        "filename": "crypto/bio/pair.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0aa989_f366bfa1",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4500e235_9abda06e",
@@ -557,6 +575,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b9173f_59f5b6c4",
+        "filename": "crypto/dilithium/dilithium.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "Yeah, ok this one\u0027s fine too.",
+      "parentUuid": "668ea286_2e88c5aa",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec6774d_aecd616f",
@@ -592,6 +628,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b6d863_6af5f9cd",
+        "filename": "crypto/dsa/dsa.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "Ahh, hadn\u0027t clued into why you did when I went through it. this is fine for now.",
+      "parentUuid": "ed0e9aa7_de742ad4",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c537111_9e480524",
@@ -623,6 +677,24 @@
       "side": 1,
       "message": "Ditto about C++ `goto` rules.",
       "parentUuid": "2c537111_9e480524",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77c255a_62eed3f8",
+        "filename": "crypto/ec_extra/hash_to_curve.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "yeah, ok for now as per previous.",
+      "parentUuid": "86b14dba_6e4d790b",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -693,6 +765,24 @@
       "side": 1,
       "message": "Have added one `//`. I don\u0027t think they\u0027re needed on lines that are already long enough.",
       "parentUuid": "28fa53ee_8594fc81",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3864784c_8546c70f",
+        "filename": "crypto/evp/p_ed25519_asn1.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4beeb3_349ee7fa",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1078,6 +1168,24 @@
       "side": 1,
       "message": "Unclear what you intended here. (The line was overlong previously.)",
       "parentUuid": "9a0d435a_02635397",
+      "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b455155_fec7bd68",
+        "filename": "crypto/obj/obj.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T00:49:09Z",
+      "side": 1,
+      "message": "Hmm I might have hit the wrong line for that one.. sorry :)",
+      "parentUuid": "3c411800_f263b645",
       "revId": "eb4a0df281db2b3b3b45b6cf65d4f5966bc4893f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
