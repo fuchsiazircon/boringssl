@@ -70,6 +70,30 @@
       ],
       "revId": "9dca7c63a26d5640818f13513c760b8fffc276bc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1a4b47_fdf68eed",
+        "filename": "ssl/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-20T19:41:46Z",
+      "side": 1,
+      "message": "Chris has indicted the right place for these sorts of questions is on the protocol draft, not here.  So take that over to https://github.com/chris-wood/draft-bmw-tls-pake13/ - I\u0027d just file an issue and discuss there so this is picked up correctly in the draft.",
+      "parentUuid": "2e18c48e_4a6da373",
+      "range": {
+        "startLine": 2095,
+        "startChar": 0,
+        "endLine": 2096,
+        "endChar": 39
+      },
+      "revId": "9dca7c63a26d5640818f13513c760b8fffc276bc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
