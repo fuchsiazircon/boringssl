@@ -16,6 +16,23 @@
       "message": "This is the new https://boringssl-review.googlesource.com/c/boringssl/+/71610\n\nthat adam previously approved and david commented on, \nsee there for history.",
       "revId": "05112f092c177210114d4ae0747333acda0190b1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bede44f_fb83956d",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-20T19:46:20Z",
+      "side": 1,
+      "message": "Nit: clang-format :)",
+      "revId": "05112f092c177210114d4ae0747333acda0190b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
