@@ -90,6 +90,17 @@ struct sha512_state_st {
 // signature.
 #define MLDSA65_SIGNATURE_BYTES 3309
 
+// MLDSA87_PRIVATE_KEY_BYTES is the number of bytes in an encoded ML-DSA-87
+// private key.
+#define MLDSA87_PRIVATE_KEY_BYTES 4896
+
+// MLDSA87_PUBLIC_KEY_BYTES is the number of bytes in an encoded ML-DSA-87
+// public key.
+#define MLDSA87_PUBLIC_KEY_BYTES 2592
+
+// MLDSA87_SIGNATURE_BYTES is the number of bytes in an encoded ML-DSA-87
+// signature.
+#define MLDSA87_SIGNATURE_BYTES 4627
 
 
 #if defined(__cplusplus)
