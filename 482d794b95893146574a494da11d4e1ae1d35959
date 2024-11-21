@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc0e361_6c84c989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Did a first pass over this.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6bd310_7f23c9fb",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Unfinished sentence?",
+      "range": {
+        "startLine": 3022,
+        "startChar": 55,
+        "endLine": 3022,
+        "endChar": 62
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4584d879_b41709cc",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Would it make sense to pull these into their own section? Then we can cite the draft and give brief overview of how to use this.",
+      "range": {
+        "startLine": 3022,
+        "startChar": 11,
+        "endLine": 3022,
+        "endChar": 34
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb571c1_828a9dc9",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "A `CRYPTO_BUFFER` is essentially `shared_ptr\u003cconst vector\u003cuint8_t\u003e\u003e`, so we don\u0027t have to copy it all the time. But every ID here is expected to be O(5) bytes, so this seems a somewhat inefficient way to represent things.\n\nNot sure what would be the right way to represent it. C is really bad at lists of lists. I mean, we could just pass a single byte array that\u0027s the TAIs with the length prefixes. That\u0027s the hack that the ALPN APIs used. Though I don\u0027t like that API much at all.",
+      "range": {
+        "startLine": 3025,
+        "startChar": 27,
+        "endLine": 3025,
+        "endChar": 40
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacbbad5_fefe64c7",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4539,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "This is currently under \"Obscure functions\" which seems mildly odd.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5437ff_d3544cf1",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "We can link to the draft",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b4dedd_10c8bfe3",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "This isn\u0027t what\u0027s written in the draft. The draft says you *always* send the list of available IDs, match or no match. And then the indicator for turning off path-building is an extension in the CertificateEntry.\n\nThis helps support folks who do weird things like supporting this trust anchor, but with some constraints. It gives them a chance to retry with a different request.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4800a874_3d956446",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "This is a no-op.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89c3da2_5e24b666",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Not that it matters much for one bit, but putting it on `SSL3_STATE` means we retain it after the handshake. Do we actually need to retain it after the handshake? Seems it might suffice to just make that API work during the cert verify callback, because that\u0027s the only time that you care.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2e7895_05c88f45",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Similarly, storing this after the handshake complete seems a pretty significant per-connection memory cost, particularly using this representation.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a5f991_6cba7039",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "Lowercase `ssl`. Uppercase means it\u0027s a public symbol.",
+      "range": {
+        "startLine": 516,
+        "startChar": 35,
+        "endLine": 516,
+        "endChar": 69
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a92acf_db8651f8",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3449,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-21T17:38:53Z",
+      "side": 1,
+      "message": "```suggestion\n  return ssl-\u003es3-\u003epeer_matched_tai;\n```\n\nBooleans implicitly convert to `int` in the obvious way.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
