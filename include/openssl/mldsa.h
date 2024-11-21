@@ -16,6 +16,7 @@
 #define OPENSSL_HEADER_MLDSA_H_
 
 #include <openssl/base.h>
+#include <openssl/bcm_public.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -28,17 +29,13 @@ extern "C" {
 // https://csrc.nist.gov/pubs/fips/204/final
 
 
-// MLDSA_SEED_BYTES is the number of bytes in an ML-DSA seed value.
-#define MLDSA_SEED_BYTES 32
-
-
 // ML-DSA-65.
 
 // MLDSA65_private_key contains an ML-DSA-65 private key. The contents of this
 // object should never leave the address space since the format is unstable.
 struct MLDSA65_private_key {
   union {
-    uint8_t bytes[32 + 32 + 64 + 256 * 4 * (5 + 6 + 6)];
+    uint8_t bytes[32 + 32 + 64 + 256 * 4 * (5 + 6 + 6) + /*slack for BCM*/ 16];
     uint32_t alignment;
   } opaque;
 };
@@ -47,22 +44,10 @@ struct MLDSA65_private_key {
 // object should never leave the address space since the format is unstable.
 struct MLDSA65_public_key {
   union {
-    uint8_t bytes[32 + 64 + 256 * 4 * 6];
+    uint8_t bytes[32 + 64 + 256 * 4 * 6 + /*slack for BCM*/ 16];
     uint32_t alignment;
   } opaque;
 };
-
-// MLDSA65_PRIVATE_KEY_BYTES is the number of bytes in an encoded ML-DSA-65
-// private key.
-#define MLDSA65_PRIVATE_KEY_BYTES 4032
-
-// MLDSA65_PUBLIC_KEY_BYTES is the number of bytes in an encoded ML-DSA-65
-// public key.
-#define MLDSA65_PUBLIC_KEY_BYTES 1952
-
-// MLDSA65_SIGNATURE_BYTES is the number of bytes in an encoded ML-DSA-65
-// signature.
-#define MLDSA65_SIGNATURE_BYTES 3309
 
 // MLDSA65_generate_key generates a random public/private key pair, writes the
 // encoded public key to |out_encoded_public_key|, writes the seed to
