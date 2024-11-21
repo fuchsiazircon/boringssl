@@ -27,7 +27,6 @@ extern "C" {
 // This implements the Module-Lattice-Based Digital Signature Standard from
 // https://csrc.nist.gov/pubs/fips/204/final
 
-
 // MLDSA_SEED_BYTES is the number of bytes in an ML-DSA seed value.
 #define MLDSA_SEED_BYTES 32
 
