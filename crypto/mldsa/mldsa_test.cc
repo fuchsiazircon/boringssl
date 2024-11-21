@@ -31,7 +31,7 @@
 namespace {
 
 template <typename T>
-std::vector<uint8_t> Marshal(bcm_status_t (*marshal_func)(CBB *, const T *),
+std::vector<uint8_t> Marshal(bcm_status (*marshal_func)(CBB *, const T *),
                              const T *t) {
   bssl::ScopedCBB cbb;
   uint8_t *encoded;
@@ -84,7 +84,7 @@ TEST(MLDSATest, DISABLED_BitFlips) {
   }
 }
 
-TEST(MLDSATest, Basic) {
+TEST(MLDSATest, Basic65) {
   std::vector<uint8_t> encoded_public_key(MLDSA65_PUBLIC_KEY_BYTES);
   auto priv = std::make_unique<MLDSA65_private_key>();
   uint8_t seed[MLDSA_SEED_BYTES];
@@ -115,6 +115,40 @@ TEST(MLDSATest, Basic) {
                     reinterpret_cast<BCM_mldsa65_private_key *>(priv.get()))),
       Bytes(Marshal(BCM_mldsa65_marshal_private_key,
                     reinterpret_cast<BCM_mldsa65_private_key *>(priv2.get()))));
+}
+
+TEST(MLDSATest, Basic87) {
+  std::vector<uint8_t> encoded_public_key(MLDSA87_PUBLIC_KEY_BYTES);
+  auto priv = std::make_unique<BCM_mldsa87_private_key>();
+  uint8_t seed[MLDSA_SEED_BYTES];
+  EXPECT_TRUE(bcm_success(
+      BCM_mldsa87_generate_key(encoded_public_key.data(), seed, priv.get())));
+
+  std::vector<uint8_t> encoded_signature(MLDSA87_SIGNATURE_BYTES);
+  static const uint8_t kMessage[] = {'H', 'e', 'l', 'l', 'o', ' ',
+                                     'w', 'o', 'r', 'l', 'd'};
+  static const uint8_t kContext[] = {'c', 't', 'x'};
+  EXPECT_TRUE(bcm_success(BCM_mldsa87_sign(encoded_signature.data(), priv.get(),
+                                           kMessage, sizeof(kMessage), kContext,
+                                           sizeof(kContext))));
+
+  auto pub = std::make_unique<BCM_mldsa87_public_key>();
+  CBS cbs = bssl::MakeConstSpan(encoded_public_key);
+  ASSERT_TRUE(bcm_success(BCM_mldsa87_parse_public_key(pub.get(), &cbs)));
+
+  EXPECT_TRUE(bcm_success(BCM_mldsa87_verify(
+      pub.get(), encoded_signature.data(), encoded_signature.size(), kMessage,
+      sizeof(kMessage), kContext, sizeof(kContext))));
+
+  auto priv2 = std::make_unique<BCM_mldsa87_private_key>();
+  EXPECT_TRUE(bcm_success(
+      BCM_mldsa87_private_key_from_seed(priv2.get(), seed, sizeof(seed))));
+
+  EXPECT_EQ(
+      Bytes(Marshal(BCM_mldsa87_marshal_private_key,
+                    reinterpret_cast<BCM_mldsa87_private_key *>(priv.get()))),
+      Bytes(Marshal(BCM_mldsa87_marshal_private_key,
+                    reinterpret_cast<BCM_mldsa87_private_key *>(priv2.get()))));
 }
 
 TEST(MLDSATest, SignatureIsRandomized) {
@@ -270,12 +304,12 @@ TEST(MLDSATest, KeyGenTests) {
   FileTestGTest("crypto/mldsa/mldsa_nist_keygen_tests.txt", MLDSAKeyGenTest);
 }
 
-template <typename PrivateKey, int (*ParsePrivateKey)(PrivateKey *, CBS *),
-          size_t SignatureBytes, typename BcmPrivateKey,
-          bcm_status_t (*SignInternal)(uint8_t *, const BcmPrivateKey *,
-                                       const uint8_t *, size_t, const uint8_t *,
-                                       size_t, const uint8_t *, size_t,
-                                       const uint8_t *)>
+template <
+    typename PrivateKey, bcm_status_t (*ParsePrivateKey)(PrivateKey *, CBS *),
+    size_t SignatureBytes,
+    bcm_status_t (*SignInternal)(uint8_t *, const PrivateKey *, const uint8_t *,
+                                 size_t, const uint8_t *, size_t,
+                                 const uint8_t *, size_t, const uint8_t *)>
 static void MLDSAWycheproofSignTest(FileTest *t) {
   std::vector<uint8_t> private_key_bytes, msg, expected_signature, context;
   ASSERT_TRUE(t->GetInstructionBytes(&private_key_bytes, "privateKey"));
@@ -291,7 +325,7 @@ static void MLDSAWycheproofSignTest(FileTest *t) {
   CBS cbs;
   CBS_init(&cbs, private_key_bytes.data(), private_key_bytes.size());
   auto priv = std::make_unique<PrivateKey>();
-  const int priv_ok = ParsePrivateKey(priv.get(), &cbs);
+  const int priv_ok = bcm_success(ParsePrivateKey(priv.get(), &cbs));
 
   if (!priv_ok) {
     ASSERT_TRUE(result != "valid");
@@ -309,10 +343,10 @@ static void MLDSAWycheproofSignTest(FileTest *t) {
   const uint8_t zero_randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES] = {0};
   std::vector<uint8_t> signature(SignatureBytes);
   const uint8_t context_prefix[2] = {0, static_cast<uint8_t>(context.size())};
-  EXPECT_TRUE(bcm_success(SignInternal(
-      signature.data(), reinterpret_cast<BcmPrivateKey *>(priv.get()),
-      msg.data(), msg.size(), context_prefix, sizeof(context_prefix),
-      context.data(), context.size(), zero_randomizer)));
+  EXPECT_TRUE(bcm_success(SignInternal(signature.data(), priv.get(), msg.data(),
+                                       msg.size(), context_prefix,
+                                       sizeof(context_prefix), context.data(),
+                                       context.size(), zero_randomizer)));
 
   EXPECT_EQ(Bytes(signature), Bytes(expected_signature));
 }
@@ -320,14 +354,23 @@ static void MLDSAWycheproofSignTest(FileTest *t) {
 TEST(MLDSATest, WycheproofSignTests65) {
   FileTestGTest(
       "third_party/wycheproof_testvectors/mldsa_65_standard_sign_test.txt",
-      MLDSAWycheproofSignTest<MLDSA65_private_key, MLDSA65_parse_private_key,
-                              MLDSA65_SIGNATURE_BYTES, BCM_mldsa65_private_key,
-                              BCM_mldsa65_sign_internal>);
+      MLDSAWycheproofSignTest<
+          BCM_mldsa65_private_key, BCM_mldsa65_parse_private_key,
+          MLDSA65_SIGNATURE_BYTES, BCM_mldsa65_sign_internal>);
 }
 
-template <typename PublicKey, int (*ParsePublicKey)(PublicKey *, CBS *),
-          int (*Verify)(const PublicKey *, const uint8_t *, size_t,
-                        const uint8_t *, size_t, const uint8_t *, size_t)>
+TEST(MLDSATest, WycheproofSignTests87) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_87_standard_sign_test.txt",
+      MLDSAWycheproofSignTest<
+          BCM_mldsa87_private_key, BCM_mldsa87_parse_private_key,
+          MLDSA87_SIGNATURE_BYTES, BCM_mldsa87_sign_internal>);
+}
+
+template <
+    typename PublicKey, bcm_status_t (*ParsePublicKey)(PublicKey *, CBS *),
+    bcm_status_t (*Verify)(const PublicKey *, const uint8_t *, size_t,
+                           const uint8_t *, size_t, const uint8_t *, size_t)>
 static void MLDSAWycheproofVerifyTest(FileTest *t) {
   std::vector<uint8_t> public_key_bytes, msg, signature, context;
   ASSERT_TRUE(t->GetInstructionBytes(&public_key_bytes, "publicKey"));
@@ -343,16 +386,16 @@ static void MLDSAWycheproofVerifyTest(FileTest *t) {
   CBS cbs;
   CBS_init(&cbs, public_key_bytes.data(), public_key_bytes.size());
   auto pub = std::make_unique<PublicKey>();
-  const int pub_ok = ParsePublicKey(pub.get(), &cbs);
+  const int pub_ok = bcm_success(ParsePublicKey(pub.get(), &cbs));
 
   if (!pub_ok) {
     EXPECT_EQ(flags, "IncorrectPublicKeyLength");
     return;
   }
 
-  const int sig_ok =
+  const int sig_ok = bcm_success(
       Verify(pub.get(), signature.data(), signature.size(), msg.data(),
-             msg.size(), context.data(), context.size());
+             msg.size(), context.data(), context.size()));
   if (!sig_ok) {
     EXPECT_EQ(result, "invalid");
   } else {
@@ -364,8 +407,17 @@ static void MLDSAWycheproofVerifyTest(FileTest *t) {
 TEST(MLDSATest, WycheproofVerifyTests65) {
   FileTestGTest(
       "third_party/wycheproof_testvectors/mldsa_65_standard_verify_test.txt",
-      MLDSAWycheproofVerifyTest<MLDSA65_public_key, MLDSA65_parse_public_key,
-                                MLDSA65_verify>);
+      MLDSAWycheproofVerifyTest<BCM_mldsa65_public_key,
+                                BCM_mldsa65_parse_public_key,
+                                BCM_mldsa65_verify>);
+}
+
+TEST(MLDSATest, WycheproofVerifyTests87) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_87_standard_verify_test.txt",
+      MLDSAWycheproofVerifyTest<BCM_mldsa87_public_key,
+                                BCM_mldsa87_parse_public_key,
+                                BCM_mldsa87_verify>);
 }
 
 }  // namespace
