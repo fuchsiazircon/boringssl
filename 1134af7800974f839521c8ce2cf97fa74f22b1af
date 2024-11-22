@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e1858c_d183176d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 17176
+      },
+      "writtenOn": "2024-11-22T22:28:45Z",
+      "side": 1,
+      "message": "Why the space in the URL?",
+      "revId": "1134af7800974f839521c8ce2cf97fa74f22b1af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
