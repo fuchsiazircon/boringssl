@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5294be_12049b54",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11599,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-11-22T23:04:23Z",
+      "side": 1,
+      "message": "nit: maybe define this type in dtls.go with DTLSController and use this type in common.go for ACKFlightDTLS?",
+      "revId": "7ab66e7b894d31380b668e06272cf2196554ce55",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
