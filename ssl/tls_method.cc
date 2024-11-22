@@ -143,6 +143,8 @@ static bool tls_set_write_state(SSL *ssl, ssl_encryption_level_t level,
   return true;
 }
 
+static void tls_do_nothing(SSL *ssl) {}
+
 static const SSL_PROTOCOL_METHOD kTLSProtocolMethod = {
     false /* is_dtls */,
     tls_new,
@@ -159,8 +161,9 @@ static const SSL_PROTOCOL_METHOD kTLSProtocolMethod = {
     tls_finish_message,
     tls_add_message,
     tls_add_change_cipher_spec,
-    tls_flush_flight,
-    /*send_ack=*/nullptr,
+    /*finish_flight=*/tls_do_nothing,
+    /*schedule_ack=*/tls_do_nothing,
+    tls_flush,
     tls_on_handshake_complete,
     tls_set_read_state,
     tls_set_write_state,
