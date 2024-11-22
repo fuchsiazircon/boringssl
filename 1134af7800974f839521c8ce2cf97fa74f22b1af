@@ -16,6 +16,24 @@
       "message": "Why the space in the URL?",
       "revId": "1134af7800974f839521c8ce2cf97fa74f22b1af",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b2c6bc_01a4a907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-22T22:33:33Z",
+      "side": 1,
+      "message": "Should be fixed yes, but I presume it\u0027s because Gerrit treats any lines at the end of the commit message with colons in as key-value pairs. (E.g. \"Bug: 1234\").",
+      "parentUuid": "82e1858c_d183176d",
+      "revId": "1134af7800974f839521c8ce2cf97fa74f22b1af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
