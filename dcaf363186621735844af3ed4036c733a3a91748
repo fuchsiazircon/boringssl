@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b4216b_a4116084",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22267,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-23T23:18:12Z",
+      "side": 1,
+      "message": "Self-review: I think there\u0027s a bug here. We should be overflowing the message number first. In a plain, client-cert-less, handshake, the epoch number overflows first in the client-\u003eserver direction, while the message number overflows first in the server-\u003eclient direction. This is the latter.",
+      "revId": "dcaf363186621735844af3ed4036c733a3a91748",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
