@@ -206,6 +206,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5c5e45_92521c35",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-23T19:07:46Z",
+      "side": 1,
+      "message": "Calling this done, as I\u0027ll now undo some of the goto\u0027s now that this is converted to ec_ routines with a subsequent cleanup pass.",
+      "parentUuid": "f6f2a18f_c8d13ef6",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c4b0a8_c1936b03",

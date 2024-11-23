@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7913fc9b_c77e2c67",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-23T19:07:46Z",
+      "side": 1,
+      "message": "I\u0027m going to get rid of this shortly, removing the need for the BN\u0027s",
+      "parentUuid": "923f7f3f_70c58ada",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3a40d35_3b349ff4",
         "filename": "crypto/spake2plus/spake2plus.c",
         "patchSetId": 4
