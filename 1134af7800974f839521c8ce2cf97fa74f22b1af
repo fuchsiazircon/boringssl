@@ -34,6 +34,24 @@
       "parentUuid": "82e1858c_d183176d",
       "revId": "1134af7800974f839521c8ce2cf97fa74f22b1af",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b1a38c_8a8448b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-23T19:05:21Z",
+      "side": 1,
+      "message": "only when there\u0027s a space after the commit paragraph, there, worked around.",
+      "parentUuid": "86b2c6bc_01a4a907",
+      "revId": "1134af7800974f839521c8ce2cf97fa74f22b1af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
