@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb36093d_0116a001",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-23T19:06:19Z",
+      "side": 1,
+      "message": "Now that this is C++ and funcional using internal ec routines, I still have a cleanup pass and some todo\u0027s in here to fix.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "45613345c9b313191c839c91de60c10f730e5d25",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
