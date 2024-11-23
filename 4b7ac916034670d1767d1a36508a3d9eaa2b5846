@@ -16,6 +16,24 @@
       "message": "While here, could you include the fix for this that\u0027s in https://boringssl-review.googlesource.com/c/boringssl/+/72747/51/CMakeLists.txt",
       "revId": "4b7ac916034670d1767d1a36508a3d9eaa2b5846",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef94b4e_cc5aeb73",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-23T00:54:45Z",
+      "side": 1,
+      "message": "Done. Though rather than think very hard about how CMake handles the lists vs strings with semicolons thing, I just made everything use `target_compile_options`, which is a bit shorter anyway. (Looks like `target_compile_options(PRIVATE)` already appends to the `COMPILE_OPTIONS` property.)\n\nAlso removed the `if(NOT MSVC)` now that it\u0027s redundant with the variable being set up.",
+      "parentUuid": "4206b24e_ef33fffe",
+      "revId": "4b7ac916034670d1767d1a36508a3d9eaa2b5846",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
