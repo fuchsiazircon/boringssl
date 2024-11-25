@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e61b5c9_aa4862c7",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-25T19:06:25Z",
+      "side": 1,
+      "message": "For more fun, `BN_mod` is not constant-time, so switching to the internals will fix a timing leak. 😊 (We have a reduction trick that does a Montgomery reduction, but it only works when the value is at most the square-ish of the modulus.)",
+      "parentUuid": "7913fc9b_c77e2c67",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3a40d35_3b349ff4",
         "filename": "crypto/spake2plus/spake2plus.c",
         "patchSetId": 4
