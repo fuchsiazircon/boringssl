@@ -70,6 +70,24 @@
       "parentUuid": "b9661c30_2bb42d72",
       "revId": "54450afd421cb2ce474c544556a9604b8e448691",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b369b5b_2ebb5a77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-25T16:20:55Z",
+      "side": 1,
+      "message": "Ready to boop this again as soon as you can rebase.",
+      "parentUuid": "3c591096_a22417a8",
+      "revId": "54450afd421cb2ce474c544556a9604b8e448691",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
