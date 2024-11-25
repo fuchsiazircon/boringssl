@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b555c6f4_76c35755",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-25T19:25:28Z",
+      "side": 1,
+      "message": "Yeah I have a todo in the current patch set that this isn\u0027t constant time ;)",
+      "parentUuid": "0e61b5c9_aa4862c7",
+      "revId": "facf0c3e948bae8ff09d1d2d4a1f9d6ce4206faf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3a40d35_3b349ff4",
         "filename": "crypto/spake2plus/spake2plus.c",
         "patchSetId": 4
