@@ -16,6 +16,24 @@
       "message": "Can we resolve this TODO yet?",
       "revId": "6c174b787aa245c391c14c71d8f18f52e686c928",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06443077_c7d9b0df",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14450,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-25T21:47:50Z",
+      "side": 1,
+      "message": "Not yet. I think we need to actually implement CCS rejection for that. Right now we let them through.",
+      "parentUuid": "d6882ab7_afa5248d",
+      "revId": "6c174b787aa245c391c14c71d8f18f52e686c928",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
