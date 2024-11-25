@@ -356,6 +356,24 @@
       "message": "If BN_num_bytes(\u0026ctx-\u003ew0) is less than SPAKE2PLUS_MAX_VERIFIER_SIZE this could still leak the magnitude of w0.",
       "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb6df7c_d65b470a",
+        "filename": "crypto/spake2plus/spake2plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-25T20:38:22Z",
+      "side": 1,
+      "message": "this is now gone.",
+      "parentUuid": "842e7732_00b3271a",
+      "revId": "fe30ee16c01e108c61ea9a04db80fec5b4f502ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

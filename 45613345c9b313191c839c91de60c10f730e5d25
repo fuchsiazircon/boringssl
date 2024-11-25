@@ -22,6 +22,30 @@
       },
       "revId": "45613345c9b313191c839c91de60c10f730e5d25",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82100b64_730d4caa",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-25T20:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb36093d_0116a001",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "45613345c9b313191c839c91de60c10f730e5d25",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

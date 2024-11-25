@@ -16,6 +16,24 @@
       "message": "Hey chris, I\u0027m going to cherry pick this up and do a pass or three over it \n\nso watch this space.",
       "revId": "773ab8e50e2e6c12d1a357ac331b3190597ce92a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888495be_d92698d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-25T20:38:22Z",
+      "side": 1,
+      "message": "OK, largely refactored to use internal ec and bn to get rid of the need to allocate everywhere. Time for some different eyes on this.",
+      "parentUuid": "ab4de9ca_e589fe08",
+      "revId": "773ab8e50e2e6c12d1a357ac331b3190597ce92a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
