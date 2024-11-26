@@ -100,6 +100,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de60388_d8797bb0",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2659,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T02:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6d1f05_0cacffe7",
+      "range": {
+        "startLine": 2659,
+        "startChar": 6,
+        "endLine": 2659,
+        "endChar": 39
+      },
+      "revId": "825228ae149bc0a16ba4331701537e3c62ee7b8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f0f23a_fda6fd9d",
