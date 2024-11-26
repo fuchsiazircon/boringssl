@@ -99,6 +99,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e3fe4a_e8fcba44",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4584d879_b41709cc",
+      "range": {
+        "startLine": 3022,
+        "startChar": 11,
+        "endLine": 3022,
+        "endChar": 34
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a809e421_8702d6e4",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6bd310_7f23c9fb",
+      "range": {
+        "startLine": 3022,
+        "startChar": 55,
+        "endLine": 3022,
+        "endChar": 62
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb571c1_828a9dc9",
@@ -112,6 +160,30 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "A `CRYPTO_BUFFER` is essentially `shared_ptr\u003cconst vector\u003cuint8_t\u003e\u003e`, so we don\u0027t have to copy it all the time. But every ID here is expected to be O(5) bytes, so this seems a somewhat inefficient way to represent things.\n\nNot sure what would be the right way to represent it. C is really bad at lists of lists. I mean, we could just pass a single byte array that\u0027s the TAIs with the length prefixes. That\u0027s the hack that the ALPN APIs used. Though I don\u0027t like that API much at all.",
+      "range": {
+        "startLine": 3025,
+        "startChar": 27,
+        "endLine": 3025,
+        "endChar": 40
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a598a1b_1fa01c5d",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "I mean if we do that it just looks like tossing around a CBS full of u8 prefixed blobs. It kind of sucks but I don\u0027t hate it. \n\nI just defaulted to STACK_OF because, well, C OpenSSL api. :)",
+      "parentUuid": "cfb571c1_828a9dc9",
       "range": {
         "startLine": 3025,
         "startChar": 27,
@@ -139,6 +211,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a645e150_c8b2dd3a",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4539,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "Moved into the trust anchors section.",
+      "parentUuid": "eacbbad5_fefe64c7",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5437ff_d3544cf1",
@@ -152,6 +242,24 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "We can link to the draft",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2587e07b_765036ac",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5437ff_d3544cf1",
       "revId": "482d794b95893146574a494da11d4e1ae1d35959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -186,6 +294,24 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "This is a no-op.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b476287d_773b97f6",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4800a874_3d956446",
       "revId": "482d794b95893146574a494da11d4e1ae1d35959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
