@@ -373,6 +373,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e608bf_9867a169",
+        "filename": "ssl/ssl_cert.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a5f991_6cba7039",
+      "range": {
+        "startLine": 516,
+        "startChar": 35,
+        "endLine": 516,
+        "endChar": 69
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1a92acf_db8651f8",
@@ -386,6 +410,24 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "```suggestion\n  return ssl-\u003es3-\u003epeer_matched_tai;\n```\n\nBooleans implicitly convert to `int` in the obvious way.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2aaffc6_c6ac614b",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3449,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T01:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a92acf_db8651f8",
       "revId": "482d794b95893146574a494da11d4e1ae1d35959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
