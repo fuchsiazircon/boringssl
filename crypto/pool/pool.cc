@@ -109,8 +109,7 @@ static CRYPTO_BUFFER *crypto_buffer_new(const uint8_t *data, size_t len,
     }
   }
 
-  CRYPTO_BUFFER *const buf =
-      reinterpret_cast<CRYPTO_BUFFER *>(OPENSSL_zalloc(sizeof(CRYPTO_BUFFER)));
+  CRYPTO_BUFFER *const buf = bssl::NewZeroed<CRYPTO_BUFFER>();
   if (buf == NULL) {
     return NULL;
   }
@@ -170,8 +169,7 @@ CRYPTO_BUFFER *CRYPTO_BUFFER_new(const uint8_t *data, size_t len,
 }
 
 CRYPTO_BUFFER *CRYPTO_BUFFER_alloc(uint8_t **out_data, size_t len) {
-  CRYPTO_BUFFER *const buf =
-      reinterpret_cast<CRYPTO_BUFFER *>(OPENSSL_zalloc(sizeof(CRYPTO_BUFFER)));
+  CRYPTO_BUFFER *const buf = bssl::NewZeroed<CRYPTO_BUFFER>();
   if (buf == NULL) {
     return NULL;
   }

@@ -118,8 +118,7 @@ void TRUST_TOKEN_PRETOKEN_free(TRUST_TOKEN_PRETOKEN *pretoken) {
 }
 
 TRUST_TOKEN *TRUST_TOKEN_new(const uint8_t *data, size_t len) {
-  TRUST_TOKEN *ret =
-      reinterpret_cast<TRUST_TOKEN *>(OPENSSL_zalloc(sizeof(TRUST_TOKEN)));
+  TRUST_TOKEN *ret = bssl::NewZeroed<TRUST_TOKEN>();
   if (ret == NULL) {
     return NULL;
   }

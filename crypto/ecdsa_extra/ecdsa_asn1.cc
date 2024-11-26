@@ -202,8 +202,7 @@ size_t ECDSA_size(const EC_KEY *key) {
 }
 
 ECDSA_SIG *ECDSA_SIG_new(void) {
-  ECDSA_SIG *sig =
-      reinterpret_cast<ECDSA_SIG *>(OPENSSL_malloc(sizeof(ECDSA_SIG)));
+  ECDSA_SIG *sig = bssl::New<ECDSA_SIG>();
   if (sig == NULL) {
     return NULL;
   }

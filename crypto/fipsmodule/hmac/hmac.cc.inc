@@ -98,8 +98,7 @@ void HMAC_CTX_init(HMAC_CTX *ctx) {
 }
 
 HMAC_CTX *HMAC_CTX_new(void) {
-  HMAC_CTX *ctx =
-      reinterpret_cast<HMAC_CTX *>(OPENSSL_malloc(sizeof(HMAC_CTX)));
+  HMAC_CTX *ctx = bssl::New<HMAC_CTX>();
   if (ctx != NULL) {
     HMAC_CTX_init(ctx);
   }

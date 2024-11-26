@@ -97,8 +97,7 @@ typedef struct {
 } RSA_OAEP_LABEL_PARAMS;
 
 static int pkey_rsa_init(EVP_PKEY_CTX *ctx) {
-  RSA_PKEY_CTX *rctx =
-      reinterpret_cast<RSA_PKEY_CTX *>(OPENSSL_zalloc(sizeof(RSA_PKEY_CTX)));
+  RSA_PKEY_CTX *rctx = bssl::NewZeroed<RSA_PKEY_CTX>();
   if (!rctx) {
     return 0;
   }

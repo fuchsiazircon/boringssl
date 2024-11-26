@@ -73,7 +73,7 @@ static CRYPTO_EX_DATA_CLASS g_ex_data_class =
     CRYPTO_EX_DATA_CLASS_INIT_WITH_APP_DATA;
 
 BIO *BIO_new(const BIO_METHOD *method) {
-  BIO *ret = reinterpret_cast<BIO *>(OPENSSL_zalloc(sizeof(BIO)));
+  BIO *ret = bssl::NewZeroed<BIO>();
   if (ret == NULL) {
     return NULL;
   }
@@ -621,8 +621,7 @@ int BIO_get_new_index(void) {
 }
 
 BIO_METHOD *BIO_meth_new(int type, const char *name) {
-  BIO_METHOD *method =
-      reinterpret_cast<BIO_METHOD *>(OPENSSL_zalloc(sizeof(BIO_METHOD)));
+  BIO_METHOD *method = bssl::NewZeroed<BIO_METHOD>();
   if (method == NULL) {
     return NULL;
   }

@@ -623,8 +623,7 @@ void EVP_HPKE_KEY_cleanup(EVP_HPKE_KEY *key) {
 }
 
 EVP_HPKE_KEY *EVP_HPKE_KEY_new(void) {
-  EVP_HPKE_KEY *key =
-      reinterpret_cast<EVP_HPKE_KEY *>(OPENSSL_malloc(sizeof(EVP_HPKE_KEY)));
+  EVP_HPKE_KEY *key = bssl::New<EVP_HPKE_KEY>();
   if (key == NULL) {
     return NULL;
   }
@@ -849,8 +848,7 @@ void EVP_HPKE_CTX_cleanup(EVP_HPKE_CTX *ctx) {
 }
 
 EVP_HPKE_CTX *EVP_HPKE_CTX_new(void) {
-  EVP_HPKE_CTX *ctx =
-      reinterpret_cast<EVP_HPKE_CTX *>(OPENSSL_malloc(sizeof(EVP_HPKE_CTX)));
+  EVP_HPKE_CTX *ctx = bssl::New<EVP_HPKE_CTX>();
   if (ctx == NULL) {
     return NULL;
   }

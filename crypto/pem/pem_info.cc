@@ -71,7 +71,7 @@
 
 
 static X509_PKEY *X509_PKEY_new(void) {
-  return reinterpret_cast<X509_PKEY *>(OPENSSL_zalloc(sizeof(X509_PKEY)));
+  return bssl::NewZeroed<X509_PKEY>();
 }
 
 static void X509_PKEY_free(X509_PKEY *x) {
@@ -84,7 +84,7 @@ static void X509_PKEY_free(X509_PKEY *x) {
 }
 
 static X509_INFO *X509_INFO_new(void) {
-  return reinterpret_cast<X509_INFO *>(OPENSSL_zalloc(sizeof(X509_INFO)));
+  return bssl::NewZeroed<X509_INFO>();
 }
 
 void X509_INFO_free(X509_INFO *x) {

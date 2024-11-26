@@ -80,8 +80,7 @@ static int X509_LOOKUP_by_subject(X509_LOOKUP *ctx, int type, X509_NAME *name,
 
 static X509_LOOKUP *X509_LOOKUP_new(const X509_LOOKUP_METHOD *method,
                                     X509_STORE *store) {
-  X509_LOOKUP *ret =
-      reinterpret_cast<X509_LOOKUP *>(OPENSSL_zalloc(sizeof(X509_LOOKUP)));
+  X509_LOOKUP *ret = bssl::NewZeroed<X509_LOOKUP>();
   if (ret == NULL) {
     return NULL;
   }
@@ -151,8 +150,7 @@ static int x509_object_cmp_sk(const X509_OBJECT *const *a,
 }
 
 X509_STORE *X509_STORE_new(void) {
-  X509_STORE *ret =
-      reinterpret_cast<X509_STORE *>(OPENSSL_zalloc(sizeof(X509_STORE)));
+  X509_STORE *ret = bssl::NewZeroed<X509_STORE>();
   if (ret == NULL) {
     return NULL;
   }
@@ -284,9 +282,7 @@ int X509_STORE_add_crl(X509_STORE *ctx, X509_CRL *x) {
   return x509_store_add(ctx, x, /*is_crl=*/1);
 }
 
-X509_OBJECT *X509_OBJECT_new(void) {
-  return reinterpret_cast<X509_OBJECT *>(OPENSSL_zalloc(sizeof(X509_OBJECT)));
-}
+X509_OBJECT *X509_OBJECT_new(void) { return bssl::NewZeroed<X509_OBJECT>(); }
 
 void X509_OBJECT_free(X509_OBJECT *obj) {
   if (obj == NULL) {

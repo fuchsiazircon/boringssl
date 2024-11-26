@@ -80,8 +80,7 @@ typedef struct {
 
 
 static int pkey_ec_init(EVP_PKEY_CTX *ctx) {
-  EC_PKEY_CTX *dctx =
-      reinterpret_cast<EC_PKEY_CTX *>(OPENSSL_zalloc(sizeof(EC_PKEY_CTX)));
+  EC_PKEY_CTX *dctx = bssl::NewZeroed<EC_PKEY_CTX>();
   if (!dctx) {
     return 0;
   }

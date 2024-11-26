@@ -249,7 +249,7 @@ EC_GROUP *EC_GROUP_new_curve_GFp(const BIGNUM *p, const BIGNUM *a,
     goto err;
   }
 
-  ret = reinterpret_cast<EC_GROUP *>(OPENSSL_zalloc(sizeof(EC_GROUP)));
+  ret = bssl::NewZeroed<EC_GROUP>();
   if (ret == NULL) {
     return NULL;
   }

@@ -106,7 +106,7 @@ struct bignum_ctx {
 };
 
 BN_CTX *BN_CTX_new(void) {
-  BN_CTX *ret = reinterpret_cast<BN_CTX *>(OPENSSL_malloc(sizeof(BN_CTX)));
+  BN_CTX *ret = bssl::New<BN_CTX>();
   if (!ret) {
     return NULL;
   }

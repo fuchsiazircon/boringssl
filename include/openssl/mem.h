@@ -59,8 +59,8 @@
 
 #include <openssl/base.h>
 
-#include <stdlib.h>
 #include <stdarg.h>
+#include <stdlib.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -96,7 +96,7 @@ OPENSSL_EXPORT void *OPENSSL_calloc(size_t num, size_t size);
 // allocated and the data at |ptr| is always wiped and freed. Memory is
 // allocated with |OPENSSL_malloc| and must be freed with |OPENSSL_free|.
 OPENSSL_EXPORT void *OPENSSL_realloc(void *ptr, size_t new_size);
-#endif // !_BORINGSSL_PROHIBIT_OPENSSL_MALLOC
+#endif  // !_BORINGSSL_PROHIBIT_OPENSSL_MALLOC
 
 // OPENSSL_free does nothing if |ptr| is NULL. Otherwise it zeros out the
 // memory allocated at |ptr| and frees it along with the private data.
@@ -166,7 +166,7 @@ OPENSSL_EXPORT int OPENSSL_strncasecmp(const char *a, const char *b, size_t n);
 
 // DECIMAL_SIZE returns an upper bound for the length of the decimal
 // representation of the given type.
-#define DECIMAL_SIZE(type)	((sizeof(type)*8+2)/3+1)
+#define DECIMAL_SIZE(type) ((sizeof(type) * 8 + 2) / 3 + 1)
 
 // BIO_snprintf has the same behavior as snprintf(3).
 OPENSSL_EXPORT int BIO_snprintf(char *buf, size_t n, const char *format, ...)
@@ -247,6 +247,59 @@ BSSL_NAMESPACE_BEGIN
 
 BORINGSSL_MAKE_DELETER(char, OPENSSL_free)
 BORINGSSL_MAKE_DELETER(uint8_t, OPENSSL_free)
+
+#ifndef _BORINGSSL_PROHIBIT_OPENSSL_MALLOC
+// New behaves like |new| but uses |OPENSSL_malloc| for memory allocation. It
+// returns nullptr on allocation error. It only implements single-object
+// allocation and not new T[n].
+//
+// Note: unlike |new|, this does not support non-public constructors.
+template <typename T, typename... Args>
+T *New(Args &&...args) {
+  void *t = OPENSSL_malloc(sizeof(T));
+  if (t == nullptr) {
+    return nullptr;
+  }
+  return new (t) T(std::forward<Args>(args)...);
+}
+
+// NewZeroed behaves like |New| but returns zeroed memory.
+template <typename T, typename... Args>
+T *NewZeroed(Args &&...args) {
+  void *t = OPENSSL_zalloc(sizeof(T));
+  if (t == nullptr) {
+    return nullptr;
+  }
+  return new (t) T(std::forward<Args>(args)...);
+}
+
+// Delete behaves like |delete| but uses |OPENSSL_free| to release memory.
+//
+// Note: unlike |delete| this does not support non-public destructors.
+template <typename T>
+void Delete(T *t) {
+  if (t != nullptr) {
+    t->~T();
+    OPENSSL_free(t);
+  }
+}
+
+// All types with kAllowUniquePtr set may be used with UniquePtr. Other types
+// may be C structs which require a |BORINGSSL_MAKE_DELETER| registration.
+namespace internal {
+template <typename T>
+struct DeleterImpl<T, std::enable_if_t<T::kAllowUniquePtr>> {
+  static void Free(T *t) { Delete(t); }
+};
+}  // namespace internal
+
+// MakeUnique behaves like |std::make_unique| but returns nullptr on allocation
+// error.
+template <typename T, typename... Args>
+UniquePtr<T> MakeUnique(Args &&...args) {
+  return UniquePtr<T>(New<T>(std::forward<Args>(args)...));
+}
+#endif
 
 BSSL_NAMESPACE_END
 

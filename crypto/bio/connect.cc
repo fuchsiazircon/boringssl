@@ -295,8 +295,7 @@ end:
 }
 
 static BIO_CONNECT *BIO_CONNECT_new(void) {
-  BIO_CONNECT *ret =
-      reinterpret_cast<BIO_CONNECT *>(OPENSSL_zalloc(sizeof(BIO_CONNECT)));
+  BIO_CONNECT *ret = bssl::NewZeroed<BIO_CONNECT>();
   if (ret == NULL) {
     return NULL;
   }

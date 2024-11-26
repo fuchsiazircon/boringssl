@@ -106,7 +106,7 @@ CONF *NCONF_new(void *method) {
     return NULL;
   }
 
-  CONF *conf = reinterpret_cast<CONF *>(OPENSSL_malloc(sizeof(CONF)));
+  CONF *conf = bssl::New<CONF>();
   if (conf == NULL) {
     return NULL;
   }
@@ -121,9 +121,7 @@ CONF *NCONF_new(void *method) {
   return conf;
 }
 
-CONF_VALUE *CONF_VALUE_new(void) {
-  return reinterpret_cast<CONF_VALUE *>(OPENSSL_zalloc(sizeof(CONF_VALUE)));
-}
+CONF_VALUE *CONF_VALUE_new(void) { return bssl::NewZeroed<CONF_VALUE>(); }
 
 static void value_free(CONF_VALUE *value) {
   if (value == NULL) {
@@ -163,8 +161,7 @@ void NCONF_free(CONF *conf) {
 }
 
 static CONF_SECTION *NCONF_new_section(const CONF *conf, const char *section) {
-  CONF_SECTION *s =
-      reinterpret_cast<CONF_SECTION *>(OPENSSL_malloc(sizeof(CONF_SECTION)));
+  CONF_SECTION *s = bssl::New<CONF_SECTION>();
   if (!s) {
     return NULL;
   }

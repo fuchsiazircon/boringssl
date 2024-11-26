@@ -23,8 +23,7 @@ typedef struct dh_pkey_ctx_st {
 } DH_PKEY_CTX;
 
 static int pkey_dh_init(EVP_PKEY_CTX *ctx) {
-  DH_PKEY_CTX *dctx =
-      reinterpret_cast<DH_PKEY_CTX *>(OPENSSL_zalloc(sizeof(DH_PKEY_CTX)));
+  DH_PKEY_CTX *dctx = bssl::NewZeroed<DH_PKEY_CTX>();
   if (dctx == NULL) {
     return 0;
   }

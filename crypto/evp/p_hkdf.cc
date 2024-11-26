@@ -35,8 +35,7 @@ typedef struct {
 } HKDF_PKEY_CTX;
 
 static int pkey_hkdf_init(EVP_PKEY_CTX *ctx) {
-  HKDF_PKEY_CTX *hctx =
-      reinterpret_cast<HKDF_PKEY_CTX *>(OPENSSL_zalloc(sizeof(HKDF_PKEY_CTX)));
+  HKDF_PKEY_CTX *hctx = bssl::NewZeroed<HKDF_PKEY_CTX>();
   if (hctx == NULL) {
     return 0;
   }

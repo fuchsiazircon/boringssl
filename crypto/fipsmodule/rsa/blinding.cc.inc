@@ -130,8 +130,7 @@ static int bn_blinding_create_param(BN_BLINDING *b, const BIGNUM *e,
                                     const BN_MONT_CTX *mont, BN_CTX *ctx);
 
 BN_BLINDING *BN_BLINDING_new(void) {
-  BN_BLINDING *ret =
-      reinterpret_cast<BN_BLINDING *>(OPENSSL_zalloc(sizeof(BN_BLINDING)));
+  BN_BLINDING *ret = bssl::NewZeroed<BN_BLINDING>();
   if (ret == NULL) {
     return NULL;
   }

@@ -82,8 +82,7 @@ void EVP_MD_CTX_init(EVP_MD_CTX *ctx) {
 }
 
 EVP_MD_CTX *EVP_MD_CTX_new(void) {
-  EVP_MD_CTX *ctx =
-      reinterpret_cast<EVP_MD_CTX *>(OPENSSL_malloc(sizeof(EVP_MD_CTX)));
+  EVP_MD_CTX *ctx = bssl::New<EVP_MD_CTX>();
 
   if (ctx) {
     EVP_MD_CTX_init(ctx);

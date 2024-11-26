@@ -73,7 +73,7 @@
 #define BN_MAX_WORDS (INT_MAX / (4 * BN_BITS2))
 
 BIGNUM *BN_new(void) {
-  BIGNUM *bn = reinterpret_cast<BIGNUM *>(OPENSSL_malloc(sizeof(BIGNUM)));
+  BIGNUM *bn = bssl::New<BIGNUM>();
 
   if (bn == NULL) {
     return NULL;

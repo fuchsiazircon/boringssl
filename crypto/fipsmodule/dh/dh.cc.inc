@@ -71,7 +71,7 @@
 
 
 DH *DH_new(void) {
-  DH *dh = reinterpret_cast<DH *>(OPENSSL_zalloc(sizeof(DH)));
+  DH *dh = bssl::NewZeroed<DH>();
   if (dh == NULL) {
     return NULL;
   }
