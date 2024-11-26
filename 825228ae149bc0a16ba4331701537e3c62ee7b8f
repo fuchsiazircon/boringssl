@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b6e442_966f61a2",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T02:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b01bbbbc_403646ee",
+      "revId": "825228ae149bc0a16ba4331701537e3c62ee7b8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc02461_dfd5a440",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-11-23T00:34:32Z",
       "side": 1,
       "message": "This is a `get0` function, which should return a non-owning reference. But it appears to be returning a `UniquePtr`, which is a contradiction.",
+      "range": {
+        "startLine": 2659,
+        "startChar": 6,
+        "endLine": 2659,
+        "endChar": 39
+      },
+      "revId": "825228ae149bc0a16ba4331701537e3c62ee7b8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6d1f05_0cacffe7",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2659,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T02:10:31Z",
+      "side": 1,
+      "message": "indeed, renamed to get1",
+      "parentUuid": "0bc02461_dfd5a440",
       "range": {
         "startLine": 2659,
         "startChar": 6,
@@ -81,6 +123,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd412d4_0d4f1541",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2660,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T02:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5f0f23a_fda6fd9d",
+      "range": {
+        "startLine": 2660,
+        "startChar": 29,
+        "endLine": 2660,
+        "endChar": 37
+      },
+      "revId": "825228ae149bc0a16ba4331701537e3c62ee7b8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a8d5ee_0793245a",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-11-23T00:34:32Z",
       "side": 1,
       "message": "This can fail, no?",
+      "range": {
+        "startLine": 520,
+        "startChar": 6,
+        "endLine": 520,
+        "endChar": 17
+      },
+      "revId": "825228ae149bc0a16ba4331701537e3c62ee7b8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f385b150_ca2a763b",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-26T02:10:31Z",
+      "side": 1,
+      "message": "yes, now fixed.",
+      "parentUuid": "99a8d5ee_0793245a",
       "range": {
         "startLine": 520,
         "startChar": 6,
