@@ -759,7 +759,7 @@ static enum ssl_hs_wait_t do_read_server_hello(SSL_HANDSHAKE *hs) {
     // TODO(davidben): Should all handshake errors do this? What about record
     // decryption failures?
     //
-    // TODO(crbug.com/42290594): Although missing from the spec, a DTLS 1.2
+    // TODO(crbug.com/381113363): Although missing from the spec, a DTLS 1.2
     // server will already naturally skip 0-RTT data. If we implement DTLS 1.3
     // 0-RTT, we may want a clean reject.
     assert(!SSL_is_dtls(ssl));
