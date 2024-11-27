@@ -102,6 +102,37 @@ struct sha512_state_st {
 // signature.
 #define MLDSA87_SIGNATURE_BYTES 4627
 
+// MLKEM768_PUBLIC_KEY_BYTES is the number of bytes in an encoded ML-KEM-768
+// public key.
+#define MLKEM768_PUBLIC_KEY_BYTES 1184
+
+// MLKEM1024_PUBLIC_KEY_BYTES is the number of bytes in an encoded
+// ML-KEM-1024 public key.
+#define MLKEM1024_PUBLIC_KEY_BYTES 1568
+
+// MLKEM768_CIPHERTEXT_BYTES is number of bytes in the ML-KEM-768
+// ciphertext.
+#define MLKEM768_CIPHERTEXT_BYTES 1088
+
+// MLKEM1024_CIPHERTEXT_BYTES is number of bytes in the ML-KEM-1024
+// ciphertext.
+#define MLKEM1024_CIPHERTEXT_BYTES 1568
+
+// MLKEM768_PRIVATE_KEY_BYTES is the length of the data produced by
+// |MLKEM768_marshal_private_key|.
+#define MLKEM768_PRIVATE_KEY_BYTES 2400
+
+// MLKEM1024_PRIVATE_KEY_BYTES is the length of the data produced by
+// |MLKEM1024_marshal_private_key|.
+#define MLKEM1024_PRIVATE_KEY_BYTES 3168
+
+// MLKEM_SEED_BYTES is the number of bytes in an ML-KEM seed.
+#define MLKEM_SEED_BYTES 64
+
+// BCM_mlkem_SHARED_SECRET_BYTES is the number of bytes in an ML-KEM shared
+// secret.
+#define MLKEM_SHARED_SECRET_BYTES 32
+
 
 #if defined(__cplusplus)
 }  // extern C
