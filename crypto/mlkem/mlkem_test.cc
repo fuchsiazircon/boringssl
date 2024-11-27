@@ -24,10 +24,10 @@
 #include <openssl/mem.h>
 #include <openssl/mlkem.h>
 
+#include "../fipsmodule/bcm_interface.h"
 #include "../fipsmodule/keccak/internal.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"
-#include "./internal.h"
 
 
 namespace {
@@ -48,6 +48,58 @@ std::vector<uint8_t> Marshal(int (*marshal_func)(CBB *, const T *),
   OPENSSL_free(encoded);
   return ret;
 }
+
+int MLKEM768_marshal_private_key(
+    CBB *out, const struct MLKEM768_private_key *private_key) {
+  return bcm_success(BCM_mlkem768_marshal_private_key(
+      out, reinterpret_cast<const BCM_mlkem768_private_key *>(private_key)));
+}
+
+int MLKEM1024_marshal_private_key(
+    CBB *out, const struct MLKEM1024_private_key *private_key) {
+  return bcm_success(BCM_mlkem1024_marshal_private_key(
+      out, reinterpret_cast<const BCM_mlkem1024_private_key *>(private_key)));
+}
+
+void MLKEM768_generate_key_external_seed(
+    uint8_t out_encoded_public_key[MLKEM768_PUBLIC_KEY_BYTES],
+    struct MLKEM768_private_key *out_private_key,
+    const uint8_t seed[MLKEM_SEED_BYTES]) {
+  BCM_mlkem768_generate_key_external_seed(
+      out_encoded_public_key,
+      reinterpret_cast<BCM_mlkem768_private_key *>(out_private_key), seed);
+}
+
+void MLKEM1024_generate_key_external_seed(
+    uint8_t out_encoded_public_key[MLKEM1024_PUBLIC_KEY_BYTES],
+    struct MLKEM1024_private_key *out_private_key,
+    const uint8_t seed[MLKEM_SEED_BYTES]) {
+  BCM_mlkem1024_generate_key_external_seed(
+      out_encoded_public_key,
+      reinterpret_cast<BCM_mlkem1024_private_key *>(out_private_key), seed);
+}
+
+
+void MLKEM768_encap_external_entropy(
+    uint8_t out_ciphertext[MLKEM768_CIPHERTEXT_BYTES],
+    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+    const struct MLKEM768_public_key *public_key,
+    const uint8_t entropy[MLKEM_ENCAP_ENTROPY]) {
+  BCM_mlkem768_encap_external_entropy(
+      out_ciphertext, out_shared_secret,
+      reinterpret_cast<const BCM_mlkem768_public_key *>(public_key), entropy);
+}
+
+void MLKEM1024_encap_external_entropy(
+    uint8_t out_ciphertext[MLKEM1024_CIPHERTEXT_BYTES],
+    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+    const struct MLKEM1024_public_key *public_key,
+    const uint8_t entropy[MLKEM_ENCAP_ENTROPY]) {
+  BCM_mlkem1024_encap_external_entropy(
+      out_ciphertext, out_shared_secret,
+      reinterpret_cast<const BCM_mlkem1024_public_key *>(public_key), entropy);
+}
+
 
 template <typename PUBLIC_KEY, size_t PUBLIC_KEY_BYTES, typename PRIVATE_KEY,
           size_t PRIVATE_KEY_BYTES,
