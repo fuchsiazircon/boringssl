@@ -12,67 +12,147 @@
  * OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
  * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
 
-#include <openssl/mldsa.h>
+#include <openssl/mlkem.h>
 
 #include "../fipsmodule/bcm_interface.h"
 
-static_assert(sizeof(BCM_mldsa65_private_key) <= sizeof(MLDSA65_private_key),
+static_assert(sizeof(BCM_mlkem768_private_key) <= sizeof(MLKEM768_private_key),
               "");
-static_assert(alignof(BCM_mldsa65_private_key) <= alignof(MLDSA65_private_key),
+static_assert(alignof(BCM_mlkem768_private_key) <=
+                  alignof(MLKEM768_private_key),
               "");
-static_assert(sizeof(BCM_mldsa65_public_key) <= sizeof(MLDSA65_public_key), "");
-static_assert(alignof(BCM_mldsa65_public_key) <= alignof(MLDSA65_public_key),
+static_assert(sizeof(BCM_mlkem768_public_key) <= sizeof(MLKEM768_public_key),
+              "");
+static_assert(alignof(BCM_mlkem768_public_key) <= alignof(MLKEM768_public_key),
               "");
 
-int MLDSA65_generate_key(
-    uint8_t out_encoded_public_key[MLDSA65_PUBLIC_KEY_BYTES],
-    uint8_t out_seed[MLDSA_SEED_BYTES],
-    struct MLDSA65_private_key *out_private_key) {
-  return bcm_success(BCM_mldsa65_generate_key(
-      out_encoded_public_key, out_seed,
-      reinterpret_cast<BCM_mldsa65_private_key *>(out_private_key)));
+void MLKEM768_generate_key(
+    uint8_t out_encoded_public_key[MLKEM768_PUBLIC_KEY_BYTES],
+    uint8_t optional_out_seed[MLKEM_SEED_BYTES],
+    struct MLKEM768_private_key *out_private_key) {
+  BCM_mlkem768_generate_key(
+      out_encoded_public_key, optional_out_seed,
+      reinterpret_cast<BCM_mlkem768_private_key *>(out_private_key));
 }
 
-int MLDSA65_private_key_from_seed(struct MLDSA65_private_key *out_private_key,
-                                  const uint8_t *seed, size_t seed_len) {
-  return bcm_success(BCM_mldsa65_private_key_from_seed(
-      reinterpret_cast<BCM_mldsa65_private_key *>(out_private_key), seed,
+int MLKEM768_private_key_from_seed(struct MLKEM768_private_key *out_private_key,
+                                   const uint8_t *seed, size_t seed_len) {
+  return bcm_success(BCM_mlkem768_private_key_from_seed(
+      reinterpret_cast<BCM_mlkem768_private_key *>(out_private_key), seed,
       seed_len));
 }
 
-int MLDSA65_public_from_private(struct MLDSA65_public_key *out_public_key,
-                                const struct MLDSA65_private_key *private_key) {
-  return bcm_success(BCM_mldsa65_public_from_private(
-      reinterpret_cast<BCM_mldsa65_public_key *>(out_public_key),
-      reinterpret_cast<const BCM_mldsa65_private_key *>(private_key)));
+
+void MLKEM768_public_from_private(
+    struct MLKEM768_public_key *out_public_key,
+    const struct MLKEM768_private_key *private_key) {
+  (void)BCM_mlkem768_public_from_private(
+      reinterpret_cast<BCM_mlkem768_public_key *>(out_public_key),
+      reinterpret_cast<const BCM_mlkem768_private_key *>(private_key));
 }
 
-int MLDSA65_sign(uint8_t out_encoded_signature[MLDSA65_SIGNATURE_BYTES],
-                 const struct MLDSA65_private_key *private_key,
-                 const uint8_t *msg, size_t msg_len, const uint8_t *context,
-                 size_t context_len) {
-  return bcm_success(BCM_mldsa65_sign(
-      out_encoded_signature,
-      reinterpret_cast<const BCM_mldsa65_private_key *>(private_key), msg,
-      msg_len, context, context_len));
+void MLKEM768_encap(uint8_t out_ciphertext[MLKEM768_CIPHERTEXT_BYTES],
+                    uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+                    const struct MLKEM768_public_key *public_key) {
+  (void)BCM_mlkem768_encap(
+      out_ciphertext, out_shared_secret,
+      reinterpret_cast<const BCM_mlkem768_public_key *>(public_key));
 }
 
-int MLDSA65_verify(const struct MLDSA65_public_key *public_key,
-                   const uint8_t *signature, size_t signature_len,
-                   const uint8_t *msg, size_t msg_len, const uint8_t *context,
-                   size_t context_len) {
-  return bcm_success(BCM_mldsa65_verify(
-      reinterpret_cast<const BCM_mldsa65_public_key *>(public_key), signature,
-      signature_len, msg, msg_len, context, context_len));
+int MLKEM768_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+                   const uint8_t *ciphertext, size_t ciphertext_len,
+                   const struct MLKEM768_private_key *private_key) {
+  return bcm_success(BCM_mlkem768_decap(
+      out_shared_secret, ciphertext, ciphertext_len,
+      reinterpret_cast<const BCM_mlkem768_private_key *>(private_key)));
 }
 
-int MLDSA65_marshal_public_key(CBB *out,
-                               const struct MLDSA65_public_key *public_key) {
-  return bcm_success(BCM_mldsa65_marshal_public_key(
-      out, reinterpret_cast<const BCM_mldsa65_public_key *>(public_key)));
+int MLKEM768_marshal_public_key(CBB *out,
+                                const struct MLKEM768_public_key *public_key) {
+  return bcm_success(BCM_mlkem768_marshal_public_key(
+      out, reinterpret_cast<const BCM_mlkem768_public_key *>(public_key)));
 }
 
-int MLDSA65_parse_public_key(struct MLDSA65_public_key *public_key, CBS *in) {
-  return bcm_success(BCM_mldsa65_parse_public_key(
-      reinterpret_cast<BCM_mldsa65_public_key *>(public_key), in));
+int MLKEM768_parse_public_key(struct MLKEM768_public_key *out_public_key,
+                              CBS *in) {
+  return bcm_success(BCM_mlkem768_parse_public_key(
+      reinterpret_cast<BCM_mlkem768_public_key *>(out_public_key), in));
+}
+
+int MLKEM768_parse_private_key(struct MLKEM768_private_key *out_private_key,
+                               CBS *in) {
+  return bcm_success(BCM_mlkem768_parse_private_key(
+      reinterpret_cast<BCM_mlkem768_private_key *>(out_private_key), in));
+}
+
+// ML-KEM-1024 static assertions
+static_assert(sizeof(BCM_mlkem1024_private_key) <=
+                  sizeof(MLKEM1024_private_key),
+              "");
+static_assert(alignof(BCM_mlkem1024_private_key) <=
+                  alignof(MLKEM1024_private_key),
+              "");
+static_assert(sizeof(BCM_mlkem1024_public_key) <= sizeof(MLKEM1024_public_key),
+              "");
+static_assert(alignof(BCM_mlkem1024_public_key) <=
+                  alignof(MLKEM1024_public_key),
+              "");
+
+void MLKEM1024_generate_key(
+    uint8_t out_encoded_public_key[MLKEM1024_PUBLIC_KEY_BYTES],
+    uint8_t optional_out_seed[MLKEM_SEED_BYTES],
+    struct MLKEM1024_private_key *out_private_key) {
+  (void)BCM_mlkem1024_generate_key(
+      out_encoded_public_key, optional_out_seed,
+      reinterpret_cast<BCM_mlkem1024_private_key *>(out_private_key));
+}
+
+int MLKEM1024_private_key_from_seed(
+    struct MLKEM1024_private_key *out_private_key, const uint8_t *seed,
+    size_t seed_len) {
+  return bcm_success(BCM_mlkem1024_private_key_from_seed(
+      reinterpret_cast<BCM_mlkem1024_private_key *>(out_private_key), seed,
+      seed_len));
+}
+
+void MLKEM1024_public_from_private(
+    struct MLKEM1024_public_key *out_public_key,
+    const struct MLKEM1024_private_key *private_key) {
+  (void)BCM_mlkem1024_public_from_private(
+      reinterpret_cast<BCM_mlkem1024_public_key *>(out_public_key),
+      reinterpret_cast<const BCM_mlkem1024_private_key *>(private_key));
+}
+
+void MLKEM1024_encap(uint8_t out_ciphertext[MLKEM1024_CIPHERTEXT_BYTES],
+                     uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+                     const struct MLKEM1024_public_key *public_key) {
+  (void)BCM_mlkem1024_encap(
+      out_ciphertext, out_shared_secret,
+      reinterpret_cast<const BCM_mlkem1024_public_key *>(public_key));
+}
+
+int MLKEM1024_decap(uint8_t out_shared_secret[MLKEM_SHARED_SECRET_BYTES],
+                    const uint8_t *ciphertext, size_t ciphertext_len,
+                    const struct MLKEM1024_private_key *private_key) {
+  return bcm_success(BCM_mlkem1024_decap(
+      out_shared_secret, ciphertext, ciphertext_len,
+      reinterpret_cast<const BCM_mlkem1024_private_key *>(private_key)));
+}
+
+int MLKEM1024_marshal_public_key(
+    CBB *out, const struct MLKEM1024_public_key *public_key) {
+  return bcm_success(BCM_mlkem1024_marshal_public_key(
+      out, reinterpret_cast<const BCM_mlkem1024_public_key *>(public_key)));
+}
+
+int MLKEM1024_parse_public_key(struct MLKEM1024_public_key *out_public_key,
+                               CBS *in) {
+  return bcm_success(BCM_mlkem1024_parse_public_key(
+      reinterpret_cast<BCM_mlkem1024_public_key *>(out_public_key), in));
+}
+
+int MLKEM1024_parse_private_key(struct MLKEM1024_private_key *out_private_key,
+                                CBS *in) {
+  return bcm_success(BCM_mlkem1024_parse_private_key(
+      reinterpret_cast<BCM_mlkem1024_private_key *>(out_private_key), in));
 }
