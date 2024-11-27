@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca08c58a_46f939ae",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-11-27T17:57:27Z",
+      "side": 1,
+      "message": "Alternatively, we could just refuse to send or accept message 0xffff and decrease all the limits by one. Arguably not quite what the spec says, but should be fiiiiine. Thoughts?",
+      "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
