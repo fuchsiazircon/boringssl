@@ -598,6 +598,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fd88872_cbcf78db",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-28T18:23:58Z",
+      "side": 1,
+      "message": "I don\u0027t know, but I *suspect* this might be because with N set to 32768 as per the spec, you trip over the default max memory size for evp scrypt. If you increase max_mem slightly (as I have now done) it appears to work fine.",
+      "parentUuid": "5f650d5c_5baaa7b0",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc3a9cf_8cd3fad7",
         "filename": "crypto/spake2plus/spake2plus.cc",
         "patchSetId": 28
