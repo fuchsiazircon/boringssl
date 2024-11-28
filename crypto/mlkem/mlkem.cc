@@ -78,11 +78,6 @@ int MLKEM768_parse_public_key(struct MLKEM768_public_key *out_public_key,
       reinterpret_cast<BCM_mlkem768_public_key *>(out_public_key), in));
 }
 
-int MLKEM768_parse_private_key(struct MLKEM768_private_key *out_private_key,
-                               CBS *in) {
-  return bcm_success(BCM_mlkem768_parse_private_key(
-      reinterpret_cast<BCM_mlkem768_private_key *>(out_private_key), in));
-}
 
 static_assert(sizeof(BCM_mlkem1024_private_key) <=
                   sizeof(MLKEM1024_private_key),
@@ -147,10 +142,4 @@ int MLKEM1024_parse_public_key(struct MLKEM1024_public_key *out_public_key,
                                CBS *in) {
   return bcm_success(BCM_mlkem1024_parse_public_key(
       reinterpret_cast<BCM_mlkem1024_public_key *>(out_public_key), in));
-}
-
-int MLKEM1024_parse_private_key(struct MLKEM1024_private_key *out_private_key,
-                                CBS *in) {
-  return bcm_success(BCM_mlkem1024_parse_private_key(
-      reinterpret_cast<BCM_mlkem1024_private_key *>(out_private_key), in));
 }
