@@ -1,0 +1,627 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee76a06_87c58232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "(Just reviewing the first couple of files.)",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388e4abc_e4fcbe40",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This #endif matches up with the include guard, not any __cplusplus guard.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3a54d5_07d42ff6",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "These enum values should be prefixed with `spake2plus_`.",
+      "fixSuggestions": [
+        {
+          "fixId": "3397b844_ca902b91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/spake2plus/internal.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  spake2plus_state_init \u003d 0,\n  spake2plus_state_share_generated,\n  spake2plus_state_confirm_generated,\n  spake2plus_state_key_generated\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17112102_c21980c6",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "nit: wants trailing comma.",
+      "fixSuggestions": [
+        {
+          "fixId": "da7d3d86_921b9873",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/spake2plus/internal.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "  spake2_state_key_generated,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d9411e_52f1dc1c",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "The w0 and w1 values appear to be called `VERIFIER`s. But this is confusing when one of the parties is called the \"verifier\" too. How about calling them the password \"representatives\" instead?",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0afda3_cdb9658b",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This #endif matches the __cplusplus #if, not the include guard.",
+      "fixSuggestions": [
+        {
+          "fixId": "e3f2e280_5f20bdf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/spake2plus/internal.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "crypto/spake2plus/internal.h",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cf014d_dfce4dbb",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "Reference https://www.rfc-editor.org/rfc/rfc9383.html#appendix-B",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc18ee8f_04439f86",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "\"uncompressed\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9715c2b_d3fb5286",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2e88e1_9f3f3c04",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "ditto about overuse of the word \"verifier\".",
+      "range": {
+        "startLine": 105,
+        "startChar": 42,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc5a309_8c512a9e",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "These variables aren\u0027t used until much further into the function and could be declared later.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0d0e9a_13aa6916",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "cite https://www.rfc-editor.org/rfc/rfc9383.html#section-3.2 for this format.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b098371c_be31a914",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "https://www.rfc-editor.org/rfc/rfc9383.html says that len(x) is a u64le, but this is using u16be.",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffa6cef_fcf25096",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "eliminate `result` or merge the decl and use it to avoid repeating `CBB_cleanup`.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f650d5c_5baaa7b0",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "These parameters are contrary to https://www.rfc-editor.org/rfc/rfc9383.html#section-3.2. Do we know where they\u0027re coming from?",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc3a9cf_8cd3fad7",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This bit can be deleted and the if chain merged.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da04dab_75138d9c",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This `if` checks `y` and the next checks `x`. Both should check both variables.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147ca140_48ea9eae",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "the order here is w0, registration_record, w1, but I think w0 and w1 should go together, as done a couple of lines above.",
+      "range": {
+        "startLine": 203,
+        "startChar": 14,
+        "endLine": 203,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8385e3ab_7a85c45f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/spake2plus/spake2plus.cc",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "             (pw_verifier_w0 \u003d\u003d nullptr || pw_verifier_w1 \u003d\u003d nullptr ||\n              registration_record \u003d\u003d nullptr || x !\u003d nullptr)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ab973a_d956621b",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This is an abort(), I think? (I.e. not a programmer error; a critical error in the BoringSSL source.)",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b3ff06_eb5d839c",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t copy any data. It\u0027s just setting `ctx-\u003econtext` to `context` and so on. Did you want to copy these values?",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4896cef_035a7f91",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "many superfluous parentheses.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caad26a_c4a9a0eb",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "Reference https://www.rfc-editor.org/rfc/rfc9383.html#section-3.3\n\n(And maybe in each of the following functions?)",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf89286b_0c66fd60",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 5
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8548864d_edd62432",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "const char confirmation_str[] \u003d ...\n\n(Avoids a relocation in some contexts. Same a few lines down.)",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec2b062_4bcc0e46",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "Is this line doing anything?",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b0173e_8911d66e",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "This check is handled differently above. (Search up for `written`.) I weakly prefer this style, but they should be the same either way.",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f103dba9_d0b1f4e1",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "We are switching from multiplicative to additive notation here! (I.e. \"inverting\" a value then \"adding\" it!) Could we use `ec_felem_neg` rather than `ec_GFp_simple_invert`?",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e1e92e_4fea8d4d",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "ditto about \"inverting\".",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b58bb1f_ee169955",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-11-28T00:01:21Z",
+      "side": 1,
+      "message": "if chain can be merged.",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 561,
+        "endChar": 6
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
