@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d5ddd8f_567edc0e",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-28T22:18:47Z",
+      "side": 1,
+      "message": "OK, I put the values in here initially to deal with the lengths of the unreduced output from the pbkdf, but having another verifier size is confusing to me as well. \n\nI have removed the \"verifier\" ones from here and simplified this. Adam do you still have naming concerns (pw verifiers, id, verifiers, etc etc.)?",
+      "parentUuid": "4ec0674c_4356456f",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb0afda3_cdb9658b",
         "filename": "crypto/spake2plus/internal.h",
         "patchSetId": 28
