@@ -487,6 +487,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eff512d_e51c8f77",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-29T21:30:51Z",
+      "side": 1,
+      "message": "In fact changed this one to PW_VERIFIER, (which is what the spec calls it) and removed the PW_VERIFIER constants referring to the unreduced length of this.",
+      "parentUuid": "b443faca_b77e5eab",
+      "range": {
+        "startLine": 105,
+        "startChar": 42,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc5a309_8c512a9e",
