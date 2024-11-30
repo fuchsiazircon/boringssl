@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3096d3e_87940889",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-30T00:31:05Z",
+      "side": 1,
+      "message": "Now just rolled into this.",
+      "parentUuid": "f61c6887_dc388464",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6bd310_7f23c9fb",
@@ -277,6 +295,24 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "This isn\u0027t what\u0027s written in the draft. The draft says you *always* send the list of available IDs, match or no match. And then the indicator for turning off path-building is an extension in the CertificateEntry.\n\nThis helps support folks who do weird things like supporting this trust anchor, but with some constraints. It gives them a chance to retry with a different request.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923a4b48_ceb43b8d",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-11-30T00:31:05Z",
+      "side": 1,
+      "message": "heh, I implemented what I had first thought of then we changed it early on. \n\nNow on the certificate message as expected, and we always get the other end\u0027s list.",
+      "parentUuid": "64b4dedd_10c8bfe3",
       "revId": "482d794b95893146574a494da11d4e1ae1d35959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
