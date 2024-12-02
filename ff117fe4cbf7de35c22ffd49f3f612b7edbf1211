@@ -159,6 +159,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9af41cd3_f9c3ccc3",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:58:27Z",
+      "side": 1,
+      "message": "needs another blank line.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a7ea852_3db9a580",
         "filename": "ssl/extensions.cc",
         "patchSetId": 37
