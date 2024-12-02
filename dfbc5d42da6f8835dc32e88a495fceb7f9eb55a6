@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0d51ee_76daa218",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-02T21:52:06Z",
+      "side": 1,
+      "message": "Seriously, we\u0027ve got to fix our in-memory repr. This is so annoying.",
+      "revId": "dfbc5d42da6f8835dc32e88a495fceb7f9eb55a6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
