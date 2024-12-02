@@ -648,6 +648,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c92e558b_9a85fa8a",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-12-02T20:21:16Z",
+      "side": 1,
+      "message": "Nope -- that\u0027s a bug.",
+      "parentUuid": "ad08733b_6656eff5",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ffa6cef_fcf25096",
         "filename": "crypto/spake2plus/spake2plus.cc",
         "patchSetId": 28
@@ -748,6 +772,24 @@
       "side": 1,
       "message": "scrypt needs 128 × 𝑁 × 𝑟 bytes. The default limit in BoringSSL is 32MiB.",
       "parentUuid": "390650d6_48a5b53b",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41c2b40_0983277c",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 3700070
+      },
+      "writtenOn": "2024-12-02T20:21:16Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s right. I used 16384 because of the memory limit.",
+      "parentUuid": "1fd88872_cbcf78db",
       "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
