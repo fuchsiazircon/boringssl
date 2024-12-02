@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9269b49_656578ea",
+        "filename": "include/openssl/base.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 0,
+      "message": "This deletion seems stray?",
+      "revId": "059585c8dadc7c8170c788f8c89843ee1c5b8f11",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

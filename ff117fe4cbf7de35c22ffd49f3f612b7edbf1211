@@ -1,0 +1,776 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b1d98b_bd9b3c4e",
+        "filename": "include/openssl/err.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "This likely shouldn\u0027t be a new global error. Instead make up something more specific in the place where it\u0027s used (ssl_credential.cc) and run `util/make_errors.go`. (Which hopefully does something sensible.)",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39852f33_3c53392a",
+        "filename": "include/openssl/spake2plus.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "\"(But note that the verifier can still attempt an offline, brute-force attack to recover the password.)\"\n\nOtherwise I worry that this introduction is making PAKEs sound too magical.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43850ea9_9741d1a1",
+        "filename": "include/openssl/spake2plus.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "stray underscore.",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d3c63d_00f8b618",
+        "filename": "include/openssl/spake2plus.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "This is an annoying comment, but out-args come before in-args (except context args) in BoringSSL. (I.e. traditional C ordering.) This sadly applies to other functions in this header too :(\n\n(I\u0027m happy to do this toil if you don\u0027t mind me taking the lock on this CL for a while.)",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1b8659_42dd99c5",
+        "filename": "include/openssl/spake2plus.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "this should be `SPAKE2PLUS_register`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff0b2ee1_2476bc0a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/spake2plus.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "// |SPAKE2PLUS_register|. Only the prover can produce\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435d383d_98105a0e",
+        "filename": "include/openssl/spake2plus.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "`prover_confirm`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4ddf0cfc_c74efed3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/spake2plus.h",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "// message |prover_confirm| given |SPAKE2PLUS_CTX|. If successful, it outputs the\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7ea852_3db9a580",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "(note to self: maybe !empty())",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8764322d_3403bd62",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2973,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "This is not a bool.",
+      "range": {
+        "startLine": 2973,
+        "startChar": 11,
+        "endLine": 2973,
+        "endChar": 23
+      },
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4e066e_bf7eab24",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2981,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "No `else` after return.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec94622_f4a6aa4c",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2984,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be237cfd_6c0a39f5",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Flagging this for the review.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae20fba_bbe3668a",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "`const`.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21997135_56028946",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "merge w/ prev line.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ac79d5_b60247bd",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "merge w/ prev if.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1676e4cb_59b92d95",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Need to check for exhaustion of `contents`.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38dae4a_a3785d93",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3080,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Flip this condition.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94fe409_bf50c7c0",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "These paths return `false` but don\u0027t set `*out_alert`.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488528ac_221edf50",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3140,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Better to save `pake_shares` than `cbs`.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69cad57_3357e90d",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3187,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "`index` is never incremented.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38889724_d34c3195",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "returns should return a boolean.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c35aac7_28f16e17",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "merge w/ prev line.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcaf40d_c28688fc",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "cast not needed.",
+      "range": {
+        "startLine": 3215,
+        "startChar": 17,
+        "endLine": 3215,
+        "endChar": 25
+      },
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd917d0f_024c12a7",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Flagging this for the review.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488e7075_b19fc2ea",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 786,
+        "startChar": 34,
+        "endLine": 786,
+        "endChar": 38
+      },
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15300a07_1164b5d5",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Flagging for the review, although I\u0027ve no idea what it means.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c25c2fa_a91b84e7",
+        "filename": "ssl/internal.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "fix these names.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547be0fb_822ca6b0",
+        "filename": "ssl/internal.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Move const / deconst out of header.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17d8811_2720c1f2",
+        "filename": "ssl/internal.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "remove this line.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9b98eb_7d904d4e",
+        "filename": "ssl/internal.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Why not a UniquePtr?",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b064f5_52049d6f",
+        "filename": "ssl/internal.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "Move next to other u16s for packing.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f574b9e_37426370",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "return the result directly. (And in the next function.)",
+      "fixSuggestions": [
+        {
+          "fixId": "4662f1a9_ccd88208",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/ssl_credential.cc",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "  return type !\u003d SSLCredentialType::kPAKE;\n"
+            },
+            {
+              "path": "ssl/ssl_credential.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "  return type !\u003d SSLCredentialType::kPAKE;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a35efa7_a097322b",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "this is called the \"registration record\" everywhere else.",
+      "range": {
+        "startLine": 474,
+        "startChar": 29,
+        "endLine": 474,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "589b68dc_1060da08",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/ssl_credential.cc",
+              "range": {
+                "startLine": 474,
+                "startChar": 0,
+                "endLine": 475,
+                "endChar": 0
+              },
+              "replacement": "int SSL_CREDENTIAL_set1_PAKE_server_registration_record(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8d329f_0daeff59",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "check the length rather than this.",
+      "fixSuggestions": [
+        {
+          "fixId": "e6692636_9fc2eddd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/tls13_server.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  if (hs-\u003epake_shared_secret.size() !\u003d 0) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b6b2aa_edcc4bcc",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "comment needs updating.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46579b47_f0959d57",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "BSSL_CHECK",
+      "fixSuggestions": [
+        {
+          "fixId": "511d5343_481d90d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/tls13_server.cc",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee0da2d_153e4d72",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "merge these.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

@@ -814,6 +814,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd6ad67e_5d175a90",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:55:29Z",
+      "side": 1,
+      "message": "The memory limit is just a safety buffer for code that\u0027s taking parameters from untrusted inputs and might unexpectedly explode otherwise. (And perhaps we should raise the default since it\u0027s been a while.)\n\nEither way, it shouldn\u0027t have any part in determining the correct value. What do you _want_ N to be here?",
+      "parentUuid": "a41c2b40_0983277c",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc3a9cf_8cd3fad7",
         "filename": "crypto/spake2plus/spake2plus.cc",
         "patchSetId": 28
