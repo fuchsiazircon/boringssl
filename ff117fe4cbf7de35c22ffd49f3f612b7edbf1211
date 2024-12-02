@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ad5d744_511d72ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T21:58:55Z",
+      "side": 1,
+      "message": "Taking the lock on this CL.",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21b1d98b_bd9b3c4e",
         "filename": "include/openssl/err.h",
         "patchSetId": 37
