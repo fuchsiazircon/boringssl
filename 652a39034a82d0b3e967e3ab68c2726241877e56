@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b11a6d6_a5ed3017",
+        "filename": "ssl/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-02T21:35:00Z",
+      "side": 0,
+      "message": "On the TLS side, this has been replaced by moving the NST logic back into the handshake.\n\nOn the DTLS side, this has been replaced by looking at the epoch number, which is kinda gross but I guess it works. Could have put a parameter on `finish_flight` but that seemed a little annoying.",
+      "range": {
+        "startLine": 2971,
+        "startChar": 32,
+        "endLine": 2971,
+        "endChar": 52
+      },
+      "revId": "652a39034a82d0b3e967e3ab68c2726241877e56",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

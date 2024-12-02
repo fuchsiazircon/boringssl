@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf343667_aba93e0d",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-02T21:35:00Z",
+      "side": 1,
+      "message": "I previously moved this into the TLS-specific `SSL_PROTOCOL_METHOD`, but now that flushing doesn\u0027t have a convenient way to pass in a post-handshake boolean, it\u0027s here again.",
+      "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
