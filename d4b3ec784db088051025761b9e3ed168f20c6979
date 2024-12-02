@@ -248,6 +248,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e29253_eb87d00b",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T20:13:24Z",
+      "side": 1,
+      "message": "I\u0027m happy with whatever naming you\u0027re happy with.",
+      "parentUuid": "2d5ddd8f_567edc0e",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0afda3_cdb9658b",
@@ -812,6 +830,24 @@
       "side": 1,
       "message": "Not at least according to chris\u0027 original, the intent here appears to have been\nto allow for a bignum x to be provided for a prover, but not a y, and to allow a y to be provided for a verifier, but not an x.\n\nI\u0027m not sure how useful these checks are?",
       "parentUuid": "3da04dab_75138d9c",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5245808_6533c52e",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T20:13:24Z",
+      "side": 1,
+      "message": "Ah, sorry. I see that `x` and `y` can be optional for testing.",
+      "parentUuid": "33048491_37baf169",
       "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
