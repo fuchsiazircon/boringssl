@@ -700,6 +700,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "390650d6_48a5b53b",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 9619
+      },
+      "writtenOn": "2024-12-02T19:15:36Z",
+      "side": 1,
+      "message": "Out of curiosity, how much memory is that?",
+      "parentUuid": "1fd88872_cbcf78db",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc3a9cf_8cd3fad7",
         "filename": "crypto/spake2plus/spake2plus.cc",
         "patchSetId": 28
