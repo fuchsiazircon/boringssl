@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae94880_cb877a4d",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-02T21:45:38Z",
+      "side": 0,
+      "message": "Moved to inside `tls13_add_key_update`",
+      "range": {
+        "startLine": 1124,
+        "startChar": 16,
+        "endLine": 1124,
+        "endChar": 34
+      },
+      "revId": "637434784c8b42a01d7ba0c5bd53cba053d8540d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
