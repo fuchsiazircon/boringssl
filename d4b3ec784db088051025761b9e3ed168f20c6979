@@ -718,6 +718,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3d90fc6_8a8f7812",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-02T19:49:36Z",
+      "side": 1,
+      "message": "scrypt needs 128 × 𝑁 × 𝑟 bytes. The default limit in BoringSSL is 32MiB.",
+      "parentUuid": "390650d6_48a5b53b",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc3a9cf_8cd3fad7",
         "filename": "crypto/spake2plus/spake2plus.cc",
         "patchSetId": 28
