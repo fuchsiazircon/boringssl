@@ -16,6 +16,23 @@
       "message": "Can you elaborate on your motivation for this? (Fine to do so in a direct email if it involves internal things.)",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9e9239_6e08530c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-03T17:50:40Z",
+      "side": 1,
+      "message": "First of two changes to acvptool to upload a directory of result files. Being able to upload entire directory of results reduces the toil associated with uploading test results.\n\nSecond change (separate CL) will expand this ability to upload a directory from GCS.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
