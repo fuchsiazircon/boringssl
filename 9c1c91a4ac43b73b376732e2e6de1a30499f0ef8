@@ -16,6 +16,24 @@
       "message": "Alternatively, we could just refuse to send or accept message 0xffff and decrease all the limits by one. Arguably not quite what the spec says, but should be fiiiiine. Thoughts?",
       "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148f2e01_e7436b6b",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-03T22:17:55Z",
+      "side": 1,
+      "message": "If it would make for easier and cleaner code, I\u0027d go for it. Having the connection fail at 65535 vs 65536 messages is a negligible difference.",
+      "parentUuid": "ca08c58a_46f939ae",
+      "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
