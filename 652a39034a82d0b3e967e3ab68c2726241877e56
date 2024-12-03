@@ -16,6 +16,24 @@
       "message": "This... doesn\u0027t actually work right as an async resume point, but it doesn\u0027t work right when sending the flight either, so I\u0027m just not going to think about this very hard. At least for now.",
       "revId": "652a39034a82d0b3e967e3ab68c2726241877e56",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4c956e_2f820414",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-03T22:31:38Z",
+      "side": 1,
+      "message": "I\u0027m also not thinking about this very hard. It looks like calling BIO_flush after BIO_write is the right pattern to follow, so I\u0027m not thinking about it any further than that.",
+      "parentUuid": "150887e8_f3f809fb",
+      "revId": "652a39034a82d0b3e967e3ab68c2726241877e56",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
