@@ -34,6 +34,24 @@
       "parentUuid": "ca08c58a_46f939ae",
       "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ff78b2_6bed0d3b",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-03T22:28:46Z",
+      "side": 1,
+      "message": "Not hugely different. It means we lose the boolean and check for `\u003d\u003d 0xfff` here...\n\nI guess the read side gets funny. On the read side, the question is what happens when we receive message ID 0xffff. In this implementation, 0xffff is valid and then after that it\u0027s just not syntactically possible say the next ID. So the test works by making sure we don\u0027t misinterpret ID 0 as the next ID in that state. If we limit at one below, we need to actively reject message ID 0xffff and test for a fatal error somewhere.\n\nSo I guess it\u0027s whether we think that is more annoying, or keeping an extra bit around is more annoying. *shrug*",
+      "parentUuid": "148f2e01_e7436b6b",
+      "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
