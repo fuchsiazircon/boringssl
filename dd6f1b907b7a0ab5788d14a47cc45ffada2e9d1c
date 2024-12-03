@@ -33,6 +33,24 @@
       "message": "First of two changes to acvptool to upload a directory of result files. Being able to upload entire directory of results reduces the toil associated with uploading test results.\n\nSecond change (separate CL) will expand this ability to upload a directory from GCS.",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2206a44f_f5721ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-03T17:54:21Z",
+      "side": 1,
+      "message": "But I fear that this is motivated by the fact that the internal lab is providing separate files for everything, which is bad and will hopefully not be a problem for much longer. But even that can easily be resolved by merging the request files:\n\n```sh\njq -n \u0027\n  [inputs] as $all_inputs |\n  $all_inputs[0][0] as $first |\n  [$first] + ($all_inputs | map(.[1]))\n\u0027 *\u003e ../merged.json\n```\n\nI worry about taking this code because it\u0027s difficult to test (unless we write a fake ACVP server) and it\u0027ll generally be unused, which means that it\u0027s likely to rot over time. However, if I\u0027m missing something and this will provide useful value to a team over time, it might be justified.",
+      "parentUuid": "af9e9239_6e08530c",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
