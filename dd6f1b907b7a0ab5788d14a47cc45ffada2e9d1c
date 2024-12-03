@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ee7a4d_d1b38892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-03T17:44:10Z",
+      "side": 1,
+      "message": "Can you elaborate on your motivation for this? (Fine to do so in a direct email if it involves internal things.)",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
