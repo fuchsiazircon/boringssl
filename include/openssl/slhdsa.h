@@ -16,23 +16,12 @@
 #define OPENSSL_HEADER_SLHDSA_H
 
 #include <openssl/base.h>
+#include <openssl/bcm_public.h>
 
 #if defined(__cplusplus)
 extern "C" {
 #endif
 
-
-// SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES is the number of bytes in an
-// SLH-DSA-SHA2-128s public key.
-#define SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES 32
-
-// SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES is the number of bytes in an
-// SLH-DSA-SHA2-128s private key.
-#define SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES 64
-
-// SLHDSA_SHA2_128S_SIGNATURE_BYTES is the number of bytes in an
-// SLH-DSA-SHA2-128s signature.
-#define SLHDSA_SHA2_128S_SIGNATURE_BYTES 7856
 
 // SLHDSA_SHA2_128S_generate_key generates a SLH-DSA-SHA2-128s key pair and
 // writes the result to |out_public_key| and |out_private_key|.

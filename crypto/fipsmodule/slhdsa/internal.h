@@ -30,7 +30,7 @@ extern "C" {
 OPENSSL_EXPORT void SLHDSA_SHA2_128S_generate_key_from_seed(
     uint8_t out_public_key[SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
     uint8_t out_secret_key[SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES],
-    const uint8_t seed[3 * SLHDSA_SHA2_128S_N]);
+    const uint8_t seed[3 * BCM_SLHDSA_SHA2_128S_N]);
 
 // SLHDSA_SHA2_128S_sign_internal acts like |SLHDSA_SHA2_128S_sign| but
 // accepts an explicit entropy input, which can be PK.seed (bytes 32..48 of
@@ -41,9 +41,9 @@ OPENSSL_EXPORT void SLHDSA_SHA2_128S_generate_key_from_seed(
 OPENSSL_EXPORT void SLHDSA_SHA2_128S_sign_internal(
     uint8_t out_signature[SLHDSA_SHA2_128S_SIGNATURE_BYTES],
     const uint8_t secret_key[SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES],
-    const uint8_t header[SLHDSA_M_PRIME_HEADER_LEN], const uint8_t *context,
+    const uint8_t header[BCM_SLHDSA_M_PRIME_HEADER_LEN], const uint8_t *context,
     size_t context_len, const uint8_t *msg, size_t msg_len,
-    const uint8_t entropy[SLHDSA_SHA2_128S_N]);
+    const uint8_t entropy[BCM_SLHDSA_SHA2_128S_N]);
 
 // SLHDSA_SHA2_128S_verify_internal acts like |SLHDSA_SHA2_128S_verify| but
 // takes the input message in three parts so that the "internal" version of the
@@ -52,7 +52,7 @@ OPENSSL_EXPORT void SLHDSA_SHA2_128S_sign_internal(
 OPENSSL_EXPORT int SLHDSA_SHA2_128S_verify_internal(
     const uint8_t *signature, size_t signature_len,
     const uint8_t public_key[SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
-    const uint8_t header[SLHDSA_M_PRIME_HEADER_LEN], const uint8_t *context,
+    const uint8_t header[BCM_SLHDSA_M_PRIME_HEADER_LEN], const uint8_t *context,
     size_t context_len, const uint8_t *msg, size_t msg_len);
 
 

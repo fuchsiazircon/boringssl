@@ -93,6 +93,11 @@ bcm_internal_headers = [
     "crypto/fipsmodule/sha/sha1.cc.inc",
     "crypto/fipsmodule/sha/sha256.cc.inc",
     "crypto/fipsmodule/sha/sha512.cc.inc",
+    "crypto/fipsmodule/slhdsa/fors.cc.inc",
+    "crypto/fipsmodule/slhdsa/merkle.cc.inc",
+    "crypto/fipsmodule/slhdsa/slhdsa.cc.inc",
+    "crypto/fipsmodule/slhdsa/thash.cc.inc",
+    "crypto/fipsmodule/slhdsa/wots.cc.inc",
     "crypto/fipsmodule/tls/kdf.cc.inc",
 ]
 
@@ -404,11 +409,7 @@ crypto_sources = [
     "crypto/sha/sha256.cc",
     "crypto/sha/sha512.cc",
     "crypto/siphash/siphash.cc",
-    "crypto/slhdsa/fors.cc",
-    "crypto/slhdsa/merkle.cc",
     "crypto/slhdsa/slhdsa.cc",
-    "crypto/slhdsa/thash.cc",
-    "crypto/slhdsa/wots.cc",
     "crypto/spx/spx.cc",
     "crypto/spx/spx_address.cc",
     "crypto/spx/spx_fors.cc",

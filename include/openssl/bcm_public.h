@@ -133,6 +133,18 @@ struct sha512_state_st {
 // secret.
 #define MLKEM_SHARED_SECRET_BYTES 32
 
+// SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES is the number of bytes in an
+// SLH-DSA-SHA2-128s public key.
+#define SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES 32
+
+// SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES is the number of bytes in an
+// SLH-DSA-SHA2-128s private key.
+#define SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES 64
+
+// SLHDSA_SHA2_128S_SIGNATURE_BYTES is the number of bytes in an
+// SLH-DSA-SHA2-128s signature.
+#define SLHDSA_SHA2_128S_SIGNATURE_BYTES 7856
+
 
 #if defined(__cplusplus)
 }  // extern C
