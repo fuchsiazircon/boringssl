@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b854654c_bafb6077",
+        "filename": "crypto/mlkem/mlkem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-03T00:26:11Z",
+      "side": 1,
+      "message": "(It doesn\u0027t hurt, but I don\u0027t think this does anything. After this file is moved, this all ends up in an anonymous namespace in any case.)",
+      "revId": "88d5b450308fb93186dad9c3fcdfc970a60f5e9e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
