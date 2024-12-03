@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3115cc9_52cafc85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-03T22:27:13Z",
+      "side": 1,
+      "message": "+1 to the \u003d\u003d nullptr and !\u003d nullptr checks being hard to read and follow.",
+      "revId": "a50661172f54ea361d16545d8c6e4f9064e2a2ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc01f639_b5111d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-03T22:27:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a50661172f54ea361d16545d8c6e4f9064e2a2ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
