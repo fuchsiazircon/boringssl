@@ -16,6 +16,24 @@
       "message": "(It doesn\u0027t hurt, but I don\u0027t think this does anything. After this file is moved, this all ends up in an anonymous namespace in any case.)",
       "revId": "88d5b450308fb93186dad9c3fcdfc970a60f5e9e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a37bc16_a6ff4666",
+        "filename": "crypto/mlkem/mlkem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-03T17:39:04Z",
+      "side": 1,
+      "message": "It showed up in `nm -g`. :-P I don\u0027t believe `constexpr` implies `static` for a free function. It might imply `inline`, but that still squats a name.",
+      "parentUuid": "b854654c_bafb6077",
+      "revId": "88d5b450308fb93186dad9c3fcdfc970a60f5e9e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
