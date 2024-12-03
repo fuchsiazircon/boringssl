@@ -670,6 +670,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b1a38_09e32386",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-03T19:44:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c92e558b_9a85fa8a",
+      "range": {
+        "startLine": 115,
+        "startChar": 15,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ffa6cef_fcf25096",

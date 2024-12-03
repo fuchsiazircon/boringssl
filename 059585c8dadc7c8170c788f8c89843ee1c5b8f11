@@ -16,6 +16,24 @@
       "message": "This deletion seems stray?",
       "revId": "059585c8dadc7c8170c788f8c89843ee1c5b8f11",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c1d2ed_5b03fa00",
+        "filename": "include/openssl/base.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-03T19:44:35Z",
+      "side": 0,
+      "message": "Oh, it\u0027s actually a duplicate.",
+      "parentUuid": "b9269b49_656578ea",
+      "revId": "059585c8dadc7c8170c788f8c89843ee1c5b8f11",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
