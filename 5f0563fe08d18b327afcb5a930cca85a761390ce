@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a0d1309_1db7cedb",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-04T21:31:27Z",
+      "side": 1,
+      "message": "I moved this so that bcm_status_failure mapped to zero because I was afraid of code checking for `if (!foo())` by habit. (Although perhaps making success zero actually helps surface these cases?)\n\nWhat I wanted to do, but was deferring, was to make this an `enum class`. Let me make a pre-CL for that now.",
+      "parentUuid": "8ab62da2_481c7053",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b98af29_d479f59e",
         "filename": "crypto/fipsmodule/bcm_interface.h",
         "patchSetId": 16
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-04T20:15:35Z",
       "side": 1,
       "message": "Looks like this both moved code but also added ML-DSA-87. And then I also see https://boringssl-review.googlesource.com/c/boringssl/+/73347 but it\u0027s somehow out of sync with the rest of the tower?\n\nHappy to review this as a move + addition if you want (though it\u0027s a little bit harder since I need to manually diff the files), but I\u0027m guessing that was unintentional? Rebase mishap perhaps?",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214ec419_ed040da6",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-04T21:31:27Z",
+      "side": 1,
+      "message": "Ah crap. A rebase has gone wrong and merged two changes together. Let me try and unpick that before I go further.",
+      "parentUuid": "a420181d_5f730cd4",
       "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
