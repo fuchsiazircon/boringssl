@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab62da2_481c7053",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "Nit: \"which all must be negative\" is clearly a lie, but probably should keep `bcm_status_failure` at the bottom. The thinking was that we\u0027ll eventually need to add more of these to map to error queue values for RSA and whatnot. (Although we\u0027ve yet to move a single thing that cares about this, so that was probably premature...)",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b98af29_d479f59e",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "Nit: All the \"It returns 1 on success\" comments are now wrong. 😊",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a420181d_5f730cd4",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "Looks like this both moved code but also added ML-DSA-87. And then I also see https://boringssl-review.googlesource.com/c/boringssl/+/73347 but it\u0027s somehow out of sync with the rest of the tower?\n\nHappy to review this as a move + addition if you want (though it\u0027s a little bit harder since I need to manually diff the files), but I\u0027m guessing that was unintentional? Rebase mishap perhaps?",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6d1c2c_f4e44b6c",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "I guess we could go either way, but I\u0027ve been thinking we keep the tests testing public APIs when we can, since that\u0027s the actual behavior we care about. Though what to do when we need to call into internal functions alongside it, I dunno. Adding mldsa/internal.h wrappers for that sounds kind of annoying.",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f81979_04677bd6",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "\u003copenssl/bcm_public.h\u003e, though I\u0027m guessing this is an artifact of the constants (see comment)",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14e468a_41a9e08b",
+        "filename": "include/openssl/bcm_public.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "Hmm. I\u0027m not thrilled about these constants getting moved out of mldsa.h, where they\u0027re easy for a reader to find, and it\u0027s not like the values will ever change.\n\nWhat if we just had `bcm_interface.h` redefine its own prefixed versions of these. I think the compiler will notice if the callers are not compatible. (Or, rather, I think it will check `\u003c\u003d` but not `\u003d\u003d`.)",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdd6e60_ea9cd977",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T20:15:35Z",
+      "side": 1,
+      "message": "`// IWYU pragma: export` will stop tools from forcing everyone separately include `bcm_public.h` but, per comment, I\u0027m hoping we can just avoid the need for tihs.",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
