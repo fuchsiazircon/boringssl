@@ -88,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1765a69a_61375e91",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-04T23:55:37Z",
+      "side": 1,
+      "message": "Re: a better calling convention between BoringSSL\u0027s C and assembly AES-GCM code, storing the GHASH accumulator `Xi` and the counter `Yi` in little endian byte order would be convenient, so that they don\u0027t have to be swapped at the beginning and end of each assembly function.  Besides that the main inefficiencies come from the incremental API, which it seems we are stuck with.",
+      "parentUuid": "ac50f181_de9d717f",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a1280e_e6515228",
