@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "950e2a7f_415a5fc5",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-04T21:38:16Z",
+      "side": 1,
+      "message": "https://boringssl-review.googlesource.com/c/boringssl/+/73987",
+      "parentUuid": "6a0d1309_1db7cedb",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b98af29_d479f59e",
         "filename": "crypto/fipsmodule/bcm_interface.h",
         "patchSetId": 16
