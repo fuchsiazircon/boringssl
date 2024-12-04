@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "072d5465_274863cb",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-04T23:45:43Z",
+      "side": 1,
+      "message": "It was just an assembly implementation of GHASH\u0027ing the lengths block, generating the keystream block `EK0` that encrypts the auth tag, encrypting the auth tag, then either returning the computed auth tag or comparing it to the stored one (in constant time using vpxor + vptest).  I didn\u0027t go so far as to parallelize the generation of `EK0` with the generation of the key stream for the data; that should be optimal as it would hide the extra AES latency, but it would be hard to do.\n \nBoringSSL has a bit more of the AES-GCM logic in C, which results in overhead adding up on short messages.  I wouldn\u0027t worry about this too much though, since long messages dominate in production use of this.",
+      "parentUuid": "cfcade18_18c08e0b",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff2b34f_bfe1c760",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-04T22:37:58Z",
       "side": 1,
       "message": "Looking at how we use this, looks like it comes from:\n\n* Needing to support the horrible non-96-bit IV mode\n* Needing to hash in the AAD, which we don\u0027t currently have a bulk calling convention for\n* Horrible consequences of OpenSSL\u0027s streaming calling convention, so the last block of each chunk always needs to be done separate. (Our preferred AEAD API doesn\u0027t have this problem, in principle. We don\u0027t currently make use of it, but this seems a good argument to do so.)\n* The finalization function above\n\nSkimming the kernel one, I see there\u0027s a bulk AAD update function. I\u0027m guessing you don\u0027t have the block boundary problems with the streaming mode? Do you also just not support the bad IV lengths?\n\nClearly we shouldn\u0027t block this CL on it, but what would a better calling convention look like? We\u0027re stuck needing to support the OpenSSL one, so I\u0027m guessing we\u0027re stuck needing to avoid a single-block function? (Unless I\u0027m just missing something obvious.) But being able to avoid make use of the other wins sounds nice?",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac50f181_de9d717f",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-04T23:45:43Z",
+      "side": 1,
+      "message": "This CL still has a bulk AAD update function `gcm_ghash_vpclmulqdq_avx10()` that is used if enough AAD is passed at once.  However it\u0027s simplified from my original and now only handles whole 16-byte blocks.  Partial blocks are handled by BoringSSL\u0027s C code plus the single-block multiplication function `gcm_gmult_vpclmulqdq_avx10()` instead.  \n\nThe kernel\u0027s AES-GCM supports scatterlists, but it is non-streaming.  So it still has to buffer partial blocks similar to BoringSSL, but not at the end because it knows ahead of time where the end is.  E.g. if there are 33 contiguous bytes of AAD, it processes them in a single call to the assembly code, whereas BoringSSL has to process 32 and buffer the last 1 in case more are coming later.  So this is why I kept a bulk AAD update function, but now it just supports whole blocks.\n\nAnd yes, a call to `gcm_gmult_vpclmulqdq_avx10()` to GHASH the lengths block is part of the replacement for `aes_gcm_enc_final_vaes_avx10()` and `aes_gcm_dec_final_vaes_avx10()` from my original code.  Note that those functions also hard-coded the counter to start at 1 which is incompatible with non-96-bit IVs (which Linux doesn\u0027t support so I didn\u0027t have to worry about there), so that is another reason they had to go.",
+      "parentUuid": "8ff2b34f_bfe1c760",
       "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
