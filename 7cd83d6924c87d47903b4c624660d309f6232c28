@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eec1c74_6c783904",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/mldsa.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T21:27:56Z",
+      "side": 1,
+      "message": "(Probably not worth it, but I bet one of the fancy new generics would work here)",
+      "revId": "7cd83d6924c87d47903b4c624660d309f6232c28",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6163d177_88aaef90",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T21:27:56Z",
+      "side": 1,
+      "message": "Similar comment as earlier CL: angle brackets for include style, but we probably can avoid needing this include in the first place.",
+      "revId": "7cd83d6924c87d47903b4c624660d309f6232c28",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd4190e_d2f679f6",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T21:27:56Z",
+      "side": 1,
+      "message": "Probably simpler to just use `CBB_data` and `CBB_len`. Maybe with a `CBB_flush` to make sure there isn\u0027t anything pending on it. Then we don\u0027t need to return a storage pointer.",
+      "revId": "7cd83d6924c87d47903b4c624660d309f6232c28",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e0a2b6_3fc73797",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T21:27:56Z",
+      "side": 1,
+      "message": "Ah hmm. I guess, like the tests, we\u0027ll have to decide whether modulewrapper.cc calls the BCM APIs directly or goes through the public API.\n\n(My assumption is that the BCM APIs may have to change over time as FIPS comes up with more bad ideas like the service indicator, while the public APIs can be more stable.)",
+      "range": {
+        "startLine": 2367,
+        "startChar": 17,
+        "endLine": 2367,
+        "endChar": 21
+      },
+      "revId": "7cd83d6924c87d47903b4c624660d309f6232c28",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
