@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d7f17e_d4bcfa75",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "Nit: I think the copyright notice generally goes first. I think maybe we move this bit to after the `----`s?",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcade18_18c08e0b",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "Is this what causes the perf difference you mentioned? Is it just a faster way to process the final block, or is this something where you can process the last chunk + final block in one go, if you know ahead of time it\u0027s one block?",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff2b34f_bfe1c760",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "Looking at how we use this, looks like it comes from:\n\n* Needing to support the horrible non-96-bit IV mode\n* Needing to hash in the AAD, which we don\u0027t currently have a bulk calling convention for\n* Horrible consequences of OpenSSL\u0027s streaming calling convention, so the last block of each chunk always needs to be done separate. (Our preferred AEAD API doesn\u0027t have this problem, in principle. We don\u0027t currently make use of it, but this seems a good argument to do so.)\n* The finalization function above\n\nSkimming the kernel one, I see there\u0027s a bulk AAD update function. I\u0027m guessing you don\u0027t have the block boundary problems with the streaming mode? Do you also just not support the bad IV lengths?\n\nClearly we shouldn\u0027t block this CL on it, but what would a better calling convention look like? We\u0027re stuck needing to support the OpenSSL one, so I\u0027m guessing we\u0027re stuck needing to avoid a single-block function? (Unless I\u0027m just missing something obvious.) But being able to avoid make use of the other wins sounds nice?",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a1280e_e6515228",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "(Didn\u0027t get to this before EOD, but I will finish this tomorrow. I\u0027ve looked at all the other files.)",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cd3aed_ef910847",
+        "filename": "crypto/fipsmodule/modes/gcm.c.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "We got excited and made this C++, so you\u0027ll have to rebase, but trying it locally, git seems to rebase it cleanly.",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f9e82a_279b7f02",
+        "filename": "crypto/fipsmodule/modes/gcm.c.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "Nit: We usually just spell it out. Not sure why... I guess because of the lack of `#elifdef` and whatnot.\n\n```suggestion\n#if !defined(OPENSSL_NO_ASM)\n#if defined(OPENSSL_X86_64)\n```",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bff893f_943aec07",
+        "filename": "crypto/fipsmodule/modes/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "This confused me at first because we have a specific GHASH implementation called \"nohw\", but several GCM implementations are covered under `gcm_nohw` and not just the specific \"nohw\" implementation.\n\nI think really what distinguishes this is that it is a combined AES-and-GHASH impl, so maybe `gcm_not_combined` or `gcm_separate` or something?\n\nHonestly, looking at this whole dispatch scheme, I think we probably could do a lot better (`CRYPTO_gcm128_encrypt_ctr32` vs `CRYPTO_gcm128_encrypt` is such a mess, dispatching the combined modes this way means that the static linker can\u0027t drop codepaths), but let\u0027s leave that to a separate CL. I\u0027ll see if I can improve things after this lands.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

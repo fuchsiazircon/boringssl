@@ -111,6 +111,30 @@
       },
       "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200f9195_5f260864",
+        "filename": "crypto/fipsmodule/modes/gcm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-04T22:37:58Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s just leave it at the function pointer comparison for now.",
+      "parentUuid": "9539eba0_c40758d0",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "4a2debc8daf324df98242395d2527f1ecbbd4f2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
