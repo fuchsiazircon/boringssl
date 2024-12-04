@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dd279c_3d47646b",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-04T23:45:41Z",
+      "side": 1,
+      "message": "nit: and instead of or",
+      "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cf343667_aba93e0d",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-12-02T21:35:00Z",
       "side": 1,
       "message": "I previously moved this into the TLS-specific `SSL_PROTOCOL_METHOD`, but now that flushing doesn\u0027t have a convenient way to pass in a post-handshake boolean, it\u0027s here again.",
+      "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a50677_a9312f2d",
+        "filename": "ssl/tls_method.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-04T23:45:41Z",
+      "side": 1,
+      "message": "optional nit: maybe make no-op functions named `tls_finish_flight` and `tls_schedule_ack` with comments why they\u0027re no-ops?",
       "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
