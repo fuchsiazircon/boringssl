@@ -854,6 +854,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8536ae8b_51754b5f",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T21:37:00Z",
+      "side": 1,
+      "message": "We decided on N\u003d32K and we\u0027ve updated the default memory limit in light of this conversation too.",
+      "parentUuid": "bd6ad67e_5d175a90",
+      "revId": "d4b3ec784db088051025761b9e3ed168f20c6979",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc3a9cf_8cd3fad7",
