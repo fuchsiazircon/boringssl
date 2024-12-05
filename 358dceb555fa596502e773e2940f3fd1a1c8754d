@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e211caa_a2a118bb",
+        "filename": "util/doc.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:31:40Z",
+      "side": 1,
+      "message": "```suggestion\n      \"include/openssl/experimental/kyber.h\"\n```\n\nJSON is the worst",
+      "revId": "358dceb555fa596502e773e2940f3fd1a1c8754d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
