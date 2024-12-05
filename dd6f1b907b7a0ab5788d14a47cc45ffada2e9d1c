@@ -51,6 +51,426 @@
       "parentUuid": "af9e9239_6e08530c",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a05fdc_333feb9a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "This is converted to a string when the `nistUploadResults` is created and simply converted back here. Better to hold it as a []byte.",
+      "range": {
+        "startLine": 484,
+        "startChar": 38,
+        "endLine": 484,
+        "endChar": 44
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0041d52b_0aeabac0",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "I don\u0027t think acvVersion ever appears in the same JSON object as the other fields here?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0440ff1_068465eb",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "merge with previous line.",
+      "fixSuggestions": [
+        {
+          "fixId": "7e11ae3f_42e07894",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 512,
+                "startChar": 0,
+                "endLine": 514,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d json.Unmarshal([]byte(jsonData), \u0026data); err !\u003d nil {\n"
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 529,
+                "endChar": 0
+              },
+              "replacement": "\tif err :\u003d json.Unmarshal([]byte(jsonData), \u0026data); err !\u003d nil {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5083b0d3_c7dfb5b6",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "\"unmarshal\" rather than \"marshal\". Also, why not return this error since the function already returns one?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729e7441_bf15d41a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "Is it worth catching the case where there are multiple vsIDs in a file?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f384b7_5ec19b06",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "You are unmarshaling twice, which is quite inefficient given the size of the JSON being processed here.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c60c38_baf9e599",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "\"unmarshal\" rather than \"marshal\". Also, why not return this error since the function already returns one?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d33d426_7419113f",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "I think you expect exactly two elements in the slice. The first should not have a vsId and the second must.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fa32ef_502a9716",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 544,
+        "startChar": 65,
+        "endLine": 544,
+        "endChar": 66
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488a36fe_df90164a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "This is only a single result so the name should be singular.",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 546,
+        "endChar": 22
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8aa0f87_f36abf26",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "Needs to be `Fatalf`.",
+      "fixSuggestions": [
+        {
+          "fixId": "46020eff_57f093fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 565,
+                "startChar": 0,
+                "endLine": 566,
+                "endChar": 0
+              },
+              "replacement": "\t\tlog.Fatalf(\"Unable to read directory: %s\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae57f2c_850d0e79",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "Put this blank line before the `for` line.",
+      "fixSuggestions": [
+        {
+          "fixId": "6029c0b5_22f4c67f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "\tfor _, file :\u003d range files {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f26ec2e_fb92fada",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "`filepath.Join(directory, file.Name())`",
+      "fixSuggestions": [
+        {
+          "fixId": "65276bf3_285ccf15",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 570,
+                "startChar": 0,
+                "endLine": 571,
+                "endChar": 0
+              },
+              "replacement": "\t\tfilePath :\u003d filepath.Join(directory, file.Name())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342ca96a_d95efb19",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "I think you should parse once, and pass a parsed form into getVector...",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cd6d22_e077900a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "json.Compact is not worthwhile in this context.",
+      "fixSuggestions": [
+        {
+          "fixId": "e37f55b2_92eb050f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 585,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 590,
+                "startChar": 0,
+                "endLine": 591,
+                "endChar": 0
+              },
+              "replacement": "\t\tvectorSetID, err :\u003d getVectorSetID(string(input))\n"
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 599,
+                "startChar": 0,
+                "endLine": 600,
+                "endChar": 0
+              },
+              "replacement": "\t\tvectorTestResult, err :\u003d getVectorResult(string(input))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0e9fa1_bdda0298",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-05T20:11:18Z",
+      "side": 1,
+      "message": "wrap at 80 chars for comments.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
