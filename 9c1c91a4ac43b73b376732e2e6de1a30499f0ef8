@@ -52,6 +52,24 @@
       "parentUuid": "148f2e01_e7436b6b",
       "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7b27de_c414ff7c",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-05T00:19:20Z",
+      "side": 1,
+      "message": "I don\u0027t have strong feelings one way or another, and it sounds like the code would be roughly the same amounts of annoying either way.",
+      "parentUuid": "36ff78b2_6bed0d3b",
+      "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
