@@ -70,6 +70,24 @@
       "parentUuid": "36ff78b2_6bed0d3b",
       "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac19176_fc330270",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T16:25:19Z",
+      "side": 1,
+      "message": "Sounds good. Let\u0027s leave it as-is then. Supporting the full space of valid messages numbers is epsilon more defensible by the spec. This completely does not matter, but seems as fine a tiebreaker as anything else.",
+      "parentUuid": "4c7b27de_c414ff7c",
+      "revId": "9c1c91a4ac43b73b376732e2e6de1a30499f0ef8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
