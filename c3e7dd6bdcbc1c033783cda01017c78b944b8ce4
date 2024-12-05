@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10c1bfc3_cbbaba77",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T18:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1dd279c_3d47646b",
+      "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf343667_aba93e0d",
         "filename": "ssl/tls13_server.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-04T23:45:41Z",
       "side": 1,
       "message": "optional nit: maybe make no-op functions named `tls_finish_flight` and `tls_schedule_ack` with comments why they\u0027re no-ops?",
+      "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecf3511_45099c40",
+        "filename": "ssl/tls_method.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T18:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a50677_a9312f2d",
       "revId": "c3e7dd6bdcbc1c033783cda01017c78b944b8ce4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
