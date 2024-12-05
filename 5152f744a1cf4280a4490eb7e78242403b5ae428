@@ -286,6 +286,30 @@
       },
       "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83724893_fa347098",
+        "filename": "crypto/fipsmodule/modes/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T22:25:14Z",
+      "side": 1,
+      "message": "Actually decided to go with gcm_separate, since `!\u003d gcm_not_combined` doesn\u0027t read very well.",
+      "parentUuid": "e6587707_e821ff2d",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
