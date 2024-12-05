@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d3ca61_b2f6d504",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T01:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d7f17e_d4bcfa75",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfcade18_18c08e0b",
@@ -123,6 +141,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d4dc83_b31fe45b",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T01:22:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15a1280e_e6515228",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90cd3aed_ef910847",
@@ -136,6 +172,24 @@
       "writtenOn": "2024-12-04T22:37:58Z",
       "side": 1,
       "message": "We got excited and made this C++, so you\u0027ll have to rebase, but trying it locally, git seems to rebase it cleanly.",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3a393d_a8f12844",
+        "filename": "crypto/fipsmodule/modes/gcm.c.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T01:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cd3aed_ef910847",
       "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -163,6 +217,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29df5c04_df80bb2f",
+        "filename": "crypto/fipsmodule/modes/gcm.c.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T01:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f9e82a_279b7f02",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bff893f_943aec07",
@@ -176,6 +254,30 @@
       "writtenOn": "2024-12-04T22:37:58Z",
       "side": 1,
       "message": "This confused me at first because we have a specific GHASH implementation called \"nohw\", but several GCM implementations are covered under `gcm_nohw` and not just the specific \"nohw\" implementation.\n\nI think really what distinguishes this is that it is a combined AES-and-GHASH impl, so maybe `gcm_not_combined` or `gcm_separate` or something?\n\nHonestly, looking at this whole dispatch scheme, I think we probably could do a lot better (`CRYPTO_gcm128_encrypt_ctr32` vs `CRYPTO_gcm128_encrypt` is such a mess, dispatching the combined modes this way means that the static linker can\u0027t drop codepaths), but let\u0027s leave that to a separate CL. I\u0027ll see if I can improve things after this lands.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6587707_e821ff2d",
+        "filename": "crypto/fipsmodule/modes/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-05T01:22:54Z",
+      "side": 1,
+      "message": "Done with gcm_not_combined.",
+      "parentUuid": "1bff893f_943aec07",
       "range": {
         "startLine": 130,
         "startChar": 2,
