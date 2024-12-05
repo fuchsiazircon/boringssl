@@ -124,6 +124,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb1ec04_3c81ce08",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "I mean, non-streaming is correct. AEADs are not actually a streaming primitive. 😊\n\nWe have the OpenSSL `EVP_CIPHER` API, which is streaming and yeah we\u0027re stuck with it. And then we have our own `EVP_AEAD` API, which is single-shot but also contiguous. I\u0027d always wanted to add a iovec API so people don\u0027t have to use `EVP_CIPHER` when they want non-contiguous inputs. So that you can indeed do better by knowing the end is a nice data point.\n\nWill see if we can incorporate that into a better calling convention that can handle both. There\u0027s no saving `EVP_CIPHER`, but it would be nice for `EVP_AEAD` to not have to pay for its sins.",
+      "parentUuid": "1765a69a_61375e91",
+      "revId": "5152f744a1cf4280a4490eb7e78242403b5ae428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a1280e_e6515228",

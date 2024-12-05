@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fa1de4_dddf52fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "(Flushing buffer for tomorrow)",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cce619e_865194a7",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "I tried to make this file pass `use strict`, but it ended up being kind of annoying so... eh, whatever. (Upstream\u0027s files never do. I\u0027ve tried for some of our newer files, but it\u0027s just kind of a mess. Replacing `$V0` etc with `@V` took care of a bunch of it, but there\u0027s also just a bunch of random globals that all the helpers use to communicate with the main functions. Ah well, probably not worth it.)",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77eba82_08bc7a53",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "One of these days, I\u0027ll finishing writing some new perlasm support to automatically synthesize prologs because juggling CFI, SEH, and the two calling conventions is really not worth the headache of reinventing in every file.",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f260aa5c_d1cebf5b",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "The sheer amount of suffering NIST caused with this ridiculous decision. Every time I\u0027ve ever seen or written a GCM impl, it\u0027s had to deal with this stupidity.\n\nI assume you\u0027ve seen POLYVAL. 😊\nhttps://www.rfc-editor.org/rfc/rfc8452.html#section-3",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa6cb99_dfcb7fb4",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "Ah, OpenSSL.",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cdc38d_9923d648",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-05T23:58:05Z",
+      "side": 1,
+      "message": "Note to self: continue from here tomorrow, and also glance at 9..10 diff.",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
