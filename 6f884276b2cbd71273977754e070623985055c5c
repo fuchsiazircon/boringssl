@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc2977e_3666a369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-06T21:14:29Z",
+      "side": 1,
+      "message": "Looks good, one question on the tests",
+      "revId": "6f884276b2cbd71273977754e070623985055c5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728c59d9_e4b81095",
+        "filename": "ssl/test/runner/prf.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-06T21:14:29Z",
+      "side": 1,
+      "message": "nit: should this be updated to -22? (Looks like the section numbers are the same)",
+      "revId": "6f884276b2cbd71273977754e070623985055c5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b9fd0b_68adabb2",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20303,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-06T21:14:29Z",
+      "side": 1,
+      "message": "Why aren\u0027t these tests also done with DTLS?",
+      "revId": "6f884276b2cbd71273977754e070623985055c5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15d59c9_51fbcefd",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-06T21:14:29Z",
+      "side": 1,
+      "message": "Conditionally setting header_len and then declaring a header value that uses one branch of the header_len condition for its length (instead of using header_len) looks like a bug. I understand that this is correct (we want the TLS handshake message header, not the DTLS 1.2 header that has extra fields). I think this might be a little more clear if you move the declaration of header_len and its comment to be below this line.",
+      "revId": "6f884276b2cbd71273977754e070623985055c5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
