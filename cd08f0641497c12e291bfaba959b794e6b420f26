@@ -173,6 +173,24 @@
       "parentUuid": "f1cdc38d_9923d648",
       "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acf643d_c61291c9",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-06T22:25:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fdcc1cdd_776cba20",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

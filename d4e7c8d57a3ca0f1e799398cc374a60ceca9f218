@@ -16,6 +16,57 @@
       "message": "Sorry for the churn; the importance of optimization on AMD seems to have increased, so I spent a bit more time on it to tune the main loop for it.",
       "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3194d8d_d13707a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-06T22:25:47Z",
+      "side": 1,
+      "message": "Thanks! Just two dumb questions to make sure I\u0027m not confused and let\u0027s finally land this thing!",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d65f0c2_dd9072be",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 12
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-06T22:25:47Z",
+      "side": 1,
+      "message": "Probably a dumb question, but to make sure I understand: the masking business means that we won\u0027t read from or write to the masked chunks of memory at all? So if $SRC or $DST happens to end right at a page boundary, we won\u0027t SEGV from trying to access those addresses as a no-op?\n\n(Although I see the partial block case isn\u0027t reachable anyway. Perhaps after we improve the calling convention.)",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bb251f_f1bc87fa",
+        "filename": "crypto/fipsmodule/modes/gcm.cc.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-06T22:25:47Z",
+      "side": 1,
+      "message": "Just to check my understanding: I noticed that the implementation itself uses the mask bits and tries to handle partial blocks. But I guess we can\u0027t take advantage of this because of the silly streaming calling convention? And if we were to fix the calling convention, we could make use of this?",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
