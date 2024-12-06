@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "da6a3d8f_6f00821a",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T00:17:28Z",
+      "side": 1,
+      "message": "Yes, the helper macros (really Perl functions) that `_aes_gcm_update` uses need to access some of its register aliases, so those aliases are implemented as global Perl variables.  They were `.set` directives in the original .S file, which likewise don\u0027t have a scope.  It would be nice to keep everything properly scoped, but there didn\u0027t seem to be a simple way to do that.",
+      "parentUuid": "9cce619e_865194a7",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c77eba82_08bc7a53",
         "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
         "patchSetId": 9
@@ -54,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9388eaf_0b28cc5d",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T00:17:28Z",
+      "side": 1,
+      "message": "I think the helper macros for the function prologues and epilogues I wrote here are fairly generic, and they could be lifted into a common location.",
+      "parentUuid": "c77eba82_08bc7a53",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f260aa5c_d1cebf5b",
         "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
         "patchSetId": 9
@@ -65,6 +101,24 @@
       "writtenOn": "2024-12-05T23:58:05Z",
       "side": 1,
       "message": "The sheer amount of suffering NIST caused with this ridiculous decision. Every time I\u0027ve ever seen or written a GCM impl, it\u0027s had to deal with this stupidity.\n\nI assume you\u0027ve seen POLYVAL. 😊\nhttps://www.rfc-editor.org/rfc/rfc8452.html#section-3",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a542c274_d98e1c5b",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T00:17:28Z",
+      "side": 1,
+      "message": "Yes, it is annoying, and POLYVAL does it much better!",
+      "parentUuid": "f260aa5c_d1cebf5b",
       "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -99,6 +153,24 @@
       "writtenOn": "2024-12-05T23:58:05Z",
       "side": 1,
       "message": "Note to self: continue from here tomorrow, and also glance at 9..10 diff.",
+      "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcc1cdd_776cba20",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 9
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T00:17:28Z",
+      "side": 1,
+      "message": "9..11 just has some small optimizations and comment fixes that I noticed while looking over the whole file again.",
+      "parentUuid": "f1cdc38d_9923d648",
       "revId": "cd08f0641497c12e291bfaba959b794e6b420f26",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
