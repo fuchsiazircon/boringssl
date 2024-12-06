@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66b0b16_db0a4e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T04:29:26Z",
+      "side": 1,
+      "message": "Sorry for the churn; the importance of optimization on AMD seems to have increased, so I spent a bit more time on it to tune the main loop for it.",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
