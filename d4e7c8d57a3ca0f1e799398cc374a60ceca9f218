@@ -52,6 +52,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad267179_560bad80",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 12
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T23:30:50Z",
+      "side": 1,
+      "message": "\u003e Probably a dumb question, but to make sure I understand: the masking business means that we won\u0027t read from or write to the masked chunks of memory at all? So if $SRC or $DST happens to end right at a page boundary, we won\u0027t SEGV from trying to access those addresses as a no-op?\n\nThat\u0027s correct.  Masked-out parts of the data being loaded/stored do not trigger faults.  I did notice that the instruction becomes much slower (at least on Intel; I forgot whether I saw that on AMD too) if the masked-out part is in an unmapped page, but there is no fault.\n\nThe test program that I\u0027ve been using to test both the kernel and BoringSSL versions of this code (in addition to the existing tests for each project) tests inputs and outputs that go all the way up to an unmapped guard page.  I would recommend adding something similar to the BoringSSL tests if it isn\u0027t already there.",
+      "parentUuid": "4d65f0c2_dd9072be",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12bb251f_f1bc87fa",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-06T22:25:47Z",
       "side": 1,
       "message": "Just to check my understanding: I noticed that the implementation itself uses the mask bits and tries to handle partial blocks. But I guess we can\u0027t take advantage of this because of the silly streaming calling convention? And if we were to fix the calling convention, we could make use of this?",
+      "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf497412_363bf25a",
+        "filename": "crypto/fipsmodule/modes/gcm.cc.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-06T23:30:50Z",
+      "side": 1,
+      "message": "Since there are multiple AES blocks per register now (2 or 4), the masking is actually still needed to handle the case where less than the full register is used. But yes, the same code is actually capable of handling partial blocks too, and that capability is currently going unused.",
+      "parentUuid": "12bb251f_f1bc87fa",
       "revId": "d4e7c8d57a3ca0f1e799398cc374a60ceca9f218",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
