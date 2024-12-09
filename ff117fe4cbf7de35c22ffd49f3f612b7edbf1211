@@ -989,6 +989,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a7308f_9fa66a50",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-09T17:29:28Z",
+      "side": 1,
+      "message": "Mostly this comment was here for \"surely we can have a deleter for the CTX object\" and indeed we do and I see you\u0027ve converted to it now, so I think this is fine.",
+      "parentUuid": "fd917d0f_024c12a7",
+      "revId": "ff117fe4cbf7de35c22ffd49f3f612b7edbf1211",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488e7075_b19fc2ea",
