@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cda99c4_a07950a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-09T23:19:11Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "dacf8f74c74417ae4f0e8a248540bc71ada2222d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc398918_93b884d6",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 15
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-09T23:19:11Z",
+      "side": 1,
+      "message": "Confirmed %k1 and %k2 are temporary registers in the SysV ABI. I actually can\u0027t find any documentation either way on Win64, but I assume they\u0027re also meant to be temporary.",
+      "revId": "dacf8f74c74417ae4f0e8a248540bc71ada2222d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
