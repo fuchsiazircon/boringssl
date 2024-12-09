@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479f3f44_8550314c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-09T19:20:53Z",
+      "side": 1,
+      "message": "```suggestion\nMove ML-DSA and Keccak into the FIPS module.\n```",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c831f5_ce8ea21a",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-09T19:20:53Z",
+      "side": 1,
+      "message": "Do we want these to be strictly \u003d\u003d at the moment?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
