@@ -34,6 +34,24 @@
       "parentUuid": "1f8c5b4d_105c5649",
       "revId": "bc1ec732e8204c5e12b4c389969c8b5999ea0247",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b61ade_1c9d7bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2024-12-09T20:50:38Z",
+      "side": 1,
+      "message": "I carefully reviewed that this only touches fuzz corpus files (:",
+      "parentUuid": "987b7d78_c87a49f4",
+      "revId": "bc1ec732e8204c5e12b4c389969c8b5999ea0247",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
