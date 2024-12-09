@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a580bf_3cff9a56",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950e2a7f_415a5fc5",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b98af29_d479f59e",
@@ -67,6 +85,24 @@
       "writtenOn": "2024-12-04T20:15:35Z",
       "side": 1,
       "message": "Nit: All the \"It returns 1 on success\" comments are now wrong. 😊",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec2d3f4a_8523ea32",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b98af29_d479f59e",
       "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -106,6 +142,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9d8ef2_3a15e655",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "214ec419_ed040da6",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d6d1c2c_f4e44b6c",
@@ -119,6 +173,24 @@
       "writtenOn": "2024-12-04T20:15:35Z",
       "side": 1,
       "message": "I guess we could go either way, but I\u0027ve been thinking we keep the tests testing public APIs when we can, since that\u0027s the actual behavior we care about. Though what to do when we need to call into internal functions alongside it, I dunno. Adding mldsa/internal.h wrappers for that sounds kind of annoying.",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae15228_4672170c",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "I don\u0027t think that we can avoid calling BCM functions in tests, although I agree with using public functions most of the time.",
+      "parentUuid": "1d6d1c2c_f4e44b6c",
       "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -140,6 +212,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856be264_914e7aca",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "(Hmm, clangd trying to be helpful.)",
+      "parentUuid": "d2f81979_04677bd6",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14e468a_41a9e08b",
@@ -157,6 +247,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "260b3b04_12d35be1",
+        "filename": "include/openssl/bcm_public.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "Duplicated into bcm_interface.h and added static_asserts to ensure that they\u0027re the same.",
+      "parentUuid": "d14e468a_41a9e08b",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bdd6e60_ea9cd977",
@@ -170,6 +278,24 @@
       "writtenOn": "2024-12-04T20:15:35Z",
       "side": 1,
       "message": "`// IWYU pragma: export` will stop tools from forcing everyone separately include `bcm_public.h` but, per comment, I\u0027m hoping we can just avoid the need for tihs.",
+      "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe77118_622f7006",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-09T18:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdd6e60_ea9cd977",
       "revId": "5f0563fe08d18b327afcb5a930cca85a761390ce",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
