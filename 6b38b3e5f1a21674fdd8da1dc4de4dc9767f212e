@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bd5150_963be5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3767313
+      },
+      "writtenOn": "2024-12-09T19:04:33Z",
+      "side": 1,
+      "message": "I provided a basic explanation in the .bazelrc file, but to clarify the situations in which this is causing issues. We recently had two failure cases due to depending on boringssl:\n1. Compiling with an older compiler meant that certain warnings came up while compiling boringssl sources. I believe they were all false positives.\n2. If any global warning options (in our bazelrc) are defined for which boringssl would cause warnings, the Werror makes it fail.\n\nFor these reasons, it seems unreasonable for Werror to be applied at the target definition level, because it imposes that option on every compilation context that boringssl could find itself being compiled in, which is out of your control, and the responsibility of users. So, I moved it to this project\u0027s .bazelrc file, since, I presume, you want to strictly enforce that in your own builds / CI.",
+      "revId": "6b38b3e5f1a21674fdd8da1dc4de4dc9767f212e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
