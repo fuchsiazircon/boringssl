@@ -371,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f2675cf_d71fb1d9",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-10T22:25:45Z",
+      "side": 1,
+      "message": "Afte fiddling for a bit, for the cost of only one bit, it\u0027s awfully handy to have, imo. It allows me to make decisions after the hanshake without resorting to the callback. As for the rest yeah, that shouldn\u0027t be there past the handshake even with a more efficient data structure.",
+      "parentUuid": "c89c3da2_5e24b666",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b2e7895_05c88f45",
         "filename": "ssl/internal.h",
         "patchSetId": 5
