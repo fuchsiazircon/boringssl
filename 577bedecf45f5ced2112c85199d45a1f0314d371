@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d502c3f9_46596f83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479f3f44_8550314c",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cdfc770_1d90d4a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-10T19:23:13Z",
       "side": 1,
       "message": "is this a programmer error and BSSL_CHECK instead of returning an error?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6368d1f4_ba3da6d5",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:18Z",
+      "side": 1,
+      "message": "Fair point. I\u0027ve removed the `seed_len` argument and callers of the BCM API are trusted to get that stuff correct.",
+      "parentUuid": "9cdfc770_1d90d4a2",
       "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3087b838_768c313d",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261716f7_4316afef",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac35f096_2169e029",
@@ -69,6 +123,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520caab5_be9cedf0",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac35f096_2169e029",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9c831f5_ce8ea21a",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-12-09T19:20:53Z",
       "side": 1,
       "message": "Do we want these to be strictly \u003d\u003d at the moment?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db2354c_e001ec2c",
+        "filename": "crypto/mldsa/mldsa.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c831f5_ce8ea21a",
       "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
