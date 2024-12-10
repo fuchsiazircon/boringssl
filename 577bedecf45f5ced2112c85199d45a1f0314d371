@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cdfc770_1d90d4a2",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-10T19:23:13Z",
+      "side": 1,
+      "message": "is this a programmer error and BSSL_CHECK instead of returning an error?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261716f7_4316afef",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-10T19:23:13Z",
+      "side": 1,
+      "message": "Is this a programmer error and a BSSL_CHECK instead of a failure?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9c831f5_ce8ea21a",
         "filename": "crypto/mldsa/mldsa.cc",
         "patchSetId": 19
