@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6ff5d6_ca67a805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-10T18:31:07Z",
+      "side": 1,
+      "message": "So adam seems to have worked through the handshake bits and that looks good to me, I know he\u0027s reviewed my rototoilling of the crypto bits, and I don\u0027t really want to approve my own shredding.  David could you have a quick look on behalf of both of us again, I think this is just ready to land.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
