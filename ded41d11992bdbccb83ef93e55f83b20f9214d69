@@ -16,6 +16,262 @@
       "message": "So adam seems to have worked through the handshake bits and that looks good to me, I know he\u0027s reviewed my rototoilling of the crypto bits, and I don\u0027t really want to approve my own shredding.  David could you have a quick look on behalf of both of us again, I think this is just ready to land.",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0ead89_49ec3d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Only looked at the header files so far.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb3648f_63075674",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Nit: for newer RFCs, the rfc-editor.org URL hosts a slightly nicer HTML output, rather than the text output post-processed to HTML.\nhttps://www.rfc-editor.org/rfc/rfc9383.html\n\nDitto throughout.\n\nI do not know why the URLs are different. The IETF is bizarre.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e9c754_b8301217",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Any reason `SPAKE2PLUS_register` takes these values as fixed-length arrays, while these use variable-length ones?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f0b193_b06d91ff",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3357d9_923c50ea",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Optional: Are we concerned about adding other curves in the future, or generalizing the API for other PAKEs? If not, we could just use fixed-width outputs for each of these.",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a90026_27ef25e6",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Now that we\u0027re C++, this can be a `bssl::ScopedCBB`. No need to call `CBB_zero` (actually this was already unnecessary in C) or `CBB_cleanup`.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3caa9e_e780be59",
+        "filename": "crypto/spake2plus/spake2plus.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Guessing you meant to delete this in favor of `internal.h`?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b91bcd_746f1856",
+        "filename": "include/openssl/base.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Is this still needed if this is no longer part of the public API?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5398408e_b10b3cec",
+        "filename": "include/openssl/err.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Stray change?\n\n(Although, ugh, convincing clang-format to not reformat this will be annoying.)",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d70434_0508ed9e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3674,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Is it even possible to use this when `SPAKE2PLUS_register` isn\u0027t public API?\n\nIdle thought: if the point of the separate \"register\" operation is just to skip a medium-but-not-devastatingly expensive operation, we could just hide the register call inside here and take the password. You\u0027d still get to save re-computing the register step by making multiple connections with the same `SSL_CREDENTIAL` object. You\u0027d just be unable to save the computation across processes.\n\nDunno if that\u0027s a thing we care about. If it doesn\u0027t matter right now, but we\u0027re worried it might later, we can always add separate APIs to configure an `SSL_CREDENTIAL` with pre-computed registration into.\n\nEdit: Oh, I guess the idea is that the verifier never sees the password, just the registration outputs, so I guess that doesn\u0027t quite work.",
+      "range": {
+        "startLine": 3674,
+        "startChar": 4,
+        "endLine": 3674,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551d7024_c4235bdc",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3684,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 3684,
+        "startChar": 4,
+        "endLine": 3684,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1403e6ee_e919b098",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Any reason not to just use the existing ClientHello callback? Then we get async support for free, and don\u0027t have to worry about processing order and such.\n\nAdmittedly, parsing the stuff out of `SSL_CLIENT_HELLO` is not exactly nice. We could maybe add APIs for that I guess?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b8008d_635e3d7d",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "Can this be uniquely determined from the selected `SSL_CREDENTIAL`? ISTM that, if you picked a SPAKE2PLUS_V1 `SSL_CREDENTAL`, this will be equal to `TLS1_3_NAMED_PAKE_SPAKE2PLUSV1`. And if you didn\u0027t, it will be zero.\n\nThere\u0027s already a `SSL_get0_selected_credential`. Although, admittedly, it does have a couple of drawbacks:\n\n1. It is not retained after the handshake (probably for the best because we don\u0027t want to keep the cert alive longer than you need), so you have to sample it before we toss `hs` and remember it. Info callback would work.\n\n2. Going from the `SSL_get0_selected_credential`\u0027s return value to the PAKE is mildly tricky. You can check the `SSL_CREDENTIAL` by pointer equality to one you configured, or you can attach ex_data to the `SSL_CREDENTIAL`. We could add better options for that if we want.\n\nMostly a question of how much do we care about adding 2 bytes of per-connection memory. There is a \"only pay for what you use\" option with existing APIs, but it\u0027s not pleasant. *shrug*",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b358cc_4202b468",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 22459,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-10T23:26:10Z",
+      "side": 1,
+      "message": "I suppose then we need a Go SPAKE implementation, but it is a bit silly that we don\u0027t actually test the protocol here. 😊 Guess we could file a bug to fill this in if we don\u0027t want to wait for that?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
