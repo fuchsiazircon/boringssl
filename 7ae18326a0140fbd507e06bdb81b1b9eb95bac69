@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6570dd1_15af494d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:32Z",
+      "side": 1,
+      "message": "But the tests are still outside of the module, no?",
+      "parentUuid": "836287cb_89b880aa",
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a46a519_c01df099",
         "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
         "patchSetId": 18
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-10T19:26:57Z",
       "side": 1,
       "message": "returns a bcm::status, not 1 or 0.",
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2456d9a3_9075dd34",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a46a519_c01df099",
       "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38201b7b_5d96191d",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bb67d6_5b9fb215",
+      "range": {
+        "startLine": 2004,
+        "startChar": 0,
+        "endLine": 2004,
+        "endChar": 59
+      },
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96296bcf_55fd21de",
@@ -75,6 +135,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d9db0b_515e6c3a",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96296bcf_55fd21de",
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b70811e_022b6ca7",
@@ -88,6 +166,24 @@
       "writtenOn": "2024-12-10T19:26:57Z",
       "side": 1,
       "message": "BSSL_CHECK?",
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18979826_e2831cd7",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-10T23:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b70811e_022b6ca7",
       "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
