@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac35f096_2169e029",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-10T19:26:24Z",
+      "side": 1,
+      "message": "BSSL_CHECK?",
+      "revId": "577bedecf45f5ced2112c85199d45a1f0314d371",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9c831f5_ce8ea21a",
         "filename": "crypto/mldsa/mldsa.cc",
         "patchSetId": 19
