@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee199cb_9bdca346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-11T02:18:07Z",
+      "side": 1,
+      "message": "Based on https://go-review.googlesource.com/c/sys/+/620256, I gather that it was fixed sometime in macOS 12, but not the initial release of macOS 12. We cannot *quite* depend on that yet per https://github.com/google/oss-policies-info/blob/main/foundational-cxx-support-matrix.md, but either way, I agree it\u0027s just not worth bothering with this.",
+      "revId": "77f13f5ca41e0584f16fc856f05722908737380f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
