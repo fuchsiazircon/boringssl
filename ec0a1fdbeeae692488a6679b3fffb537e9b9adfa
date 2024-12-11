@@ -16,6 +16,24 @@
       "message": "This prohibits a module from supporting both modes, I think this should be a different command and that ACVP.md should be updated accordingly.",
       "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6784ef_0378ca00",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/ecdsa.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-12-11T22:17:23Z",
+      "side": 1,
+      "message": "\u003e This prohibits a module from supporting both modes\n\nCan you expand on this thought? I\u0027m not sure I follow.",
+      "parentUuid": "25d3a5d6_9c21bfb8",
+      "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
