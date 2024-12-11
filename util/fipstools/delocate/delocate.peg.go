@@ -7292,7 +7292,7 @@ func (p *Asm) Init(options ...func(*Asm) error) error {
 			position, tokenIndex = position922, tokenIndex922
 			return false
 		},
-		/* 57 Offset <- <('+'? '-'? (('0' ('b' / 'B') ('0' / '1')+) / ('0' ('x' / 'X') ([0-9] / [0-9] / ([a-f] / [A-F]))+) / [0-9]+))> */
+		/* 57 Offset <- <('+'? '-'? (('0' ('b' / 'B') ('0' / '1')+) / ('0' ('x' / 'X') ([0-9] / [0-9] / ([a-f] / [A-F]))+) / ([0-9]+ ('.' [0-9]+)?)))> */
 		func() bool {
 			position926, tokenIndex926 := position, tokenIndex
 			{
@@ -7490,6 +7490,32 @@ func (p *Asm) Init(options ...func(*Asm) error) error {
 					l958:
 						position, tokenIndex = position958, tokenIndex958
 					}
+					{
+						position959, tokenIndex959 := position, tokenIndex
+						if buffer[position] != rune('.') {
+							goto l959
+						}
+						position++
+						if c := buffer[position]; c < rune('0') || c > rune('9') {
+							goto l959
+						}
+						position++
+					l961:
+						{
+							position962, tokenIndex962 := position, tokenIndex
+							if c := buffer[position]; c < rune('0') || c > rune('9') {
+								goto l962
+							}
+							position++
+							goto l961
+						l962:
+							position, tokenIndex = position962, tokenIndex962
+						}
+						goto l960
+					l959:
+						position, tokenIndex = position959, tokenIndex959
+					}
+				l960:
 				}
 			l932:
 				add(ruleOffset, position927)
@@ -7501,104 +7527,104 @@ func (p *Asm) Init(options ...func(*Asm) error) error {
 		},
 		/* 58 Section <- <([a-z] / [A-Z] / '@')+> */
 		func() bool {
-			position959, tokenIndex959 := position, tokenIndex
+			position963, tokenIndex963 := position, tokenIndex
 			{
-				position960 := position
+				position964 := position
 				{
-					position963, tokenIndex963 := position, tokenIndex
+					position967, tokenIndex967 := position, tokenIndex
 					if c := buffer[position]; c < rune('a') || c > rune('z') {
-						goto l964
+						goto l968
 					}
 					position++
-					goto l963
-				l964:
-					position, tokenIndex = position963, tokenIndex963
+					goto l967
+				l968:
+					position, tokenIndex = position967, tokenIndex967
 					if c := buffer[position]; c < rune('A') || c > rune('Z') {
-						goto l965
+						goto l969
 					}
 					position++
-					goto l963
-				l965:
-					position, tokenIndex = position963, tokenIndex963
+					goto l967
+				l969:
+					position, tokenIndex = position967, tokenIndex967
 					if buffer[position] != rune('@') {
-						goto l959
+						goto l963
 					}
 					position++
 				}
-			l963:
-			l961:
+			l967:
+			l965:
 				{
-					position962, tokenIndex962 := position, tokenIndex
+					position966, tokenIndex966 := position, tokenIndex
 					{
-						position966, tokenIndex966 := position, tokenIndex
+						position970, tokenIndex970 := position, tokenIndex
 						if c := buffer[position]; c < rune('a') || c > rune('z') {
-							goto l967
+							goto l971
 						}
 						position++
-						goto l966
-					l967:
-						position, tokenIndex = position966, tokenIndex966
+						goto l970
+					l971:
+						position, tokenIndex = position970, tokenIndex970
 						if c := buffer[position]; c < rune('A') || c > rune('Z') {
-							goto l968
+							goto l972
 						}
 						position++
-						goto l966
-					l968:
-						position, tokenIndex = position966, tokenIndex966
+						goto l970
+					l972:
+						position, tokenIndex = position970, tokenIndex970
 						if buffer[position] != rune('@') {
-							goto l962
+							goto l966
 						}
 						position++
 					}
+				l970:
+					goto l965
 				l966:
-					goto l961
-				l962:
-					position, tokenIndex = position962, tokenIndex962
+					position, tokenIndex = position966, tokenIndex966
 				}
-				add(ruleSection, position960)
+				add(ruleSection, position964)
 			}
 			return true
-		l959:
-			position, tokenIndex = position959, tokenIndex959
+		l963:
+			position, tokenIndex = position963, tokenIndex963
 			return false
 		},
 		/* 59 SegmentRegister <- <('%' ([c-g] / 's') ('s' ':'))> */
 		func() bool {
-			position969, tokenIndex969 := position, tokenIndex
+			position973, tokenIndex973 := position, tokenIndex
 			{
-				position970 := position
+				position974 := position
 				if buffer[position] != rune('%') {
-					goto l969
+					goto l973
 				}
 				position++
 				{
-					position971, tokenIndex971 := position, tokenIndex
+					position975, tokenIndex975 := position, tokenIndex
 					if c := buffer[position]; c < rune('c') || c > rune('g') {
-						goto l972
+						goto l976
 					}
 					position++
-					goto l971
-				l972:
-					position, tokenIndex = position971, tokenIndex971
+					goto l975
+				l976:
+					position, tokenIndex = position975, tokenIndex975
 					if buffer[position] != rune('s') {
-						goto l969
+						goto l973
 					}
 					position++
 				}
-			l971:
+			l975:
 				if buffer[position] != rune('s') {
-					goto l969
+					goto l973
 				}
 				position++
 				if buffer[position] != rune(':') {
-					goto l969
+					goto l973
 				}
 				position++
-				add(ruleSegmentRegister, position970)
+				add(ruleSegmentRegister, position974)
 			}
 			return true
-		l969:
-			position, tokenIndex = position969, tokenIndex969
+		l973:
+			position, tokenIndex = position973, tokenIndex973
 			return false
 		},
 	}
