@@ -70,6 +70,24 @@
       "parentUuid": "a63c31f1_279b2f8b",
       "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec8ff57_c9d6812a",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/ecdsa.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-12-11T22:51:45Z",
+      "side": 1,
+      "message": "Added an ACVP.md update in patchset 3.\n\nThanks!",
+      "parentUuid": "afbfd411_9c25e1b4",
+      "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
