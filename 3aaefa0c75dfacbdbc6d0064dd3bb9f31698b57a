@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea30dd8_2d420cf3",
+        "filename": "crypto/mlkem/mlkem_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-11T22:58:38Z",
+      "side": 1,
+      "message": "Should we just call the BCM functions directly for this in the tests without having these wrappers?",
+      "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
