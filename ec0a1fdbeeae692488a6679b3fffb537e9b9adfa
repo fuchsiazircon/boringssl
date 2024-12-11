@@ -52,6 +52,24 @@
       "parentUuid": "9e6784ef_0378ca00",
       "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbfd411_9c25e1b4",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/ecdsa.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-11T22:44:15Z",
+      "side": 1,
+      "message": "Oh I\u0027m sorry, I thought this was rewriting for sigGen, not keyGen. Indeed, this is fine, although still needs an update to ACVP.md.",
+      "parentUuid": "a63c31f1_279b2f8b",
+      "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
