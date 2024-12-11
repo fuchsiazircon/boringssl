@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad51312b_d252c5c0",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-11T17:38:15Z",
+      "side": 1,
+      "message": "nope, these should also be fixed.",
+      "parentUuid": "23e9c754_b8301217",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82f0b193_b06d91ff",
         "filename": "crypto/spake2plus/internal.h",
         "patchSetId": 43
