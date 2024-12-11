@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d3a5d6_9c21bfb8",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/ecdsa.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-11T22:10:52Z",
+      "side": 1,
+      "message": "This prohibits a module from supporting both modes, I think this should be a different command and that ACVP.md should be updated accordingly.",
+      "revId": "ec0a1fdbeeae692488a6679b3fffb537e9b9adfa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
