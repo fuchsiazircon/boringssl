@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59e3221_0fd16387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-11T23:02:56Z",
+      "side": 1,
+      "message": "Ahh yes they are not in the fips module, and gerrit kind of fooled me about the new files vs the old files, meh, what you have is fine.",
+      "parentUuid": "a6570dd1_15af494d",
+      "revId": "7ae18326a0140fbd507e06bdb81b1b9eb95bac69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a46a519_c01df099",
