@@ -16,6 +16,24 @@
       "message": "Should we just call the BCM functions directly for this in the tests without having these wrappers?",
       "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f1a812_8631d827",
+        "filename": "crypto/mlkem/mlkem_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-11T23:00:58Z",
+      "side": 1,
+      "message": "Where possible, tests should exercise the public functions. ML-KEM is a little special in that we don\u0027t have public functions for -87. But I rather suspect that we will in the future and thus having those wrappers here means that we can test the -65 public functions for now too.",
+      "parentUuid": "dea30dd8_2d420cf3",
+      "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
