@@ -16,6 +16,24 @@
       "message": "Leaving an unresolved comment here just this doesn\u0027t slip through. 😊",
       "revId": "2734ae8b91b3d683f1e8690e5e5661f49b3fcf70",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb4b78f_ccacbf8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-11T21:36:12Z",
+      "side": 1,
+      "message": "I think it looks fine. OpenSSL AUTHORS looks like https://github.com/openssl/openssl/blob/master/AUTHORS.md and CONTRIBUTING looks fine.",
+      "parentUuid": "85aa0a00_1c8eaa4e",
+      "revId": "2734ae8b91b3d683f1e8690e5e5661f49b3fcf70",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
