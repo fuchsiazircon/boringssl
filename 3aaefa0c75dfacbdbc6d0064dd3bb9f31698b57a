@@ -34,6 +34,24 @@
       "parentUuid": "dea30dd8_2d420cf3",
       "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144f34e2_fabdb35d",
+        "filename": "crypto/mlkem/mlkem_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-11T23:12:45Z",
+      "side": 1,
+      "message": "I\u0027m confused by your answer - we have public functions for mlkem for both 768 and 1024 today. (Not for ML-DSA).  *these* functions for mlkem aren\u0027t public and I don\u0027t think we have plans to make them so, they were always in internal before and\nonly used for tests. I agree with using the *public* mlkem functions in here.",
+      "parentUuid": "b8f1a812_8631d827",
+      "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
