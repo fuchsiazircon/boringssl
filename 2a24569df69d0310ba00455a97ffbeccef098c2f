@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfddf07_a223c037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-12T19:42:59Z",
+      "side": 1,
+      "message": "Nit: May as well use an externally accessible URL\nhttps://github.com/llvm/llvm-project/commit/97ff96173abc0e914d5c8716ccc6356342aca043",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 92
+      },
+      "revId": "2a24569df69d0310ba00455a97ffbeccef098c2f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
