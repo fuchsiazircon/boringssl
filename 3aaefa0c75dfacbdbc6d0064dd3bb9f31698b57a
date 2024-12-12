@@ -52,6 +52,24 @@
       "parentUuid": "b8f1a812_8631d827",
       "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510b8f4d_219e7155",
+        "filename": "crypto/mlkem/mlkem_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-12T19:54:32Z",
+      "side": 1,
+      "message": "Ahh I see this is because the test templates expect the old function signature, not the BCM format. \n\nImo the template should either use 1) the public function (and call that) or when that doesn\u0027t exist because the function has no public version and it is internal/for tests expect to call the BCM api?",
+      "parentUuid": "144f34e2_fabdb35d",
+      "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
