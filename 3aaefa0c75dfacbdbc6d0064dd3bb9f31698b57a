@@ -70,6 +70,24 @@
       "parentUuid": "144f34e2_fabdb35d",
       "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2e3dff_6d25ae74",
+        "filename": "crypto/mlkem/mlkem_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-13T19:35:06Z",
+      "side": 1,
+      "message": "(Talked over chat. Have renamed functions as requested.)",
+      "parentUuid": "510b8f4d_219e7155",
+      "revId": "3aaefa0c75dfacbdbc6d0064dd3bb9f31698b57a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
