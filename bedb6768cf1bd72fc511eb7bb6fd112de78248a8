@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3461e8b_7ef5cd67",
+        "filename": "crypto/fipsmodule/modes/ctr.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-14T00:19:29Z",
+      "side": 1,
+      "message": "This is just moving, but this first sentence makes no sense 😊\n\n(Also, only a single space after periods.)",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 66
+      },
+      "revId": "bedb6768cf1bd72fc511eb7bb6fd112de78248a8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
