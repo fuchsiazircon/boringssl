@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e779e50c_bc01804d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-12-14T20:13:35Z",
+      "side": 1,
+      "message": "Just a tiny docs fix I noticed implementing TLS1.3 KDF ACVP in the Go module wrapper.\n\nThanks again!",
+      "revId": "6c6a1d70797e9fc2b4f6d1983cbf1154003d93fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
