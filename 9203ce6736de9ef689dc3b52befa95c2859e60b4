@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da001e74_ebc15228",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-14T00:37:49Z",
+      "side": 1,
+      "message": "This used to clear the `GCM128_KEY` because it was in `gcm`. Should it clear `key` too now? (Although it never cleared `ks` before.)",
+      "revId": "9203ce6736de9ef689dc3b52befa95c2859e60b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
