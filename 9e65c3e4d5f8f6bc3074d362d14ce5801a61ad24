@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3003c03_efe5da0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-15T21:10:27Z",
+      "side": 1,
+      "message": "Oops, this broke the alignment requirement on the SSSE3 GHASH implementation.\n\nReally embarrassing thing is that this was caught by SDE, and I even ran SDE bots manually. I just wasn\u0027t paying attention.\nhttps://ci.chromium.org/ui/p/boringssl/builders/try/linux_sde/b8728622696347605041/overview\n\nI think I\u0027ll remove the alignment requirement becasuse that impl no longer pulls its weight.",
+      "revId": "9e65c3e4d5f8f6bc3074d362d14ce5801a61ad24",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
