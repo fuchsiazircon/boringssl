@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29bc3ad_3dae1d06",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-16T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3055a2_4c2785b3",
+      "range": {
+        "startLine": 1535,
+        "startChar": 37,
+        "endLine": 1535,
+        "endChar": 38
+      },
+      "revId": "c31d39d90a6aaad0792e0dd51e68ea56635b14bc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7343486_0c85c650",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-16T19:21:31Z",
       "side": 1,
       "message": "\"thus is\"",
+      "range": {
+        "startLine": 706,
+        "startChar": 36,
+        "endLine": 706,
+        "endChar": 37
+      },
+      "revId": "c31d39d90a6aaad0792e0dd51e68ea56635b14bc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f82ff32_f3656656",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-16T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7343486_0c85c650",
       "range": {
         "startLine": 706,
         "startChar": 36,
