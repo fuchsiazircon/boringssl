@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7aa3248_077b2f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-16T22:31:59Z",
+      "side": 1,
+      "message": "Given the proposed addition of VAES+AVX2 I\u0027m leaning slightly torwards taking this route for now, to reduce the number of different code paths for now.  But let me know what you think.  (I was hoping for the \"same\" code to work on both 512-bit and 256-bit, but oh well...)",
+      "revId": "654ab15171e9564e534b637f9dbf697c243537df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
