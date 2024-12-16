@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc282597_3ccb3f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2024-12-16T22:37:35Z",
+      "side": 1,
+      "message": "These changes also affect Intel Macs where AVX-512 is ignored and also non-x86_64 systems that emulate AVX2 but not AVX-512 (e.g. Windows ARM64, IIRC).",
+      "revId": "9a5db2ce14581ee9ad46c0fbe42e1257df625bc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
