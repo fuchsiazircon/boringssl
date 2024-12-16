@@ -16,6 +16,24 @@
       "message": "These changes also affect Intel Macs where AVX-512 is ignored and also non-x86_64 systems that emulate AVX2 but not AVX-512 (e.g. Windows ARM64, IIRC).",
       "revId": "9a5db2ce14581ee9ad46c0fbe42e1257df625bc6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5623265_1e4ebab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2024-12-16T22:45:24Z",
+      "side": 1,
+      "message": "If those platforms enumerate VAES support, then yes that\u0027s correct.  I have optimized this code for AMD Zen 3, but it supports any platform with VAES and AVX2.",
+      "parentUuid": "fc282597_3ccb3f83",
+      "revId": "9a5db2ce14581ee9ad46c0fbe42e1257df625bc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
