@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe25321f_33e8f9de",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-17T18:23:19Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "4de1047d5455a740f6a9abbc61de0a986d522a57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017391ed_88b97f42",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2024-12-17T18:23:19Z",
+      "side": 1,
+      "message": "Not important, but `vpaes_capable` returns an `int` above.",
+      "range": {
+        "startLine": 229,
+        "startChar": 7,
+        "endLine": 229,
+        "endChar": 11
+      },
+      "revId": "4de1047d5455a740f6a9abbc61de0a986d522a57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
