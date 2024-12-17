@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ebbd38_2536ce05",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-17T20:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe25321f_33e8f9de",
+      "revId": "4de1047d5455a740f6a9abbc61de0a986d522a57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "017391ed_88b97f42",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-17T18:23:19Z",
       "side": 1,
       "message": "Not important, but `vpaes_capable` returns an `int` above.",
+      "range": {
+        "startLine": 229,
+        "startChar": 7,
+        "endLine": 229,
+        "endChar": 11
+      },
+      "revId": "4de1047d5455a740f6a9abbc61de0a986d522a57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3803bf_4ea65f08",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-17T20:12:40Z",
+      "side": 1,
+      "message": "Really should be `bool`, but I\u0027ll leave the great `bool`-ification to later. 😊",
+      "parentUuid": "017391ed_88b97f42",
       "range": {
         "startLine": 229,
         "startChar": 7,
