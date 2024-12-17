@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fba6bfd_89fca8a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2024-12-17T21:53:15Z",
+      "side": 1,
+      "message": "Just a small docs update I noticed while implementing a module wrapper with ivGen\u003dinternal capability.\n\nThanks again! 🙇",
+      "revId": "ee415aebd1a32a839770d0ccc564df47732e7fca",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
