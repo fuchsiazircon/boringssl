@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96ac77b_b9e24be3",
+        "filename": "crypto/slhdsa/slhdsa_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2024-12-18T16:01:58Z",
+      "side": 1,
+      "message": "The fact that this has been baked into places while NIST was dallying around is just sad.",
+      "revId": "7e6ebd7f2f14bea39b48b388687ea1c4b7c5b464",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
