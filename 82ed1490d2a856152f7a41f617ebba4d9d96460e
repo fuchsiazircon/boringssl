@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37f6ba7_68e92d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3767313
+      },
+      "writtenOn": "2024-12-19T20:07:54Z",
+      "side": 1,
+      "message": "Friendly ping. This is a pretty simple CL.",
+      "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
