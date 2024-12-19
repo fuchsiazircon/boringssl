@@ -16,6 +16,24 @@
       "message": "Friendly ping. This is a pretty simple CL.",
       "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d68740d_6fec6c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-19T21:08:12Z",
+      "side": 1,
+      "message": "Ah yeah, sorry, asked some Bazel folks whether this was indeed best practice (the lack of clear docs here is annoying), and whether we should be moving other stuff out. Never heard back so... eh, this is consistent with what little I understand of Bazel, so let\u0027s land this.",
+      "parentUuid": "b37f6ba7_68e92d87",
+      "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
