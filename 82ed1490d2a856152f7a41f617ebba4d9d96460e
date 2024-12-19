@@ -34,6 +34,24 @@
       "parentUuid": "b37f6ba7_68e92d87",
       "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f952d2_efd43da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3767313
+      },
+      "writtenOn": "2024-12-19T23:25:59Z",
+      "side": 1,
+      "message": "Yeah, the lack of guidance is a bit annoying here (and this is not the first lib I encountered with a similar issue). For what it\u0027s worth, in my limited experience so far with Bazel (as opposed to blaze ;) ), it would seem preferable to avoid having copts on targets as much as possible (basically, only when absolutely necessary, e.g., \"-std\u003dc99\" for some C sources, or the \"-f..\" options) since what copts make sense (or even work at all) depends on the toolchain used, which you only control for your own builds (therefore, copts should be in your own .bazelrc).",
+      "parentUuid": "2d68740d_6fec6c18",
+      "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
