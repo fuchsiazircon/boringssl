@@ -52,6 +52,24 @@
       "parentUuid": "2d68740d_6fec6c18",
       "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3055864_4e84c5ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2024-12-20T22:39:15Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s my understanding as well. But it doesn\u0027t square well with .bazelrc having much weaker select() capabilities, and Bazel not having enough high-level mechanisms to, e.g., coordinate between modules on, say, C language version.",
+      "parentUuid": "86f952d2_efd43da0",
+      "revId": "82ed1490d2a856152f7a41f617ebba4d9d96460e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
