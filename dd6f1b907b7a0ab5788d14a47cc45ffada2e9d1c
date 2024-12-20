@@ -76,6 +76,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b772fc6d_a6e73bf6",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a05fdc_333feb9a",
+      "range": {
+        "startLine": 484,
+        "startChar": 38,
+        "endLine": 484,
+        "endChar": 44
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0041d52b_0aeabac0",
@@ -89,6 +113,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "I don\u0027t think acvVersion ever appears in the same JSON object as the other fields here?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feec0c2d_7f581a30",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "It is in a different object at the same level.",
+      "parentUuid": "0041d52b_0aeabac0",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -138,6 +180,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e45f4f_b63f162a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "d0440ff1_068465eb",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5083b0d3_c7dfb5b6",
@@ -151,6 +211,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "\"unmarshal\" rather than \"marshal\". Also, why not return this error since the function already returns one?",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328a558c_fce8e122",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Corrected. Did not consider this as an error; updated to return this as error.",
+      "parentUuid": "5083b0d3_c7dfb5b6",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -172,6 +250,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b8efaa_cee7dacb",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Always worth catching more error cases. Added logic to check for multiple vsIDs.",
+      "parentUuid": "729e7441_bf15d41a",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f384b7_5ec19b06",
@@ -185,6 +281,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "You are unmarshaling twice, which is quite inefficient given the size of the JSON being processed here.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a49c95_6dacb41f",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Removed. Do one unmarshaling and pass that data around.",
+      "parentUuid": "61f384b7_5ec19b06",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -206,6 +320,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e1deba_934f033e",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Corrected. Same as above for why this error.",
+      "parentUuid": "09c60c38_baf9e599",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d33d426_7419113f",
@@ -219,6 +351,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "I think you expect exactly two elements in the slice. The first should not have a vsId and the second must.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef20800b_f7d3ee1a",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Agree - two elements in the slice. I don\u0027t know of anything that prevents the order of the elements from changing so that\u0027s why iterating through both.",
+      "parentUuid": "7d33d426_7419113f",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -246,6 +396,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be384be_334c60a8",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0fa32ef_502a9716",
+      "range": {
+        "startLine": 544,
+        "startChar": 65,
+        "endLine": 544,
+        "endChar": 66
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488a36fe_df90164a",
@@ -259,6 +433,30 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "This is only a single result so the name should be singular.",
+      "range": {
+        "startLine": 546,
+        "startChar": 5,
+        "endLine": 546,
+        "endChar": 22
+      },
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd1fe87_d41e25a0",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488a36fe_df90164a",
       "range": {
         "startLine": 546,
         "startChar": 5,
@@ -300,6 +498,24 @@
           ]
         }
       ],
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749f71dd_46d59bb1",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8aa0f87_f36abf26",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -349,6 +565,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65add649_4e232f02",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done. Not sure how the blank line got in the wrong place.",
+      "parentUuid": "3ae57f2c_850d0e79",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f26ec2e_fb92fada",
@@ -384,6 +618,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "931b673e_07dd3735",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "0f26ec2e_fb92fada",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "342ca96a_d95efb19",
@@ -397,6 +649,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "I think you should parse once, and pass a parsed form into getVector...",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa25e47_17ccf1e8",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Agree. Decode here and unmarshal (only once) below.",
+      "parentUuid": "342ca96a_d95efb19",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -456,6 +726,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda73a9c_a727335b",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "32cd6d22_e077900a",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb0e9fa1_bdda0298",
@@ -469,6 +757,24 @@
       "writtenOn": "2024-12-05T20:11:18Z",
       "side": 1,
       "message": "wrap at 80 chars for comments.",
+      "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12c58f7_e625945b",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2024-12-20T17:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0e9fa1_bdda0298",
       "revId": "dd6f1b907b7a0ab5788d14a47cc45ffada2e9d1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
