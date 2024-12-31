@@ -64,7 +64,6 @@ set(
   crypto/fipsmodule/ec/felem.cc.inc
   crypto/fipsmodule/ec/oct.cc.inc
   crypto/fipsmodule/ec/p224-64.cc.inc
-  crypto/fipsmodule/ec/p256-nistz.cc.inc
   crypto/fipsmodule/ec/p256.cc.inc
   crypto/fipsmodule/ec/scalar.cc.inc
   crypto/fipsmodule/ec/simple.cc.inc
@@ -628,8 +627,8 @@ set(
   crypto/fipsmodule/digest/md32_common.h
   crypto/fipsmodule/ec/builtin_curves.h
   crypto/fipsmodule/ec/internal.h
+  crypto/fipsmodule/ec/p256-internal.h
   crypto/fipsmodule/ec/p256-nistz-table.h
-  crypto/fipsmodule/ec/p256-nistz.h
   crypto/fipsmodule/ec/p256_table.h
   crypto/fipsmodule/ecdsa/internal.h
   crypto/fipsmodule/keccak/internal.h
@@ -744,7 +743,6 @@ set(
   crypto/fipsmodule/bn/bn_test.cc
   crypto/fipsmodule/cmac/cmac_test.cc
   crypto/fipsmodule/ec/ec_test.cc
-  crypto/fipsmodule/ec/p256-nistz_test.cc
   crypto/fipsmodule/ec/p256_test.cc
   crypto/fipsmodule/ecdsa/ecdsa_test.cc
   crypto/fipsmodule/hkdf/hkdf_test.cc
@@ -842,7 +840,7 @@ set(
   crypto/fipsmodule/cmac/cavp_aes192_cmac_tests.txt
   crypto/fipsmodule/cmac/cavp_aes256_cmac_tests.txt
   crypto/fipsmodule/ec/ec_scalar_base_mult_tests.txt
-  crypto/fipsmodule/ec/p256-nistz_tests.txt
+  crypto/fipsmodule/ec/p256-tests.txt
   crypto/fipsmodule/ecdsa/ecdsa_sign_tests.txt
   crypto/fipsmodule/ecdsa/ecdsa_verify_tests.txt
   crypto/fipsmodule/keccak/keccak_tests.txt
