@@ -75,7 +75,6 @@
 #include "ec/felem.cc.inc"
 #include "ec/oct.cc.inc"
 #include "ec/p224-64.cc.inc"
-#include "ec/p256-nistz.cc.inc"
 #include "ec/p256.cc.inc"
 #include "ec/scalar.cc.inc"
 #include "ec/simple.cc.inc"
