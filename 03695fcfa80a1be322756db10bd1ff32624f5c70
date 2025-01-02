@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59e3e05_b3b96e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-02T15:38:47Z",
+      "side": 1,
+      "message": "@bbe@google.com Happy new year :-) Can I trouble you for a +1 on this and #74527? Thanks!",
+      "revId": "03695fcfa80a1be322756db10bd1ff32624f5c70",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
