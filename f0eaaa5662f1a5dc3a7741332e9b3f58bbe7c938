@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8459de9_db3818fe",
+        "filename": "crypto/x509/x_spki.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-02T22:42:38Z",
+      "side": 0,
+      "message": "Flagging typo \"send\", and that this is an outlier from the general pattern of consolidating copyright claims. (We probably don\u0027t want to tweak in this CL, however, so that we\u0027re cleanly applying OpenSSL\u0027s changes here.)",
+      "revId": "f0eaaa5662f1a5dc3a7741332e9b3f58bbe7c938",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
