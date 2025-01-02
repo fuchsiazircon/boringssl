@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3763ac9d_ebb01545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-02T18:47:35Z",
+      "side": 1,
+      "message": "Just a tiny metadata update for hmacDRBG. Thanks!",
+      "revId": "95c157e97c7a804a2e27d5d20d198f02ff16f720",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
