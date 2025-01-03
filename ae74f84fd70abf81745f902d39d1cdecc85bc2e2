@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854abaf3_b2280a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-01-03T00:20:43Z",
+      "side": 1,
+      "message": "Please take a look. Let\u0027s figure out what needs to be changed, benchmarked, and proven for this to be merged. In particular, I am split on whether to hold the current changes back until some or all point P-256 multiplication routines are proven. Currently, they are tricky code with shallow but not trivially checkable changes, but I\u0027m also looking at a bunch of other work for Q1 and I\u0027m not sure I\u0027ll get to them after all.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
