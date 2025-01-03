@@ -16,6 +16,57 @@
       "message": "Please take a look. Let\u0027s figure out what needs to be changed, benchmarked, and proven for this to be merged. In particular, I am split on whether to hold the current changes back until some or all point P-256 multiplication routines are proven. Currently, they are tricky code with shallow but not trivially checkable changes, but I\u0027m also looking at a bunch of other work for Q1 and I\u0027m not sure I\u0027ll get to them after all.",
       "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f576745a_89f0b173",
+        "filename": "third_party/fiat/consttime.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-01-03T00:37:15Z",
+      "side": 1,
+      "message": "I\u0027m not feeling great about this; I think we should consider taking the few-percent performance hit instead.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5229fd8_c4693a18",
+        "filename": "third_party/fiat/prelude.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-01-03T00:37:15Z",
+      "side": 1,
+      "message": "The documentation of these says \"When you declare a pointer with the __unaligned modifier\"; should I read this as meaning that putting the attribute on the typedefs isn\u0027t good enough? AFAIU it\u0027s ignored on all of our platforms anyway...",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626eb337_34949584",
+        "filename": "third_party/fiat/prelude.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-01-03T00:37:15Z",
+      "side": 1,
+      "message": "This switch (and the function call) are an annoyance for single-stepping in a debugger; I am considering switching to operation-size-specific macros instead.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
