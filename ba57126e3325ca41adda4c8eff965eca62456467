@@ -16,6 +16,24 @@
       "message": "📚 Another small docs tweak.\n\n@agl@google.com Side-note: do you know what capability produces derferred test cases, or if there are any specs for this? The only mention in the KDF counter spec I can find is in an example JSON response with the value false: https://pages.nist.gov/ACVP/draft-celi-acvp-kbkdf.html#section-8.3 \n\nIn practice the capabilities I\u0027m using in the Go modulewrapper are giving only deferred:false so I\u0027m a bit puzzled.\n\nThanks!",
       "revId": "ba57126e3325ca41adda4c8eff965eca62456467",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3446dc3_5162057f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-03T21:42:23Z",
+      "side": 1,
+      "message": "Not a clue, I\u0027m afriad! The ACVP docs are only loosely related to reality and it\u0027s possible that it\u0027s a vestigial property now.",
+      "parentUuid": "68c1c68b_4702e11c",
+      "revId": "ba57126e3325ca41adda4c8eff965eca62456467",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
