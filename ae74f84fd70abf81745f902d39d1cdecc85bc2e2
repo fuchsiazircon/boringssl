@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f93bc7d3_ab288d7b",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-01-03T14:13:21Z",
+      "side": 1,
+      "message": "Do we have a systematic way to tell whether this case is used in some CI job?",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5229fd8_c4693a18",
         "filename": "third_party/fiat/prelude.br2.h",
         "patchSetId": 17
