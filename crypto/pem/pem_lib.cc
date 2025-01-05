@@ -389,18 +389,12 @@ int PEM_get_EVP_CIPHER_INFO(const char *header, EVP_CIPHER_INFO *cipher) {
     OPENSSL_PUT_ERROR(PEM, PEM_R_NOT_PROC_TYPE);
     return 0;
   }
-  // TODO(davidben): This should add to the error queue. This might have been to
-  // allow future extensions (though it is unlikely any will ever be defined),
-  // but returning zero means the caller will still treat it as an error anyway.
   header += 11;
-  if (*header != '4') {
+  if (header[0] != '4' || header[1] != ',') {
+    OPENSSL_PUT_ERROR(PEM, PEM_R_UNSUPPORTED_PROC_TYPE_VERSION);
     return 0;
   }
-  header++;
-  if (*header != ',') {
-    return 0;
-  }
-  header++;
+  header += 2;
   if (strncmp(header, "ENCRYPTED", 9) != 0) {
     OPENSSL_PUT_ERROR(PEM, PEM_R_NOT_ENCRYPTED);
     return 0;
