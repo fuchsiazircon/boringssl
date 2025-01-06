@@ -33,6 +33,23 @@
       "message": "Daniel is not Adam",
       "revId": "aeb279201541cb6b45564635e090fe6030686f6a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fc36bf_2287f88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T21:54:29Z",
+      "side": 1,
+      "message": "I\u0027m afraid that your changes are conflicting because they\u0027re not all from the same local branch. You can create a local branch, cherry-pick your existing commits onto it in some order, and `git push origin HEAD:refs/for/master` to order them.",
+      "revId": "aeb279201541cb6b45564635e090fe6030686f6a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
