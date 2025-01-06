@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fbdb178_22895e4c",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-01-06T22:35:57Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct.  Loading 1 to 15 bytes into a vector register, and storing 1 to 15 bytes from a vector register, is quite inconvenient without masking support.  The best that I\u0027ve been able to come up with is https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/x86/crypto/aes-gcm-aesni-x86_64.S?h\u003dv6.13-rc6#n208.  Ultimately it is not needed here though, since BoringSSL only calls this function with whole blocks anyway.",
+      "parentUuid": "520168b7_7e7f2c07",
+      "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef9ea3bc_c4490811",
         "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-06T21:55:30Z",
       "side": 1,
       "message": "I guess this sometimes does one more vector than necessary, but I\u0027m guessing this does not matter enough to add more cases here.",
+      "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65baf3ec_a4b243af",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-01-06T22:35:57Z",
+      "side": 1,
+      "message": "Yes, CPUs have enough throughput to run multiple vaesenc in parallel, so encrypting 2 vectors is generally not slower than 1.  It could even be argued that 4 should always be done regardless of how many vectors in 1..4 are actually needed.  That would improve performance if 3..4 vectors are needed.  However, there is a risk of the CPU not being able to keep up if it\u0027s made *too* wide.  I also I worry that unnecessary instructions would increase power usage.  So I decided to just go with 2 for now.\n\nThere are a range of potential implementations of handling the tail data, ranging from a block-by-block (or vector-by-vector) loop to fully unrolled by input length (potentially with GHASH properly interleaved).  It\u0027s not clear what the optimum is.  This version tries to strike a good balance for now.",
+      "parentUuid": "ef9ea3bc_c4490811",
       "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
