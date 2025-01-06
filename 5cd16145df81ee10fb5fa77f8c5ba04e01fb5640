@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fdfc9d4_491c96ac",
+        "filename": "crypto/conf/conf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-06T20:49:46Z",
+      "side": 1,
+      "message": "```suggestion\n  long eline \u003d 0;\n```\n\nOh and I guess this if we\u0027re removing the printf call.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 37
+      },
+      "revId": "5cd16145df81ee10fb5fa77f8c5ba04e01fb5640",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fb0a840_eff1e278",
         "filename": "crypto/conf/conf.cc",
         "patchSetId": 1
