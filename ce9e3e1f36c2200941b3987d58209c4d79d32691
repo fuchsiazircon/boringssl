@@ -34,6 +34,24 @@
       ],
       "revId": "ce9e3e1f36c2200941b3987d58209c4d79d32691",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d88883_ef948774",
+        "filename": "crypto/x509/v3_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-06T23:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239efe54_51a0b7a3",
+      "revId": "ce9e3e1f36c2200941b3987d58209c4d79d32691",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
