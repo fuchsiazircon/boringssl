@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7861fc3f_89e8a918",
+        "filename": "crypto/conf/conf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T21:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fdfc9d4_491c96ac",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 37
+      },
+      "revId": "5cd16145df81ee10fb5fa77f8c5ba04e01fb5640",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fb0a840_eff1e278",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-06T20:45:05Z",
       "side": 1,
       "message": "We\u0027ve got an even better function that we may as well use here.\n\n```suggestion\n  ERR_add_error_dataf(\"line %ld\", eline);\n```",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 39
+      },
+      "revId": "5cd16145df81ee10fb5fa77f8c5ba04e01fb5640",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2076aff_f776ba46",
+        "filename": "crypto/conf/conf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T21:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fb0a840_eff1e278",
       "range": {
         "startLine": 554,
         "startChar": 0,
