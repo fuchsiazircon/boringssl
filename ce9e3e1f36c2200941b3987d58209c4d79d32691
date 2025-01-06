@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239efe54_51a0b7a3",
+        "filename": "crypto/x509/v3_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T23:29:59Z",
+      "side": 1,
+      "message": "need to delete this condition.",
+      "fixSuggestions": [
+        {
+          "fixId": "164ac140_835d8763",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/x509/v3_info.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ce9e3e1f36c2200941b3987d58209c4d79d32691",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
