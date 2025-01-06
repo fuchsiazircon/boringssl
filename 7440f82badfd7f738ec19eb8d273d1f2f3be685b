@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b067cfa7_a6c87821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-06T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6589678_780f08ab",
+      "revId": "7440f82badfd7f738ec19eb8d273d1f2f3be685b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e223a74_6814f112",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-06T23:11:47Z",
       "side": 1,
       "message": "This is run in a loop. But I don\u0027t think `asprintf` will free `b` if non-NULL?",
+      "revId": "7440f82badfd7f738ec19eb8d273d1f2f3be685b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464e2529_3f52462d",
+        "filename": "crypto/x509/by_dir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-06T23:22:04Z",
+      "side": 1,
+      "message": "no, added the free.",
+      "parentUuid": "6e223a74_6814f112",
       "revId": "7440f82badfd7f738ec19eb8d273d1f2f3be685b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
