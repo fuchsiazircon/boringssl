@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520168b7_7e7f2c07",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-06T21:55:30Z",
+      "side": 1,
+      "message": "(I assume this is because AVX2, unlike AVX10, doesn\u0027t have nice masking bits.)",
+      "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9ea3bc_c4490811",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-06T21:55:30Z",
+      "side": 1,
+      "message": "I guess this sometimes does one more vector than necessary, but I\u0027m guessing this does not matter enough to add more cases here.",
+      "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
