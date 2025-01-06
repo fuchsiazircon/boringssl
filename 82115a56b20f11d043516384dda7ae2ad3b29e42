@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb215585_d457cb9f",
+        "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 4
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-06T22:39:39Z",
+      "side": 1,
+      "message": "Makes sense. It would be nice to rework BoringSSL and lift this constraint, but we can decide whether that or buffering makes sense for AVX2 if we ever get around to doing that. 😊",
+      "parentUuid": "5fbdb178_22895e4c",
+      "revId": "82115a56b20f11d043516384dda7ae2ad3b29e42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef9ea3bc_c4490811",
         "filename": "crypto/fipsmodule/modes/asm/aes-gcm-avx2-x86_64.pl",
         "patchSetId": 4
