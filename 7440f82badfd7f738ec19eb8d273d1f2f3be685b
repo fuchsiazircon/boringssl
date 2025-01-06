@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6589678_780f08ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T23:11:47Z",
+      "side": 1,
+      "message": "(Needs rebase.)",
+      "revId": "7440f82badfd7f738ec19eb8d273d1f2f3be685b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e223a74_6814f112",
+        "filename": "crypto/x509/by_dir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T23:11:47Z",
+      "side": 1,
+      "message": "This is run in a loop. But I don\u0027t think `asprintf` will free `b` if non-NULL?",
+      "revId": "7440f82badfd7f738ec19eb8d273d1f2f3be685b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
