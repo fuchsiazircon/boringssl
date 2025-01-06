@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26d28f9_102accfe",
+        "filename": "crypto/x509/by_dir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-06T23:27:47Z",
+      "side": 1,
+      "message": "I think the code needs to set `b \u003d nullptr` after this otherwise, if `OPENSSL_asprintf` returns -1, a non-nullptr `b` would be freed again by `goto finish`.",
+      "revId": "75fde0c1828b3ac9d5fa89a51b817b8749f5cd9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
