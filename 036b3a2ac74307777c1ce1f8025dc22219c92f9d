@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51ccdbf0_2f73755e",
+        "filename": "rust/bssl-crypto/Cargo.toml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-07T20:00:44Z",
+      "side": 1,
+      "message": "I think `cfg`s are more general, and are intended for depending on bits of the target platform. Features are about optional dependencies and consumers are expected to choose them.",
+      "parentUuid": "33d6d9e4_54b7db07",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49a0e841_07314d66",
         "filename": "rust/bssl-crypto/src/lib.rs",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-07T19:49:57Z",
       "side": 1,
       "message": "Does this use any of the problem features? Or is this a (now) unused code warning?",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c640681a_336e667f",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-07T20:00:44Z",
+      "side": 1,
+      "message": "`assume_init` (on the last line) is part of `new_uninit`.",
+      "parentUuid": "49a0e841_07314d66",
       "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-07T19:49:57Z",
       "side": 1,
       "message": "It is a little annoying that we actually lose a general helper function. We might get other modules with the same dependency.\n\nA thought: since we\u0027re writing into a `Vec` in the end anyway, could we just use `Vec::with_capacity` and then write into the `spare_capacity_mut`? Seems that would sidestep this whole thing.\n\nhttps://doc.rust-lang.org/std/vec/struct.Vec.html#method.spare_capacity_mut\n\nThe `set_len` is a bit scary. Don\u0027t know if there is a more bounds-safe pattern.",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cd7697_77d82e56",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-07T20:00:44Z",
+      "side": 1,
+      "message": "I think, if it weren\u0027t for the version problem, I\u0027d go with the code as-is. (Please it avoids another Rust-unsafe review.)\n\nThere\u0027s nothing in the offing that we want to add to the Rust wrapper at the moment, so there\u0027s no current pressure to have this helper. I\u0027m assuming that, if we wait six months or so, we can unconditionally assume 1.82 and then it becomes a non-issue. Thus I\u0027m tempted to leave as-is.",
+      "parentUuid": "1fdaabd7_81be9ff4",
       "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
