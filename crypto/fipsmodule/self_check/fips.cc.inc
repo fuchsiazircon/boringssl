@@ -38,34 +38,16 @@ int CRYPTO_has_asm(void) {
 #endif
 }
 
-uint32_t FIPS_version(void) {
-  return 0;
-}
+uint32_t FIPS_version(void) { return 20250107; }
 
 int FIPS_query_algorithm_status(const char *algorithm) {
 #if defined(BORINGSSL_FIPS)
   static const char kApprovedAlgorithms[][13] = {
-    "AES-CBC",
-    "AES-CCM",
-    "AES-CTR",
-    "AES-ECB",
-    "AES-GCM",
-    "AES-KW",
-    "AES-KWP",
-    "ctrDRBG",
-    "ECC-SSC",
-    "ECDSA-sign",
-    "ECDSA-verify",
-    "FFC-SSC",
-    "HMAC",
-    "RSA-sign",
-    "RSA-verify",
-    "SHA-1",
-    "SHA2-224",
-    "SHA2-256",
-    "SHA2-384",
-    "SHA2-512",
-    "SHA2-512/256",
+      "AES-CBC",      "AES-CCM",  "AES-CTR",  "AES-ECB",  "AES-GCM",
+      "AES-KW",       "AES-KWP",  "ctrDRBG",  "ECC-SSC",  "ECDSA-sign",
+      "ECDSA-verify", "FFC-SSC",  "HMAC",     "RSA-sign", "RSA-verify",
+      "SHA-1",        "SHA2-224", "SHA2-256", "SHA2-384", "SHA2-512",
+      "SHA2-512/256",
   };
   for (size_t i = 0; i < OPENSSL_ARRAY_SIZE(kApprovedAlgorithms); i++) {
     if (strcmp(algorithm, kApprovedAlgorithms[i]) == 0) {
