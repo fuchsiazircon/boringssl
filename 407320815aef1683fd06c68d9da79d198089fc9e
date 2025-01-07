@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fbc778_62794290",
+        "filename": "crypto/asn1/a_time.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-07T16:21:09Z",
+      "side": 1,
+      "message": "A concern here is that a `tm` is only precise to a second, but a GENERALIZEDTIME is precise to a millisecond, which would be lost here. I don\u0027t know enough to say how much of a concern this is.",
+      "revId": "407320815aef1683fd06c68d9da79d198089fc9e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
