@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d6d9e4_54b7db07",
+        "filename": "rust/bssl-crypto/Cargo.toml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-07T19:49:57Z",
+      "side": 1,
+      "message": "What\u0027s the difference between making this a \"feature\" rather than a \"cfg\"? (Others of these used \"cfg\"s, though they were all in bssl-sys.)",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a0e841_07314d66",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-07T19:49:57Z",
+      "side": 1,
+      "message": "Does this use any of the problem features? Or is this a (now) unused code warning?",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdaabd7_81be9ff4",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-07T19:49:57Z",
+      "side": 1,
+      "message": "It is a little annoying that we actually lose a general helper function. We might get other modules with the same dependency.\n\nA thought: since we\u0027re writing into a `Vec` in the end anyway, could we just use `Vec::with_capacity` and then write into the `spare_capacity_mut`? Seems that would sidestep this whole thing.\n\nhttps://doc.rust-lang.org/std/vec/struct.Vec.html#method.spare_capacity_mut\n\nThe `set_len` is a bit scary. Don\u0027t know if there is a more bounds-safe pattern.",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
