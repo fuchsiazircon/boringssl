@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03be3b4_f1effff9",
+        "filename": "util/bot/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-08T05:45:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to work because of ACL issues.",
+      "revId": "069349fdb5b071199f63ee3dd5c0f8ab2e61c275",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
