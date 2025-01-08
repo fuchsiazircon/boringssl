@@ -50,6 +50,24 @@
       "message": "I\u0027m afraid that your changes are conflicting because they\u0027re not all from the same local branch. You can create a local branch, cherry-pick your existing commits onto it in some order, and `git push origin HEAD:refs/for/master` to order them.",
       "revId": "aeb279201541cb6b45564635e090fe6030686f6a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad01bcad_27bd0222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-08T17:12:38Z",
+      "side": 1,
+      "message": "Oops, sorry about that. Still adjusting to Gerrit world :-)\n\nI\u0027ve updated the stack:\n1. [#74347](https://boringssl-review.googlesource.com/c/boringssl/+/74347)\n2. [#74527](https://boringssl-review.googlesource.com/c/boringssl/+/74527)\n3. this CR",
+      "parentUuid": "44fc36bf_2287f88c",
+      "revId": "aeb279201541cb6b45564635e090fe6030686f6a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
