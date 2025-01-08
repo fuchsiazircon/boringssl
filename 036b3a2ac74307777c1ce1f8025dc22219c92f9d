@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39da5ff1_d545d840",
+        "filename": "rust/bssl-crypto/Cargo.toml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-08T04:31:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51ccdbf0_2f73755e",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a0e841_07314d66",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "(s/Please/Plus.)",
       "parentUuid": "49cd7697_77d82e56",
+      "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbc8360_c4238fea",
+        "filename": "rust/bssl-crypto/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-08T04:31:57Z",
+      "side": 1,
+      "message": "Fair enough. I\u0027m slightly cautious about assuming the timelines will work out since that didn\u0027t work so well before. But I also didn\u0027t account for `assume_init`, so I don\u0027t have an obvious alternative either. I mean, we could have a toggle for old Rust (since Rust version detection doesn\u0027t work!) and make `initialized_boxed_struct` just zero it in old Rust, but that\u0027s getting a bit hairy.",
+      "parentUuid": "51edd859_ee4b4b96",
       "revId": "036b3a2ac74307777c1ce1f8025dc22219c92f9d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
