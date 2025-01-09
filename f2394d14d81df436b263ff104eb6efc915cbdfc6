@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d2dc42_d9b9e162",
+        "filename": "crypto/asn1/a_time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-09T18:27:57Z",
+      "side": 1,
+      "message": "This apparently broke Conscrypt. Though it\u0027s very goofy. Apparently Conscrypt relies on `ASN1_TIME_to_generalizedtime` being able to construct GeneralizedTimes which we would not accept, out of UTCTimes. We probably need to unwind that mess, but time.",
+      "revId": "f2394d14d81df436b263ff104eb6efc915cbdfc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
