@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c9ff3d_a830b83a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-09T18:30:33Z",
+      "side": 1,
+      "message": "I *think* the way we unwind this properly is to add APIs or something so that https://github.com/google/conscrypt/pull/1176 can be landed.",
+      "revId": "4027da9b78208a112a524f3616dd881fc1b96a24",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
