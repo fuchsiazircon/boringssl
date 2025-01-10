@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0bfae6_f125088b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-10T18:48:51Z",
+      "side": 1,
+      "message": "Just another small acvptool docs fix. Thanks in advance for the reviews :-)",
+      "revId": "d7fb86eb3df58987bf12e2734b5a235243cf9614",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
