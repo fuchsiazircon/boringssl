@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9ab667_a1aa2492",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-10T22:37:08Z",
+      "side": 1,
+      "message": "timezone",
+      "range": {
+        "startLine": 1179,
+        "startChar": 40,
+        "endLine": 1179,
+        "endChar": 48
+      },
+      "revId": "6d68abe35bde5ef67e00e1a038ac17ff4af4ab6d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b93b99_00604cba",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-10T22:37:08Z",
+      "side": 1,
+      "message": "timezone",
+      "range": {
+        "startLine": 1182,
+        "startChar": 23,
+        "endLine": 1182,
+        "endChar": 31
+      },
+      "revId": "6d68abe35bde5ef67e00e1a038ac17ff4af4ab6d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
