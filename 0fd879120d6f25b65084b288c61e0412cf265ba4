@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e56bb3_bc7a9a4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-10T20:15:05Z",
+      "side": 1,
+      "message": "I noticed that this change deleted `gen/bcm/aes-gcm-avx10-x86_64-apple.S`. If AVX10/512 support is restored, that future change should possibly avoid generating `gen/bcm/aes-gcm-avx10-x86_64-apple.S` at all.\n\nThe commit message of the AVX2-vectorized implementation noted that it is optimized for AMD Zen3. Should it be re-optimized for later CPUs? It seems likely that especially the AVX512/AVX10 ones might benefit from some different scheduling or whatnot.",
+      "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
