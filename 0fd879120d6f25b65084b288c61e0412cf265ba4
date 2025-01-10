@@ -16,6 +16,24 @@
       "message": "I noticed that this change deleted `gen/bcm/aes-gcm-avx10-x86_64-apple.S`. If AVX10/512 support is restored, that future change should possibly avoid generating `gen/bcm/aes-gcm-avx10-x86_64-apple.S` at all.\n\nThe commit message of the AVX2-vectorized implementation noted that it is optimized for AMD Zen3. Should it be re-optimized for later CPUs? It seems likely that especially the AVX512/AVX10 ones might benefit from some different scheduling or whatnot.",
       "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5918c859_454b6b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-10T20:26:57Z",
+      "side": 1,
+      "message": "I guess it didn\u0027t delete it but made it never used. Although I suspect the code doesn\u0027t get dropped because the wrapper doesn\u0027t know about it. *shrug*\n\n\u003e If AVX10/512 support is restored, that future change should possibly avoid generating gen/bcm/aes-gcm-avx10-x86_64-apple.S at all.\n\n(I assume you mean s/512/256/.)",
+      "parentUuid": "12e56bb3_bc7a9a4e",
+      "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
