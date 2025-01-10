@@ -34,6 +34,24 @@
       "parentUuid": "e90e08b3_865ed21a",
       "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c329fa4_deab9169",
+        "filename": "crypto/asn1/a_time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-10T21:44:47Z",
+      "side": 1,
+      "message": "either that or with this, we just change their PR to call this before calling ASN1_TIME_to_posix.. Or just add a more general API to convert away the non standard timezone offset, could do it either way.",
+      "parentUuid": "b648c71f_382ba028",
+      "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
