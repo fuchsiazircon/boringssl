@@ -52,6 +52,24 @@
       "parentUuid": "12e56bb3_bc7a9a4e",
       "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1a4dd8_79c286f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-10T20:59:55Z",
+      "side": 1,
+      "message": "\u003e I think you are asking that it not be built into the binary at all, given that it currently will never run, given the code in crypto/cpu_intel.cc that disables AVX512 on Apple platforms? That would make sense, but I don\u0027t immediately see an easy way to do that.\n\nProbably, not worth bothering, but the way it is done is to call \"os_supports_avx512\" logic in the inline crypto/internal.h functions like `CRYPTO_is_AVX512BW_capable`. Then the compiler will see them as `return false` on  macOS x86-64 and those code paths will not be generated in the object file.\n\nThat can be done regardless of whether the build script is modified to avoid generating/assembling/linking the generated .S file.\n\n\u003e That being said, this does not mean that there is much to improve on other CPUs. I tested and benchmarked it on Intel Ice Lake too, and the same optimizations usually help on all CPUs.\n\nFirst, it is reasonable to tune it for Zen3 if that what you need it to be tuned for, of course. My question was really \"Does it make sense for the AVX2 implementation to be tuned for Zen3 or could/should it be tuned differently for newer CPUs that may use it, while staying compatible witn Zen3, especially considering the AVX10/256 implementation is removed?\"",
+      "parentUuid": "1ba87573_0fdfa667",
+      "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
