@@ -34,6 +34,24 @@
       "parentUuid": "12e56bb3_bc7a9a4e",
       "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba87573_0fdfa667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-01-10T20:44:58Z",
+      "side": 1,
+      "message": "\u003e I noticed that this change deleted gen/bcm/aes-gcm-avx10-x86_64-apple.S. If AVX10/512 support is restored, that future change should possibly avoid generating gen/bcm/aes-gcm-avx10-x86_64-apple.S at all.\n\n`gen/bcm/aes-gcm-avx10-x86_64-apple.S` still exists and now just contains the AVX10/512 (aka AVX512) implementation.\n\nI think you are asking that it not be built into the binary at all, given that it currently will never run, given the code in `crypto/cpu_intel.cc` that disables AVX512 on Apple platforms?  That would make sense, but I don\u0027t immediately see an easy way to do that.\n\n\u003e The commit message of the AVX2-vectorized implementation noted that it is optimized for AMD Zen3. Should it be re-optimized for later CPUs?\n\nZen 3 performance is quite important as it\u0027s used on servers, so I still consider it to be the primary optimization target for `aes-gcm-avx2-x86_64.pl`.  That being said, this does not mean that there is much to improve on other CPUs.  I tested and benchmarked it on Intel Ice Lake too, and the same optimizations *usually* help on all CPUs.  I did find earlier that Karatsuba multiplication tends to help AMD more than Intel, but it tends not to hurt Intel either.  I agree it would make sense to study the performance more on a more recent Intel client CPU such as Arrow Lake; however, I don\u0027t expect that to result in any big gains.  (I also don\u0027t currently have a system with such an Intel client CPU, so the best I can do is test on a same-generation server processor and extrapolate.)\n\n\u003e It seems likely that especially the AVX512/AVX10 ones might benefit from some different scheduling or whatnot.\n\nI think this question is asking: since the \"AVX10\" code is no longer instantiated with a 256-bit vector length but rather only 512-bit, should any changes be made to tune it for 512-bit?  There isn\u0027t anything specific that I\u0027m aware of there.  It basically was already tuned for 512-bit.",
+      "parentUuid": "12e56bb3_bc7a9a4e",
+      "revId": "0fd879120d6f25b65084b288c61e0412cf265ba4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
