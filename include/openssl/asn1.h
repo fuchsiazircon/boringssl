@@ -1334,6 +1334,14 @@ OPENSSL_EXPORT int ASN1_TIME_to_time_t(const ASN1_TIME *t, time_t *out);
 // success, one is returned. On failure zero is returned.
 OPENSSL_EXPORT int ASN1_TIME_to_posix(const ASN1_TIME *t, int64_t *out);
 
+// ASN1_TIME_allowing_nonstandard_utc_timezone_offsets_to_posix converts |t| to
+// a POSIX time value in |out|. It is exactly the same as |ASN1_TIME_to_posix|
+// but allows for non-standard four-digit timezone offsets on UTC times. On
+// success, one is returned. On failure zero is returned. |ASN1_TIME_to_posix|
+// should normally be used instead of this function.
+OPENSSL_EXPORT int ASN1_TIME_allowing_nonstandard_utc_timezone_offsets_to_posix(
+    const ASN1_TIME *t, int64_t *out);
+
 // TODO(davidben): Expand and document function prototypes generated in macros.
 
 
