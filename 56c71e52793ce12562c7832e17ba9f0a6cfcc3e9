@@ -16,6 +16,24 @@
       "message": "I think this is actually still a behavior change. (Maybe we\u0027re okay with the behavior change? I dunno. I haven\u0027t checked whether it would break Conscrypt\u0027s tests... IIRC Conscrypt is actually parsing the time wrong, but nevermind that.)\n\nBefore, we\u0027d just stick `19` or `20` in front and move on. Now we\u0027ll bake in the timezone offset and convert.",
       "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b648c71f_382ba028",
+        "filename": "crypto/asn1/a_time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-10T21:22:54Z",
+      "side": 1,
+      "message": "But also this isn\u0027t even the ideal API for Conscrypt anyway. We really want to give them a version of https://github.com/google/conscrypt/pull/1176 except they had to revert that. Perhaps we add `ASN1_TIME_convert_to_posix_lax`, and let that cycle in?",
+      "parentUuid": "e90e08b3_865ed21a",
+      "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
