@@ -52,6 +52,24 @@
       "parentUuid": "b648c71f_382ba028",
       "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de826b8e_84737897",
+        "filename": "crypto/asn1/a_time.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-10T21:48:29Z",
+      "side": 1,
+      "message": "I think allocating a whole new GeneralizedTime just to then extract an integer out of it and then throw it away seems kinda silly. :)",
+      "parentUuid": "9c329fa4_deab9169",
+      "revId": "56c71e52793ce12562c7832e17ba9f0a6cfcc3e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
