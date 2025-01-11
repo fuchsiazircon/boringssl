@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947dd19d_a0180268",
+        "filename": "ssl/ssl_internal_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-11T21:08:39Z",
+      "side": 1,
+      "message": "Nit: May as well do this to match our other tests, in case we ever decide to run the malloc failure checking tool. But TBH I think we should just treat mallocs as infallible in libssl.\n\n```suggestion\n  ASSERT_TRUE(vec.Push(NotDefaultConstructible(0)));\n  ASSERT_TRUE(vec.Push(NotDefaultConstructible(1)));\n  ASSERT_TRUE(vec.Push(NotDefaultConstructible(2)));\n  ASSERT_TRUE(vec.Push(NotDefaultConstructible(3)));\n```",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "bd3012e0d2910eb615a6f493ba5ae9dd785f3d4c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
