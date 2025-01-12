@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a5e992_284e51b1",
+        "filename": "ssl/test/bssl_shim.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-12T19:32:07Z",
+      "side": 1,
+      "message": "`channel_id` is a `uint8_t[64]`. Does this all work? (I.e. is the array promoted to a Span and then `Span::operator\u003d\u003d` does the memcmp?)",
+      "fixSuggestions": [
+        {
+          "fixId": "47b514b1_d73094ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/test/bssl_shim.cc",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 583,
+                "endChar": 0
+              },
+              "replacement": "    if (bssl::StringAsBytes(config-\u003eexpect_channel_id) !\u003d\n        bssl::Span\u003cconst uint8_t\u003e(channel_id, sizeof(channel_id))) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5f00646060200b23033e3a91785a99144fac1fd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
