@@ -34,6 +34,24 @@
       ],
       "revId": "b5f00646060200b23033e3a91785a99144fac1fd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f516a30b_8e37219c",
+        "filename": "ssl/test/bssl_shim.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-13T18:28:32Z",
+      "side": 1,
+      "message": "That should be fine, but the ALPN bit is broken. Fixed that one. (I could have sworn I ran tests before uploading...)",
+      "parentUuid": "66a5e992_284e51b1",
+      "revId": "b5f00646060200b23033e3a91785a99144fac1fd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
