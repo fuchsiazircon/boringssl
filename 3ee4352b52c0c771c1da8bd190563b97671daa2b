@@ -16,6 +16,24 @@
       "message": "possible nit: Are we nullptr\u0027ing as we go now that we are .cc?",
       "revId": "3ee4352b52c0c771c1da8bd190563b97671daa2b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52911ed_204db6e5",
+        "filename": "crypto/fipsmodule/rsa/rsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-13T17:53:17Z",
+      "side": 1,
+      "message": "Sure, why not? Although we should probably fix it all en masse.",
+      "parentUuid": "ff7353ee_c135c6ca",
+      "revId": "3ee4352b52c0c771c1da8bd190563b97671daa2b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
