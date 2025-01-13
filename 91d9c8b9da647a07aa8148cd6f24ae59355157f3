@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28faa5d_a8668618",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-13T18:07:02Z",
+      "side": 1,
+      "message": "Potentially the error returned changes in the situaion where freeze_public_key fails for reasons *not* involving computing iqmp, but I strongly suspect nothing will care.",
+      "revId": "91d9c8b9da647a07aa8148cd6f24ae59355157f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
