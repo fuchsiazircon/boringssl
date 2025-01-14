@@ -16,6 +16,24 @@
       "message": "Should we be checking here that rctx-\u003epad_mode is what we expect? i.e. NONE or PKCS1?",
       "revId": "62a85712272e4c8875beeaef5fba13cc9df2348d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b0d497_3083e758",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-14T22:31:28Z",
+      "side": 1,
+      "message": "`RSA_verify_raw` already only accepts those two. (No MD is the same as verify_raw with a memcmp.)",
+      "parentUuid": "3715f5b1_3aef2972",
+      "revId": "62a85712272e4c8875beeaef5fba13cc9df2348d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
