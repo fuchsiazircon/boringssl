@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bee47ec7_e143de8a",
+        "filename": "include/openssl/asn1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-14T22:56:39Z",
+      "side": 1,
+      "message": "I was sort of releasing my inner agl for long terrible function names for things you shouldn\u0027t use. \"lax\" sounded like it belonged on a bagel, and it\u0027s lax about the ASN1_TIME not the posix time.. NONSTANDARD_ASN1_TIME_to_posix? or something on those lines?",
+      "parentUuid": "168b9442_d2cef7f7",
+      "range": {
+        "startLine": 1337,
+        "startChar": 3,
+        "endLine": 1337,
+        "endChar": 63
+      },
+      "revId": "7ba512e083ffb0e14691736ede7669618cee5232",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "698f6093_a2c6d243",
         "filename": "include/openssl/asn1.h",
         "patchSetId": 3
