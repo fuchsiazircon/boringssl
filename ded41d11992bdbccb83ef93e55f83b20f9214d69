@@ -69,6 +69,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ab3102_c574094e",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb3648f_63075674",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e9c754_b8301217",
@@ -104,6 +122,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b1a602_f72ca034",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I\u0027ve rewritten things quite a lot and am now only just looking at these comments. I think I\u0027ve already addressed a bunch so I\u0027ll make all these points that I think are taken care of with \"Done\". But I\u0027ve also split the SPAKE2+ code into a different CL so it\u0027s a little hard to keep track of.",
+      "parentUuid": "ad51312b_d252c5c0",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f0b193_b06d91ff",
@@ -121,6 +157,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308c3ffb_b9a0cd77",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f0b193_b06d91ff",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2639a5_56f5fe1f",
@@ -134,6 +188,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "This is just always that size, right? (Which in turn means we don\u0027t need to save the length.)",
+      "range": {
+        "startLine": 96,
+        "startChar": 36,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef7829f_26b0b289",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2639a5_56f5fe1f",
       "range": {
         "startLine": 96,
         "startChar": 36,
@@ -167,6 +245,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4008dcb6_f7e67ad3",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3357d9_923c50ea",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54363a5b_cc606799",
@@ -184,6 +286,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99fc5ab_d6e33ea4",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54363a5b_cc606799",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06362282_4dd3b19f",
@@ -197,6 +317,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Seems to also just always be the output.",
+      "range": {
+        "startLine": 166,
+        "startChar": 34,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a58903_c22baea2",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06362282_4dd3b19f",
       "range": {
         "startLine": 166,
         "startChar": 34,
@@ -230,6 +374,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f5c941_b64d4c9c",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f59909_483f644e",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb79e2c1_c294fae5",
@@ -243,6 +411,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Unused? Seems we just output the secret.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 20
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bf2fb5_460a4bbd",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb79e2c1_c294fae5",
       "range": {
         "startLine": 226,
         "startChar": 0,
@@ -276,6 +468,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dafc0b_fd19a059",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf33475_311e551c",
+      "range": {
+        "startLine": 241,
+        "startChar": 36,
+        "endLine": 241,
+        "endChar": 56
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a90026_27ef25e6",
@@ -293,6 +509,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a76b5e_a3096ab3",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a90026_27ef25e6",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e4ceb9_8f42b3d0",
@@ -306,6 +540,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Once we use the scoper, this can just be `if (!EVP_PBE_scrypt(...))`",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 15
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1962e6_84fd1889",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e4ceb9_8f42b3d0",
       "range": {
         "startLine": 146,
         "startChar": 2,
@@ -339,6 +597,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59443e78_8a480a21",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8376b71d_e18ee73d",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 56
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bcb64f6_3ee1eef6",
@@ -352,6 +634,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Hmm, SPAKE2 selects uniformly from [0, p-1] rather than [1, p-1]. Do you know if it matters? (We could add one that does allow zero if we need it.)",
+      "range": {
+        "startLine": 238,
+        "startChar": 24,
+        "endLine": 238,
+        "endChar": 48
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff13e58_0cd20c45",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Statistically, forbidding a specific value is irrelevent, of course.\n\nLooking at the rest of the protocol, it doesn\u0027t make a difference. The share value can still be infinity, even if x is non-zero.\n\nSo I don\u0027t think it matters, but it\u0027s nice to match what the spec says. Thus I\u0027ve added a function for a random-maybe-zero-scalar. Hopefully touching the FIPS module doesn\u0027t matter in this context.",
+      "parentUuid": "4bcb64f6_3ee1eef6",
       "range": {
         "startLine": 238,
         "startChar": 24,
@@ -379,6 +685,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3489872_92895a5f",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc97c926_6c6b5706",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d7c9f8_979dd4b4",
@@ -392,6 +716,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "```suggestion\n  CRYPTO_store_u64_le(len_le, len);\n```\n\nCast doesn\u0027t actually do anything. It\u0027ll implicitly widen without any fuss.",
+      "range": {
+        "startLine": 333,
+        "startChar": 30,
+        "endLine": 333,
+        "endChar": 40
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4917fb_477daf55",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d7c9f8_979dd4b4",
       "range": {
         "startLine": 333,
         "startChar": 30,
@@ -419,6 +767,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedfdb70_88d281c4",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72be1bdd_349defc1",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750fa2fc_23864725",
@@ -432,6 +798,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "```suggestion\n  unsigned prover_confirm_len \u003d sizeof(prover_confirm);\n```",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 46
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac14cb9_08ea34ac",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "750fa2fc_23864725",
       "range": {
         "startLine": 394,
         "startChar": 0,
@@ -465,6 +855,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66307f7d_6d799948",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e32a7b92_89a391d5",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 50
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a803666_ba3066c2",
@@ -478,6 +892,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "This one might warrant something on the error queue. (`SSL_get_error` gets confused if we ever have a failure condition without something on the error queue.) And then I gues the others can just be `ERR_R_INTERNAL_ERROR` at that point.",
+      "range": {
+        "startLine": 428,
+        "startChar": 6,
+        "endLine": 428,
+        "endChar": 44
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f307425_74c7b96b",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a803666_ba3066c2",
       "range": {
         "startLine": 428,
         "startChar": 6,
@@ -505,6 +943,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c57c37f_9345588a",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc111587_5916fddc",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06da2eb4_7ff57d6d",
@@ -518,6 +974,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "```\n  // TODO(crbug.com/383778231): The two affine conversions could be batched\n  // together.\n```",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66b2762_51736772",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06da2eb4_7ff57d6d",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -539,6 +1013,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05238d1b_bc20bdf2",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "422e68fb_8d530c91",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d93e5b_38f96fbd",
@@ -552,6 +1044,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Ditto about errors.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfdd05b_9ee6125c",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68d93e5b_38f96fbd",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -573,6 +1083,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd4566b_63f9468c",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b95be5_afdfcd57",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ed0150_7936c02f",
@@ -586,6 +1114,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "So we stash `Z` and `V` onto the context but, as far as I can tell, they aren\u0027t actually used outside the duration of one function call. We use it to computed the shared secret and confirmation values, and then never touch them again. Seems they could just be local variables.",
+      "range": {
+        "startLine": 551,
+        "startChar": 37,
+        "endLine": 551,
+        "endChar": 42
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd857e8_6995f62f",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6ed0150_7936c02f",
       "range": {
         "startLine": 551,
         "startChar": 37,
@@ -619,6 +1171,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c4c839_3a0a12c8",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a1a47b_0c440ae6",
+      "range": {
+        "startLine": 565,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 76
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b40768d_77e8f3d9",
@@ -632,6 +1208,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f1d639_e96e44b7",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b40768d_77e8f3d9",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -659,6 +1253,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b036f55_28c7b2b0",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59013919_558ff361",
+      "range": {
+        "startLine": 591,
+        "startChar": 5,
+        "endLine": 591,
+        "endChar": 48
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7640c0d_020d6bde",
@@ -676,6 +1294,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2111e755_f7c17224",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7640c0d_020d6bde",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3caa9e_e780be59",
@@ -689,6 +1325,24 @@
       "writtenOn": "2024-12-10T23:26:10Z",
       "side": 1,
       "message": "Guessing you meant to delete this in favor of `internal.h`?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf17894_568b5b18",
+        "filename": "crypto/spake2plus/spake2plus.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3caa9e_e780be59",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -716,6 +1370,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f99975_9e8dbb98",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d553e0a1_5e8760ef",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 3
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2b91bcd_746f1856",
@@ -729,6 +1407,24 @@
       "writtenOn": "2024-12-10T23:26:10Z",
       "side": 1,
       "message": "Is this still needed if this is no longer part of the public API?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18709f5_f13e6ed8",
+        "filename": "include/openssl/base.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b91bcd_746f1856",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -750,6 +1446,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a55207_b8027de0",
+        "filename": "include/openssl/err.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5398408e_b10b3cec",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d70434_0508ed9e",
@@ -763,6 +1477,30 @@
       "writtenOn": "2024-12-10T23:26:10Z",
       "side": 1,
       "message": "Is it even possible to use this when `SPAKE2PLUS_register` isn\u0027t public API?\n\nIdle thought: if the point of the separate \"register\" operation is just to skip a medium-but-not-devastatingly expensive operation, we could just hide the register call inside here and take the password. You\u0027d still get to save re-computing the register step by making multiple connections with the same `SSL_CREDENTIAL` object. You\u0027d just be unable to save the computation across processes.\n\nDunno if that\u0027s a thing we care about. If it doesn\u0027t matter right now, but we\u0027re worried it might later, we can always add separate APIs to configure an `SSL_CREDENTIAL` with pre-computed registration into.\n\nEdit: Oh, I guess the idea is that the verifier never sees the password, just the registration outputs, so I guess that doesn\u0027t quite work.",
+      "range": {
+        "startLine": 3674,
+        "startChar": 4,
+        "endLine": 3674,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60273f5_c5623450",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3674,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Yea, we need to reexport the register function. Done.",
+      "parentUuid": "06d70434_0508ed9e",
       "range": {
         "startLine": 3674,
         "startChar": 4,
@@ -796,6 +1534,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3583764_08427a9c",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3684,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "551d7024_c4235bdc",
+      "range": {
+        "startLine": 3684,
+        "startChar": 4,
+        "endLine": 3684,
+        "endChar": 23
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1403e6ee_e919b098",
@@ -809,6 +1571,24 @@
       "writtenOn": "2024-12-10T23:26:10Z",
       "side": 1,
       "message": "Any reason not to just use the existing ClientHello callback? Then we get async support for free, and don\u0027t have to worry about processing order and such.\n\nAdmittedly, parsing the stuff out of `SSL_CLIENT_HELLO` is not exactly nice. We could maybe add APIs for that I guess?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcafbf9_334be692",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I also think we can do without this callback. I think that we should wait and see if anyone actually wants to dynamically configure a PAKE before we add helper functions. (I think there\u0027s a good chance that nobody will ever need it.)",
+      "parentUuid": "1403e6ee_e919b098",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -830,6 +1610,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e61a24_070a222d",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I don\u0027t want to hold two bytes for every connection for this. Now that a PAKE client will only negotiate a PAKE, and a PAKE server has to be oddly configured to handle both PAKE and non-PAKE connections, I think it\u0027s fine that you have to do a little work to figure this out. If anyone ever actually does it, we can make it easier.",
+      "parentUuid": "10b8008d_635e3d7d",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "578d0af0_54ec2fe3",
@@ -843,6 +1641,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Meta comment, we seem to not have much testing for a lot of these cases here. (Edge cases from comments)",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1547f10_65e14105",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "578d0af0_54ec2fe3",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -864,6 +1680,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea319ae_85f9c081",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I think that clients that accept either certificates or a PAKE for a given connection is weird and that we would probably be better off excluding that possibility. I\u0027ve tried to do that.",
+      "parentUuid": "c796709c_0656de4b",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f22957_8020f7ce",
@@ -877,6 +1711,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Doesn\u0027t this already exists as `ssl_get_credential_list`? I suppose `ssl_get_credential_list` does trigger `auto_chain_if_needed`. Might need to do something about that so we don\u0027t run it twice.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b66107_93333455",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Deleted. `auto_chain_if_needed` doesn\u0027t run unless a certificate has been configured. And I think it\u0027s unreasonable that a client doing SPAKE would also configure client certs. Thus I\u0027m not worrying about auto-chaining running twice.",
+      "parentUuid": "62f22957_8020f7ce",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -900,6 +1752,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a4649ca_af696747",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "We only support one PAKE so far, and this in the setup function where the only context is what has been configured on the client. So I\u0027m not sure I follow!",
+      "parentUuid": "f387fd00_2c8c4491",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9af7531b_7445b531",
         "filename": "ssl/extensions.cc",
         "patchSetId": 43
@@ -911,6 +1781,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "malloc failure",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6f635c_0531143c",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2998,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af7531b_7445b531",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -932,6 +1820,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07360cca_0ad20850",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76cab13e_94d37998",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41288b55_81d891d1",
@@ -945,6 +1851,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "This size seems to have nothing to do with what we\u0027re writing here. (I dunno, we could just put like 32 or 64 in there and not bother counting bytes.)",
+      "range": {
+        "startLine": 3017,
+        "startChar": 27,
+        "endLine": 3017,
+        "endChar": 62
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be94e12b_6dd6e023",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41288b55_81d891d1",
       "range": {
         "startLine": 3017,
         "startChar": 27,
@@ -978,6 +1908,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174f40e4_d9c3fad9",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d063bec_1f66d8fc",
+      "range": {
+        "startLine": 3028,
+        "startChar": 6,
+        "endLine": 3028,
+        "endChar": 28
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f70223_087c1e20",
@@ -991,6 +1945,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "I believe this introduces a SEGV, reachable from clients that don\u0027t even turn the feature on, because there won\u0027t be a credential set at this point and non-PAKE clients (currently) call this function. See comment in tls13_client.cc.\n\nWe should add a test for all this. 😊",
+      "range": {
+        "startLine": 3071,
+        "startChar": 6,
+        "endLine": 3071,
+        "endChar": 22
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f35ba84_d6799991",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "This wasn\u0027t following the RFC in terms of wire-format either, so I think I incidentially fixed it.",
+      "parentUuid": "97f70223_087c1e20",
       "range": {
         "startLine": 3071,
         "startChar": 6,
@@ -1018,6 +1996,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dc7fab_6fdfbeb5",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdf8349_b98ac63f",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd29c327_30119a2e",
@@ -1031,6 +2027,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "All this can be `secret.CopyFrom`.",
+      "range": {
+        "startLine": 3100,
+        "startChar": 0,
+        "endLine": 3104,
+        "endChar": 58
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d2d998_c49982ed",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd29c327_30119a2e",
       "range": {
         "startLine": 3100,
         "startChar": 0,
@@ -1064,6 +2084,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66a7bd5_4ac6194b",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab4f429_b99514ef",
+      "range": {
+        "startLine": 3126,
+        "startChar": 7,
+        "endLine": 3126,
+        "endChar": 15
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400a909b_d089bff7",
@@ -1081,6 +2125,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d189924_b0f7e0e9",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400a909b_d089bff7",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8133a48_224a2570",
@@ -1094,6 +2156,30 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "May as well use Spans.",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f3da89_6a01d91a",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8133a48_224a2570",
       "range": {
         "startLine": 128,
         "startChar": 1,
@@ -1127,6 +2213,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e64a99_d2d7abc4",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a14901c_36154a3f",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06987d45_66e3b74c",
@@ -1144,6 +2254,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "538f786b_ff604bc7",
+        "filename": "ssl/handshake_client.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06987d45_66e3b74c",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62dfcc97_facf88ec",
@@ -1157,6 +2285,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "What if the client offers both PAKE and not PAKE, and the server has both PAKE and certificates configured?",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01361138_6d69db38",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I don\u0027t think negotiation between PAKE and non-PAKE on a single connection is something that we should worry about. (Indeed, it\u0027s likely a bit of a footgun for PAKE clients because, if the connection completes, they might believe that the server knows more than it does.)\n\nThus, as of right now:\n\n* If you configure a client with a PAKE, the connection must use it.\n* You can configure a server with both PAKE and non-PAKE credentials if you really wish. But if you only configure a PAKE, the client must use it.",
+      "parentUuid": "62dfcc97_facf88ec",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1201,6 +2347,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea855be2_4e1c98f4",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423d178e_c6acc6ce",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 59
+      },
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "079e1e4f_02d44c58",
@@ -1218,6 +2388,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a88978_3cc5aaea",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079e1e4f_02d44c58",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8028e065_536559e1",
@@ -1231,6 +2419,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ceae9cc_d9eaef3a",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8028e065_536559e1",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1270,6 +2476,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "431b87c5_6fa49d3c",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 43
+      },
+      "lineNbr": 22459,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Go support added.",
+      "parentUuid": "ef0325e9_06932f1b",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215c1ebb_9ad21d34",
@@ -1283,6 +2507,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "I think there\u0027s some HRR interactions we need to fix and test:\n\n* Server sends HelloRetryRequest(cookie) and then ServerHello(pake). I think this works right now but needs tests.\n\n* Server sends HelloRetryRequest(key_share) and then ServerHello(pake). I think this gets confused right now and should be an error.",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789bcd1a_f06e9aec",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I\u0027m going to claim (and test) that an HRR is not valid on a connection that\u0027s using a PAKE. (This is a corollary of clients not supporting negotiation between PAKE and non-PAKE.)",
+      "parentUuid": "215c1ebb_9ad21d34",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1306,6 +2548,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a905d79_dfc05a0c",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "I\u0027m shying away from redoing all this to keep the CL size down. I\u0027ve banned it unsolicited in the server hello (manually). It can still be sent unsolicited in an HRR to a normal client, but it\u0027s ignored there. Agree that it would be nice to be strict on this in the future.",
+      "parentUuid": "b5364382_930f4b00",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df82dcd6_3c1a46cb",
         "filename": "ssl/tls13_client.cc",
         "patchSetId": 43
@@ -1317,6 +2577,24 @@
       "writtenOn": "2024-12-12T20:58:55Z",
       "side": 1,
       "message": "Rather than do this, just jump to `state_read_server_finished` before reading the message, like the resumption case does above.\n\n(I mean, after works too. The finished-read state will already check the message type.)",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354500e3_6b4968b1",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df82dcd6_3c1a46cb",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

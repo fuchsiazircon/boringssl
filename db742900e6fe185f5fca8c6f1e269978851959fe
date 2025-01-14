@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6363ca_dbd3727d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-14T01:26:45Z",
+      "side": 1,
+      "message": "Not ready, but hopefully closer:\n\n* No tests yet for attempt limits.\n* do_read_server_hello is now a mess and needs to be better.",
+      "revId": "db742900e6fe185f5fca8c6f1e269978851959fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
