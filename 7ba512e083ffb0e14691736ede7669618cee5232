@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168b9442_d2cef7f7",
+        "filename": "include/openssl/asn1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-14T22:30:04Z",
+      "side": 1,
+      "message": "WDYT about just `ASN1_TIME_to_posix_lax`? I mean, we\u0027re already accepting these at parse time anyway, so arguably the non-standard aspect has already applied.",
+      "range": {
+        "startLine": 1337,
+        "startChar": 3,
+        "endLine": 1337,
+        "endChar": 63
+      },
+      "revId": "7ba512e083ffb0e14691736ede7669618cee5232",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698f6093_a2c6d243",
+        "filename": "include/openssl/asn1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-14T22:30:04Z",
+      "side": 1,
+      "message": "```suggestion\n// but allows for non-standard four-digit timezone offsets on UTC times. On\n```\n\n(Dunno if it\u0027s non-standard or nonstandard. We seem to use both.)",
+      "revId": "7ba512e083ffb0e14691736ede7669618cee5232",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186cc560_8322e54d",
+        "filename": "include/openssl/asn1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-14T22:30:04Z",
+      "side": 1,
+      "message": "```suggestion\n// success, one is returned. On failure, zero is returned. |ASN1_TIME_to_posix|\n```",
+      "revId": "7ba512e083ffb0e14691736ede7669618cee5232",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
