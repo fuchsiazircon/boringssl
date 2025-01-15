@@ -1,0 +1,335 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90842554_f3e4ce9f",
+        "filename": "crypto/spake2plus/internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/390229582 to track adding support for `Span\u003cT, N\u003e`",
+      "range": {
+        "startLine": 73,
+        "startChar": 63,
+        "endLine": 73,
+        "endChar": 76
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1358be7_920093c8",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d5104f_29b0151e",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a48c2e_6d623f85",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe3bd99_90a6b4b2",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional: We could make this take a span.",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e49588_a5131382",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional: could make this take a span.",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab6ecbe_75d66466",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Not that it\u0027s checked, but may as well:\n\n`const uint8_t prover_share[kShareSize]`",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df61bad_2fce38ff",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Likewise `const uint8_t verifier_share[kShareSize]`",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 52
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3d09b5_f6cb5b1e",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional: This works, but we have slightly nicer tools in C++.\n\n```suggestion\n  auto confirmation_str \u003d StringAsBytes(\"ConfirmationKeys\");\n  uint8_t keys[kSecretSize * 2];\n  if (!HKDF(keys, sizeof(keys), EVP_sha256(), K_main, sizeof(K_main), nullptr,\n            0, confirmation_str.data(), confirmation_str.size())) {\n    return false;\n  }\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8317a69_e80f026d",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional: ditto",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e460d58d_782860a0",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Nit: out_w0.size()\n\n(Same thing and compiler should optimize, but this is more obviously correct.)",
+      "range": {
+        "startLine": 239,
+        "startChar": 49,
+        "endLine": 239,
+        "endChar": 62
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f09173_989b21b7",
+        "filename": "crypto/spake2plus/spake2plus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "out_w1.size()",
+      "range": {
+        "startLine": 246,
+        "startChar": 49,
+        "endLine": 246,
+        "endChar": 62
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f64680c_4933ea0c",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Not for this CL or anything: Oh maybe we should make DecodeHex return `optional\u003cvector\u003cuint8_t\u003e\u003e` and then code can just call `operator*` on it if they want it infallible.",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16916c67_0b9be3a8",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed. We can just write `Register(Span(output.w0), Span(output.w1), ...`\n\n(It\u0027s because we made the mutable spans require an explicit conversion. But with C++17, we have CTAD so we can just write `Span(foo)`. Before C++17, it would have been `MakeSpan(foo)`. We can also make it an implicit conversion if we want.)",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c034ad_fbd051e1",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional:\n\n```suggestion\n      return std::tie(id_prover, id_verifier, password) \u003d\u003d\n             std::tie(other.id_prover, other.id_verifier, other.password);\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 40
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d52d665_c8050e04",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Slightly shorter:\n\n```suggestion\n    key_matches_ \u003d Span(prover_secret) \u003d\u003d Span(verifier_secret);\n```",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 62
+      },
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3281e25f_789229a8",
+        "filename": "crypto/spake2plus/spake2plus_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-15T23:05:13Z",
+      "side": 1,
+      "message": "Optional: we can also use `optional\u003csize_t\u003e` now, which avoids needing to do the cast when the value is used.",
+      "revId": "ce27acfa9b7b8441ad874d2828b5b823955a54e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
