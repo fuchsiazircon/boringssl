@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bca774_68e7debc",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-01-15T19:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abfb6352_3d69b360",
+      "revId": "9f48f0eacaf0f7d8cd0f2ed92d12578501629d7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752c56a2_868ac72d",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-23T17:27:30Z",
       "side": 1,
       "message": "merge these lines:\n\n`log.Printf(\"Failed to parse %q: %s\", filePath, err)`",
+      "revId": "9f48f0eacaf0f7d8cd0f2ed92d12578501629d7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ac8585_ec19d6c8",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-01-15T19:17:09Z",
+      "side": 1,
+      "message": "Done. Would this have been acceptable: `log.Printf(\"Failed to parse file: %q; error: %s\", filePath, err)`",
+      "parentUuid": "752c56a2_868ac72d",
       "revId": "9f48f0eacaf0f7d8cd0f2ed92d12578501629d7d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
