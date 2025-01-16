@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c36352a2_afdf16f6",
+        "filename": "include/openssl/asn1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-16T20:57:51Z",
+      "side": 1,
+      "message": "Don\u0027t think we should stick it in front since that means claiming yet another name prefix. Could do `ASN1_TIME_to_posix_nonstandard` I suppose. Though I would still argue that the non-standard-ness is mostly the fault of the parsing side. Most code doesn\u0027t convert to `time_t` in the first place.\n\n(Is it actually non-standard per se? Thought it was just not BER, not DER.)\n\nPS: The thing that goes on a bagel is lox. ;-p",
+      "parentUuid": "bee47ec7_e143de8a",
+      "range": {
+        "startLine": 1337,
+        "startChar": 3,
+        "endLine": 1337,
+        "endChar": 63
+      },
+      "revId": "7ba512e083ffb0e14691736ede7669618cee5232",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "698f6093_a2c6d243",
         "filename": "include/openssl/asn1.h",
         "patchSetId": 3
