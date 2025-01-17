@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af7800a_1f8100c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-17T21:16:00Z",
+      "side": 1,
+      "message": "(Lost track of this, but I think past me figured he\u0027d wait for stuff on the preceding CLs to settle first or something.)",
+      "revId": "e7639ae7f88fa0deacb04f90d961482d3157db68",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
