@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854df4c2_665a26ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-20T19:02:23Z",
+      "side": 1,
+      "message": "As noticed in https://boringssl-review.googlesource.com/c/boringssl/+/65868\n\nWe can do this, or change the lower level stuff to actually return\n1 on success.",
+      "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
