@@ -16,6 +16,23 @@
       "message": "As noticed in https://boringssl-review.googlesource.com/c/boringssl/+/65868\n\nWe can do this, or change the lower level stuff to actually return\n1 on success.",
       "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccd238f_c97bb3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-20T19:29:35Z",
+      "side": 1,
+      "message": "In *ring*, I am just having all the lower-level stuff document the preconditions (for 32-bit arm _nohw, len \u003e\u003d 2; for 32-bit x86 _nohw, len \u003e\u003d 4), removing the `Labrt` jumping, and making the return types void, to match what happens for SHA, ChaCha, etc., and other low-level functions. It is easier to do this than to maintain confidence that the return values are always meaningful.\n\nI can submit a CL to this effect if you would like.",
+      "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
