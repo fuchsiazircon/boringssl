@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8649c8_7a42bbbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-20T06:00:44Z",
+      "side": 1,
+      "message": "Maybe it would be useful for ABI tests to also test that, for a function documented as returning zero or one, the function only returns zero or one.",
+      "revId": "01ea563b92e2b50cfaff23ed9c99d7603c976f3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab9ef27_bc430344",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-20T06:00:44Z",
+      "side": 1,
+      "message": "Note there the return value is documented to be zero or one.",
+      "range": {
+        "startLine": 385,
+        "startChar": 41,
+        "endLine": 386,
+        "endChar": 42
+      },
+      "revId": "01ea563b92e2b50cfaff23ed9c99d7603c976f3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318e2b02_790c16b5",
+        "filename": "crypto/fipsmodule/bn/montgomery.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-20T06:00:44Z",
+      "side": 1,
+      "message": "These functions do not return 1 on success. They seem to return a pointer (to the last element of the result?).",
+      "revId": "01ea563b92e2b50cfaff23ed9c99d7603c976f3e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
