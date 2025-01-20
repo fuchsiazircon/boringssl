@@ -402,15 +402,15 @@ void bn_mod_mul_montgomery_small(BN_ULONG *r, const BN_ULONG *a,
 int bn_mul_mont(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
                 const BN_ULONG *np, const BN_ULONG *n0, size_t num) {
   if (ap == bp && bn_sqr8x_mont_capable(num)) {
-    return bn_sqr8x_mont(rp, ap, bn_mulx_adx_capable(), np, n0, num);
+    return bn_sqr8x_mont(rp, ap, bn_mulx_adx_capable(), np, n0, num) != 0;
   }
   if (bn_mulx4x_mont_capable(num)) {
-    return bn_mulx4x_mont(rp, ap, bp, np, n0, num);
+    return bn_mulx4x_mont(rp, ap, bp, np, n0, num) != 0;
   }
   if (bn_mul4x_mont_capable(num)) {
-    return bn_mul4x_mont(rp, ap, bp, np, n0, num);
+    return bn_mul4x_mont(rp, ap, bp, np, n0, num) != 0;
   }
-  return bn_mul_mont_nohw(rp, ap, bp, np, n0, num);
+  return bn_mul_mont_nohw(rp, ap, bp, np, n0, num) != 0;
 }
 #endif
 
@@ -418,8 +418,8 @@ int bn_mul_mont(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
 int bn_mul_mont(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
                 const BN_ULONG *np, const BN_ULONG *n0, size_t num) {
   if (bn_mul8x_mont_neon_capable(num)) {
-    return bn_mul8x_mont_neon(rp, ap, bp, np, n0, num);
+    return bn_mul8x_mont_neon(rp, ap, bp, np, n0, num) != 0;
   }
-  return bn_mul_mont_nohw(rp, ap, bp, np, n0, num);
+  return bn_mul_mont_nohw(rp, ap, bp, np, n0, num) != 0;
 }
 #endif
