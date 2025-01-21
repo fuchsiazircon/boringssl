@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "17325e38_52d0bbf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-21T17:07:19Z",
+      "side": 1,
+      "message": "I\u0027m not seeing where it returns a pointer. Over on GitHub, Brian said it was the 32-bit `bn_mul_mont_nohw`, but that does not seem to be the case.\nhttps://github.com/briansmith/ring/pull/2253#discussion_r1923742744\n\nThough the 32-bit `bn_mul8x_mont_neon` might be missing that line, and have been missing it for a while?",
+      "parentUuid": "854df4c2_665a26ff",
+      "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dccd238f_c97bb3f9",
@@ -31,6 +49,23 @@
       "writtenOn": "2025-01-20T19:29:35Z",
       "side": 1,
       "message": "In *ring*, I am just having all the lower-level stuff document the preconditions (for 32-bit arm _nohw, len \u003e\u003d 2; for 32-bit x86 _nohw, len \u003e\u003d 4), removing the `Labrt` jumping, and making the return types void, to match what happens for SHA, ChaCha, etc., and other low-level functions. It is easier to do this than to maintain confidence that the return values are always meaningful.\n\nI can submit a CL to this effect if you would like.",
+      "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad540bbb_de8fd78d",
+        "filename": "crypto/fipsmodule/bn/montgomery.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-21T17:07:19Z",
+      "side": 1,
+      "message": "If we believe these functions sometimes return pointers, this won\u0027t fully solve it anyway because, on 64-bit, `sizeof(int)` is not `sizeof(void*)`.\n\nI think we should either:\n\n* Just fix the assembly if we think these should return a success/failure value\n* Get rid of the return value if we think it\u0027s not needed and we can check for the function\u0027s applicability on the C side\n\nI don\u0027t feel very strongly about which. The first one is a bit more minimal of a fix.",
       "revId": "906afc9f077349469dd43aee92e25971f3d1dad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
