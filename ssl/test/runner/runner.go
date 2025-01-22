@@ -94,7 +94,7 @@ type ShimConfiguration struct {
 	// string for the shim in question. For example, it might map
 	// “:NO_SHARED_CIPHER:” (a BoringSSL error string) to something
 	// like “SSL_ERROR_NO_CYPHER_OVERLAP”.
-	ErrorMap map[string]string
+	ErrorMap map[string][]string
 
 	// HalfRTTTickets is the number of half-RTT tickets the client should
 	// expect before half-RTT data when testing 0-RTT.
@@ -1441,16 +1441,33 @@ func doExchanges(test *testCase, shim *shimProcess, resumeCount int, transcripts
 	return nil
 }
 
-func translateExpectedError(errorStr string) string {
-	if translated, ok := shimConfig.ErrorMap[errorStr]; ok {
-		return translated
+// errorMatcher encapsulates runtime error checking conditions for the BoGo test suite.
+type errorMatcher struct {
+	canonicalBoringError string
+	canonicalGoErrors    []string
+	ignoreError          bool
+}
+
+// Match returns the found canonical Go error for the given BoringSSL
+// error if present; if errors are globally ignored (i.e. -loose-errors)
+// return the canonical Boring SSL error to preserve backwards compatibility.
+func (em errorMatcher) Match(stderr string) (string, bool) {
+	for _, cge := range em.canonicalGoErrors {
+		if strings.Contains(stderr, cge) {
+			return cge, true
+		}
+	}
+	return em.canonicalBoringError, em.ignoreError // backwards compatibility ensured
+}
+
+// newErrorMatcher returns a struct that encapsulates global flag -loose-errors
+// and canonical error matching logic.
+func newErrorMatcher(canonicalBoringError string) errorMatcher {
+	if canonicalGoErrors, found := shimConfig.ErrorMap[canonicalBoringError]; found {
+		return errorMatcher{canonicalBoringError, canonicalGoErrors, *looseErrors}
 	}
 
-	if *looseErrors {
-		return ""
-	}
-
-	return errorStr
+	return errorMatcher{canonicalBoringError, nil, *looseErrors}
 }
 
 // shimInitialWrite is the data we expect from the shim when the
@@ -1783,8 +1800,10 @@ func runTest(dispatcher *shimDispatcher, statusChan chan statusMsg, test *testCa
 	}
 
 	failed := localErr != nil || childErr != nil
-	expectedError := translateExpectedError(test.expectedError)
-	correctFailure := len(expectedError) == 0 || strings.Contains(stderr, expectedError)
+	em := newErrorMatcher(test.expectedError)
+	// for backwards compatibility, populate expectedError in the same manner as with single value map
+	expectedError, stderrFound := em.Match(stderr)
+	correctFailure := em.ignoreError || stderrFound
 
 	localErrString := "none"
 	if localErr != nil {
@@ -1805,9 +1824,9 @@ func runTest(dispatcher *shimDispatcher, statusChan chan statusMsg, test *testCa
 		case failed && !test.shouldFail:
 			msg = "unexpected failure"
 		case !failed && test.shouldFail:
-			msg = fmt.Sprintf("unexpected success (wanted failure with %q / %q)", expectedError, test.expectedLocalError)
+			msg = fmt.Sprintf("got success, want error (%q / %q)", expectedError, test.expectedLocalError)
 		case failed && !correctFailure:
-			msg = fmt.Sprintf("bad error (wanted %q / %q)", expectedError, test.expectedLocalError)
+			msg = fmt.Sprintf("unexpected error: got %q, want %q / %q", stderr, expectedError, test.expectedLocalError)
 		case mustFail:
 			msg = "test failure"
 		default:
