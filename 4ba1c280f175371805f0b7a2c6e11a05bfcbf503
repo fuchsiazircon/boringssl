@@ -16,6 +16,47 @@
       "message": "Yet another bit of ACVP algorithm coverage (hopefully the ~last). Thanks!",
       "revId": "4ba1c280f175371805f0b7a2c6e11a05bfcbf503",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1ea8e1_2b104282",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/kts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-22T21:15:41Z",
+      "side": 1,
+      "message": "\"ServerE\"",
+      "range": {
+        "startLine": 156,
+        "startChar": 29,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd61f990_fbd05528",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/subprocess/kts.go",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn fmt.Errorf(\"invalid ServerE: %v\", err)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4ba1c280f175371805f0b7a2c6e11a05bfcbf503",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
