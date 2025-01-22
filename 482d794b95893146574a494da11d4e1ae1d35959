@@ -212,6 +212,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd924fbf_d4c03246",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3025,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-22T21:06:06Z",
+      "side": 1,
+      "message": "So it\u0027s now all just kept as wire format u8 prefixed. - same as the alpn protos.",
+      "parentUuid": "8a598a1b_1fa01c5d",
+      "range": {
+        "startLine": 3025,
+        "startChar": 27,
+        "endLine": 3025,
+        "endChar": 40
+      },
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacbbad5_fefe64c7",
@@ -387,6 +411,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "609d3732_c4e3ead8",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3243,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-22T21:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2675cf_d71fb1d9",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2e7895_05c88f45",
@@ -400,6 +442,24 @@
       "writtenOn": "2024-11-21T17:38:53Z",
       "side": 1,
       "message": "Similarly, storing this after the handshake complete seems a pretty significant per-connection memory cost, particularly using this representation.",
+      "revId": "482d794b95893146574a494da11d4e1ae1d35959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62585d5b_1db07d42",
+        "filename": "ssl/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3361,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-22T21:06:06Z",
+      "side": 1,
+      "message": "gone, if we want it we need to grab it during the handshake or in the info callback.",
+      "parentUuid": "8b2e7895_05c88f45",
       "revId": "482d794b95893146574a494da11d4e1ae1d35959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
