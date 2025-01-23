@@ -279,6 +279,24 @@
       "parentUuid": "c1181d3c_eecc10ef",
       "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f6c180_172d38fc",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-23T17:01:08Z",
+      "side": 1,
+      "message": "I mean externally callable outside libcrypto. (Probably requires higher-bandwidth medium, so I can braindump this issue to you in a minute.)",
+      "parentUuid": "91a724e0_ac8aa311",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
