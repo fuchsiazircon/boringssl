@@ -86,6 +86,24 @@
       "parentUuid": "9880256d_d3e9fced",
       "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bd789d_3b8127bc",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T16:34:02Z",
+      "side": 1,
+      "message": "and I was also sort of attempting to leave this in a state it could be made public without a lot of effort when the sha3 mafia forces our hand.",
+      "parentUuid": "561faf9c_5ed38024",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
