@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4a3d29_9b13b366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T20:45:11Z",
+      "side": 1,
+      "message": "Geez did my touching this trigger you? :)",
+      "revId": "9eb93b968075efb8b4f2dd0050a8333e247d3cb1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
