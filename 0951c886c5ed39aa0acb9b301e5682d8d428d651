@@ -122,6 +122,24 @@
       "parentUuid": "b0bd789d_3b8127bc",
       "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa1714f_73bb6f2a",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-23T18:18:15Z",
+      "side": 1,
+      "message": "I think for stuff that libcrypto calls, we don\u0027t really need the wrapper. I mean if we end up having BCM1 and BCM2 having totally different APIs for some function and needing a wrapper to accomodate, we might need to reconsider it, but we can do that when it happens.",
+      "parentUuid": "a3e90efb_c99f07be",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
