@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d39107_f2da64f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-23T20:04:51Z",
+      "side": 1,
+      "message": "Here is the parts of the *ring* change that apply to BoringSSL. You would also need to change the prototypes for the functions in the header files and then change the callers. I don\u0027t intend to submit updates to this CL but you are free to use it as the basis for a CL.\n\nI believe this is the best way to resolve the issue because otherwise we\u0027re just keeping dead code around (granted, tiny bits) to cause more dead code to be needed, which we\u0027ll then need to configure tools to ignore...etc.\n\nIt is an equal amount of work to verify that all the code paths actually return a value.",
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d22e8a_3d71c6b7",
+        "filename": "crypto/fipsmodule/bn/asm/armv4-mont.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-23T20:04:51Z",
+      "side": 1,
+      "message": "I believe this is where the return value wasn\u0027t being set.",
+      "range": {
+        "startLine": 711,
+        "startChar": 1,
+        "endLine": 711,
+        "endChar": 18
+      },
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
