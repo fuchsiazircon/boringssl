@@ -22,7 +22,8 @@
 
 #include "../../test/file_test.h"
 #include "../../test/test_util.h"
-#include "./internal.h"
+
+#include "../../fipsmodule/bcm_interface.h"
 
 
 static void KeccakFileTest(FileTest *t) {
@@ -35,56 +36,56 @@ static void KeccakFileTest(FileTest *t) {
   ASSERT_TRUE(t->GetBytes(&shake256_expected, "SHAKE-256"));
 
   uint8_t sha3_256_digest[32];
-  BORINGSSL_keccak(sha3_256_digest, sizeof(sha3_256_digest), input.data(),
-                   input.size(), boringssl_sha3_256);
+  BCM_keccak(sha3_256_digest, sizeof(sha3_256_digest), input.data(),
+             input.size(), bcm_sha3_256);
   uint8_t sha3_512_digest[64];
-  BORINGSSL_keccak(sha3_512_digest, sizeof(sha3_512_digest), input.data(),
-                   input.size(), boringssl_sha3_512);
+  BCM_keccak(sha3_512_digest, sizeof(sha3_512_digest), input.data(),
+             input.size(), bcm_sha3_512);
   uint8_t shake128_output[512];
-  BORINGSSL_keccak(shake128_output, sizeof(shake128_output), input.data(),
-                   input.size(), boringssl_shake128);
+  BCM_keccak(shake128_output, sizeof(shake128_output), input.data(),
+             input.size(), bcm_shake128);
   uint8_t shake256_output[512];
-  BORINGSSL_keccak(shake256_output, sizeof(shake256_output), input.data(),
-                   input.size(), boringssl_shake256);
+  BCM_keccak(shake256_output, sizeof(shake256_output), input.data(),
+             input.size(), bcm_shake256);
 
   EXPECT_EQ(Bytes(sha3_256_expected), Bytes(sha3_256_digest));
   EXPECT_EQ(Bytes(sha3_512_expected), Bytes(sha3_512_digest));
   EXPECT_EQ(Bytes(shake128_expected), Bytes(shake128_output));
   EXPECT_EQ(Bytes(shake256_expected), Bytes(shake256_output));
 
-  struct BORINGSSL_keccak_st ctx;
+  struct BCM_keccak_st ctx;
 
   // Single-pass absorb/squeeze.
   OPENSSL_memset(shake128_output, 0, sizeof(shake128_output));
-  BORINGSSL_keccak_init(&ctx, boringssl_shake128);
-  BORINGSSL_keccak_absorb(&ctx, input.data(), input.size());
-  BORINGSSL_keccak_squeeze(&ctx, shake128_output, sizeof(shake128_output));
+  BCM_keccak_init(&ctx, bcm_shake128);
+  BCM_keccak_absorb(&ctx, input.data(), input.size());
+  BCM_keccak_squeeze(&ctx, shake128_output, sizeof(shake128_output));
   EXPECT_EQ(Bytes(shake128_expected), Bytes(shake128_output));
 
   OPENSSL_memset(shake256_output, 0, sizeof(shake256_output));
-  BORINGSSL_keccak_init(&ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&ctx, input.data(), input.size());
-  BORINGSSL_keccak_squeeze(&ctx, shake256_output, sizeof(shake256_output));
+  BCM_keccak_init(&ctx, bcm_shake256);
+  BCM_keccak_absorb(&ctx, input.data(), input.size());
+  BCM_keccak_squeeze(&ctx, shake256_output, sizeof(shake256_output));
   EXPECT_EQ(Bytes(shake256_expected), Bytes(shake256_output));
 
   // Byte-by-byte absorb/squeeze.
   OPENSSL_memset(shake128_output, 0, sizeof(shake128_output));
-  BORINGSSL_keccak_init(&ctx, boringssl_shake128);
+  BCM_keccak_init(&ctx, bcm_shake128);
   for (size_t i = 0; i < input.size(); i++) {
-    BORINGSSL_keccak_absorb(&ctx, &input[i], 1);
+    BCM_keccak_absorb(&ctx, &input[i], 1);
   }
   for (size_t i = 0; i < sizeof(shake128_output); i++) {
-    BORINGSSL_keccak_squeeze(&ctx, &shake128_output[i], 1);
+    BCM_keccak_squeeze(&ctx, &shake128_output[i], 1);
   }
   EXPECT_EQ(Bytes(shake128_expected), Bytes(shake128_output));
 
   OPENSSL_memset(shake256_output, 0, sizeof(shake256_output));
-  BORINGSSL_keccak_init(&ctx, boringssl_shake256);
+  BCM_keccak_init(&ctx, bcm_shake256);
   for (size_t i = 0; i < input.size(); i++) {
-    BORINGSSL_keccak_absorb(&ctx, &input[i], 1);
+    BCM_keccak_absorb(&ctx, &input[i], 1);
   }
   for (size_t i = 0; i < sizeof(shake256_output); i++) {
-    BORINGSSL_keccak_squeeze(&ctx, &shake256_output[i], 1);
+    BCM_keccak_squeeze(&ctx, &shake256_output[i], 1);
   }
   EXPECT_EQ(Bytes(shake256_expected), Bytes(shake256_output));
 }
@@ -233,17 +234,17 @@ TEST(KeccakTest, MultiPass) {
   uint8_t shake128_output[512];
   uint8_t shake256_output[512];
 
-  struct BORINGSSL_keccak_st ctx;
+  struct BCM_keccak_st ctx;
 
   // Multi-pass absorb.
   for (size_t j = 0; j < sizeof(input); j++) {
     for (size_t i = 0; i < j; i++) {
       OPENSSL_memset(shake128_output, 0, sizeof(shake128_output));
-      BORINGSSL_keccak_init(&ctx, boringssl_shake128);
-      BORINGSSL_keccak_absorb(&ctx, input, i);
-      BORINGSSL_keccak_absorb(&ctx, &input[i], j - i);
-      BORINGSSL_keccak_absorb(&ctx, &input[j], sizeof(input) - j);
-      BORINGSSL_keccak_squeeze(&ctx, shake128_output, sizeof(shake128_output));
+      BCM_keccak_init(&ctx, bcm_shake128);
+      BCM_keccak_absorb(&ctx, input, i);
+      BCM_keccak_absorb(&ctx, &input[i], j - i);
+      BCM_keccak_absorb(&ctx, &input[j], sizeof(input) - j);
+      BCM_keccak_squeeze(&ctx, shake128_output, sizeof(shake128_output));
       EXPECT_EQ(Bytes(shake128_expected), Bytes(shake128_output));
     }
   }
@@ -251,11 +252,11 @@ TEST(KeccakTest, MultiPass) {
   for (size_t j = 0; j < sizeof(input); j++) {
     for (size_t i = 0; i < j; i++) {
       OPENSSL_memset(shake256_output, 0, sizeof(shake256_output));
-      BORINGSSL_keccak_init(&ctx, boringssl_shake256);
-      BORINGSSL_keccak_absorb(&ctx, input, i);
-      BORINGSSL_keccak_absorb(&ctx, &input[i], j - i);
-      BORINGSSL_keccak_absorb(&ctx, &input[j], sizeof(input) - j);
-      BORINGSSL_keccak_squeeze(&ctx, shake256_output, sizeof(shake256_output));
+      BCM_keccak_init(&ctx, bcm_shake256);
+      BCM_keccak_absorb(&ctx, input, i);
+      BCM_keccak_absorb(&ctx, &input[i], j - i);
+      BCM_keccak_absorb(&ctx, &input[j], sizeof(input) - j);
+      BCM_keccak_squeeze(&ctx, shake256_output, sizeof(shake256_output));
       EXPECT_EQ(Bytes(shake256_expected), Bytes(shake256_output));
     }
   }
@@ -264,12 +265,12 @@ TEST(KeccakTest, MultiPass) {
   for (size_t j = 0; j < sizeof(shake128_output); j++) {
     for (size_t i = 0; i < j; i++) {
       OPENSSL_memset(shake128_output, 0, sizeof(shake128_output));
-      BORINGSSL_keccak_init(&ctx, boringssl_shake128);
-      BORINGSSL_keccak_absorb(&ctx, input, sizeof(input));
-      BORINGSSL_keccak_squeeze(&ctx, shake128_output, i);
-      BORINGSSL_keccak_squeeze(&ctx, &shake128_output[i], j - i);
-      BORINGSSL_keccak_squeeze(&ctx, &shake128_output[j],
-                               sizeof(shake128_output) - j);
+      BCM_keccak_init(&ctx, bcm_shake128);
+      BCM_keccak_absorb(&ctx, input, sizeof(input));
+      BCM_keccak_squeeze(&ctx, shake128_output, i);
+      BCM_keccak_squeeze(&ctx, &shake128_output[i], j - i);
+      BCM_keccak_squeeze(&ctx, &shake128_output[j],
+                         sizeof(shake128_output) - j);
       EXPECT_EQ(Bytes(shake128_expected), Bytes(shake128_output));
     }
   }
@@ -277,12 +278,12 @@ TEST(KeccakTest, MultiPass) {
   for (size_t j = 0; j < sizeof(shake256_output); j++) {
     for (size_t i = 0; i < j; i++) {
       OPENSSL_memset(shake256_output, 0, sizeof(shake256_output));
-      BORINGSSL_keccak_init(&ctx, boringssl_shake256);
-      BORINGSSL_keccak_absorb(&ctx, input, sizeof(input));
-      BORINGSSL_keccak_squeeze(&ctx, shake256_output, i);
-      BORINGSSL_keccak_squeeze(&ctx, &shake256_output[i], j - i);
-      BORINGSSL_keccak_squeeze(&ctx, &shake256_output[j],
-                               sizeof(shake256_output) - j);
+      BCM_keccak_init(&ctx, bcm_shake256);
+      BCM_keccak_absorb(&ctx, input, sizeof(input));
+      BCM_keccak_squeeze(&ctx, shake256_output, i);
+      BCM_keccak_squeeze(&ctx, &shake256_output[i], j - i);
+      BCM_keccak_squeeze(&ctx, &shake256_output[j],
+                         sizeof(shake256_output) - j);
       EXPECT_EQ(Bytes(shake256_expected), Bytes(shake256_output));
     }
   }

@@ -23,7 +23,7 @@
 #define OPENSSL_UNSTABLE_EXPERIMENTAL_KYBER
 #include <openssl/experimental/kyber.h>
 
-#include "../fipsmodule/keccak/internal.h"
+#include "../fipsmodule/bcm_interface.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"
 #include "./internal.h"
@@ -155,8 +155,8 @@ static void KyberFileTest(FileTest *t) {
   EXPECT_EQ(Bytes(Declassified(encap_entropy)),
             Bytes(given_encap_entropy_pre_hash));
 
-  BORINGSSL_keccak(encap_entropy, sizeof(encap_entropy), encap_entropy,
-                   sizeof(encap_entropy), boringssl_sha3_256);
+  BCM_keccak(encap_entropy, sizeof(encap_entropy), encap_entropy,
+             sizeof(encap_entropy), bcm_sha3_256);
 
   KYBER_generate_key_external_entropy(encoded_public_key, &priv,
                                       gen_key_entropy);
