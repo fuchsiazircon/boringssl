@@ -382,6 +382,7 @@ set(
   crypto/fipsmodule/fips_shared_support.cc
   crypto/hpke/hpke.cc
   crypto/hrss/hrss.cc
+  crypto/keccak/keccak.cc
   crypto/kyber/kyber.cc
   crypto/lhash/lhash.cc
   crypto/md4/md4.cc
@@ -636,7 +637,6 @@ set(
   crypto/fipsmodule/ec/p256-nistz.h
   crypto/fipsmodule/ec/p256_table.h
   crypto/fipsmodule/ecdsa/internal.h
-  crypto/fipsmodule/keccak/internal.h
   crypto/fipsmodule/modes/internal.h
   crypto/fipsmodule/rand/internal.h
   crypto/fipsmodule/rsa/internal.h
@@ -651,6 +651,7 @@ set(
   crypto/fipsmodule/tls/internal.h
   crypto/hrss/internal.h
   crypto/internal.h
+  crypto/keccak/keccak_internal.h
   crypto/kyber/internal.h
   crypto/lhash/internal.h
   crypto/md5/internal.h

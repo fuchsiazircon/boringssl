@@ -22,7 +22,7 @@
 
 #include "../../test/file_test.h"
 #include "../../test/test_util.h"
-#include "./internal.h"
+#include "../../keccak/keccak_internal.h"
 
 
 static void KeccakFileTest(FileTest *t) {

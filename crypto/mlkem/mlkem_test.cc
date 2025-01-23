@@ -25,7 +25,7 @@
 #include <openssl/mlkem.h>
 
 #include "../fipsmodule/bcm_interface.h"
-#include "../fipsmodule/keccak/internal.h"
+#include "../keccak/keccak_internal.h"
 #include "../internal.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"
