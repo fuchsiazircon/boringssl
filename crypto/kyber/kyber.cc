@@ -21,7 +21,7 @@
 #include <openssl/bytestring.h>
 #include <openssl/rand.h>
 
-#include "../fipsmodule/keccak/internal.h"
+#include "../keccak/keccak_internal.h"
 #include "../internal.h"
 #include "./internal.h"
 
