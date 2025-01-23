@@ -50,6 +50,24 @@
       "message": "Why have this file? Keccak is not public API and the use in Kyber (which can hopefully be deleted soon) can use the BCM interface, no?",
       "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561faf9c_5ed38024",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T16:30:18Z",
+      "side": 1,
+      "message": "Strictly speaking i would normally like to contain the BCM calls to their wrappers so it\u0027s easier to deal with differences on a merge. and while yes, kyber will go away, the other tests won\u0027t, and I figure we *will* have other callers to this in the future within libcrypto",
+      "parentUuid": "9880256d_d3e9fced",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
