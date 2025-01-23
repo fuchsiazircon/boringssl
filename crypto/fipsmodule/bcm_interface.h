@@ -788,6 +788,40 @@ OPENSSL_EXPORT bcm_status BCM_slhdsa_sha2_128s_prehash_verify(
     const uint8_t *hashed_msg, size_t hashed_msg_len, int hash_nid,
     const uint8_t *context, size_t context_len);
 
+enum BCM_keccak_config_t {
+  bcm_sha3_256,
+  bcm_sha3_512,
+  bcm_shake128,
+  bcm_shake256,
+};
+
+enum BCM_keccak_phase_t {
+  bcm_keccak_phase_absorb,
+  bcm_keccak_phase_squeeze,
+};
+
+struct BCM_keccak_st {
+  enum BCM_keccak_config_t config;
+  enum BCM_keccak_phase_t phase;
+  uint64_t state[25];
+  size_t rate_bytes;
+  size_t absorb_offset;
+  size_t squeeze_offset;
+};
+
+OPENSSL_EXPORT bcm_infallible BCM_keccak(uint8_t *out, size_t out_len,
+                                         const uint8_t *in, size_t in_len,
+                                         enum BCM_keccak_config_t config);
+
+OPENSSL_EXPORT bcm_infallible BCM_keccak_init(struct BCM_keccak_st *ctx,
+                                              enum BCM_keccak_config_t config);
+
+OPENSSL_EXPORT bcm_infallible BCM_keccak_absorb(struct BCM_keccak_st *ctx,
+                                                const uint8_t *in,
+                                                size_t in_len);
+
+OPENSSL_EXPORT bcm_infallible BCM_keccak_squeeze(struct BCM_keccak_st *ctx,
+                                                  uint8_t *out, size_t out_len);
 
 #if defined(__cplusplus)
 }  // extern C

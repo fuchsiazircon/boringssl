@@ -25,7 +25,6 @@
 #include <openssl/mlkem.h>
 
 #include "../fipsmodule/bcm_interface.h"
-#include "../fipsmodule/keccak/internal.h"
 #include "../internal.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"
@@ -445,46 +444,44 @@ template <
     void (*ENCAP)(uint8_t *, uint8_t *, const PUBLIC_KEY *, const uint8_t *),
     int (*DECAP)(uint8_t *, const uint8_t *, size_t, const PRIVATE_KEY *)>
 void IteratedTest(uint8_t out[32]) {
-  BORINGSSL_keccak_st generate_st;
-  BORINGSSL_keccak_init(&generate_st, boringssl_shake128);
-  BORINGSSL_keccak_st results_st;
-  BORINGSSL_keccak_init(&results_st, boringssl_shake128);
+  BCM_keccak_st generate_st;
+  BCM_keccak_init(&generate_st, bcm_shake128);
+  BCM_keccak_st results_st;
+  BCM_keccak_init(&results_st, bcm_shake128);
 
   auto priv = std::make_unique<PRIVATE_KEY>();
   auto pub = std::make_unique<PUBLIC_KEY>();
   for (int i = 0; i < 10000; i++) {
     uint8_t seed[MLKEM_SEED_BYTES];
-    BORINGSSL_keccak_squeeze(&generate_st, seed, sizeof(seed));
+    BCM_keccak_squeeze(&generate_st, seed, sizeof(seed));
     uint8_t encoded_pub[PUBLIC_KEY_BYTES];
     GENERATE(encoded_pub, priv.get(), seed);
     TO_PUBLIC(pub.get(), priv.get());
 
-    BORINGSSL_keccak_absorb(&results_st, encoded_pub, sizeof(encoded_pub));
+    BCM_keccak_absorb(&results_st, encoded_pub, sizeof(encoded_pub));
     const std::vector<uint8_t> encoded_priv(
         Marshal(MARSHAL_PRIVATE, priv.get()));
-    BORINGSSL_keccak_absorb(&results_st, encoded_priv.data(),
-                            encoded_priv.size());
+    BCM_keccak_absorb(&results_st, encoded_priv.data(), encoded_priv.size());
 
     uint8_t encap_entropy[BCM_MLKEM_ENCAP_ENTROPY];
-    BORINGSSL_keccak_squeeze(&generate_st, encap_entropy,
-                             sizeof(encap_entropy));
+    BCM_keccak_squeeze(&generate_st, encap_entropy, sizeof(encap_entropy));
     uint8_t ciphertext[CIPHERTEXT_BYTES];
     uint8_t shared_secret[MLKEM_SHARED_SECRET_BYTES];
     ENCAP(ciphertext, shared_secret, pub.get(), encap_entropy);
 
-    BORINGSSL_keccak_absorb(&results_st, ciphertext, sizeof(ciphertext));
-    BORINGSSL_keccak_absorb(&results_st, shared_secret, sizeof(shared_secret));
+    BCM_keccak_absorb(&results_st, ciphertext, sizeof(ciphertext));
+    BCM_keccak_absorb(&results_st, shared_secret, sizeof(shared_secret));
 
     uint8_t invalid_ciphertext[CIPHERTEXT_BYTES];
-    BORINGSSL_keccak_squeeze(&generate_st, invalid_ciphertext,
-                             sizeof(invalid_ciphertext));
+    BCM_keccak_squeeze(&generate_st, invalid_ciphertext,
+                       sizeof(invalid_ciphertext));
     ASSERT_TRUE(DECAP(shared_secret, invalid_ciphertext,
                       sizeof(invalid_ciphertext), priv.get()));
 
-    BORINGSSL_keccak_absorb(&results_st, shared_secret, sizeof(shared_secret));
+    BCM_keccak_absorb(&results_st, shared_secret, sizeof(shared_secret));
   }
 
-  BORINGSSL_keccak_squeeze(&results_st, out, 32);
+  BCM_keccak_squeeze(&results_st, out, 32);
 }
 
 TEST(MLKEMTest, Iterate768) {

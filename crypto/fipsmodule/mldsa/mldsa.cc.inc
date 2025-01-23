@@ -25,7 +25,6 @@
 
 #include "../../internal.h"
 #include "../bcm_interface.h"
-#include "../keccak/internal.h"
 
 namespace mldsa {
 namespace {
@@ -940,9 +939,9 @@ int scalar_decode_signed(scalar *out, const uint8_t *in, int bits,
 // is used for matrix expansion and only operates on public inputs.
 void scalar_from_keccak_vartime(scalar *out,
                                 const uint8_t derived_seed[kRhoBytes + 2]) {
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake128);
-  BORINGSSL_keccak_absorb(&keccak_ctx, derived_seed, kRhoBytes + 2);
+  struct BCM_keccak_st keccak_ctx;
+  BCM_keccak_init(&keccak_ctx, bcm_shake128);
+  BCM_keccak_absorb(&keccak_ctx, derived_seed, kRhoBytes + 2);
   assert(keccak_ctx.squeeze_offset == 0);
   assert(keccak_ctx.rate_bytes == 168);
   static_assert(168 % 3 == 0, "block and coefficient boundaries do not align");
@@ -950,7 +949,7 @@ void scalar_from_keccak_vartime(scalar *out,
   int done = 0;
   while (done < kDegree) {
     uint8_t block[168];
-    BORINGSSL_keccak_squeeze(&keccak_ctx, block, sizeof(block));
+    BCM_keccak_squeeze(&keccak_ctx, block, sizeof(block));
     for (size_t i = 0; i < sizeof(block) && done < kDegree; i += 3) {
       // FIPS 204, Algorithm 14 (`CoeffFromThreeBytes`).
       uint32_t value = (uint32_t)block[i] | ((uint32_t)block[i + 1] << 8) |
@@ -986,16 +985,16 @@ bool coefficient_from_nibble<2>(uint32_t nibble, uint32_t *result) {
 // FIPS 204, Algorithm 31 (`RejBoundedPoly`).
 template <int ETA>
 void scalar_uniform(scalar *out, const uint8_t derived_seed[kSigmaBytes + 2]) {
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, derived_seed, kSigmaBytes + 2);
+  struct BCM_keccak_st keccak_ctx;
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, derived_seed, kSigmaBytes + 2);
   assert(keccak_ctx.squeeze_offset == 0);
   assert(keccak_ctx.rate_bytes == 136);
 
   int done = 0;
   while (done < kDegree) {
     uint8_t block[136];
-    BORINGSSL_keccak_squeeze(&keccak_ctx, block, sizeof(block));
+    BCM_keccak_squeeze(&keccak_ctx, block, sizeof(block));
     for (size_t i = 0; i < sizeof(block) && done < kDegree; ++i) {
       uint32_t t0 = block[i] & 0x0F;
       uint32_t t1 = block[i] >> 4;
@@ -1019,8 +1018,8 @@ void scalar_uniform(scalar *out, const uint8_t derived_seed[kSigmaBytes + 2]) {
 void scalar_sample_mask(scalar *out,
                         const uint8_t derived_seed[kRhoPrimeBytes + 2]) {
   uint8_t buf[640];
-  BORINGSSL_keccak(buf, sizeof(buf), derived_seed, kRhoPrimeBytes + 2,
-                   boringssl_shake256);
+  BCM_keccak(buf, sizeof(buf), derived_seed, kRhoPrimeBytes + 2,
+                   bcm_shake256);
 
   scalar_decode_signed_20_19(out, buf);
 }
@@ -1028,14 +1027,14 @@ void scalar_sample_mask(scalar *out,
 // FIPS 204, Algorithm 29 (`SampleInBall`).
 void scalar_sample_in_ball_vartime(scalar *out, const uint8_t *seed, int len,
                                    int tau) {
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, seed, len);
+  struct BCM_keccak_st keccak_ctx;
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, seed, len);
   assert(keccak_ctx.squeeze_offset == 0);
   assert(keccak_ctx.rate_bytes == 136);
 
   uint8_t block[136];
-  BORINGSSL_keccak_squeeze(&keccak_ctx, block, sizeof(block));
+  BCM_keccak_squeeze(&keccak_ctx, block, sizeof(block));
 
   uint64_t signs = CRYPTO_load_u64_le(block);
   int offset = 8;
@@ -1050,7 +1049,7 @@ void scalar_sample_in_ball_vartime(scalar *out, const uint8_t *seed, int len,
     size_t byte;
     for (;;) {
       if (offset == 136) {
-        BORINGSSL_keccak_squeeze(&keccak_ctx, block, sizeof(block));
+        BCM_keccak_squeeze(&keccak_ctx, block, sizeof(block));
         // See above.
         CONSTTIME_DECLASSIFY(block, sizeof(block));
         offset = 0;
@@ -1288,8 +1287,8 @@ int mldsa_parse_public_key(struct public_key<K> *pub, CBS *in) {
   vector_decode_10(&pub->t1, CBS_data(&t1_bytes));
 
   // Compute pre-cached values.
-  BORINGSSL_keccak(pub->public_key_hash, sizeof(pub->public_key_hash),
-                   CBS_data(&orig_in), CBS_len(&orig_in), boringssl_shake256);
+  BCM_keccak(pub->public_key_hash, sizeof(pub->public_key_hash),
+                   CBS_data(&orig_in), CBS_len(&orig_in), bcm_shake256);
 
   return 1;
 }
@@ -1427,8 +1426,8 @@ int mldsa_generate_key_external_entropy_no_self_test(
   augmented_entropy[BCM_MLDSA_SEED_BYTES] = K;
   augmented_entropy[BCM_MLDSA_SEED_BYTES + 1] = L;
   uint8_t expanded_seed[kRhoBytes + kSigmaBytes + kKBytes];
-  BORINGSSL_keccak(expanded_seed, sizeof(expanded_seed), augmented_entropy,
-                   sizeof(augmented_entropy), boringssl_shake256);
+  BCM_keccak(expanded_seed, sizeof(expanded_seed), augmented_entropy,
+                   sizeof(augmented_entropy), bcm_shake256);
   const uint8_t *const rho = expanded_seed;
   const uint8_t *const sigma = expanded_seed + kRhoBytes;
   const uint8_t *const k = expanded_seed + kRhoBytes + kSigmaBytes;
@@ -1459,9 +1458,9 @@ int mldsa_generate_key_external_entropy_no_self_test(
   }
   assert(CBB_len(&cbb) == public_key_bytes<K>());
 
-  BORINGSSL_keccak(priv->public_key_hash, sizeof(priv->public_key_hash),
+  BCM_keccak(priv->public_key_hash, sizeof(priv->public_key_hash),
                    out_encoded_public_key, public_key_bytes<K>(),
-                   boringssl_shake256);
+                   bcm_shake256);
 
   return 1;
 }
@@ -1522,22 +1521,22 @@ int mldsa_sign_internal_no_self_test(
     const uint8_t *context, size_t context_len,
     const uint8_t randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES]) {
   uint8_t mu[kMuBytes];
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, priv->public_key_hash,
+  struct BCM_keccak_st keccak_ctx;
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, priv->public_key_hash,
                           sizeof(priv->public_key_hash));
-  BORINGSSL_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, context, context_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, msg, msg_len);
-  BORINGSSL_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
+  BCM_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
+  BCM_keccak_absorb(&keccak_ctx, context, context_len);
+  BCM_keccak_absorb(&keccak_ctx, msg, msg_len);
+  BCM_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
 
   uint8_t rho_prime[kRhoPrimeBytes];
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, priv->k, sizeof(priv->k));
-  BORINGSSL_keccak_absorb(&keccak_ctx, randomizer,
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, priv->k, sizeof(priv->k));
+  BCM_keccak_absorb(&keccak_ctx, randomizer,
                           BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES);
-  BORINGSSL_keccak_absorb(&keccak_ctx, mu, kMuBytes);
-  BORINGSSL_keccak_squeeze(&keccak_ctx, rho_prime, kRhoPrimeBytes);
+  BCM_keccak_absorb(&keccak_ctx, mu, kMuBytes);
+  BCM_keccak_squeeze(&keccak_ctx, rho_prime, kRhoPrimeBytes);
 
   // Intermediate values, allocated on the heap to allow use when there is a
   // limited amount of stack.
@@ -1585,10 +1584,10 @@ int mldsa_sign_internal_no_self_test(
     uint8_t w1_encoded[128 * K];
     w1_encode(w1_encoded, &values->w1);
 
-    BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-    BORINGSSL_keccak_absorb(&keccak_ctx, mu, kMuBytes);
-    BORINGSSL_keccak_absorb(&keccak_ctx, w1_encoded, 128 * K);
-    BORINGSSL_keccak_squeeze(&keccak_ctx, values->sign.c_tilde,
+    BCM_keccak_init(&keccak_ctx, bcm_shake256);
+    BCM_keccak_absorb(&keccak_ctx, mu, kMuBytes);
+    BCM_keccak_absorb(&keccak_ctx, w1_encoded, 128 * K);
+    BCM_keccak_squeeze(&keccak_ctx, values->sign.c_tilde,
                              2 * lambda_bytes<K>());
 
     scalar c_ntt;
@@ -1707,14 +1706,14 @@ int mldsa_verify_internal_no_self_test(
   matrix_expand(&values->a_ntt, pub->rho);
 
   uint8_t mu[kMuBytes];
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, pub->public_key_hash,
+  struct BCM_keccak_st keccak_ctx;
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, pub->public_key_hash,
                           sizeof(pub->public_key_hash));
-  BORINGSSL_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, context, context_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, msg, msg_len);
-  BORINGSSL_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
+  BCM_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
+  BCM_keccak_absorb(&keccak_ctx, context, context_len);
+  BCM_keccak_absorb(&keccak_ctx, msg, msg_len);
+  BCM_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
 
   scalar c_ntt;
   scalar_sample_in_ball_vartime(&c_ntt, values->sign.c_tilde,
@@ -1740,10 +1739,10 @@ int mldsa_verify_internal_no_self_test(
   w1_encode(w1_encoded, w1);
 
   uint8_t c_tilde[2 * lambda_bytes<K>()];
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, mu, kMuBytes);
-  BORINGSSL_keccak_absorb(&keccak_ctx, w1_encoded, 128 * K);
-  BORINGSSL_keccak_squeeze(&keccak_ctx, c_tilde, 2 * lambda_bytes<K>());
+  BCM_keccak_init(&keccak_ctx, bcm_shake256);
+  BCM_keccak_absorb(&keccak_ctx, mu, kMuBytes);
+  BCM_keccak_absorb(&keccak_ctx, w1_encoded, 128 * K);
+  BCM_keccak_squeeze(&keccak_ctx, c_tilde, 2 * lambda_bytes<K>());
 
   uint32_t z_max = vector_max(&values->sign.z);
   return z_max < static_cast<uint32_t>(gamma1<K>() - beta<K>()) &&

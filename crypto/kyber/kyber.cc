@@ -21,28 +21,29 @@
 #include <openssl/bytestring.h>
 #include <openssl/rand.h>
 
-#include "../fipsmodule/keccak/internal.h"
 #include "../internal.h"
 #include "./internal.h"
+
+#include "../fipsmodule/bcm_interface.h"
 
 
 // See
 // https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf
 
 static void prf(uint8_t *out, size_t out_len, const uint8_t in[33]) {
-  BORINGSSL_keccak(out, out_len, in, 33, boringssl_shake256);
+  BCM_keccak(out, out_len, in, 33, bcm_shake256);
 }
 
 static void hash_h(uint8_t out[32], const uint8_t *in, size_t len) {
-  BORINGSSL_keccak(out, 32, in, len, boringssl_sha3_256);
+  BCM_keccak(out, 32, in, len, bcm_sha3_256);
 }
 
 static void hash_g(uint8_t out[64], const uint8_t *in, size_t len) {
-  BORINGSSL_keccak(out, 64, in, len, boringssl_sha3_512);
+  BCM_keccak(out, 64, in, len, bcm_sha3_512);
 }
 
 static void kdf(uint8_t *out, size_t out_len, const uint8_t *in, size_t len) {
-  BORINGSSL_keccak(out, out_len, in, len, boringssl_shake256);
+  BCM_keccak(out, out_len, in, len, bcm_shake256);
 }
 
 #define DEGREE 256
@@ -305,7 +306,7 @@ static void scalar_inner_product(scalar *out, const vector *lhs,
 // uniformly distributed elements. This is used for matrix expansion and only
 // operates on public inputs.
 static void scalar_from_keccak_vartime(scalar *out,
-                                       struct BORINGSSL_keccak_st *keccak_ctx) {
+                                       struct BCM_keccak_st *keccak_ctx) {
   assert(keccak_ctx->squeeze_offset == 0);
   assert(keccak_ctx->rate_bytes == 168);
   static_assert(168 % 3 == 0, "block and coefficient boundaries do not align");
@@ -313,7 +314,7 @@ static void scalar_from_keccak_vartime(scalar *out,
   int done = 0;
   while (done < DEGREE) {
     uint8_t block[168];
-    BORINGSSL_keccak_squeeze(keccak_ctx, block, sizeof(block));
+    BCM_keccak_squeeze(keccak_ctx, block, sizeof(block));
     for (size_t i = 0; i < sizeof(block) && done < DEGREE; i += 3) {
       uint16_t d1 = block[i] + 256 * (block[i + 1] % 16);
       uint16_t d2 = block[i + 1] / 16 + 16 * block[i + 2];
@@ -381,9 +382,9 @@ static void matrix_expand(matrix *out, const uint8_t rho[32]) {
     for (int j = 0; j < RANK; j++) {
       input[32] = i;
       input[33] = j;
-      struct BORINGSSL_keccak_st keccak_ctx;
-      BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake128);
-      BORINGSSL_keccak_absorb(&keccak_ctx, input, sizeof(input));
+      struct BCM_keccak_st keccak_ctx;
+      BCM_keccak_init(&keccak_ctx, bcm_shake128);
+      BCM_keccak_absorb(&keccak_ctx, input, sizeof(input));
       scalar_from_keccak_vartime(&out->v[i][j], &keccak_ctx);
     }
   }

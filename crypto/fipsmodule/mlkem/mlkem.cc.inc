@@ -27,8 +27,6 @@
 #include "../../internal.h"
 #include "../bcm_interface.h"
 #include "../delocate.h"
-#include "../keccak/internal.h"
-
 
 namespace mlkem {
 namespace {
@@ -43,27 +41,27 @@ void ensure_decap_self_test();
 // https://csrc.nist.gov/pubs/fips/203/final
 
 static void prf(uint8_t *out, size_t out_len, const uint8_t in[33]) {
-  BORINGSSL_keccak(out, out_len, in, 33, boringssl_shake256);
+  BCM_keccak(out, out_len, in, 33, bcm_shake256);
 }
 
 // Section 4.1
 void hash_h(uint8_t out[32], const uint8_t *in, size_t len) {
-  BORINGSSL_keccak(out, 32, in, len, boringssl_sha3_256);
+  BCM_keccak(out, 32, in, len, bcm_sha3_256);
 }
 
 void hash_g(uint8_t out[64], const uint8_t *in, size_t len) {
-  BORINGSSL_keccak(out, 64, in, len, boringssl_sha3_512);
+  BCM_keccak(out, 64, in, len, bcm_sha3_512);
 }
 
 // This is called `J` in the spec.
 void kdf(uint8_t out[BCM_MLKEM_SHARED_SECRET_BYTES],
          const uint8_t failure_secret[32], const uint8_t *ciphertext,
          size_t ciphertext_len) {
-  struct BORINGSSL_keccak_st st;
-  BORINGSSL_keccak_init(&st, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&st, failure_secret, 32);
-  BORINGSSL_keccak_absorb(&st, ciphertext, ciphertext_len);
-  BORINGSSL_keccak_squeeze(&st, out, BCM_MLKEM_SHARED_SECRET_BYTES);
+  struct BCM_keccak_st st;
+  BCM_keccak_init(&st, bcm_shake256);
+  BCM_keccak_absorb(&st, failure_secret, 32);
+  BCM_keccak_absorb(&st, ciphertext, ciphertext_len);
+  BCM_keccak_squeeze(&st, out, BCM_MLKEM_SHARED_SECRET_BYTES);
 }
 
 // Constants that are common across all sizes.
@@ -368,7 +366,7 @@ void scalar_inner_product(scalar *out, const vector<RANK> *lhs,
 // uniformly distributed elements. This is used for matrix expansion and only
 // operates on public inputs.
 static void scalar_from_keccak_vartime(scalar *out,
-                                       struct BORINGSSL_keccak_st *keccak_ctx) {
+                                       struct BCM_keccak_st *keccak_ctx) {
   assert(keccak_ctx->squeeze_offset == 0);
   assert(keccak_ctx->rate_bytes == 168);
   static_assert(168 % 3 == 0, "block and coefficient boundaries do not align");
@@ -376,7 +374,7 @@ static void scalar_from_keccak_vartime(scalar *out,
   int done = 0;
   while (done < DEGREE) {
     uint8_t block[168];
-    BORINGSSL_keccak_squeeze(keccak_ctx, block, sizeof(block));
+    BCM_keccak_squeeze(keccak_ctx, block, sizeof(block));
     for (size_t i = 0; i < sizeof(block) && done < DEGREE; i += 3) {
       uint16_t d1 = block[i] + 256 * (block[i + 1] % 16);
       uint16_t d2 = block[i + 1] / 16 + 16 * block[i + 2];
@@ -446,9 +444,9 @@ void matrix_expand(matrix<RANK> *out, const uint8_t rho[32]) {
     for (int j = 0; j < RANK; j++) {
       input[32] = i;
       input[33] = j;
-      struct BORINGSSL_keccak_st keccak_ctx;
-      BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake128);
-      BORINGSSL_keccak_absorb(&keccak_ctx, input, sizeof(input));
+      struct BCM_keccak_st keccak_ctx;
+      BCM_keccak_init(&keccak_ctx, bcm_shake128);
+      BCM_keccak_absorb(&keccak_ctx, input, sizeof(input));
       scalar_from_keccak_vartime(&out->v[i][j], &keccak_ctx);
     }
   }

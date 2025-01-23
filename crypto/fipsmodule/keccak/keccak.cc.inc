@@ -18,7 +18,7 @@
 #include <stdlib.h>
 
 #include "../../internal.h"
-#include "./internal.h"
+#include "../bcm_interface.h"
 
 
 // keccak_f implements the Keccak-1600 permutation as described at
@@ -125,24 +125,24 @@ static void keccak_f(uint64_t state[25]) {
   }
 }
 
-static void keccak_init(struct BORINGSSL_keccak_st *ctx,
+static void keccak_init(struct BCM_keccak_st *ctx,
                         size_t *out_required_out_len,
-                        enum boringssl_keccak_config_t config) {
+                        enum BCM_keccak_config_t config) {
   size_t capacity_bytes;
   switch (config) {
-    case boringssl_sha3_256:
+    case bcm_sha3_256:
       capacity_bytes = 512 / 8;
       *out_required_out_len = 32;
       break;
-    case boringssl_sha3_512:
+    case bcm_sha3_512:
       capacity_bytes = 1024 / 8;
       *out_required_out_len = 64;
       break;
-    case boringssl_shake128:
+    case bcm_shake128:
       capacity_bytes = 256 / 8;
       *out_required_out_len = 0;
       break;
-    case boringssl_shake256:
+    case bcm_shake256:
       capacity_bytes = 512 / 8;
       *out_required_out_len = 0;
       break;
@@ -152,35 +152,37 @@ static void keccak_init(struct BORINGSSL_keccak_st *ctx,
 
   OPENSSL_memset(ctx, 0, sizeof(*ctx));
   ctx->config = config;
-  ctx->phase = boringssl_keccak_phase_absorb;
+  ctx->phase = bcm_keccak_phase_absorb;
   ctx->rate_bytes = 200 - capacity_bytes;
   assert(ctx->rate_bytes % 8 == 0);
 }
 
-void BORINGSSL_keccak(uint8_t *out, size_t out_len, const uint8_t *in,
-                      size_t in_len, enum boringssl_keccak_config_t config) {
-  struct BORINGSSL_keccak_st ctx;
+bcm_infallible BCM_keccak(uint8_t *out, size_t out_len, const uint8_t *in,
+                      size_t in_len, enum BCM_keccak_config_t config) {
+  struct BCM_keccak_st ctx;
   size_t required_out_len;
   keccak_init(&ctx, &required_out_len, config);
   if (required_out_len != 0 && out_len != required_out_len) {
     abort();
   }
-  BORINGSSL_keccak_absorb(&ctx, in, in_len);
-  BORINGSSL_keccak_squeeze(&ctx, out, out_len);
+  BCM_keccak_absorb(&ctx, in, in_len);
+  BCM_keccak_squeeze(&ctx, out, out_len);
+  return bcm_infallible::approved;
 }
 
-void BORINGSSL_keccak_init(struct BORINGSSL_keccak_st *ctx,
-                           enum boringssl_keccak_config_t config) {
+bcm_infallible BCM_keccak_init(struct BCM_keccak_st *ctx,
+                           enum BCM_keccak_config_t config) {
   size_t required_out_len;
   keccak_init(ctx, &required_out_len, config);
   if (required_out_len != 0) {
     abort();
   }
+  return bcm_infallible::approved;
 }
 
-void BORINGSSL_keccak_absorb(struct BORINGSSL_keccak_st *ctx, const uint8_t *in,
+bcm_infallible BCM_keccak_absorb(struct BCM_keccak_st *ctx, const uint8_t *in,
                              size_t in_len) {
-  if (ctx->phase == boringssl_keccak_phase_squeeze) {
+  if (ctx->phase == bcm_keccak_phase_squeeze) {
     // It's illegal to call absorb() again after calling squeeze().
     abort();
   }
@@ -201,7 +203,7 @@ void BORINGSSL_keccak_absorb(struct BORINGSSL_keccak_st *ctx, const uint8_t *in,
     // This input didn't fill the block.
     if (first_block_len > in_len) {
       ctx->absorb_offset += in_len;
-      return;
+      return bcm_infallible::approved;
     }
 
     keccak_f(ctx->state);
@@ -225,17 +227,18 @@ void BORINGSSL_keccak_absorb(struct BORINGSSL_keccak_st *ctx, const uint8_t *in,
     state_bytes[i] ^= in[i];
   }
   ctx->absorb_offset = in_len;
+  return bcm_infallible::approved;
 }
 
-static void keccak_finalize(struct BORINGSSL_keccak_st *ctx) {
+static void keccak_finalize(struct BCM_keccak_st *ctx) {
   uint8_t terminator;
   switch (ctx->config) {
-    case boringssl_sha3_256:
-    case boringssl_sha3_512:
+    case bcm_sha3_256:
+    case bcm_sha3_512:
       terminator = 0x06;
       break;
-    case boringssl_shake128:
-    case boringssl_shake256:
+    case bcm_shake128:
+    case bcm_shake256:
       terminator = 0x1f;
       break;
     default:
@@ -250,11 +253,11 @@ static void keccak_finalize(struct BORINGSSL_keccak_st *ctx) {
   keccak_f(ctx->state);
 }
 
-void BORINGSSL_keccak_squeeze(struct BORINGSSL_keccak_st *ctx, uint8_t *out,
-                              size_t out_len) {
-  if (ctx->phase == boringssl_keccak_phase_absorb) {
+bcm_infallible BCM_keccak_squeeze(struct BCM_keccak_st *ctx, uint8_t *out,
+                                  size_t out_len) {
+  if (ctx->phase == bcm_keccak_phase_absorb) {
     keccak_finalize(ctx);
-    ctx->phase = boringssl_keccak_phase_squeeze;
+    ctx->phase = bcm_keccak_phase_squeeze;
   }
 
   // Accessing |ctx->state| as a |uint8_t*| is allowed by strict aliasing
@@ -276,4 +279,5 @@ void BORINGSSL_keccak_squeeze(struct BORINGSSL_keccak_st *ctx, uint8_t *out,
     out_len -= todo;
     ctx->squeeze_offset += todo;
   }
+  return bcm_infallible::approved;
 }
