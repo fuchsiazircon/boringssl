@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3337690_26872a4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-23T16:24:27Z",
+      "side": 1,
+      "message": "(But",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6f3374_88f7b50f",
+        "filename": "build.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-23T16:24:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this filename just be `internal.h`? What\u0027s the point of repeating the name?\n\n(Update: later I suggest deleting this file anyway.)",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9880256d_d3e9fced",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-23T16:24:27Z",
+      "side": 1,
+      "message": "Why have this file? Keccak is not public API and the use in Kyber (which can hopefully be deleted soon) can use the BCM interface, no?",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
