@@ -104,6 +104,24 @@
       "parentUuid": "561faf9c_5ed38024",
       "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e90efb_c99f07be",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T16:47:33Z",
+      "side": 1,
+      "message": "I could go either way, although I would *not* want to limited-expose the bcm interface to a few people in google3 that need it, as opposed to something like this.",
+      "parentUuid": "b0bd789d_3b8127bc",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
