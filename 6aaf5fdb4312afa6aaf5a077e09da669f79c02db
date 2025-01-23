@@ -261,6 +261,24 @@
       "message": "Leaving a comment so I don\u0027t forget: this strategy for making symbols as hidden *almost* works, but the FIPS module has public symbols poking out (fixing that will be a bit of effort). When static-BCM is destined to be built in libcrypto.a, this is fine. When it is destined to be built in libcrypto.so, this breaks.\n\nBazel does libcrypto.a for normal binaries and libcrypto.so for tests. So we need some way to differentiate it.\n\nAlternatively, we need some way to tell the compiler \"I don\u0027t care if this is visible or not, just don\u0027t indirect through the GOT\". I.e. \"if you were going to make it `hidden`, keep it `hidden`, if you were going to make it `default`, make it `protected`\".",
       "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a724e0_ac8aa311",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T16:24:24Z",
+      "side": 1,
+      "message": "by public symbols here you mean actually public and externally callable from outside the libcrypto, versus things we only want to touch from libcrypto, or are we going about this wrong?  (when this is getting built as another library but then sort of made part of libcrypto it gets a bit confusing)",
+      "parentUuid": "c1181d3c_eecc10ef",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
