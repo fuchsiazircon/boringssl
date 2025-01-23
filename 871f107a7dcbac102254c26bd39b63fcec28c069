@@ -16,6 +16,23 @@
       "message": "(Bob: needs another boob from you, I\u0027m afraid.)",
       "revId": "871f107a7dcbac102254c26bd39b63fcec28c069",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181433b2_8340f552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-23T16:07:52Z",
+      "side": 1,
+      "message": "Daniel did not magically transform from not-Adam to adam upon uploading another patch set. Thanks Gerrit.",
+      "revId": "871f107a7dcbac102254c26bd39b63fcec28c069",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
