@@ -33,6 +33,275 @@
       "message": "Daniel is not Adam",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d836305_13b86526",
+        "filename": "util/fipstools/acvp/ACVP.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "Everything else is \"bytes\". Perhaps this should be too?",
+      "range": {
+        "startLine": 124,
+        "startChar": 138,
+        "endLine": 124,
+        "endChar": 142
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2bdce9a_3def0cc6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/ACVP.md",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "| cSHAKE-128/MCT       | Initial seed¹, min output bytes, max output bytes, output length bytes, customization bytes | Digest, output length bytes, customization bytes |\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8522796c_84273f35",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "Also suffix this with `Bits` like the other such values.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8a8336_209c5544",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "Is there actually a separate `hexCustomization` field in practice? From reading the doc, it seemed that the `customization` field might just be in hex when the group-level `hexCustomization` bool is true?",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423adb18_43111b1b",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "`OutLenBits` to match the style above.",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88aaf172_9543f0d3",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb836e17_a9460b5d",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "Should probably check that the group-level `hexCustomization` field was true in this case.",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22879379_fca6f6ac",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "This error can only come from the `HexCustomization` path so should be handled there. (And the `err` variable should be declared in that block too.)",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b252b534_19fc1e36",
+        "filename": "util/fipstools/acvp/acvptool/test/expected/cSHAKE-128.bz2",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "These seem large. Did you run them through `trim_vectors.go` first?",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b879225_5ab300de",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "Can the argument here just be written as `sha3.NewCShake128`? (The lambda appears to be taking arguments and passing them on directly, but perhaps there\u0027s some reason why it has to be there.)",
+      "fixSuggestions": [
+        {
+          "fixId": "04ecc559_eecef5f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "\t\"cSHAKE-128\":               cShakeAft(sha3.NewCShake128),\n\t\"cSHAKE-128/MCT\":           cShakeMct(sha3.NewCShake128),\n\t\"cSHAKE-256\":               cShakeAft(sha3.NewCShake256),\n\t\"cSHAKE-256/MCT\":           cShakeMct(sha3.NewCShake256),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a339310b_95fc5173",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "`hexCustomization` should be true to try and exercise that path. (Or else remove support for it.) (Same below.)",
+      "fixSuggestions": [
+        {
+          "fixId": "53e5e933_4d1ab54d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"hexCustomization\": true,\n"
+            },
+            {
+              "path": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 281,
+                "endChar": 0
+              },
+              "replacement": "\t\t\"hexCustomization\": true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2b9d99_43cbba81",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T17:46:42Z",
+      "side": 1,
+      "message": "interpreted",
+      "range": {
+        "startLine": 861,
+        "startChar": 18,
+        "endLine": 861,
+        "endChar": 30
+      },
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
