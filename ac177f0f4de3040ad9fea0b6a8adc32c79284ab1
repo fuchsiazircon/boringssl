@@ -16,6 +16,23 @@
       "message": "Another bit of ACVP algorithm coverage. This one\u0027s MCT test type was a real battle to get working. It\u0027s similar to the SHAKE MCT algorithm, but just different enough to cause pain. The specification pseudocode also seems confused about endianness... 🤷🏻‍♀️\n\nI\u0027ve confirmed the expected vectors w/ the NIST test server using the Go FIPS-140 module wrapper.\n\nThe testmodulewrapper support was tested locally:\n\n```\n❯ cat util/fipstools/acvp/acvptool/test/tests.min.json\n[\n{\"Wrapper\": \"testmodulewrapper\", \"In\": \"vectors/cSHAKE-128.bz2\", \"Out\": \"expected/cSHAKE-128.bz2\"},\n{\"Wrapper\": \"testmodulewrapper\", \"In\": \"vectors/cSHAKE-256.bz2\", \"Out\": \"expected/cSHAKE-256.bz2\"}\n]\n\n❯ go run check_expected.go -tool ~/Code/C/boringssl/acvptool -module-wrappers \"testmodulewrapper:/home/daniel/Code/C/boringssl/testmodulewrapper\" -tests tests.min.json\n2025/01/26 11:45:47 2 ACVP tests matched expectations\n```\n\nThanks for the reviews!",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb50f66_09b33a52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-27T16:20:53Z",
+      "side": 1,
+      "message": "Daniel is not Adam",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
