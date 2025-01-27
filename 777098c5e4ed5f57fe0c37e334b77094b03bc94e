@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e828cd4_6d986294",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T23:12:30Z",
+      "side": 1,
+      "message": "Hmm, good point. `num_failed_and_outstanding_attempts` is pretty wordy though. Will leave this unresolved for now and hopefully we can pick something quickly.",
+      "parentUuid": "08f4f36e_90ad5112",
+      "range": {
+        "startLine": 3508,
+        "startChar": 22,
+        "endLine": 3508,
+        "endChar": 30
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe28f67_c9c16199",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 53
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-27T22:09:08Z",
       "side": 1,
       "message": "I used `strong` because `weak` can have spurious mismatches and I worried that it might hallucinate and set `current_attempts_remaining` to zero in that case. (I\u0027m not sure if that\u0027s a real worry: I don\u0027t know what the output is set to in the case of a spurious mismatch.)",
+      "range": {
+        "startLine": 286,
+        "startChar": 22,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c0a138_957db228",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T23:12:30Z",
+      "side": 1,
+      "message": "Ah, I was wondering about that. I went to look up chapter and verse, and I think it won\u0027t hallucinate.\n\n\u003e [...] If and only if the comparison is `false` then, after the atomic operation, the value in `expected` is replaced by the value read from the value referenced by `*ptr` during the atomic comparison. [...]\n\n\u003e Remarks: A weak compare-and-exchange operation may fail spuriously. That is, even when the contents of memory referred to by `expected` and `ptr` are equal, it may return `false` *and store back to `expected` the same memory contents that were originally there*.\n\nhttps://eel.is/c++draft/atomics#ref.ops-23\n\nSo I think a spurious weak failure looks like `current_attempts_remaining` being unchanged, in which case looping again is fine. (If it was previously zero, we would have bailed out of the loop previously.)",
+      "parentUuid": "afe28f67_c9c16199",
       "range": {
         "startLine": 286,
         "startChar": 22,
@@ -60,6 +108,24 @@
       "writtenOn": "2025-01-27T21:17:01Z",
       "side": 1,
       "message": "(My fault:) y and x are backwards here and backwards again two lines down to cancel that out.",
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c557d40f_51d0d978",
+        "filename": "ssl/test/runner/spake2plus/spake2plus.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T23:12:30Z",
+      "side": 1,
+      "message": "Ah yeah I barely even read this file. Fixed.",
+      "parentUuid": "593901cb_a08c9c1b",
       "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
