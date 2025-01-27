@@ -35,6 +35,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8db565c_d7107212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-27T16:23:54Z",
+      "side": 1,
+      "message": "Since this also makes sense to me, I\u0027m pre booping it to deal with Brian not being David, and David can approve when ready.",
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d22e8a_3d71c6b7",
