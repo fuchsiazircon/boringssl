@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "629d46ff_0fb54720",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T23:21:27Z",
+      "side": 1,
+      "message": "`rate_limit_tokens` and explain it in comments? (Not great; I\u0027ve no better ideas.)",
+      "parentUuid": "8e828cd4_6d986294",
+      "range": {
+        "startLine": 3508,
+        "startChar": 22,
+        "endLine": 3508,
+        "endChar": 30
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe28f67_c9c16199",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 53
