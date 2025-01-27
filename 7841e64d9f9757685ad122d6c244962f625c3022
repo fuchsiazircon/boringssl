@@ -70,6 +70,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1224a55_fbf94faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-27T21:17:31Z",
+      "side": 1,
+      "message": "I will take on the C-side changes.",
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d22e8a_3d71c6b7",
