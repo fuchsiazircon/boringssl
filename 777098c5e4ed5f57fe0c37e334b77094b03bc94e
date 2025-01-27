@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593901cb_a08c9c1b",
+        "filename": "ssl/test/runner/spake2plus/spake2plus.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T21:17:01Z",
+      "side": 1,
+      "message": "(My fault:) y and x are backwards here and backwards again two lines down to cancel that out.",
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
