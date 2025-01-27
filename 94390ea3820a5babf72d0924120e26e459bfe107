@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fadfbb_0a2d103a",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 3514,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "NAMED feels a little redundant. I\u0027ve filed https://github.com/chris-wood/draft-bmw-tls-pake13/issues/15\n\nI\u0027m also inclined to use `SSL_` as our prefix just to match our usual prefix. So perhaps `SSL_PAKE_SPAKE2PLUSV1`.",
+      "range": {
+        "startLine": 3514,
+        "startChar": 8,
+        "endLine": 3514,
+        "endChar": 38
+      },
+      "revId": "94390ea3820a5babf72d0924120e26e459bfe107",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5779c43_504364e9",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "`SSL_CREDENTIAL_new_spake2plusv1_client`",
+      "range": {
+        "startLine": 3548,
+        "startChar": 31,
+        "endLine": 3548,
+        "endChar": 69
+      },
+      "revId": "94390ea3820a5babf72d0924120e26e459bfe107",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebaa1f1_8aecbb2a",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 52
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "I switched this to uint32_t",
+      "range": {
+        "startLine": 3551,
+        "startChar": 32,
+        "endLine": 3551,
+        "endChar": 40
+      },
+      "revId": "94390ea3820a5babf72d0924120e26e459bfe107",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d9a4d4_aff84173",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "I think this is a bug actually and we need to move this up a bit to not set `cert_request` at all. Otherwise, later on, we\u0027ll get confused and think we need a Certificate message from the server.\n\nFixed and added a test.",
+      "revId": "94390ea3820a5babf72d0924120e26e459bfe107",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

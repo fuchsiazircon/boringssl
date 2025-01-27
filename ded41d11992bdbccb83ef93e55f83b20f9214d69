@@ -1768,6 +1768,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9373ac28_dd9d90e3",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "Oh, I mean it is mechanically possible to configure more of them, just because that\u0027s how `SSL_CREDENTIAL` was designed. Since we don\u0027t support having a mix of modes right now, I\u0027ve reworked this to require exactly one credential.",
+      "parentUuid": "2a4649ca_af696747",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af7531b_7445b531",
@@ -2309,6 +2327,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4306ab1b_4544c402",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01361138_6d69db38",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a330846d_cb274205",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 43
@@ -2560,6 +2596,24 @@
       "side": 1,
       "message": "I\u0027m shying away from redoing all this to keep the CL size down. I\u0027ve banned it unsolicited in the server hello (manually). It can still be sent unsolicited in an HRR to a normal client, but it\u0027s ignored there. Agree that it would be nice to be strict on this in the future.",
       "parentUuid": "b5364382_930f4b00",
+      "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f026295_f79433a4",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "Oh we can actually ban it slightly less manually by passing that extra boolean to SSLExtension. Switched it to doing that.",
+      "parentUuid": "1a905d79_dfc05a0c",
       "revId": "ded41d11992bdbccb83ef93e55f83b20f9214d69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

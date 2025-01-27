@@ -16,6 +16,24 @@
       "message": "Not ready, but hopefully closer:\n\n* No tests yet for attempt limits.\n* do_read_server_hello is now a mess and needs to be better.",
       "revId": "db742900e6fe185f5fca8c6f1e269978851959fe",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb29b524_4eaa9500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-27T20:56:27Z",
+      "side": 1,
+      "message": "\u003e No tests yet for attempt limits.\n\nDone\n\n\u003e do_read_server_hello is now a mess and needs to be better.\n\nStill not super pleased with it, but I think it\u0027s a little bit less of a mess now.",
+      "parentUuid": "ea6363ca_dbd3727d",
+      "revId": "db742900e6fe185f5fca8c6f1e269978851959fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
