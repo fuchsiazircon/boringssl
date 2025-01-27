@@ -1,0 +1,109 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5919d1d8_4f8b0b8e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T22:09:08Z",
+      "side": 1,
+      "message": "\"it\"",
+      "range": {
+        "startLine": 3500,
+        "startChar": 39,
+        "endLine": 3500,
+        "endChar": 43
+      },
+      "revId": "696d659ce536837de3fa53f2be296b40d6da0a76",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0cbf39_35cb44fe",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 3501,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T22:09:08Z",
+      "side": 1,
+      "message": "s/. T/ as t/",
+      "range": {
+        "startLine": 3501,
+        "startChar": 10,
+        "endLine": 3501,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4cf3f18_eb22adab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/ssl.h",
+              "range": {
+                "startLine": 3501,
+                "startChar": 0,
+                "endLine": 3502,
+                "endChar": 0
+              },
+              "replacement": "// secrets as the PSK binder values can be used to mount a dictionary attack on a\n"
+            }
+          ]
+        }
+      ],
+      "revId": "696d659ce536837de3fa53f2be296b40d6da0a76",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14ef3ba_9f7156ec",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-01-27T22:09:08Z",
+      "side": 1,
+      "message": "\"below\"",
+      "range": {
+        "startLine": 3508,
+        "startChar": 58,
+        "endLine": 3508,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1d010b22_5616d742",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/ssl.h",
+              "range": {
+                "startLine": 3508,
+                "startChar": 0,
+                "endLine": 3509,
+                "endChar": 0
+              },
+              "replacement": "// such as HTTP. The |attempts| parameter in the functions below may be used to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "696d659ce536837de3fa53f2be296b40d6da0a76",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
