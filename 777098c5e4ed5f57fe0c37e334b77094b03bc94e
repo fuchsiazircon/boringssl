@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cec7d44f_e964d4b0",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-28T21:26:15Z",
+      "side": 1,
+      "message": "It\u0027s also weird because the client and server directions are different. Perhaps the client one could be `error_limit` and more complex server one could be `max_unvalidated_connections` or maybe just `rate_limit`? `rate_limit` is somewhat ambiguous, but \"number of parallel handshakes\" is not _completely_ off-base.",
+      "parentUuid": "629d46ff_0fb54720",
+      "range": {
+        "startLine": 3508,
+        "startChar": 22,
+        "endLine": 3508,
+        "endChar": 30
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe28f67_c9c16199",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 53
