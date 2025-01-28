@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79492207_01d79ea6",
+        "filename": "crypto/fipsmodule/aes/mode_wrappers.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-28T23:07:16Z",
+      "side": 1,
+      "message": "Not for this CL or anything, but I think we can pull this function, and cfb.cc.inc out of BCM. (We should also be able to pull OFB out, but that may be easier once EVP_CIPHER is reworked because there\u0027s an OFB in e_aes.cc.inc.)",
+      "revId": "e3db9d6797aa177c6e4a392eb3053820887d3426",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d06886_a46305cd",
+        "filename": "crypto/fipsmodule/aes/polyval.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-28T23:07:16Z",
+      "side": 1,
+      "message": "Probably a separate CL and all, but I think we can pull this out of BCM entirely and move it to crypto/cipher. It\u0027s only used by AES-GCM-SIV.",
+      "revId": "e3db9d6797aa177c6e4a392eb3053820887d3426",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
