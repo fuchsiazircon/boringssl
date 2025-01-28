@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a90153_d4f17a36",
+        "filename": "build.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-28T20:29:02Z",
+      "side": 1,
+      "message": "Howvever, deleting it anyway :)",
+      "parentUuid": "44d9f280_fc52e675",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9880256d_d3e9fced",
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "I think for stuff that libcrypto calls, we don\u0027t really need the wrapper. I mean if we end up having BCM1 and BCM2 having totally different APIs for some function and needing a wrapper to accomodate, we might need to reconsider it, but we can do that when it happens.",
       "parentUuid": "a3e90efb_c99f07be",
+      "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a63c5c_9f6336c9",
+        "filename": "crypto/keccak/keccak.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-28T20:29:02Z",
+      "side": 1,
+      "message": "Ack. in this case the directory isn\u0027t needed at all, I\u0027ll nuke it and flip over kyber and the tests to directoy call the BCM stuff for the moment.",
+      "parentUuid": "8fa1714f_73bb6f2a",
       "revId": "0951c886c5ed39aa0acb9b301e5682d8d428d651",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
