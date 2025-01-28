@@ -17,8 +17,7 @@
 
 #include <stdlib.h>
 
-#include <openssl/aes.h>
-
+#include "../bcm_interface.h"
 #include "../../internal.h"
 
 extern "C" {
@@ -29,7 +28,7 @@ extern "C" {
 // Unlike upstream OpenSSL, it and the other functions in this file hard-code
 // |AES_KEY|. It is undefined in C to call a function pointer with anything
 // other than the original type. Thus we either must match |block128_f| to the
-// type signature of |AES_encrypt| and friends or pass in |void*| wrapper
+// type signature of |BCM_AES_encrypt| and friends or pass in |void*| wrapper
 // functions.
 //
 // These functions are called exclusively with AES, so we use the former.
@@ -56,12 +55,12 @@ ctr128_f aes_ctr_set_key(AES_KEY *aes_key, int *out_is_hwaes,
 
 #if defined(OPENSSL_X86) || defined(OPENSSL_X86_64)
 #define HWAES
-#define HWAES_ECB
+#define HWBCM_AES_ECB
 
 inline int hwaes_capable(void) { return CRYPTO_is_AESNI_capable(); }
 
 #define VPAES
-#define VPAES_CBC
+#define VPBCM_AES_CBC
 inline int vpaes_capable(void) { return CRYPTO_is_SSSE3_capable(); }
 
 #elif defined(OPENSSL_ARM) || defined(OPENSSL_AARCH64)
@@ -78,7 +77,7 @@ inline int vpaes_capable(void) { return CRYPTO_is_NEON_capable(); }
 
 #if defined(OPENSSL_AARCH64)
 #define VPAES
-#define VPAES_CBC
+#define VPBCM_AES_CBC
 inline int vpaes_capable(void) { return CRYPTO_is_NEON_capable(); }
 #endif
 
@@ -164,10 +163,10 @@ inline void aes_hw_ctr32_encrypt_blocks(const uint8_t *in, uint8_t *out,
 #endif  // !HWAES
 
 
-#if defined(HWAES_ECB)
+#if defined(HWBCM_AES_ECB)
 void aes_hw_ecb_encrypt(const uint8_t *in, uint8_t *out, size_t length,
                         const AES_KEY *key, int enc);
-#endif  // HWAES_ECB
+#endif  // HWBCM_AES_ECB
 
 
 #if defined(BSAES)
@@ -219,7 +218,7 @@ int vpaes_set_decrypt_key(const uint8_t *userKey, int bits, AES_KEY *key);
 void vpaes_encrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key);
 void vpaes_decrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key);
 
-#if defined(VPAES_CBC)
+#if defined(VPBCM_AES_CBC)
 void vpaes_cbc_encrypt(const uint8_t *in, uint8_t *out, size_t length,
                        const AES_KEY *key, uint8_t *ivec, int enc);
 #endif
