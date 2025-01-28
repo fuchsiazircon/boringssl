@@ -76,6 +76,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87ca59b_e3179417",
+        "filename": "util/fipstools/acvp/ACVP.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Switched to bytes.",
+      "parentUuid": "0d836305_13b86526",
+      "range": {
+        "startLine": 124,
+        "startChar": 138,
+        "endLine": 124,
+        "endChar": 142
+      },
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8522796c_84273f35",
@@ -89,6 +113,30 @@
       "writtenOn": "2025-01-27T17:46:42Z",
       "side": 1,
       "message": "Also suffix this with `Bits` like the other such values.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb5bee4_55a4f1cb",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8522796c_84273f35",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -116,6 +164,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2629419_ca476ea6",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "There is a separate testcase-level field described in https://pages.nist.gov/ACVP/draft-celi-acvp-xof.html#section-8.2 but there was a mistake here in either case: it\u0027s `customizationHex`, not `hexCustomization` as I wrote. I\u0027ve fixed the field name \u0026 struct tag accordingly.",
+      "parentUuid": "1f8a8336_209c5544",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "423adb18_43111b1b",
@@ -129,6 +195,24 @@
       "writtenOn": "2025-01-27T17:46:42Z",
       "side": 1,
       "message": "`OutLenBits` to match the style above.",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0054a6b_9d7d0f37",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "423adb18_43111b1b",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -150,6 +234,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "048dc28e_7c6780bf",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88aaf172_9543f0d3",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb836e17_a9460b5d",
@@ -163,6 +265,24 @@
       "writtenOn": "2025-01-27T17:46:42Z",
       "side": 1,
       "message": "Should probably check that the group-level `hexCustomization` field was true in this case.",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404c64f6_05ac5411",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "This fell away with a change to not implement hexCustomization support. It\u0027s replaced by a check ahead of the testcase loop that `group.HexCustomization` is false, and then a separate check in the testcase loop that `test.CustomizationHex` is empty.",
+      "parentUuid": "eb836e17_a9460b5d",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -184,6 +304,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f990d1_7ff582f9",
+        "filename": "util/fipstools/acvp/acvptool/subprocess/cshake.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Fell away with dropping hex customization support.",
+      "parentUuid": "22879379_fca6f6ac",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b252b534_19fc1e36",
@@ -197,6 +335,24 @@
       "writtenOn": "2025-01-27T17:46:42Z",
       "side": 1,
       "message": "These seem large. Did you run them through `trim_vectors.go` first?",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed96893a_25b924e2",
+        "filename": "util/fipstools/acvp/acvptool/test/expected/cSHAKE-128.bz2",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Yup:\n\n```\n❯ bzip2 -dc vectors/cSHAKE-128.bz2 | jq \u0027.[1].testGroups[] | {group: .tgId, test_count: (.tests | length)}\u0027\n{\n  \"group\": 1,\n  \"test_count\": 1\n}\n{\n  \"group\": 2,\n  \"test_count\": 1\n}\n\n❯ bzip2 -dc vectors/cSHAKE-256.bz2 | jq \u0027.[1].testGroups[] | {group: .tgId, test_count: (.tests | length)}\u0027\n{\n  \"group\": 1,\n  \"test_count\": 1\n}\n{\n  \"group\": 2,\n  \"test_count\": 1\n}\n\n❯ bzip2 -dc expected/cSHAKE-256.bz2 | jq \u0027.[1].testGroups[] | {group: .tgId, test_count: (.tests | length)}\u0027\n{\n  \"group\": 1,\n  \"test_count\": 1\n}\n{\n  \"group\": 2,\n  \"test_count\": 1\n}\n\n❯ bzip2 -dc expected/cSHAKE-128.bz2 | jq \u0027.[1].testGroups[] | {group: .tgId, test_count: (.tests | length)}\u0027\n{\n  \"group\": 1,\n  \"test_count\": 1\n}\n{\n  \"group\": 2,\n  \"test_count\": 1\n}\n```\n\nI think the bulk of the size are the MCT test responses, but the digests are pretty large in general. \n\nFor convenience I was using the test data / expected data from the real submission I made with \"full fat\" capabilities. I could also create a separate session for capabilities with smaller size parameters if you\u0027d prefer. LMK",
+      "parentUuid": "b252b534_19fc1e36",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -232,6 +388,24 @@
           ]
         }
       ],
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2a0699_ba150f76",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Oh, good point. A very useless lambda indeed. Fixed up.",
+      "parentUuid": "3b879225_5ab300de",
       "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -281,6 +455,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b1792d_ae9846f3",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "I removed support. I also wasn\u0027t using it downstream in the Go FIPS module capabilities. ASCII customization support is mandatory and it doesn\u0027t feel like hex customization brings anything meaningful to the table.",
+      "parentUuid": "a339310b_95fc5173",
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba2b9d99_43cbba81",
@@ -294,6 +486,30 @@
       "writtenOn": "2025-01-27T17:46:42Z",
       "side": 1,
       "message": "interpreted",
+      "range": {
+        "startLine": 861,
+        "startChar": 18,
+        "endLine": 861,
+        "endChar": 30
+      },
+      "revId": "ac177f0f4de3040ad9fea0b6a8adc32c79284ab1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527a899d_3d24643e",
+        "filename": "util/fipstools/acvp/acvptool/testmodulewrapper/testmodulewrapper.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-01-28T16:57:16Z",
+      "side": 1,
+      "message": "Fixed (_though the typo originates from the quoted passage in the spec_)",
+      "parentUuid": "ba2b9d99_43cbba81",
       "range": {
         "startLine": 861,
         "startChar": 18,
