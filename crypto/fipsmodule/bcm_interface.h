@@ -789,6 +789,26 @@ OPENSSL_EXPORT bcm_status BCM_slhdsa_sha2_128s_prehash_verify(
     const uint8_t *context, size_t context_len);
 
 
+// AES
+
+// For the moment, we reach out for AES_KEY.
+#include <openssl/aes.h>
+
+OPENSSL_EXPORT bcm_infallible BCM_AES_encrypt(const uint8_t *in, uint8_t *out,
+                                              const AES_KEY *key);
+
+OPENSSL_EXPORT bcm_infallible BCM_AES_decrypt(const uint8_t *in, uint8_t *out,
+                                              const AES_KEY *key);
+
+OPENSSL_EXPORT bcm_status BCM_AES_set_encrypt_key(const uint8_t *key,
+                                                  unsigned bits,
+                                                  AES_KEY *aeskey);
+
+OPENSSL_EXPORT bcm_status BCM_AES_set_decrypt_key(const uint8_t *key,
+                                                  unsigned bits,
+                                                  AES_KEY *aeskey);
+
+
 #if defined(__cplusplus)
 }  // extern C
 #endif
