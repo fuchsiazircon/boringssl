@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adba131a_726d69d8",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-28T19:24:41Z",
+      "side": 1,
+      "message": "The |max_unvalidated_connections| paramter caps the total number of in-flight and failed attempts that may use the same |SSL_CREDENTIAL| object. The same |SSL_CREDENTIAL| object is meant to be used across all connections using the same underlying low entropy secret to limit exposure to a brute-force attack.",
+      "parentUuid": "629d46ff_0fb54720",
+      "range": {
+        "startLine": 3508,
+        "startChar": 22,
+        "endLine": 3508,
+        "endChar": 30
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afe28f67_c9c16199",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 53
