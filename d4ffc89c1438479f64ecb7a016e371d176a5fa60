@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62bf9d2_2b7c8fdb",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "Techincally this is a bug independent of this CL - we could land this independantly but meh? maybe too much trouble unless you feel deeply motivated.",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a253d522_d369cf9a",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "Not for solving with this CL here but we do tend to be all over the map in how we handle the not-reached-please-explode-and-don\u0027t-complain-about-unreturned-value.  We should decide what we like and write it down (I\u0027m fine with abort() but I don\u0027t think we currently consistent)",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617096ca_6b495291",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "```suggestion\n  // This must be paired with a successful ClaimPAKEAttempt to ensure \n  // that it will not overflow. \n```",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0e8462_2df6e988",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "```suggestion\n    // If offering PAKE, we won\u0027t send key_share extensions, in which case we\n    // should have rejected the key_share from the peer.\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 44
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f112022a_04dc36ba",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "Have we lost the MISSING_EXTENSION / MISSING_KEY_SHARE case here for it we have no key share and no pake share?",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f7633c_fc01b043",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "SSL_AD_DECRYPT_ERROR seems more appropriate here given the languate in 8446? But see below about matching the alert sent when we reach the limit",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bbc01d_65ed6e56",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "```suggestion\n    // Claim an attempt to confirm a PAKE guess by the client, fail if this exceeds the current threshold.\n```",
+      "range": {
+        "startLine": 680,
+        "startChar": 7,
+        "endLine": 680,
+        "endChar": 76
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fd2a4a_2e085e65",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "I would use SSL_AD_DECYPT_ERROR here (as suggested above), which seems to be permitted by 8446 - So that the connecting client gets the same as alert if they sent an another incorrect guess in the resolv_pake_secret case below - or at least whateer alert is sent imo should be the same one as an incorrect guess.",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43eaa537_f0dc8bef",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T19:32:11Z",
+      "side": 1,
+      "message": "```suggestion\n    // We previously claimed an attempt to confirm this PAKE. Restore the threshold now that the client has now confirmed that it\n    // does, indeed, know the correct password.\n```",
+      "range": {
+        "startLine": 1372,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 47
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
