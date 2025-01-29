@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316769af_37dca9ba",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-mont5.pl",
+        "patchSetId": 3
+      },
+      "lineNbr": 3630,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-01-29T23:58:33Z",
+      "side": 1,
+      "message": "Sorry for the delayed review here. I find this part of the SEH handler very confusing. It seems like it\u0027s treating the `_nohw` variant differently than the other variants but AFAICT this doesn\u0027t seem right. It would make sense to me, I guess, if it were `lea .Lmulx4x_epilogue`. But, TBH, I find these impossible to read.\n\nWDYT?",
+      "range": {
+        "startLine": 3628,
+        "startChar": 1,
+        "endLine": 3630,
+        "endChar": 13
+      },
+      "revId": "3efe2eb9e3dfb49cb110c53e3430caeae4599f52",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
