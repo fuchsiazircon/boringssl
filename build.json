@@ -19,7 +19,6 @@
             "crypto/fipsmodule/aes/aes.cc.inc",
             "crypto/fipsmodule/aes/aes_nohw.cc.inc",
             "crypto/fipsmodule/aes/cbc.cc.inc",
-            "crypto/fipsmodule/aes/cfb.cc.inc",
             "crypto/fipsmodule/aes/ctr.cc.inc",
             "crypto/fipsmodule/aes/gcm.cc.inc",
             "crypto/fipsmodule/aes/gcm_nohw.cc.inc",
@@ -162,6 +161,7 @@
     "crypto": {
       "srcs": [
             "crypto/aes/aes.cc",
+            "crypto/aes/cfb.cc",
             "crypto/asn1/a_bitstr.cc",
             "crypto/asn1/a_bool.cc",
             "crypto/asn1/a_d2i_fp.cc",
@@ -491,6 +491,7 @@
             "include/openssl/x509v3_errors.h"
         ],
         "internal_hdrs": [
+            "crypto/aes/aes_internal.h",
             "crypto/asn1/internal.h",
             "crypto/bio/internal.h",
             "crypto/bytestring/internal.h",

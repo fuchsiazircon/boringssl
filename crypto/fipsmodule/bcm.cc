@@ -37,7 +37,6 @@
 #include "aes/aes.cc.inc"
 #include "aes/aes_nohw.cc.inc"
 #include "aes/cbc.cc.inc"
-#include "aes/cfb.cc.inc"
 #include "aes/ctr.cc.inc"
 #include "aes/gcm.cc.inc"
 #include "aes/gcm_nohw.cc.inc"
