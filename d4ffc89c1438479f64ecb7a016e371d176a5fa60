@@ -58,6 +58,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89ca60d_7e5420a3",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "Done, but added the precondition to the header instead.",
+      "parentUuid": "617096ca_6b495291",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea0e8462_2df6e988",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-29T19:32:11Z",
       "side": 1,
       "message": "```suggestion\n    // If offering PAKE, we won\u0027t send key_share extensions, in which case we\n    // should have rejected the key_share from the peer.\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 44
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bf29c2_7d889fe7",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0e8462_2df6e988",
       "range": {
         "startLine": 288,
         "startChar": 0,
@@ -98,6 +146,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ed613f_a3ba23e4",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "That\u0027s handled up earlier in the function. The thinking was that, especially if we later add resumption or EPSKs and there are weird interactions, this part will just naively evaluate the ServerHello we got and the logic up top would first make sure the ServerHello we got was an acceptable one.\n\nNot sure how much I like it, but that was the thinking at the time.",
+      "parentUuid": "f112022a_04dc36ba",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58f7633c_fc01b043",
@@ -111,6 +177,24 @@
       "writtenOn": "2025-01-29T19:32:11Z",
       "side": 1,
       "message": "SSL_AD_DECRYPT_ERROR seems more appropriate here given the languate in 8446? But see below about matching the alert sent when we reach the limit",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5880441_24067cfa",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "I\u0027m just matching our key_share behavior, where we decided that an invalid key share was illegal_parameter. I think you could make a case for decrypt_error, but we\u0027ve been using illegal_parameter here, so... eh? I mean the only failure conditions here are wrong length and point not on curve, so...\n\nThe client version of this is interesting because then you get shareV || confirmV and the confirmV half is arguably more like a Finished message, but I don\u0027t think this is worth the time.",
+      "parentUuid": "58f7633c_fc01b043",
       "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -138,6 +222,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbec5b7_0c9c67b1",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "I don\u0027t think that tells you *why* we\u0027re claiming a PAKE attempt, which was the point of this comment. The reason *why* we\u0027re claiming a PAKE attempt here is that we are about to perform an action that gives the client one pop at guessing the password.\n\nI\u0027m guessing you misinterpreted the word \"releasing\", so let me try this again.",
+      "parentUuid": "90bbc01d_65ed6e56",
+      "range": {
+        "startLine": 680,
+        "startChar": 7,
+        "endLine": 680,
+        "endChar": 76
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5fd2a4a_2e085e65",
@@ -155,6 +263,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aabde79_542c8d41",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "From chatting out-of-band, using the same error code doesn\u0027t impact the attacker because all error conditions for shareP are public anyway. You can\u0027t tell if shareP was correct, even if you knew the password.\n\n(It\u0027s actually part of the security requirement for a PAKE that the verifier can\u0027t tell if shareP was correct. If they could, that is an offline oracle that an attacker impersonating a verifier could use to brute force the password.)\n\nGiven that, internal error seems right since the peer didn\u0027t do anything wrong. We may well be talking to the real peer. Hence \"An internal error unrelated to the peer or the correctness of the protocol\".",
+      "parentUuid": "e5fd2a4a_2e085e65",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43eaa537_f0dc8bef",
@@ -168,6 +294,30 @@
       "writtenOn": "2025-01-29T19:32:11Z",
       "side": 1,
       "message": "```suggestion\n    // We previously claimed an attempt to confirm this PAKE. Restore the threshold now that the client has now confirmed that it\n    // does, indeed, know the correct password.\n```",
+      "range": {
+        "startLine": 1372,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 47
+      },
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8baa3a2e_d07c3578",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "See above. Rephrased a bit, but I think \"restore the threshold\" is confusing and I thin it\u0027s important to that the comments focus on why we\u0027re doing this, not what. (The \"what\" we can get from just the function calls.)",
+      "parentUuid": "43eaa537_f0dc8bef",
       "range": {
         "startLine": 1372,
         "startChar": 0,

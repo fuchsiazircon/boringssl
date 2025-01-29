@@ -168,6 +168,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fb6e6c_51367631",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-29T20:57:39Z",
+      "side": 1,
+      "message": "Went with `error_limit` and `rate_limit`. Not thrilled with `rate_limit`, but ah well.",
+      "parentUuid": "91dd1b6c_523b59a0",
+      "range": {
+        "startLine": 3508,
+        "startChar": 22,
+        "endLine": 3508,
+        "endChar": 30
+      },
+      "revId": "777098c5e4ed5f57fe0c37e334b77094b03bc94e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe28f67_c9c16199",
