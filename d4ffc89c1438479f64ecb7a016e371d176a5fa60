@@ -281,6 +281,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "098eeecb_ea44f85e",
+        "filename": "ssl/tls13_server.cc",
+        "patchSetId": 55
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-01-29T20:59:37Z",
+      "side": 1,
+      "message": "Indeed, having confirmed this is knowable anyway, I now flip firmly on the side of \"send a distinguishable alert to make debugging it easier\"",
+      "parentUuid": "8aabde79_542c8d41",
+      "revId": "d4ffc89c1438479f64ecb7a016e371d176a5fa60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43eaa537_f0dc8bef",
