@@ -16,7 +16,8 @@
 
 #include <openssl/aes.h>
 
-#include "../fipsmodule//bcm_interface.h"
+#include "aes_internal.h"
+#include "../fipsmodule/bcm_interface.h"
 
 void AES_encrypt(const uint8_t *in, uint8_t *out, const AES_KEY *key) {
   BCM_AES_encrypt(in, out, key);
@@ -38,4 +39,12 @@ int AES_set_decrypt_key(const uint8_t *key, unsigned bits, AES_KEY *aeskey) {
     return -2;
   }
   return bcm_success(BCM_AES_set_decrypt_key(key, bits, aeskey)) ? 0 : -1;
+}
+
+void AES_cfb128_encrypt(const uint8_t *in, uint8_t *out, size_t length,
+                        const AES_KEY *key, uint8_t *ivec, int *num,
+                        int enc) {
+  unsigned num_u = (unsigned)(*num);
+  CRYPTO_cfb128_encrypt(in, out, length, key, ivec, &num_u, enc);
+  *num = (int)num_u;
 }
