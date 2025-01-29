@@ -42,22 +42,6 @@ static_assert(sizeof(((EVP_AEAD_CTX *)NULL)->state) + 8 >=
 static_assert(alignof(union evp_aead_ctx_st_state) >= 8,
               "AEAD state has insufficient alignment");
 
-struct aead_aes_gcm_siv_ctx {
-  union {
-    double align;
-    AES_KEY ks;
-  } ks;
-  block128_f kgk_block;
-  unsigned is_256 : 1;
-};
-
-static_assert(sizeof(((EVP_AEAD_CTX *)NULL)->state) >=
-                  sizeof(struct aead_aes_gcm_siv_ctx),
-              "AEAD state is too small");
-static_assert(alignof(union evp_aead_ctx_st_state) >=
-                  alignof(struct aead_aes_gcm_siv_ctx),
-              "AEAD state has insufficient alignment");
-
 // TODO(davidben): AES-GCM-SIV assembly is not correct for Windows. It must save
 // and restore xmm6 through xmm15.
 #if defined(OPENSSL_X86_64) && !defined(OPENSSL_NO_ASM) && \
@@ -547,6 +531,23 @@ const EVP_AEAD aead_aes_256_gcm_siv_asm = {
 };
 
 #endif  // X86_64 && !NO_ASM && !WINDOWS
+
+
+struct aead_aes_gcm_siv_ctx {
+  union {
+    double align;
+    AES_KEY ks;
+  } ks;
+  block128_f kgk_block;
+  unsigned is_256 : 1;
+};
+
+static_assert(sizeof(((EVP_AEAD_CTX *)NULL)->state) >=
+                  sizeof(struct aead_aes_gcm_siv_ctx),
+              "AEAD state is too small");
+static_assert(alignof(union evp_aead_ctx_st_state) >=
+                  alignof(struct aead_aes_gcm_siv_ctx),
+              "AEAD state has insufficient alignment");
 
 int aead_aes_gcm_siv_init(EVP_AEAD_CTX *ctx, const uint8_t *key, size_t key_len,
                           size_t tag_len) {
