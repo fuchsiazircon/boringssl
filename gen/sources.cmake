@@ -26,7 +26,6 @@ set(
   crypto/fipsmodule/aes/aes.cc.inc
   crypto/fipsmodule/aes/aes_nohw.cc.inc
   crypto/fipsmodule/aes/cbc.cc.inc
-  crypto/fipsmodule/aes/cfb.cc.inc
   crypto/fipsmodule/aes/ctr.cc.inc
   crypto/fipsmodule/aes/gcm.cc.inc
   crypto/fipsmodule/aes/gcm_nohw.cc.inc
@@ -275,6 +274,7 @@ set(
   CRYPTO_SOURCES
 
   crypto/aes/aes.cc
+  crypto/aes/cfb.cc
   crypto/asn1/a_bitstr.cc
   crypto/asn1/a_bool.cc
   crypto/asn1/a_d2i_fp.cc
@@ -611,6 +611,7 @@ set(
 set(
   CRYPTO_INTERNAL_HEADERS
 
+  crypto/aes/aes_internal.h
   crypto/asn1/internal.h
   crypto/bcm_support.h
   crypto/bio/internal.h
