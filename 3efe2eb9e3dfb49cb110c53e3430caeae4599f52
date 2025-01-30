@@ -22,6 +22,30 @@
       },
       "revId": "3efe2eb9e3dfb49cb110c53e3430caeae4599f52",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265f4a8f_73f320c6",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-mont5.pl",
+        "patchSetId": 3
+      },
+      "lineNbr": 3630,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-01-30T17:21:12Z",
+      "side": 1,
+      "message": "Ah fun. I certainly wouldn\u0027t put it past it to be wrong. All of these SEH handlers are just wrong anyway because the right way to do SEH is with the static unwind codes. Though I haven\u0027t yet gotten a good pattern for static unwind codes + automatic win64/sysv ABI conversion. (The generated prefix isn\u0027t compatible with the order that things have to happen in. My plan was to just make perlasm take over all the prolog management. Have some code for it somewhere but never found the time to get it over the finish line.)",
+      "parentUuid": "316769af_37dca9ba",
+      "range": {
+        "startLine": 3628,
+        "startChar": 1,
+        "endLine": 3630,
+        "endChar": 13
+      },
+      "revId": "3efe2eb9e3dfb49cb110c53e3430caeae4599f52",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
