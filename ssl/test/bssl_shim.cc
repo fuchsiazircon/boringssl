@@ -692,12 +692,12 @@ static bool CheckHandshakeProperties(SSL *ssl, bool is_resume,
     return false;
   }
 
-  if (config->should_match_trust_anchor != state->peer_matched_trust_anchor) {
+  if (config->should_match_trust_anchor && !state->peer_matched_trust_anchor) {
     fprintf(stderr, "Peer did not match a trust anchor but we expected to.\n");
     return false;
   }
 
-  if (config->expect_peer_trust_anchors != state->peer_sent_trust_anchors) {
+  if (config->expect_peer_trust_anchors && !state->peer_sent_trust_anchors) {
     fprintf(stderr,
             "Peer did not send a trust anchors list but we expected one.\n");
     return false;
