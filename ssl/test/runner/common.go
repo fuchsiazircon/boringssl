@@ -134,6 +134,7 @@ const (
 	extensionQUICTransportParamsLegacy  uint16 = 0xffa5 // draft-ietf-quic-tls-32 and earlier
 	extensionChannelID                  uint16 = 30032  // not IANA assigned
 	extensionPAKE                       uint16 = 35387  // not IANA assigned
+	extensionTrustAnchors               uint16 = 0xca34 // not IANA assigned
 	extensionDuplicate                  uint16 = 0xffff // not IANA assigned
 	extensionEncryptedClientHello       uint16 = 0xfe0d // not IANA assigned
 	extensionECHOuterExtensions         uint16 = 0xfd00 // not IANA assigned
@@ -1857,6 +1858,15 @@ type ProtocolBugs struct {
 	// request signed certificate timestamps.
 	NoSignedCertificateTimestamps bool
 
+	// SendTrustAnchorIdentifiers, if not nil, contains the list of trust
+	// anchor identifiers to send in ClientHello or ServerHello.
+	SendTrustAnchorIdentifiers [][]byte
+
+	// AlwaysMatchTAI, if true, causes the server to always indicate
+	// a match for a Trust Anchor Identifier in the Certificate
+	// extension when sending a certificate.
+	AlwaysMatchTAI bool
+
 	// SendSupportedPointFormats, if not nil, is the list of supported point
 	// formats to send in ClientHello or ServerHello. If set to a non-nil
 	// empty slice, no extension will be sent.
@@ -2284,6 +2294,9 @@ type Credential struct {
 	// OverridePAKECodepoint, if non-zero, causes the runner to send the
 	// specified value instead of the actual PAKE codepoint.
 	OverridePAKECodepoint uint16
+	// TrustAnchorIdentifier, if non nil, is the Trust anchor identifier
+	// associated with this Credential
+	TrustAnchorIdentifier []byte
 }
 
 func (c *Credential) WithSignatureAlgorithms(sigAlgs ...signatureAlgorithm) *Credential {

@@ -500,6 +500,12 @@ const Flag<TestConfig> *FindFlag(const char *name) {
         BoolFlag("-no-check-client-certificate-type",
                  &TestConfig::no_check_client_certificate_type),
         BoolFlag("-no-check-ecdsa-curve", &TestConfig::no_check_ecdsa_curve),
+        BoolFlag("-should_match_trust_anchor",
+                 &TestConfig::should_match_trust_anchor),
+        BoolFlag("-expect_peer_trust_anchors",
+                 &TestConfig::expect_peer_trust_anchors),
+        StringFlag("-trust_anchor_identifiers",
+                   &TestConfig::trust_anchor_identifiers),
         OptionalIntFlag("-expect-selected-credential",
                         &TestConfig::expect_selected_credential),
         // Credential flags are stateful. First, use one of the
@@ -540,6 +546,8 @@ const Flag<TestConfig> *FindFlag(const char *name) {
             Base64Flag("-pake-password", &CredentialConfig::pake_password)),
         CredentialFlag(
             BoolFlag("-wrong-pake-role", &CredentialConfig::wrong_pake_role)),
+        CredentialFlag(Base64Flag("-trust_anchor-identifier",
+                                  &CredentialConfig::trust_anchor_identifier)),
         IntFlag("-private-key-delay-ms", &TestConfig::private_key_delay_ms),
     };
     std::sort(ret.begin(), ret.end(), FlagNameComparator{});
@@ -1480,6 +1488,17 @@ static bssl::UniquePtr<SSL_CREDENTIAL> CredentialFromConfig(
     }
   }
 
+  if (!cred_config.trust_anchor_identifier.empty()) {
+    bssl::UniquePtr<CRYPTO_BUFFER> buf(
+        CRYPTO_BUFFER_new(cred_config.trust_anchor_identifier.data(),
+                          cred_config.trust_anchor_identifier.size(), nullptr));
+    if (buf == nullptr ||
+        !SSL_CREDENTIAL_set1_trust_anchor_identifier(cred.get(), buf.get())) {
+      return nullptr;
+    }
+  }
+
+
   if (!SetCredentialInfo(cred.get(), std::move(info))) {
     return nullptr;
   }
@@ -2345,6 +2364,13 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
   }
   if (!srtp_profiles.empty() &&
       !SSL_set_srtp_profiles(ssl.get(), srtp_profiles.c_str())) {
+    return nullptr;
+  }
+  if (!trust_anchor_identifiers.empty() &&
+      SSL_set_trust_anchor_identifiers(
+          ssl.get(),
+          reinterpret_cast<const uint8_t *>(trust_anchor_identifiers.data()),
+          trust_anchor_identifiers.size()) != 0) {
     return nullptr;
   }
   if (enable_ocsp_stapling) {
