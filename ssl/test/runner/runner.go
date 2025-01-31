@@ -1503,6 +1503,7 @@ func appendCredentialFlags(flags []string, cred *Credential, prefix string, newC
 	if cred.WrongPAKERole {
 		flags = append(flags, prefix+"-wrong-pake-role")
 	}
+	handleBase64Field("trust-anchor-id", cred.TrustAnchorIdentifier)
 	return flags
 }
 
@@ -13888,6 +13889,44 @@ func addCurveTests() {
 			"-server-preference",
 			"-expect-curve-id", strconv.Itoa(int(CurveX25519)),
 		},
+	})
+
+	// Send an unsolicted trust anchor match.
+	testCases = append(testCases, testCase{
+		name: "TAIMatchUnanticipated",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				AlwaysMatchTAI: true,
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
+	})
+
+	// The client Sending Trust anchors should be fine.
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAISentByClient",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+	})
+
+	// The Server sending unsolicted trust anchors is not
+	testCases = append(testCases, testCase{
+		name: "TAIUnexpected",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
 	})
 
 	// In TLS 1.2, the curve list is also used to signal ECDSA curves.

@@ -205,6 +205,7 @@ type clientHelloMsg struct {
 	pakeClientID                             []byte
 	pakeServerID                             []byte
 	pakeShares                               []pakeShare
+	trustAnchorIDs                           [][]byte
 	outerExtensions                          []uint16
 	reorderOuterExtensionsWithoutCompressing bool
 	prefixExtensions                         []uint16
@@ -557,6 +558,18 @@ func (m *clientHelloMsg) marshalBody(hello *cryptobyte.Builder, typ clientHelloT
 		})
 		extensions = append(extensions, extension{
 			id:   extensionPAKE,
+			body: body.BytesOrPanic(),
+		})
+	}
+	if len(m.trustAnchorIDs) > 0 {
+		body := cryptobyte.NewBuilder(nil)
+		body.AddUint16LengthPrefixed(func(trustAnchorList *cryptobyte.Builder) {
+			for _, s := range m.trustAnchorIDs {
+				addUint8LengthPrefixedBytes(trustAnchorList, []byte(s))
+			}
+		})
+		extensions = append(extensions, extension{
+			id:   extensionTrustAnchors,
 			body: body.BytesOrPanic(),
 		})
 	}
@@ -1101,6 +1114,10 @@ func (m *clientHelloMsg) unmarshal(data []byte) bool {
 				m.pakeServerID = []byte(serverId)
 				m.pakeShares = append(m.pakeShares, pakeShare{id: id, msg: msg})
 			}
+		case extensionTrustAnchors:
+			if !parseTAIs(&body, &m.trustAnchorIDs) || len(body) != 0 {
+				return false
+			}
 		}
 
 		if isGREASEValue(extension) {
@@ -1511,6 +1528,7 @@ type serverExtensions struct {
 	applicationSettingsOld    []byte
 	hasApplicationSettingsOld bool
 	echRetryConfigs           []byte
+	trustAnchorIDs            [][]byte
 }
 
 func (m *serverExtensions) marshal(extensions *cryptobyte.Builder) {
@@ -1644,6 +1662,14 @@ func (m *serverExtensions) marshal(extensions *cryptobyte.Builder) {
 	if len(m.echRetryConfigs) > 0 {
 		extensions.AddUint16(extensionEncryptedClientHello)
 		addUint16LengthPrefixedBytes(extensions, m.echRetryConfigs)
+	}
+	if len(m.trustAnchorIDs) > 0 {
+		extensions.AddUint16(extensionTrustAnchors)
+		extensions.AddUint16LengthPrefixed(func(trustAnchorList *cryptobyte.Builder) {
+			for _, s := range m.trustAnchorIDs {
+				addUint8LengthPrefixedBytes(trustAnchorList, []byte(s))
+			}
+		})
 	}
 }
 
@@ -2022,6 +2048,7 @@ type certificateMsg struct {
 	hasRequestContext bool
 	requestContext    []byte
 	certificates      []certificateEntry
+	matchedTAI        bool
 }
 
 func (m *certificateMsg) marshal() (x []byte) {
@@ -2036,10 +2063,15 @@ func (m *certificateMsg) marshal() (x []byte) {
 			addUint8LengthPrefixedBytes(certificate, m.requestContext)
 		}
 		certificate.AddUint24LengthPrefixed(func(certificateList *cryptobyte.Builder) {
-			for _, cert := range m.certificates {
+			for i := 0; i < len(m.certificates); i++ {
+				cert := m.certificates[i]
 				addUint24LengthPrefixedBytes(certificateList, cert.data)
 				if m.hasRequestContext {
 					certificateList.AddUint16LengthPrefixed(func(extensions *cryptobyte.Builder) {
+						if i == 0 && m.matchedTAI {
+							extensions.AddUint16(extensionTrustAnchors)
+							addUint16LengthPrefixedBytes(extensions, []byte{})
+						}
 						count := 1
 						if cert.duplicateExtensions {
 							count = 2
@@ -2137,6 +2169,18 @@ func (m *certificateMsg) unmarshal(data []byte) bool {
 					dc.raw = origBody
 					dc.signedBytes = []byte(origBody)[:4+2+3+len(dc.pkixPublicKey)]
 					cert.delegatedCredential = dc
+				case extensionTrustAnchors:
+					if m.certificates != nil {
+						return false
+					}
+					var tais [][]byte
+					if !parseTAIs(&body, &tais) || len(body) != 0 {
+						return false
+					}
+					if len(tais) > 0 {
+						return false
+					}
+					m.matchedTAI = true
 				default:
 					return false
 				}
@@ -2472,6 +2516,21 @@ func parseCAs(reader *cryptobyte.String, out *[][]byte) bool {
 			return false
 		}
 		*out = append(*out, ca)
+	}
+	return true
+}
+
+func parseTAIs(reader *cryptobyte.String, out *[][]byte) bool {
+	var tais cryptobyte.String
+	if !reader.ReadUint16LengthPrefixed(&tais) {
+		return false
+	}
+	for len(tais) > 0 {
+		var tai []byte
+		if !readUint8LengthPrefixedBytes(&tais, &tai) {
+			return false
+		}
+		*out = append(*out, tai)
 	}
 	return true
 }
