@@ -43,7 +43,9 @@ struct CredentialConfig {
   std::vector<uint8_t> pake_client_id;
   std::vector<uint8_t> pake_server_id;
   std::vector<uint8_t> pake_password;
+  std::vector<uint8_t> trust_anchor_identifier;
   bool wrong_pake_role = false;
+  bool must_match_issuer = false;
 };
 
 struct TestConfig {
@@ -230,6 +232,7 @@ struct TestConfig {
   bool cnsa_202407 = false;
   bool should_match_trust_anchor = false;
   bool expect_peer_trust_anchors = false;
+  std::string trust_anchor_identifiers;
   std::optional<int> expect_selected_credential;
   std::vector<CredentialConfig> credentials;
   int private_key_delay_ms = 0;
