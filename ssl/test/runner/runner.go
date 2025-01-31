@@ -1503,6 +1503,10 @@ func appendCredentialFlags(flags []string, cred *Credential, prefix string, newC
 	if cred.WrongPAKERole {
 		flags = append(flags, prefix+"-wrong-pake-role")
 	}
+	handleBase64Field("trust-anchor-id", cred.TrustAnchorIdentifier)
+	if cred.MustMatchIssuer {
+		flags = append(flags, prefix+"-must-match-issuer")
+	}
 	return flags
 }
 
@@ -13890,6 +13894,44 @@ func addCurveTests() {
 		},
 	})
 
+	// Send an unsolicted trust anchor match.
+	testCases = append(testCases, testCase{
+		name: "TAIMatchUnanticipated",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				AlwaysMatchTAI: true,
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
+	})
+
+	// The client Sending Trust anchors should be fine.
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAISentByClient",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+	})
+
+	// The Server sending unsolicted trust anchors is not
+	testCases = append(testCases, testCase{
+		name: "TAIUnexpected",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}, {3, 2, 1}},
+			},
+		},
+		shouldFail:         true,
+		expectedLocalError: "remote error: unsupported extension",
+	})
+
 	// In TLS 1.2, the curve list is also used to signal ECDSA curves.
 	testCases = append(testCases, testCase{
 		testType: serverTest,
@@ -18421,6 +18463,53 @@ func addJDK11WorkaroundTests() {
 			},
 		})
 	}
+}
+
+func addTAICredentialTests() {
+
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAI1",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{3, 2, 1}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "1"},
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAI2",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		shouldFail:    true,
+		expectedError: ":NO_MATCHING_ISSUER:",
+	})
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAI3",
+		config: Config{
+			MinVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{9, 9, 9}, {3, 2, 1}, {1, 2, 3}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1})},
+		flags: []string{"-expect-selected-credential", "0"},
+	})
 }
 
 func addDelegatedCredentialTests() {
@@ -23636,6 +23725,7 @@ func main() {
 	addCertificateSelectionTests()
 	addKeyUpdateTests()
 	addPAKETests()
+	addTAICredentialTests()
 
 	toAppend, err := convertToSplitHandshakeTests(testCases)
 	if err != nil {
