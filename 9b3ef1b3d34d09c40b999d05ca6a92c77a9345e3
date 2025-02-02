@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10194b3a_f274abc1",
+        "filename": "crypto/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-02T13:43:19Z",
+      "side": 1,
+      "message": "NIT: I think this should be `(v32u8 const *)` to avoid casting away const unnecessarily.\n\n(Sorry for the very late review.)",
+      "range": {
+        "startLine": 581,
+        "startChar": 34,
+        "endLine": 581,
+        "endChar": 41
+      },
+      "revId": "9b3ef1b3d34d09c40b999d05ca6a92c77a9345e3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
