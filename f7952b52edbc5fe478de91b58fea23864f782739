@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7dee92_d2319c31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-02T14:34:11Z",
+      "side": 1,
+      "message": "With the dispatching logic being moved to C, it would now be possible to split up the work of enabling this for non-Windows and Windows targets.",
+      "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c30e0618_f579b4c4",
         "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "(stack allocation here)",
       "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
-      "serverId": "66b711a4-aa9b-3dac-9062-916540830212",
-      "unresolved": true
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "29eb4ed1_5e89826d",
         "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
@@ -32,10 +50,10 @@
       "message": "The stack allocation occurs in the .Lavx2_00_47 loop, 0x40 bytes at a time, for 7 times (total of 0x1c0. This undoes the 0x1c0 added to the stack above with \n    \"add     \\$`2*$SZ*($rounds-8)`,%rsp\"\n\nI pasted the full trace of %rsp here:\nhttps://gist.github.com/danintel/47223ed3701ba15bff055cc8ed789d44",
       "parentUuid": "c30e0618_f579b4c4",
       "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
-      "serverId": "66b711a4-aa9b-3dac-9062-916540830212",
-      "unresolved": false
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7879acf9_0b37acff",
         "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
@@ -50,10 +68,10 @@
       "message": "Right. The question isn\u0027t why it works. The problem is this logic means this function violates Win64 ABI[*], has invalid CFI annotations (important for things like profilers), and is doing something highly questionable in general.\n\n[*] Granted, most of OpenSSL assembly violates Win64 ABI, but we hope to fix this as Chrome needs Win64 unwind to work for its sampling profiler. This means functions like this which are so hopelessly off the mark are problematic.",
       "parentUuid": "29eb4ed1_5e89826d",
       "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
-      "serverId": "66b711a4-aa9b-3dac-9062-916540830212",
-      "unresolved": false
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0d8382b8_4dc942ad",
         "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
@@ -68,10 +86,10 @@
       "message": "I see your problem here. The .cfi directives were added after-the-fact and are not accurate.\nI\u0027m not a .cfi expert, but the problem seems more than correcting/adding .cfi statements.\n%rbp is re-purposed for a moving pointer into a static table (instead of containing the old %rsp for returns and unwinding the stack). I would think it\u0027s critical\nfor run time stack unwinding to not do that.",
       "parentUuid": "7879acf9_0b37acff",
       "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
-      "serverId": "66b711a4-aa9b-3dac-9062-916540830212",
-      "unresolved": true
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "a1fa4f17_81ef9eac",
         "filename": "crypto/fipsmodule/sha/asm/sha512-x86_64.pl",
@@ -86,8 +104,7 @@
       "message": "RBP doesn\u0027t have to contain unwind information given CFI: there are often tricks to allow things to work despite quite complex stack arrangements and very limited register space. I haven\u0027t confirmed that\u0027s true here but I wrote a bunch of notes on CFI[1] that I keep finding myself referring back to.\n\n[1] https://www.imperialviolet.org/2017/01/18/cfi.html",
       "parentUuid": "0d8382b8_4dc942ad",
       "revId": "f7952b52edbc5fe478de91b58fea23864f782739",
-      "serverId": "66b711a4-aa9b-3dac-9062-916540830212",
-      "unresolved": false
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
