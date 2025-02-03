@@ -39,6 +39,30 @@
       },
       "revId": "d22f250fe0377cd1d14a1a7b3a2b7a913083036b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f49bbed_ca2dcc92",
+        "filename": "crypto/cipher_extra/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-03T21:15:54Z",
+      "side": 1,
+      "message": "Ah good call. Renamed in https://boringssl-review.googlesource.com/c/boringssl/+/75847",
+      "parentUuid": "69c75fa8_6857da6f",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 39
+      },
+      "revId": "d22f250fe0377cd1d14a1a7b3a2b7a913083036b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
