@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21a8fe4_09a4c284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-03T15:18:41Z",
+      "side": 1,
+      "message": "First, this is great!",
+      "revId": "d22f250fe0377cd1d14a1a7b3a2b7a913083036b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c75fa8_6857da6f",
+        "filename": "crypto/cipher_extra/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-03T15:18:41Z",
+      "side": 1,
+      "message": "_nohw is an unfortunate suffix for these because they require SSE 4.1.\n\n(There are some other _nohw functions in other modules that require SSE2 but that\u0027s a bit more understandable since SSE2 is considered the baseline for BoringSSL.)",
+      "range": {
+        "startLine": 196,
+        "startChar": 12,
+        "endLine": 196,
+        "endChar": 39
+      },
+      "revId": "d22f250fe0377cd1d14a1a7b3a2b7a913083036b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
