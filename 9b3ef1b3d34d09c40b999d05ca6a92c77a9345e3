@@ -22,6 +22,30 @@
       },
       "revId": "9b3ef1b3d34d09c40b999d05ca6a92c77a9345e3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8ea02b_92a1e075",
+        "filename": "crypto/internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-03T21:26:55Z",
+      "side": 1,
+      "message": "Thanks! https://boringssl-review.googlesource.com/c/boringssl/+/75867",
+      "parentUuid": "10194b3a_f274abc1",
+      "range": {
+        "startLine": 581,
+        "startChar": 34,
+        "endLine": 581,
+        "endChar": 41
+      },
+      "revId": "9b3ef1b3d34d09c40b999d05ca6a92c77a9345e3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
