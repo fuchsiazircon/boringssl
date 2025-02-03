@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5d965c_f2b46407",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-03T23:09:17Z",
+      "side": 1,
+      "message": "Thanks for this Dustin, Since we probably just want both, do you care to add the uint64 version of this as well at the same time?",
+      "revId": "71af019ff7db90d439147f200789cfd21b237544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
