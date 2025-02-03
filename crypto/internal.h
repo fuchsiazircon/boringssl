@@ -436,7 +436,7 @@ static inline void constant_time_conditional_memxor(void *dst, const void *src,
   size_t n_vec = n & ~(size_t)31;
   v32u8 masks = ((uint8_t)mask - (v32u8){});  // broadcast
   for (size_t i = 0; i < n_vec; i += 32) {
-    *(v32u8 *)&out[i] ^= masks & *(v32u8 *)&in[i];
+    *(v32u8 *)&out[i] ^= masks & *(const v32u8 *)&in[i];
   }
   out += n_vec;
   n -= n_vec;
