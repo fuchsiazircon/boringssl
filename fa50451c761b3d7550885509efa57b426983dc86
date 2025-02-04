@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9130f07d_7ff8efe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-02-04T20:43:09Z",
+      "side": 1,
+      "message": "In the shuffle to complete algorithm coverage I missed submitting this KDA extension. I broke it into two CRs to hopefully make it easier to see the HKDF code is unmodified.\n\nThanks!",
+      "revId": "fa50451c761b3d7550885509efa57b426983dc86",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
