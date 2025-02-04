@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c89bbb9_27c587c5",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-04T18:26:43Z",
+      "side": 1,
+      "message": "\"VectorSetID\" to match with other instances in the code. (An existing issue in the code; sorry.)",
+      "range": {
+        "startLine": 564,
+        "startChar": 28,
+        "endLine": 564,
+        "endChar": 39
+      },
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcefb281_818ffbcc",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-04T18:26:43Z",
+      "side": 1,
+      "message": "`%q` is used above. I\u0027m not sure which is best though.",
+      "range": {
+        "startLine": 660,
+        "startChar": 49,
+        "endLine": 660,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bbd39913_678d4c02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/acvp/acvptool/acvp.go",
+              "range": {
+                "startLine": 660,
+                "startChar": 0,
+                "endLine": 661,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tlog.Fatalf(\"unable to read contents of object %q\", attrs.Name)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc61f30c_b15e6374",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-04T18:26:43Z",
+      "side": 1,
+      "message": "`err` should be logged also.",
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
