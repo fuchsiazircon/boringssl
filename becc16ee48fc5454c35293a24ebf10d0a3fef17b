@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677da3a6_56e31fb1",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-04T18:34:04Z",
+      "side": 1,
+      "message": "please include the error behaviour in the documentation for this (as you did in the uint64 case)",
+      "revId": "becc16ee48fc5454c35293a24ebf10d0a3fef17b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
