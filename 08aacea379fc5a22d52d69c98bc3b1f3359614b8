@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e156a8a_d36e8692",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "Here and above I think we should just use `canonicalErrors`, this is for all shims, not just the Go one.",
+      "range": {
+        "startLine": 1449,
+        "startChar": 1,
+        "endLine": 1449,
+        "endChar": 18
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5906f674_2cf5560c",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need an entire type for this. It seems like translateExpectedError can be retained, with minor modifications, and a new function could be added that just iterates over the returned slice and does strings.Contains on each one, e.g.\n\n    func translateExpectedError(canonical string) []string {\n    \tif translated, ok :\u003d shimConfig.ErrorMap[canonical]; ok {\n            return translated\n    \t}\n    \t\n    \tif *looseErrors {\n            return nil\n    \t}\n\n    \treturn []string{canonical}\n    }\n\n    func matchError(expectedErrors []string, stderr string) bool {\n        if expectedErrors \u003d\u003d nil {\n            return true\n        }\n    \tfor _, expectedError :\u003d range expectedErrors {\n            if strings.Contains(stderr, expectedError) {\n                return true\n            }\n    \t}\n    \treturn false\n    }",
+      "range": {
+        "startLine": 1443,
+        "startChar": 0,
+        "endLine": 1472,
+        "endChar": 1
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ce923b_8ccf9cd1",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "With the comment above, this could then become\n\n    expectedErrors :\u003d translateExpectedError(test.expectedError)\n    correctFailure :\u003d matchError(expectedErrors, stderr)",
+      "range": {
+        "startLine": 1804,
+        "startChar": 1,
+        "endLine": 1807,
+        "endChar": 79
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9008cd2_1c4f1101",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "retain `unexpected` here, `got` is slightly confusing.",
+      "range": {
+        "startLine": 1828,
+        "startChar": 22,
+        "endLine": 1828,
+        "endChar": 25
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a309cb27_c8f95158",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "We should make this more verbose so it\u0027s easier to parse without remembering the expected ordering, e.g. `(remote: %q / local %q)`. Also de-paren it.\n\nAdditionally, when we\u0027ve mapped the canonical boring error to a set of shim errors, we should note both the shim errors and the canonical error. We could return a bool from translateExpectedError indicating if we\u0027ve mapped the error or not, or just test with `slices.Equal`, e.g.\n\n    var canonicalMeta string\n    if slices.Equal(expectedErrors, []string{test.expectedError}) {\n        canonicalMeta \u003d fmt.Sprintf(\" [%s]\", test.expectedError)\n    }\n    msg \u003d fmt.Sprintf(\"unexpected success, want errors, remote: %q%s, local: %q\", expectedErrors, canonicalMeta, test.expectedLocalError)",
+      "range": {
+        "startLine": 1828,
+        "startChar": 46,
+        "endLine": 1828,
+        "endChar": 55
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c5d06f_dfd15589",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-04T01:13:06Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 58,
+        "endLine": 1830,
+        "endChar": 65
+      },
+      "revId": "08aacea379fc5a22d52d69c98bc3b1f3359614b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
