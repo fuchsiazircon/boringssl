@@ -16,6 +16,24 @@
       "message": "please include the error behaviour in the documentation for this (as you did in the uint64 case)",
       "revId": "becc16ee48fc5454c35293a24ebf10d0a3fef17b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3c2535_194316e2",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 3851523
+      },
+      "writtenOn": "2025-02-04T18:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677da3a6_56e31fb1",
+      "revId": "becc16ee48fc5454c35293a24ebf10d0a3fef17b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
