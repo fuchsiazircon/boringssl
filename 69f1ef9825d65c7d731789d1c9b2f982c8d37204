@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7fa4aa_3d56eb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-02-04T20:43:39Z",
+      "side": 1,
+      "message": "This CR actually implements the OneStepNoCounter mode having moved the HKDF KDA bits to the side in the prev CR.\n\nThanks!",
+      "revId": "69f1ef9825d65c7d731789d1c9b2f982c8d37204",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
