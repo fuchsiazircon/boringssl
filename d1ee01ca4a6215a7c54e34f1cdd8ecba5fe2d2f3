@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245ee96d_4664157d",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-02-05T16:01:03Z",
+      "side": 1,
+      "message": "Done. Style issues can sneak in... as long as we fix things when we seen them, we\u0027re doing the right thing.",
+      "parentUuid": "9c89bbb9_27c587c5",
+      "range": {
+        "startLine": 564,
+        "startChar": 28,
+        "endLine": 564,
+        "endChar": 39
+      },
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcefb281_818ffbcc",
@@ -78,6 +102,48 @@
       "writtenOn": "2025-02-04T18:26:43Z",
       "side": 1,
       "message": "`err` should be logged also.",
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adab2695_02124bd0",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-02-05T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc61f30c_b15e6374",
+      "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b03242_2bab92f3",
+        "filename": "util/fipstools/acvp/acvptool/acvp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-02-05T16:01:03Z",
+      "side": 1,
+      "message": "Went with `%q` so string is quoted and escaped.",
+      "parentUuid": "bcefb281_818ffbcc",
+      "range": {
+        "startLine": 660,
+        "startChar": 49,
+        "endLine": 660,
+        "endChar": 51
+      },
       "revId": "d1ee01ca4a6215a7c54e34f1cdd8ecba5fe2d2f3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
