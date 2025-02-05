@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bb9070_2baa76ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-05T18:12:24Z",
+      "side": 1,
+      "message": "Ah fun. Something about scopers and delocate do not play well. Lovely.",
+      "revId": "7e22baed763ea125ab50d7b21f9e82bcf79146fb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
