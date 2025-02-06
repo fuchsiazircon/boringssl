@@ -16,6 +16,23 @@
       "message": "This is a commit I\u0027ve been carrying locally for some time that I found very helpful when working with the ACVP test server (in particular for algorithm capabilities that aren\u0027t represented in the ACVP-Server example JSON).\n\nI suspect you can also dig out this data in \"interactive mode\" but when iterating on a bad algorithm implementation it was nice to have this happen automatically. I can understand if you don\u0027t want to take this patch, but I thought it was worth offering.\n\nPrev output for a failed submission looked like:\n\n```\n2025/02/04 15:33:42 Server did not accept results: acvp.SessionResults{Passed:false, Results:[]struct { URL string \"json:\\\"vectorSetUrl,omitempty\\\"\"; Status string \"json:\\\"status\\\"\" }{struct { URL string \"json:\\\"vectorSetUrl,omitempty\\\"\"; Status string \"json:\\\"status\\\"\" }{URL:\"/acvp/v1/testSessions/582531/vectorSets/2868226\", Status:\"fail\"}}}\n```\n\nnow:\n\n```\n2025/02/04 15:33:42 Server did not accept results: acvp.SessionResults{Passed:false, Results:[]struct { URL string \"json:\\\"vectorSetUrl,omitempty\\\"\"; Status string \"json:\\\"status\\\"\" }{struct { URL string \"json:\\\"vectorSetUrl,omitempty\\\"\"; Status string \"json:\\\"status\\\"\" }{URL:\"/acvp/v1/testSessions/582531/vectorSets/2868226\", Status:\"fail\"}}}\n2025/02/04 15:33:42 vsID 2868226 disposition: failed\n2025/02/04 15:33:42 tcID 1 result: failed reason: Digests do not match\n2025/02/04 15:33:42 tcID 1 provided: {\n  \"digest\": \"B821403DC4B57640829F30E3CCDD4A66B83866614F9198B5CDAA81D9C2D5CB8D\"\n }\n2025/02/04 15:33:42 tdID 1 expected: {\n  \"digest\": \"203312163384804D3C9DDC8D475F6097B79A21AF3FE29F0EB23DF68C9CECA73C\"\n }\n\u003csnipped\u003e\n```\n```",
       "revId": "de62ddeb5c17c1d229c73a0b30c86f55d38680d2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad6d174_ebf2ca0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-06T23:41:45Z",
+      "side": 1,
+      "message": "I worry that this would go wrong for people using the production server.\n\nacvptool can already download the correct results when fetching from the demo server. I generally iterate by getting those and just checking locally. I guess the limitation there is that you have to find the mistake somewhat manually?",
+      "revId": "de62ddeb5c17c1d229c73a0b30c86f55d38680d2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
