@@ -50,6 +50,93 @@
       "message": "I have no strong opinion on this, but raising for the Boring reviewer.\n\nI think in the past BoGo has made breaking changes, with the assumption that most shims are pinning to a specific version, and as such may have to make changes when they upgrade to a newer version.\n\nThis will break existing shim configs that set ErrorMap to a map[string]string. If we don\u0027t want to break those users, it seems reasonable that we could also add a new field that has a one-to-many mapping, and enforce the property that either ErrorMap, or the new field can be populated, but not both. translateExpectedError would then be updated to check both mappings, and use whichever is populated (I don\u0027t think any additional changes should be necessary beyond that due to how this change is structured.)",
       "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2102f4_a8ef5c75",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-06T23:06:14Z",
+      "side": 1,
+      "message": "Nah, I think breaking it is fine.",
+      "parentUuid": "574e6a46_dfd2f621",
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92321da4_019aff76",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-06T23:06:14Z",
+      "side": 1,
+      "message": "Nit: Perhaps this should be `expectedErrors`, just so it\u0027s clear this is the expected one rather than what we actually got?",
+      "range": {
+        "startLine": 1465,
+        "startChar": 18,
+        "endLine": 1465,
+        "endChar": 24
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e2063e_902d5455",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-06T23:06:14Z",
+      "side": 1,
+      "message": "Hmm. Is there a reason why stdout is `%s` and  stderr is `%q`? (I\u0027m slightly torn on which. On the one hand, `%q` is injective, but it\u0027s also much harder to read when debugging by just adding a lot of printfs to the shim. (I end up doing that quite a lot, just because attaching a debugger is kind of tedious.)",
+      "range": {
+        "startLine": 1466,
+        "startChar": 71,
+        "endLine": 1466,
+        "endChar": 73
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86d9db9_ebe77137",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-06T23:06:14Z",
+      "side": 1,
+      "message": "Playing with it, when mapping is off, the output is slightly confusing. Perhaps that should just omit the \"mapped to one of\" text altogether if there\u0027s no mapping.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 22,
+        "endLine": 1469,
+        "endChar": 26
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
