@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d43e2e5c_29bdbb49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-06T20:03:23Z",
+      "side": 1,
+      "message": "fyi @davidben@google.com\n\nNew error formatting:\n\n```bash\n--- FAIL: TestBogoSuite (20.58s)\n    --- FAIL: TestBogoSuite/Resume-Client-Mismatch-TLS11-TLS13-TLS (0.00s)\n        bogo_shim_test.go:485: unexpected error\n            got:\n                stderr: \"2025/02/04 16:05:22 unexpected error type returned: tls: server selected an invalid PSK\\n\"\n                local: \"local error: bad record MAC\"\n                child: \"exit status 1\"\n                stdout: \n            \n            want:\n                local: \"\"\n                remote: \u0027:UNEXPECTED_EXTENSION:\u0027 mapped to one of:\n                    \"tls: server advertised unrequested ALPN extension\"\n                    \"tls: server sent a ServerHello extension forbidden in TLS 1.3\"\n                    \"tls: server sent an unexpected early_data extension\"\n                    \"tls: server sent encrypted client hello retry configs after accepting encrypted client hello\"\n                    \"tls: unexpected encrypted client hello extension in serverHello\"\n                    \"did not expect ECH, but it was accepted\"\n            \n            extra stderr:\n            \n    --- FAIL: TestBogoSuite/ALPNServer-EmptyProtocolName-TLS-TLS13 (0.00s)\n        bogo_shim_test.go:485: unexpected error\n            got:\n                stderr: \"2025/02/04 16:05:22 unexpected error type returned: local error: tls: unexpected message\\n\"\n                local: \"remote error: unexpected message\"\n                child: \"exit status 1\"\n                stdout: \n            \n            want:\n                local: \"\"\n                remote: \u0027:PARSE_TLSEXT:\u0027 mapped to one of []\n            \n            extra stderr:\n```",
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "574e6a46_dfd2f621",
         "filename": "ssl/test/runner/runner.go",
         "patchSetId": 17
