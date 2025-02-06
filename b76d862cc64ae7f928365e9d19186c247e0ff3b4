@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9165ff_ea2006a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-06T18:26:28Z",
+      "side": 1,
+      "message": "These changes LGTM, and fixes our problem with multiple error mappings in the Go shim. Adding davidben@google.com for review from the boring side.",
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574e6a46_dfd2f621",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 16056
+      },
+      "writtenOn": "2025-02-06T18:26:28Z",
+      "side": 1,
+      "message": "I have no strong opinion on this, but raising for the Boring reviewer.\n\nI think in the past BoGo has made breaking changes, with the assumption that most shims are pinning to a specific version, and as such may have to make changes when they upgrade to a newer version.\n\nThis will break existing shim configs that set ErrorMap to a map[string]string. If we don\u0027t want to break those users, it seems reasonable that we could also add a new field that has a one-to-many mapping, and enforce the property that either ErrorMap, or the new field can be populated, but not both. translateExpectedError would then be updated to check both mappings, and use whichever is populated (I don\u0027t think any additional changes should be necessary beyond that due to how this change is structured.)",
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
