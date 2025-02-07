@@ -1204,8 +1204,6 @@ set(
   pki/name_constraints.h
   pki/nist_pkits_unittest.h
   pki/ocsp.h
-  pki/ocsp_revocation_status.h
-  pki/ocsp_verify_result.h
   pki/parse_certificate.h
   pki/parse_name.h
   pki/parse_values.h
