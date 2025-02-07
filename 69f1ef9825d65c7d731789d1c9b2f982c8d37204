@@ -16,6 +16,23 @@
       "message": "This CR actually implements the OneStepNoCounter mode having moved the HKDF KDA bits to the side in the prev CR.\n\nThanks!",
       "revId": "69f1ef9825d65c7d731789d1c9b2f982c8d37204",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fc03c4_df9655fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-07T17:18:01Z",
+      "side": 1,
+      "message": "daniel is still not adam",
+      "revId": "69f1ef9825d65c7d731789d1c9b2f982c8d37204",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
