@@ -33,6 +33,24 @@
       "message": "I worry that this would go wrong for people using the production server.\n\nacvptool can already download the correct results when fetching from the demo server. I generally iterate by getting those and just checking locally. I guess the limitation there is that you have to find the mistake somewhat manually?",
       "revId": "de62ddeb5c17c1d229c73a0b30c86f55d38680d2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab9efa9_2e46d559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-02-07T00:34:14Z",
+      "side": 1,
+      "message": "\u003e I worry that this would go wrong for people using the production server.\n\nThat\u0027s a fair point. Hopefully being on the failure path means it wouldn\u0027t come into play much with prod, but I can\u0027t say I\u0027m confident it would work correctly if it did.\n\n\u003e acvptool can already download the correct results when fetching from the demo server. I generally iterate by getting those and just checking locally.\n\nI was finding that a bit cumbersome but I agree with you that this is duplicative functionality in that sense.\n\nI\u0027ll table this one for now. Thanks!",
+      "parentUuid": "9ad6d174_ebf2ca0b",
+      "revId": "de62ddeb5c17c1d229c73a0b30c86f55d38680d2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ],
   "submitRequirementResults": [
