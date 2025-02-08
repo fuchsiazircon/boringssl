@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906d1a57_d6f58af0",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-02-08T01:26:35Z",
+      "side": 1,
+      "message": "fn from_rfc_id(n: u16) -\u003e Option\u003cKem\u003e {\n        match n {\n            Self::P256HkdfSha256 as u16 \u003d\u003e Some(Self::P256HkdfSha256),\n            Self::X25519HkdfSha256 as u16 \u003d\u003e Some(Self::X25519HkdfSha256),\n            _ \u003d\u003e None,\n        }\n    }",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410d431f_f286e9b0",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-02-08T01:26:35Z",
+      "side": 1,
+      "message": "This comment should move down a line.",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb48bcbe_2d6d9a93",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-02-08T01:26:35Z",
+      "side": 1,
+      "message": "superfluous blank line.",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a9e7e6_d226d3d8",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-02-08T01:26:35Z",
+      "side": 1,
+      "message": "`cargo fmt` to fix trailing whitespace.",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
