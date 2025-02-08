@@ -72,6 +72,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef68bcb_31e081f7",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-02-08T02:44:24Z",
+      "side": 1,
+      "message": "It didn\u0027t appreciate it, but:\n\n``n if n \u003d\u003d Kem::P256HkdfSha256 as u16 \u003d\u003e Some(Self::P256HkdfSha256),``\n\nseems to work fine.",
+      "parentUuid": "4993f998_5a4a5fda",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410d431f_f286e9b0",
