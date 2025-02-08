@@ -78,10 +78,10 @@ use alloc::vec::Vec;
 /// Supported KEM algorithms with values detailed in RFC 9180.
 #[derive(Clone, Copy)]
 pub enum Kem {
-     /// KEM using DHKEM P-256 and HKDF-SHA256.
-    P256HkdfSha256 = 16,    // 0x0010
-     /// KEM using DHKEM X25519 and HKDF-SHA256.
-    X25519HkdfSha256 = 32,  // 0x0020
+    /// KEM using DHKEM P-256 and HKDF-SHA256.
+    P256HkdfSha256 = 16, // 0x0010
+    /// KEM using DHKEM X25519 and HKDF-SHA256.
+    X25519HkdfSha256 = 32, // 0x0020
 }
 
 impl Kem {
@@ -96,14 +96,11 @@ impl Kem {
     }
 
     fn from_rfc_id(n: u16) -> Option<Kem> {
-        let ret = match n {
-            16 => Kem::P256HkdfSha256,
-            32 => Kem::X25519HkdfSha256,
-            _ => return None,
-        };
-        // The mapping above must agree with the values in the enum.
-        assert_eq!(n, ret as u16);
-        Some(ret)
+        match n {
+            16 => Some(Self::P256HkdfSha256),
+            32 => Some(Self::X25519HkdfSha256),
+            _ => None,
+        }
     }
 
     /// Generate a public and private key for this KEM.
@@ -214,14 +211,13 @@ impl Params {
         // Safety: EVP_hpke_hkdf_sha256 just returns pointer to static data.
         unsafe {
             Self {
-                // Only one KDF is supported thus far.
                 kem: kem.as_ffi_ptr(),
+                // Only one KDF is supported thus far.
                 kdf: bssl_sys::EVP_hpke_hkdf_sha256(),
                 aead: aead.as_ffi_ptr(),
             }
         }
     }
-
 
     /// New `Params` from KEM, KDF, and AEAD IDs as detailed in RFC 9180.
     pub fn new_from_rfc_ids(kem_id: u16, kdf_id: u16, aead_id: u16) -> Option<Self> {
@@ -528,7 +524,6 @@ mod test {
         }
     }
 
-
     #[test]
     fn all_algorithms() {
         let kems = vec![Kem::X25519HkdfSha256, Kem::P256HkdfSha256];
@@ -678,7 +673,8 @@ mod test {
                 &test.recipient_priv_key,
                 &test.encapsulated_key,
                 &test.info,
-            ).unwrap();
+            )
+            .unwrap();
             assert_eq!(
                 test.exported_value.as_ref(),
                 recipient_ctx.export(&test.exporter_context, test.exported_value.len())
