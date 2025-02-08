@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e209d77_67239549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-02-08T02:02:33Z",
+      "side": 1,
+      "message": "(You need to click \"Reply\" in order to flush comments.)",
+      "revId": "8d7d0ab7f74ac7d3932c4fdcf19c8bee2abf0cdd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
