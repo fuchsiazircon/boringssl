@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "865262de_560a2a3d",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-02-08T02:03:00Z",
+      "side": 1,
+      "message": "Done without the cast portion, `arbitrary expressions are not allowed in patterns` The implementation of `from_rfc_id` for AEAD currently also hardcodes the IDs.",
+      "parentUuid": "906d1a57_d6f58af0",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410d431f_f286e9b0",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-08T01:26:35Z",
       "side": 1,
       "message": "This comment should move down a line.",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687d567c_28fe1707",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-02-08T02:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410d431f_f286e9b0",
       "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3638a63d_9f7efdc1",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-02-08T02:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb48bcbe_2d6d9a93",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84a9e7e6_d226d3d8",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-02-08T01:26:35Z",
       "side": 1,
       "message": "`cargo fmt` to fix trailing whitespace.",
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a859b50_bd94cc5c",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-02-08T02:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a9e7e6_d226d3d8",
       "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
