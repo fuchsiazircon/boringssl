@@ -96,6 +96,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1da01e_72c2b424",
+        "filename": "rust/bssl-crypto/src/hpke.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-08T02:52:03Z",
+      "side": 1,
+      "message": "Thanks for hitting that until it got better!",
+      "parentUuid": "cef68bcb_31e081f7",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "4f344ce8fe1dfed7017706d605601e35415fb959",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410d431f_f286e9b0",
