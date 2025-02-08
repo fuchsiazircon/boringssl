@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a873db94_cc485db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-08T01:44:49Z",
+      "side": 1,
+      "message": "(You need to squash the commit down into the previous one.)",
+      "revId": "13f67d5351dbc5486c8ed1fa430ded2012ff3682",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
