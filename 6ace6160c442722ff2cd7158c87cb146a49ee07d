@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5530cf15_d08cefdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9387
+      },
+      "writtenOn": "2025-02-10T14:51:06Z",
+      "side": 1,
+      "message": "I don\u0027t know if this would cause issue internally, but if not it would make our FIPS validation instructions a bit simpler, avoiding a BoringSSL clone.",
+      "revId": "6ace6160c442722ff2cd7158c87cb146a49ee07d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
