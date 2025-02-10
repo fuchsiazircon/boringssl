@@ -93,6 +93,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380aa2e9_1343bf2f",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-10T19:55:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92321da4_019aff76",
+      "range": {
+        "startLine": 1465,
+        "startChar": 18,
+        "endLine": 1465,
+        "endChar": 24
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e2063e_902d5455",
@@ -118,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10e56423_c86f5823",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-10T19:55:33Z",
+      "side": 1,
+      "message": "I preserved all the previous formatting directives; can change to whichever you prefer.\n\nmy guess is because stderr is being semantically mapped here while stdout is just info from one binary to another?",
+      "parentUuid": "84e2063e_902d5455",
+      "range": {
+        "startLine": 1466,
+        "startChar": 71,
+        "endLine": 1466,
+        "endChar": 73
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a86d9db9_ebe77137",
         "filename": "ssl/test/runner/runner.go",
         "patchSetId": 17
@@ -129,6 +177,30 @@
       "writtenOn": "2025-02-06T23:06:14Z",
       "side": 1,
       "message": "Playing with it, when mapping is off, the output is slightly confusing. Perhaps that should just omit the \"mapped to one of\" text altogether if there\u0027s no mapping.",
+      "range": {
+        "startLine": 1469,
+        "startChar": 22,
+        "endLine": 1469,
+        "endChar": 26
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0b5b56_6cfe56b9",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-10T19:55:33Z",
+      "side": 1,
+      "message": "are we talking about the same output (i.e. `crypto/tls` BogoSuite tests?);\n\nbelow `loosebogo` has `-loose-errors` on while `strictbogo` has it off i.e. what this CL is addressing.\n\n```sh\nnealpatel-mac.roam.internal\n~/code/public/go/src bogo-shim\n% cat ~/tmp/loosebogo                                                                                                                    bogo-shim\n--- FAIL: TestBogoSuite (19.64s)\n    --- FAIL: TestBogoSuite/KeyUpdate-Requested (0.00s)\n        bogo_shim_test.go:485: unexpected failure\n            extra stderr:\n\n    --- FAIL: TestBogoSuite/PAKE-Extension-Duplicate (0.00s)\n        bogo_shim_test.go:485: unexpected success\n            want:\n                local: \"\"\n                remote: \":ERROR_PARSING_EXTENSION:\" mapped to one of:\n                        \"tls: no cipher suite supported by both client and server\"\n\n            extra stderr:\n\nFAIL\nFAIL    crypto/tls      19.877s\nFAIL\n\nnealpatel-mac.roam.internal\n~/code/public/go/src bogo-shim\n% cat ~/tmp/strictbogo | head -20                                                                                                        bogo-shim\n--- FAIL: TestBogoSuite (18.91s)\n    --- FAIL: TestBogoSuite/SkipEarlyData-EarlyDataInTLS12-TLS13 (0.00s)\n        bogo_shim_test.go:485: unexpected error\n            got:\n                stderr: \"2025/02/10 14:48:36 unexpected error type returned: local error: tls: unexpected message\\n\"\n                local: \"remote error: unexpected message\"\n                child: \"exit status 1\"\n                stdout:\n\n            want:\n                local: \"\"\n                remote: \":UNEXPECTED_RECORD:\" mapped to one of:\n                        \"tls: first record does not look like a TLS handshake\"\n\n            extra stderr:\n\n    --- FAIL: TestBogoSuite/ALPNClient-EmptyProtocolName-TLS-TLS12 (0.00s)\n        bogo_shim_test.go:485: unexpected error\n            got:\n                stderr: \"2025/02/10 14:48:25 unexpected error type returned: local error: tls: unexpected message\\n\"\n\nnealpatel-mac.roam.internal\n~/code/public/go/src bogo-shim\n% go test ./crypto/tls -run BogoSuite -bogo-local-dir $HOME/code/public/boringssl \u0026\u003e ~/tmp/strictbogo                                    bogo-shim\n```\n\nin this case, `mapped to one of []` is supposed to communicate that a canonical error is missing mapping (to be fixed in continuation of this work).\n\nalso, perhaps helpful to give ctx cl on our side: https://go.dev/cl/643895",
+      "parentUuid": "a86d9db9_ebe77137",
       "range": {
         "startLine": 1469,
         "startChar": 22,
