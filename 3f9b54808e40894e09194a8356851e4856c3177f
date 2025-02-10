@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b87cc69_26cbd5a2",
+        "filename": "include/openssl/pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-10T23:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e12ee4a8_0b8e9e7c",
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97067b9_f963da60",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-02-10T23:18:44Z",
       "side": 1,
       "message": "Since these are now just backwards compat headers, maybe remove this in favor of just including `\u003copenssl/pki/ocsp.h\u003e`? Ditto for anything else in the library that includes them.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bc858d_96e74b01",
+        "filename": "pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-10T23:47:28Z",
+      "side": 1,
+      "message": "Yeah (related to your other comment in the followon) I\u0027m doing that in the followon just as a confirmation that this step works for chrome, since we know we still can include these as chrome is doing. \n\nFollowon from this we remove our use of them. (and any time after this lands fix chrome\u0027s use of them the same way)",
+      "parentUuid": "d97067b9_f963da60",
       "range": {
         "startLine": 26,
         "startChar": 0,
