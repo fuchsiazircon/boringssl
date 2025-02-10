@@ -209,6 +209,30 @@
       },
       "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ea831_ed33940c",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-10T19:59:05Z",
+      "side": 1,
+      "message": "Also, previous snapshot had a tiny error from when I was patching some of roland\u0027s feedback -- apologies; should now run as expected.",
+      "parentUuid": "ae0b5b56_6cfe56b9",
+      "range": {
+        "startLine": 1469,
+        "startChar": 22,
+        "endLine": 1469,
+        "endChar": 26
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
