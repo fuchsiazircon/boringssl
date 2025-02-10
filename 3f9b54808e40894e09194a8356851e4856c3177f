@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bd9d0b_554ab464",
+        "filename": "include/openssl/pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-10T23:26:36Z",
+      "side": 1,
+      "message": "Wasn\u0027t this for swift or something we didn\u0027t want blundering in here and basically binding everything?   Id love to get rid of it but we should probably do that separatedly.",
+      "parentUuid": "fe63002a_4d7d77f0",
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12ee4a8_0b8e9e7c",
