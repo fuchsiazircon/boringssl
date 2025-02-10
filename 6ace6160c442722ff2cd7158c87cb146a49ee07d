@@ -16,6 +16,41 @@
       "message": "I don\u0027t know if this would cause issue internally, but if not it would make our FIPS validation instructions a bit simpler, avoiding a BoringSSL clone.",
       "revId": "6ace6160c442722ff2cd7158c87cb146a49ee07d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272b5b7_984841c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-10T21:59:55Z",
+      "side": 1,
+      "message": "Not thrilled about our annoyingly long module name getting even more annoyingly long, but this is probably the path of least resistance. (I found b/120787553 that tracks making googlesource.com send go-import meta tags. Registering a short domain for BoringSSL would give us something very short, but probably not worth broccoli-man-ing ourselves to figure out how to serve something at that name.)",
+      "revId": "6ace6160c442722ff2cd7158c87cb146a49ee07d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe56d29_d3051d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-10T21:59:55Z",
+      "side": 1,
+      "message": "I think we\u0027ll have to update a regex, but that\u0027s easy to do...\n\nEdit: Okay, that was not so easy to do because POSIX basic regular expressions are hell on earth, but I eventually got it to behave. cl/725336131",
+      "parentUuid": "5530cf15_d08cefdd",
+      "revId": "6ace6160c442722ff2cd7158c87cb146a49ee07d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
