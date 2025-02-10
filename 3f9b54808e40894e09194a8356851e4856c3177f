@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe63002a_4d7d77f0",
+        "filename": "include/openssl/pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-10T23:18:44Z",
+      "side": 1,
+      "message": "```suggestion\n#if !defined(OPENSSL_HEADER_BSSL_PKI_OCSP_H_) \u0026\u0026 defined(__cplusplus)\n```\n\n(Do we still need to do this silly thing?)",
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12ee4a8_0b8e9e7c",
+        "filename": "include/openssl/pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-10T23:18:44Z",
+      "side": 1,
+      "message": "Making all these tediously out-of-line (and thus unoptimizable) is a weird Chromium-ism that seens especially irrelevant to a struct with two enums in it. I\u0027d suggest just removing these (and the defaulted implementations) and letting the language generate them automatically.",
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97067b9_f963da60",
+        "filename": "pki/ocsp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-10T23:18:44Z",
+      "side": 1,
+      "message": "Since these are now just backwards compat headers, maybe remove this in favor of just including `\u003copenssl/pki/ocsp.h\u003e`? Ditto for anything else in the library that includes them.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "3f9b54808e40894e09194a8356851e4856c3177f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
