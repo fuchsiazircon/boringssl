@@ -68,6 +68,24 @@
       "message": "I also verifid that aligning the `state` (not not the input data, since that\u0027s not practical) to 32 bytes improves performance about 5%, but reverting back to the _nohw variant still is about ~30% better than increasing the alignment.",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c03d603_74ed3167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10131
+      },
+      "writtenOn": "2025-02-12T21:42:18Z",
+      "side": 1,
+      "message": "This is unexpected for ryzen machines. I\u0027ll get acces to zen4 machine later today and try to reproduce. What would be the simpliest pure boringssl benchmark?",
+      "parentUuid": "baa778d0_2a6ec6ee",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
