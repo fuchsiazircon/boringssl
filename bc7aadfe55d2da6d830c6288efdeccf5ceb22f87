@@ -16,6 +16,23 @@
       "message": "Thanks Adam. Changes made. Pondered if `%v` should be changed to `%s` when logging err but left it alone for now.",
       "revId": "bc7aadfe55d2da6d830c6288efdeccf5ceb22f87",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15782575_2b4f85ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-02-12T15:11:58Z",
+      "side": 1,
+      "message": "Friendly ping to submit if changes are acceptable.",
+      "revId": "bc7aadfe55d2da6d830c6288efdeccf5ceb22f87",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
