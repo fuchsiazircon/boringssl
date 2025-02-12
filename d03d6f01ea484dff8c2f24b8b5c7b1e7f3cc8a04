@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c6795d_94c2fd84",
+        "filename": "crypto/aes/aes_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:34:37Z",
+      "side": 1,
+      "message": "s/aes_internal.h/internal.h/ just to match the existing style. ;-)\n\n(If we\u0027re going to change it, probably best to change it all at once.)",
+      "revId": "d03d6f01ea484dff8c2f24b8b5c7b1e7f3cc8a04",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547e9a80_0652a53c",
+        "filename": "crypto/aes/aes_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:34:37Z",
+      "side": 1,
+      "message": "```suggestion\n#include \u003copenssl/aes.h\u003e\n```",
+      "revId": "d03d6f01ea484dff8c2f24b8b5c7b1e7f3cc8a04",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
