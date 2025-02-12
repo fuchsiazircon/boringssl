@@ -51,6 +51,23 @@
       "parentUuid": "bfb27b7f_b05338a1",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0f677b_bcb68c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-12T21:26:14Z",
+      "side": 1,
+      "message": "I also verifid that aligning the `state` (not not the input data, since that\u0027s not practical) to 32 bytes improves performance about 5%, but reverting back to the _nohw variant still is about ~30% better than increasing the alignment.",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
