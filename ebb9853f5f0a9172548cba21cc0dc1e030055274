@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9434cb_70cd7d33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Oops, this got lost in my inbox. 😞",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2bc290_10bd847a",
+        "filename": "crypto/aes/aes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "```suggestion\n#include \"../fipsmodule/bcm_interface.h\"\n```",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1c16e0_a6b2e3e6",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Hmm, we weren\u0027t previously setting the silly LED on these. Not sure off hand: do individual AES block operations count as operations here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984e6de5_8ddb644d",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "```suggestion\n    ret \u003d aes_hw_set_encrypt_key(key, bits, aeskey);\n```",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7910280_1092bf9c",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "```suggestion\n  return bcm_status::approved;\n```",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e85019f_136157f0",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "```suggestion\n  return bcm_status::approved;\n```",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aad25ef_f3288259",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Dunno if it\u0027s worth renaming these. 😊 (Also we probably want to limit \"BCM\" to bcm_interface.h and friendsanyway.)",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81a5933_9b58dcaa",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Let\u0027s keep the includes at the top, just so we\u0027re not wrapping our own includes in `extern C`. :-)",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c7fc5f_da6a668f",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Nit: `BCM_aes_encrypt`, etc., to match the other functions",
+      "range": {
+        "startLine": 730,
+        "startChar": 30,
+        "endLine": 730,
+        "endChar": 45
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8f6aea_b4e0adb3",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T03:29:40Z",
+      "side": 1,
+      "message": "Docs?",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
