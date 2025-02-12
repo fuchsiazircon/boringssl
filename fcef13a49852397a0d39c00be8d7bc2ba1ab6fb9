@@ -33,6 +33,24 @@
       "message": "On my AMD Ryzen 9 7950X on Fedora 41, this regresses performances at all input sizes by about 42-50% according to *ring*\u0027s benchmarks.",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa778d0_2a6ec6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-12T20:42:43Z",
+      "side": 1,
+      "message": "Oh fun. That\u0027s pretty significant, and is even a Zen chip... is the SHLD/SHRD problem not just Zen CPUs? Ilya, you were targetting Zen with this change, weren\u0027t you?",
+      "parentUuid": "bfb27b7f_b05338a1",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
