@@ -16,6 +16,23 @@
       "message": "I am not so sure about this change as-is. My understanding is that on the pre-Zen AMD CPUs, SHLD/SHRD were implemented in VectorPath (microcode). Now, how exactly are they implemented? And in particular, are there any (timing) side channel issues with them?\n\nObviously, this kind of concern could apply to anything.\n\nPerhaps it would be better to change the check to exclude pre-Zen AMD CPUs by CPU family. Presumably that would make SHA-512 faster on those pre-Zen CPUs and also avoid timing issues.",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb27b7f_b05338a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-12T20:36:40Z",
+      "side": 1,
+      "message": "On my AMD Ryzen 9 7950X on Fedora 41, this regresses performances at all input sizes by about 42-50% according to *ring*\u0027s benchmarks.",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
