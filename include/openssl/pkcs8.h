@@ -174,6 +174,14 @@ OPENSSL_EXPORT int PKCS12_verify_mac(const PKCS12 *p12, const char *password,
 // |NID_pbe_WithSHA1And40BitRC2_CBC|, |PKCS12_DEFAULT_ITER|, and one,
 // respectively.
 //
+// If |key_nid| or |cert_nid| specifies a cipher that is supported with PBES2,
+// such as |NID_aes_256_cbc|, this function will use it with PBES2 and a default
+// KDF (currently PBKDF2 with HMAC-SHA1). Otherwise, it will interpret it as a
+// PBES1 algorithm.
+//
+// WARNING: This differs from other functions in this module, which use a pair
+// of NID and |EVP_CIPHER| parameters to pick between PBES1 and PBES2 schemes.
+//
 // |key_nid| or |cert_nid| may also be -1 to disable encryption of the key or
 // certificate, respectively. This option is not recommended and is only
 // implemented for compatibility with external packages. Note the output still
