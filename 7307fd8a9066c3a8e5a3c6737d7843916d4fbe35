@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acefbef_f204213f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-13T23:09:36Z",
+      "side": 1,
+      "message": "```suggestion\nThis now also means we don\u0027t pollute another prefix in the global\n```",
+      "revId": "7307fd8a9066c3a8e5a3c6737d7843916d4fbe35",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ebede6_c67b3144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-13T23:09:36Z",
+      "side": 1,
+      "message": "lso",
+      "revId": "7307fd8a9066c3a8e5a3c6737d7843916d4fbe35",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
