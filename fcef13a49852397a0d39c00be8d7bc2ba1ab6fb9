@@ -86,6 +86,24 @@
       "parentUuid": "baa778d0_2a6ec6ee",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3cbf4f_71415f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10131
+      },
+      "writtenOn": "2025-02-13T01:53:37Z",
+      "side": 1,
+      "message": "Tested on a bunch of older zens. Looks like the commnet was misleading and this is slow on zen still. We should probably just roll this back.",
+      "parentUuid": "4c03d603_74ed3167",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
