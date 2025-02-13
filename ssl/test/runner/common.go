@@ -2324,6 +2324,12 @@ func (c *Credential) signatureAlgorithms() []signatureAlgorithm {
 	return supportedSignatureAlgorithms
 }
 
+func (c *Credential) WithTrustAnchorID(tai []byte) *Credential {
+	ret := *c
+	ret.TrustAnchorIdentifier = tai
+	return &ret
+}
+
 type handshakeMessage interface {
 	marshal() []byte
 	unmarshal([]byte) bool

@@ -18462,6 +18462,26 @@ func addJDK11WorkaroundTests() {
 	}
 }
 
+func addTAICredentialTests() {
+
+	testCases = append(testCases, testCase{
+		testType: serverTest,
+		name:     "TAI1",
+		config: Config{
+			MinVersion: VersionTLS13,
+			MaxVersion: VersionTLS13,
+			Bugs: ProtocolBugs{
+				SendTrustAnchorIdentifiers: [][]byte{{1, 2, 3}},
+			},
+		},
+		shimCredentials: []*Credential{
+			rsaCertificate.WithTrustAnchorID([]byte{1, 2, 3}),
+			rsaCertificate.WithTrustAnchorID([]byte{3, 2, 1}),
+		},
+		flags: []string{"-expect-selected-credential", "1"},
+	})
+}
+
 func addDelegatedCredentialTests() {
 	p256DC := createDelegatedCredential(&rsaCertificate, delegatedCredentialConfig{
 		dcAlgo: signatureECDSAWithP256AndSHA256,
@@ -23675,6 +23695,7 @@ func main() {
 	addCertificateSelectionTests()
 	addKeyUpdateTests()
 	addPAKETests()
+	addTAICredentialTests()
 
 	toAppend, err := convertToSplitHandshakeTests(testCases)
 	if err != nil {
