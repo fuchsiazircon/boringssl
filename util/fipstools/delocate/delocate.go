@@ -1813,40 +1813,132 @@ func redirectorName(symbol string) string {
 	return "bcm_redirector_" + symbol
 }
 
+type demangleParser struct {
+	name string
+	pos  int
+}
+
+// RemovePrefix removes the specified prefix from the beginning of the name
+// if it exists.
+func (sp *demangleParser) removePrefix(prefix string) error {
+	if !sp.hasPrefix(prefix) {
+		return fmt.Errorf("expected prefix %q, but string starts with %q", prefix, sp.name[sp.pos:])
+	}
+	sp.pos += len(prefix)
+	return nil
+}
+
+// hasPrefix checks if the remaining string starts with the given prefix.
+func (sp *demangleParser) hasPrefix(prefix string) bool {
+	if sp.pos >= len(sp.name) {
+		return false
+	}
+	return strings.HasPrefix(sp.name[sp.pos:], prefix)
+}
+
+// readByte reads and returns the next byte from the string.
+func (sp *demangleParser) readByte() (byte, error) {
+	if sp.pos >= len(sp.name) {
+		return 0, fmt.Errorf("end of name")
+	}
+	b := sp.name[sp.pos]
+	sp.pos++
+	return b, nil
+}
+
+// consumeIf checks whether the next byte is `b`. If so, it consumes it and
+// returns true. Otherwise it returns false.
+func (sp *demangleParser) consumeIf(b byte) bool {
+	if sp.pos < len(sp.name) && sp.name[sp.pos] == b {
+		sp.pos++
+		return true
+	}
+	return false
+}
+
+// readInt reads a base-10 integer from the beginning of the remaining string.
+// The integer is terminated by any non-digit character.
+func (sp *demangleParser) readInt() (int, error) {
+	if sp.pos >= len(sp.name) {
+		return 0, fmt.Errorf("end of name")
+	}
+
+	start := sp.pos
+	for sp.pos < len(sp.name) && sp.name[sp.pos] >= '0' && sp.name[sp.pos] <= '9' {
+		sp.pos++
+	}
+
+	if sp.pos == start {
+		return 0, fmt.Errorf("no digits found at position %d", start)
+	}
+
+	numStr := sp.name[start:sp.pos]
+	num, err := strconv.Atoi(numStr)
+	if err != nil {
+		return 0, fmt.Errorf("error parsing integer: %w", err)
+	}
+	return num, nil
+}
+
+// readPrefixedString reads a base-10, length-prefixed string.
+func (sp *demangleParser) readPrefixedString() (string, error) {
+	length, err := sp.readInt()
+	if err != nil {
+		return "", err
+	}
+
+	if sp.pos+length > len(sp.name) {
+		return "", errors.New("unexpected end")
+	}
+
+	ret := sp.name[sp.pos : sp.pos+length]
+	sp.pos += length
+	return ret, nil
+}
+
+// remaining returns the unparsed portion of the string.
+func (sp *demangleParser) remaining() string {
+	return sp.name[sp.pos:]
+}
+
 // Optionally demangle C++ local variable names.
 func demangle(symbol string) string {
-	if !strings.HasPrefix(symbol, "_Z") {
+	name := demangleParser{name: symbol, pos: 0}
+	if err := name.removePrefix("_Z"); err != nil {
 		return symbol
 	}
 
-	// The names must have the form "_ZL", followed by the length of the name
-	// in base 10, followed by the name.
-	if !strings.HasPrefix(symbol, "_ZL") {
-		panic("malformed symbol: starts with _Z but not _ZL")
+	var ret string
+	if name.consumeIf('N') {
+		// Namespaced symbol. Discard all the namespace components.
+		for {
+			component, err := name.readPrefixedString()
+			if err != nil {
+				break
+			}
+			ret = component
+		}
 	}
 
-	if len(symbol) < 4 {
-		panic("malformed symbol: too short")
+	if name.consumeIf('L') {
+		var err error
+		ret, err = name.readPrefixedString()
+		if err != nil {
+			panic("malformed symbol: " + err.Error())
+		}
 	}
 
-	pos := 3
-	for pos < len(symbol) && '0' <= symbol[pos] && symbol[pos] <= '9' {
-		pos++
-	}
-	if pos == 3 {
-		panic("malformed symbol: no length digits")
+	if len(ret) == 0 {
+		panic("malformed symbol: " + symbol)
 	}
 
-	length, err := strconv.Atoi(symbol[3:pos])
-	if err != nil {
-		panic("malformed symbol: invalid length")
+	// An 'E' may terminate the name.
+	name.consumeIf('E')
+	if len(name.remaining()) != 0 {
+		panic("malformed symbol: trailing data")
 	}
 
-	if len(symbol[pos:]) != length {
-		panic("malformed symbol: length mismatch")
-	}
-
-	return symbol[pos:]
+	return ret
 }
 
 // sectionType returns the type of a section. I.e. a section called “.text.foo”
