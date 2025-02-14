@@ -16,6 +16,24 @@
       "message": "So I wired up the basics here, but really I think I need some help actually fixing the go tests to be able to chuck a basic TAI onto a cred, and then have the client ask/not ask for one.",
       "revId": "a95bf13beb8d5e3b8271d44172b25888c52df7c2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e239294_b0d88eeb",
+        "filename": "ssl/test/bssl_shim.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-14T20:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc0d693a_5bd58e29",
+      "revId": "a95bf13beb8d5e3b8271d44172b25888c52df7c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
