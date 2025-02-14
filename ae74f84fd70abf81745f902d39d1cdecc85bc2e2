@@ -18,6 +18,233 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e69e03_41d4adea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Took an initial pass but I have to admit my eyes kinda glazed over in the main P-256 file. Probably will need another pass.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce17ffe_c63c7236",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 17
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Hmm. I was under the impression this was an option that callers set rather than build files. But then I see LLVM sets it, and it would be convenient, so I\u0027ve no idea.\n\nProbably ought to do it in a separate CL anyway, if we want to do it. go/oss-cxx:installation-and-packaging doesn\u0027t seem to say much. (We don\u0027t currently satisfy that, but we\u0027ve been asked to.)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bc4b0f_7a7c012b",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Super nitpicky nitpick: Let\u0027s use p256_internal.h. We\u0027ve been kinda haphazard about hyphens vs underscores, but most things are underscores. I should go change the remaining hyphens...",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a97e07_fdd4ec24",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Oh, when you rebase across the relicensing, this\u0027ll end up wanting to change.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e8176b_f855826c",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "OPENSSL_HEADER_EC_P256_INTERNAL_H",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d056d3_379a5187",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Hmm. For now, let\u0027s put the whole header under C linkage (`extern \"C\"`). In the long run, I would like us to be C++ linkage _and namespaced_, but in the meantime the in-between state (C++ linkage and not namespaced) is a bit awkward because we break the symbol-prefixing build.\n\n(It\u0027s not a well-supported build, but some people do use it.)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ef7e55_ace6cbca",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "```suggestion\n}  // extern C\n```",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688173cf_fc68ff00",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Nit: identation is a bit off; suggest just clang-formating the whole file",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c799cec9_bf31e174",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Hmm. I\u0027m pretty surprised that no compiler is complaining about there being two return statements in a row in this codepath.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510b932f_bb0d8d7d",
+        "filename": "crypto/fipsmodule/ec/p256-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Have to admit this soup of ifdefs was very hard for me to follow, but I also don\u0027t have a useful comment to add right now since I haven\u0027t gotten far enough to understand what\u0027s going on. 😊 Will hopefully revisit as I get further in.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b621069b_78277a40",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Oof. Can we separate the synthesized code from the handwritten stuff a bit better? If nothing else, it\u0027ll make it hard to keep the handwritten stuff formatted, but also the synthesized stuff is, uh, not readable. :-)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600a8c40_f1174b86",
+        "filename": "crypto/internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "```suggestion\n#if defined(__GNUC__) || defined(__clang__)\n```\n\nclang-cl behaves like Clang in supporting GNU-C-isms, but defines `__clang__` + `_MSC_VER` and not `__GNUC__` because too much code assumes `__GNUC__` implies not Windows.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5588b3ab_dace15d3",
+        "filename": "third_party/fiat/consttime.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "While it is all `static`, it is kinda unfortunate that we\u0027re clobbering such core names like `nonzero` and `cmov`. If these are all bedrock2 functions, with bedrock2 pointer weirdness, it seems we should them like the others so they\u0027re not accidentally used anywhere else. (Or maybe we toss them all in C++ namespaces? I assume the verification pipeline would prefer not having a C++ namespace dep.)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f576745a_89f0b173",
@@ -37,6 +264,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daa3e4bf_0aa90c91",
+        "filename": "third_party/fiat/consttime.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Hmm, I see this function does not have the vectorization cleverness added? Do we need both to be optimized?",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493a852c_c8a9d89b",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "This is all handwritten, right? Maybe worth some documentation then on why all the variations.\n\nIn particular, I\u0027m slightly disappointed that `__builtin_ia32_addcarryx_u64` outperforms `__builtin_addcl`. (Worth filing a bug with compiler folks?)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b0b18b_d4a8b2a0",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "I take it this is handwritten? If so, and if we\u0027re depending on `crypto/internal.h` for `OPENSSL_HAS_BUILTIN` anyway, should we just use `CRYPTO_subc` and `CRYPTO_addc`? And then if those aren\u0027t as fast, we can go update that version.\n\nFootnote: right now we only have named versions that take u32/u64/crypto_word_t. I... am not sure if it is still possible for crypto_word_t to be different from uintptr_t. x86_64 NaCl had 64-bit CPU words and 32-bit pointers, but I don\u0027t know if anyone is still building BoringSSL with it.\n\nMaybe start with the _w version and add a static_assert? Although now that we\u0027re C++, I can also just remove the #defines and use templates and overloads, at which point it won\u0027t matter what size `uintptr_t` actually is.\n\nThough this does mask a broader issue, which is that a 32-bit pointer + 64-bit regs platform today gets to use its 64-bit multipliers in BoringSSL, but it sounds like this verification pipeline is incompatible with that.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f93bc7d3_ab288d7b",
         "filename": "third_party/fiat/cpuarith.br2.h",
         "patchSetId": 17
@@ -48,6 +332,138 @@
       "writtenOn": "2025-01-03T14:13:21Z",
       "side": 1,
       "message": "Do we have a systematic way to tell whether this case is used in some CI job?",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e100f51_9f7f17f8",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "I\u0027d just stick an abort() in there. 😊 But I think this would be used on Windows x64.",
+      "parentUuid": "f93bc7d3_ab288d7b",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037408f8_56b28166",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "This assumes that `long unsigned int` is the same size as `uintptr_t` which... probably wants at least a `static_assert`, or we could use overloads to be sure.\n\nIn particular, I suspect this is wrong on clang-cl targeting aarch64 Windows. Windows is LLP64 rather than LP64, so `long` is still 32-bit while `long long` is 64-bit. We\u0027re probably just not noticing on CI because we only compile on CI and not run tests. On that note, I\u0027ll go ping that thread to check in there.",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa6bb0a_ed925cf3",
+        "filename": "third_party/fiat/cpuarith.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2682efdf_44546ef9",
+        "filename": "third_party/fiat/memory.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "For my understanding, which of these br2 files are synthesized and which are hand-written? (Maybe we could update the README?)",
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc205bbb_2f5ff79d",
+        "filename": "third_party/fiat/memory.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Nit: Not that it super matters, but perhaps `(const void*)` if this is hand-written?",
+      "range": {
+        "startLine": 8,
+        "startChar": 24,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c773d1ee_6e5c9922",
+        "filename": "third_party/fiat/prelude.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Hmm. What\u0027s shamt mean?",
+      "range": {
+        "startLine": 6,
+        "startChar": 29,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea22bee0_ed667642",
+        "filename": "third_party/fiat/prelude.br2.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-14T20:21:30Z",
+      "side": 1,
+      "message": "Nit: I\u0027d put parens around here just so we don\u0027t have to think about || vs \u0026\u0026 precedence.",
       "revId": "ae74f84fd70abf81745f902d39d1cdecc85bc2e2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
