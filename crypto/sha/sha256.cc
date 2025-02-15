@@ -17,6 +17,7 @@
 #include <openssl/mem.h>
 
 #include "../fipsmodule/bcm_interface.h"
+#include "../fipsmodule/sha/internal.h"
 
 
 int SHA224_Init(SHA256_CTX *sha) {
@@ -45,6 +46,7 @@ uint8_t *SHA224(const uint8_t *data, size_t len,
 }
 
 int SHA256_Init(SHA256_CTX *sha) {
+  sha256_hw_capable();
   BCM_sha256_init(sha);
   return 1;
 }
