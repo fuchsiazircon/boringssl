@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05474e43_2571d497",
+        "filename": "ssl/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-18T17:45:00Z",
+      "side": 1,
+      "message": "Done. (We should switch to sum types...)",
+      "parentUuid": "f2a29228_6e6816ea",
+      "range": {
+        "startLine": 1962,
+        "startChar": 35,
+        "endLine": 1962,
+        "endChar": 56
+      },
+      "revId": "58e9f001e60ccfb31195514711d88a9126baf6a8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "953e5c85_2fbf8095",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-18T16:05:24Z",
       "side": 1,
       "message": "\"This\" is ambigous here.",
+      "revId": "58e9f001e60ccfb31195514711d88a9126baf6a8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffe0c02_2de21f14",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-18T17:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953e5c85_2fbf8095",
       "revId": "58e9f001e60ccfb31195514711d88a9126baf6a8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
