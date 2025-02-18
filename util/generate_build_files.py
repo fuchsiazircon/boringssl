@@ -30,6 +30,13 @@ def PathOf(x):
   return x if not PREFIX else os.path.join(PREFIX, x)
 
 
+TARGET_PREFIX = ''
+
+
+def NameOf(x):
+  return f'{TARGET_PREFIX}{x}'
+
+
 LICENSE_TEMPLATE = """Copyright 2015 The BoringSSL Authors
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -79,21 +86,21 @@ class Android(object):
       non_bcm_asm = self.FilterBcmAsm(files['crypto_asm'], False)
       bcm_asm = self.FilterBcmAsm(files['crypto_asm'], True)
 
-      self.PrintDefaults(blueprint, 'libcrypto_sources', non_bcm_c_files, asm_files=non_bcm_asm)
-      self.PrintDefaults(blueprint, 'libcrypto_bcm_sources', bcm_c_files, asm_files=bcm_asm)
-      self.PrintDefaults(blueprint, 'libssl_sources', files['ssl'])
-      self.PrintDefaults(blueprint, 'bssl_sources', files['tool'])
-      self.PrintDefaults(blueprint, 'boringssl_test_support_sources', files['test_support'])
-      self.PrintDefaults(blueprint, 'boringssl_crypto_test_sources', files['crypto_test'], data=files['crypto_test_data'])
-      self.PrintDefaults(blueprint, 'boringssl_ssl_test_sources', files['ssl_test'])
-      self.PrintDefaults(blueprint, 'libpki_sources', files['pki'])
+      self.PrintDefaults(blueprint, NameOf('libcrypto_sources'), non_bcm_c_files, asm_files=non_bcm_asm)
+      self.PrintDefaults(blueprint, NameOf('libcrypto_bcm_sources'), bcm_c_files, asm_files=bcm_asm)
+      self.PrintDefaults(blueprint, NameOf('libssl_sources'), files['ssl'])
+      self.PrintDefaults(blueprint, NameOf('bssl_sources'), files['tool'])
+      self.PrintDefaults(blueprint, NameOf('boringssl_test_support_sources'), files['test_support'])
+      self.PrintDefaults(blueprint, NameOf('boringssl_crypto_test_sources'), files['crypto_test'], data=files['crypto_test_data'])
+      self.PrintDefaults(blueprint, NameOf('boringssl_ssl_test_sources'), files['ssl_test'])
+      self.PrintDefaults(blueprint, NameOf('libpki_sources'), files['pki'])
 
     # Legacy Android.mk format, only used by Trusty in new branches
     with open('sources.mk', 'w+') as makefile:
       makefile.write(self.header)
       makefile.write('\n')
-      self.PrintVariableSection(makefile, 'crypto_sources', files['crypto'])
-      self.PrintVariableSection(makefile, 'crypto_sources_asm',
+      self.PrintVariableSection(makefile, NameOf('crypto_sources'), files['crypto'])
+      self.PrintVariableSection(makefile, NameOf('crypto_sources_asm'),
                                 files['crypto_asm'])
 
   def PrintDefaults(self, blueprint, name, files, asm_files=[], data=[]):
@@ -668,12 +675,15 @@ ALL_PLATFORMS = {
 
 if __name__ == '__main__':
   parser = optparse.OptionParser(
-      usage='Usage: %%prog [--prefix=<path>] [all|%s]' %
+      usage='Usage: %%prog [--prefix=<path>] [--target-prefix=<prefix>] [all|%s]' %
       '|'.join(sorted(ALL_PLATFORMS.keys())))
   parser.add_option('--prefix', dest='prefix',
       help='For Bazel, prepend argument to all source files')
+  parser.add_option('--target-prefix', dest='target_prefix',
+      help='For Android, prepend argument to all target names')
   options, args = parser.parse_args(sys.argv[1:])
   PREFIX = options.prefix
+  TARGET_PREFIX = options.target_prefix
 
   if not args:
     parser.print_help()
