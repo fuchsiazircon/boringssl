@@ -52,6 +52,24 @@
       "parentUuid": "b7a909ef_7e7d4d07",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f156c23_d6c264af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-18T18:26:22Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve just checked. Things seem fine even if these have the same name.\n\nOkay, so it\u0027s specifically targets that are a problem? I guess then we probably should emit variable names, which matches how we generally do things in other builds anyway.\n\nI\u0027ve requested access to the doc in the bug, since it sounds like that is necessary context for this CL.\n\n\u003e I\u0027ve taken a quick glance at gen. It\u0027s similar to what we\u0027re doing in AOSP ourselves (we pre-generate everything prior to an import; though, we don\u0027t check it in Chromium, only in AOSP).\n\nThe difference is that it\u0027s checked into BoringSSL ahead of time, so downstream code can just pull in the new code and not worry about it.\n\nThis is what allowed us to have an autoroller for BoringSSL in Chromium.\n\n\u003e Once you move Android to this way of doing things (http://crbug.com/boringssl/542), would you be against having a cronet specific cronet_sources.gni? Otherwise, do you have a better suggestion?\n\nEr, GN has already been migrated to this (I should probably delete the old GN generator).\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/5824143\n\nWhy would you need a Cronet-specific source list in GN? It\u0027s just a bunch of variables, and GN has perfectly functional scoping and path manipulation functions.",
+      "parentUuid": "7b879bb9_3a38f764",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
