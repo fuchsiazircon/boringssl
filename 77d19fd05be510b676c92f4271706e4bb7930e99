@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13de900_3596f194",
+        "filename": "crypto/fipsmodule/aes/gcm.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-02-18T16:30:28Z",
+      "side": 1,
+      "message": "It uses SSSE3",
+      "range": {
+        "startLine": 599,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 36
+      },
+      "revId": "77d19fd05be510b676c92f4271706e4bb7930e99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
