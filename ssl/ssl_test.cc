@@ -4889,7 +4889,7 @@ TEST(SSLTest, CredentialChains) {
   bssl::UniquePtr<CRYPTO_BUFFER> testTAI(
       CRYPTO_BUFFER_new(ktestTAI, sizeof(ktestTAI), nullptr));
   ASSERT_TRUE(
-      SSL_CREDENTIAL_set1_trust_anchor_identifier(cred2.get(), testTAI.get()));
+      set_trust_anchor_identifier(cred2.get(), testTAI.get()));
 
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred.get(), key.get()));
   ASSERT_TRUE(SSL_CREDENTIAL_set1_private_key(cred2.get(), testkey.get()));

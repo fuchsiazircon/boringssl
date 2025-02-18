@@ -1983,6 +1983,13 @@ bool ssl_get_full_credential_list(SSL_HANDSHAKE *hs,
 bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
                                               const SSL_CREDENTIAL *cred);
 
+// set_trust_anchor_identifier sets |cred|'s trust anchor
+// identifier to |tai|. |tai| must be a binary format trust anchor identifier
+// corresponding to the trust anchor identifier of the issuer of the last
+// certificate in the credential's |chain|. On success it returns one. Zero is
+// returned on error.
+OPENSSL_EXPORT int set_trust_anchor_identifier(SSL_CREDENTIAL *cred, CRYPTO_BUFFER *tai);
+
 // Handshake functions.
 
 enum ssl_hs_wait_t {

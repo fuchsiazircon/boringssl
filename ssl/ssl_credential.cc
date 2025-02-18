@@ -106,6 +106,18 @@ bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
   return false;
 }
 
+int set_trust_anchor_identifier(SSL_CREDENTIAL *cred, CRYPTO_BUFFER *tai) {
+  // For now, this is only valid for X509
+  if (!cred->UsesX509() ||
+      cred->trust_anchor_identifier != nullptr) {
+    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    return 0;
+  }
+
+  cred->trust_anchor_identifier = UpRef(tai);
+  return 1;
+}
+
 BSSL_NAMESPACE_END
 
 using namespace bssl;
@@ -628,19 +640,6 @@ int SSL_CREDENTIAL_must_match_issuer(const SSL_CREDENTIAL *cred) {
   return cred->must_match_issuer ? 1 : 0;
 }
 
-int SSL_CREDENTIAL_set1_trust_anchor_identifier(SSL_CREDENTIAL *cred,
-                                                CRYPTO_BUFFER *tai) {
-  // For now, this is only valid for X509
-  if (!cred->UsesX509() ||
-      cred->trust_anchor_identifier != nullptr) {
-    OPENSSL_PUT_ERROR(SSL, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
-    return 0;
-  }
-
-  cred->trust_anchor_identifier = UpRef(tai);
-  return 1;
-}
-
 int SSL_CREDENTIAL_set_certificate_properties(
     SSL_CREDENTIAL *cred, CRYPTO_BUFFER *cert_property_list) {
   bool seen_trust_anchor = false;
@@ -677,7 +676,7 @@ int SSL_CREDENTIAL_set_certificate_properties(
     UniquePtr<CRYPTO_BUFFER> tai(
         CRYPTO_BUFFER_new_from_CBS(&trust_anchor, NULL));
     if (CRYPTO_BUFFER_len(tai.get()) == 0 ||
-        !SSL_CREDENTIAL_set1_trust_anchor_identifier(cred, tai.get())) {
+        !set_trust_anchor_identifier(cred, tai.get())) {
       return 0;
     }
   }
