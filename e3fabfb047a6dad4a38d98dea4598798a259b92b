@@ -88,6 +88,24 @@
       "parentUuid": "4f156c23_d6c264af",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec971db_71474753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-18T19:34:07Z",
+      "side": 1,
+      "message": "\u003e I assume you\u0027ll eventually have a `gen/sources.bp` with contents equivalent to the output of `util/generate_build_files.py android`?\n\nThat was the plan, though this is making me wonder if we should do the contents slightly differently (and possibly go take a revision on `generate_build_files.py` to prove it out).\n\nAnyway, to answer your question, I mean if that\u0027s what you all need, we should do that. I\u0027m just trying to figure out whether you actually do need it. Ideally we\u0027d be able to synthesize `sources.bp` / `gen/sources.bp` in a way that doesn\u0027t require per-instance customization, since it seems that\u0027ll be less fuss all around.\n\n(We also don\u0027t necessarily have to pregenerate the Soong files for you all if that\u0027s not actually better.)\n\n\u003e Though I\u0027m not 100% sure what you mean by emit variable name and whether it could support the example above.\n\nThis is what I was thinking, though I don\u0027t know Soong well enough to know if it would work:\nhttps://boringssl-review.googlesource.com/c/boringssl/+/76507",
+      "parentUuid": "20d51f14_e1cb943f",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
