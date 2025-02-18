@@ -62,7 +62,13 @@ class Android(object):
 # This file is created by generate_build_files.py. Do not edit manually.
 """
 
-  def PrintVariableSection(self, out, name, files):
+  def PrintSoongVariable(self, out, name, files):
+    out.write('\n%s = [\n' % name)
+    for f in sorted(files):
+      out.write('    "%s",\n' % f)
+    out.write(']\n')
+
+  def PrintMakeVariable(self, out, name, files):
     out.write('%s := \\\n' % name)
     for f in sorted(files):
       out.write('  %s\\\n' % f)
@@ -79,62 +85,25 @@ class Android(object):
       non_bcm_asm = self.FilterBcmAsm(files['crypto_asm'], False)
       bcm_asm = self.FilterBcmAsm(files['crypto_asm'], True)
 
-      self.PrintDefaults(blueprint, 'libcrypto_sources', non_bcm_c_files, asm_files=non_bcm_asm)
-      self.PrintDefaults(blueprint, 'libcrypto_bcm_sources', bcm_c_files, asm_files=bcm_asm)
-      self.PrintDefaults(blueprint, 'libssl_sources', files['ssl'])
-      self.PrintDefaults(blueprint, 'bssl_sources', files['tool'])
-      self.PrintDefaults(blueprint, 'boringssl_test_support_sources', files['test_support'])
-      self.PrintDefaults(blueprint, 'boringssl_crypto_test_sources', files['crypto_test'], data=files['crypto_test_data'])
-      self.PrintDefaults(blueprint, 'boringssl_ssl_test_sources', files['ssl_test'])
-      self.PrintDefaults(blueprint, 'libpki_sources', files['pki'])
+      self.PrintSoongVariable(blueprint, 'crypto_sources', non_bcm_c_files)
+      self.PrintSoongVariable(blueprint, 'crypto_sources_asm', non_bcm_asm)
+      self.PrintSoongVariable(blueprint, 'bcm_sources', bcm_c_files)
+      self.PrintSoongVariable(blueprint, 'bcm_sources_asm', bcm_asm)
+      self.PrintSoongVariable(blueprint, 'ssl_sources', files['ssl'])
+      self.PrintSoongVariable(blueprint, 'bssl_sources', files['tool'])
+      self.PrintSoongVariable(blueprint, 'test_support_sources', files['test_support'])
+      self.PrintSoongVariable(blueprint, 'crypto_test_sources', files['crypto_test'])
+      self.PrintSoongVariable(blueprint, 'crypto_test_data', files['crypto_test_data'])
+      self.PrintSoongVariable(blueprint, 'ssl_test_sources', files['ssl_test'])
+      self.PrintSoongVariable(blueprint, 'pki_sources', files['pki'])
 
     # Legacy Android.mk format, only used by Trusty in new branches
     with open('sources.mk', 'w+') as makefile:
       makefile.write(self.header)
       makefile.write('\n')
-      self.PrintVariableSection(makefile, 'crypto_sources', files['crypto'])
-      self.PrintVariableSection(makefile, 'crypto_sources_asm',
-                                files['crypto_asm'])
-
-  def PrintDefaults(self, blueprint, name, files, asm_files=[], data=[]):
-    """Print a cc_defaults section from a list of C files and optionally assembly outputs"""
-    if asm_files:
-      blueprint.write('\n')
-      blueprint.write('%s_asm = [\n' % name)
-      for f in sorted(asm_files):
-        blueprint.write('    "%s",\n' % f)
-      blueprint.write(']\n')
-
-    blueprint.write('\n')
-    blueprint.write('cc_defaults {\n')
-    blueprint.write('    name: "%s",\n' % name)
-    blueprint.write('    srcs: [\n')
-    for f in sorted(files):
-      blueprint.write('        "%s",\n' % f)
-    blueprint.write('    ],\n')
-    if data:
-      blueprint.write('    data: [\n')
-      for f in sorted(data):
-        blueprint.write('        "%s",\n' % f)
-      blueprint.write('    ],\n')
-
-    if asm_files:
-      blueprint.write('    target: {\n')
-      # Only emit asm for Linux. On Windows, BoringSSL requires NASM, which is
-      # not available in AOSP. On Darwin, the assembly works fine, but it
-      # conflicts with Android's FIPS build. See b/294399371.
-      blueprint.write('        linux: {\n')
-      blueprint.write('            srcs: %s_asm,\n' % name)
-      blueprint.write('        },\n')
-      blueprint.write('        darwin: {\n')
-      blueprint.write('            cflags: ["-DOPENSSL_NO_ASM"],\n')
-      blueprint.write('        },\n')
-      blueprint.write('        windows: {\n')
-      blueprint.write('            cflags: ["-DOPENSSL_NO_ASM"],\n')
-      blueprint.write('        },\n')
-      blueprint.write('    },\n')
-
-    blueprint.write('}\n')
+      self.PrintMakeVariable(makefile, 'crypto_sources', files['crypto'])
+      self.PrintMakeVariable(makefile, 'crypto_sources_asm',
+                             files['crypto_asm'])
 
   def FilterBcmAsm(self, asm, want_bcm):
     """Filter a list of assembly outputs based on whether they belong in BCM
