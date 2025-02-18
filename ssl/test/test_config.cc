@@ -1492,7 +1492,7 @@ static bssl::UniquePtr<SSL_CREDENTIAL> CredentialFromConfig(
         CRYPTO_BUFFER_new(cred_config.trust_anchor_identifier.data(),
                           cred_config.trust_anchor_identifier.size(), nullptr));
     if (buf == nullptr ||
-        !SSL_CREDENTIAL_set1_trust_anchor_identifier(cred.get(), buf.get())) {
+        !set_trust_anchor_identifier(cred.get(), buf.get())) {
       return nullptr;
     }
   }

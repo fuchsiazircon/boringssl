@@ -829,14 +829,6 @@ OPENSSL_EXPORT int SSL_CREDENTIAL_set1_cert_chain(SSL_CREDENTIAL *cred,
 OPENSSL_EXPORT int SSL_CREDENTIAL_set1_ocsp_response(SSL_CREDENTIAL *cred,
                                                      CRYPTO_BUFFER *ocsp);
 
-// SSL_CREDENTIAL_set1_trust_anchor_identifier sets |cred|'s trust anchor
-// identifier to |tai|. |tai| must be a binary format trust anchor identifier
-// corresponding to the trust anchor identifier of the issuer of the last
-// certificate in the credential's |chain|. On success it returns one. Zero is
-// returned on error.
-OPENSSL_EXPORT int SSL_CREDENTIAL_set1_trust_anchor_identifier(
-    SSL_CREDENTIAL *cred, CRYPTO_BUFFER *tai);
-
 // SSL_CREDENTIAL_set_certificate_properties parses
 // |certificate_property_list| and applies any recognized properties to
 // |cred|. It returns one on success and zero on error. It is an error if
