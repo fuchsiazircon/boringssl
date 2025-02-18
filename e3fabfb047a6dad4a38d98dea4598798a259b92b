@@ -16,6 +16,24 @@
       "message": "Hey David, feel free to redirect to somebody else.\n\nAny concerns? I\u0027ve been trying to handle this exactly how `--prefix` is already handled.",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a909ef_7e7d4d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-18T17:40:58Z",
+      "side": 1,
+      "message": "Hmm, this is somewhat the opposite of the direction I was hoping to go for our build files. As always it\u0027s mid-transition, but I\u0027ve been trying to move away from `generate_build_files.py` and towards just having the files pregenerated (see the `gen` directory). That way updating BoringSSL can stop requiring a random custom script.\n\nNot to say we shouldn\u0027t do this if you need it, but I\u0027m curious what the constraints are and whether they can be made to work more statically. Is the issue that cc_defaults targets need to be globally named? Is that also true of variables containing source lists?",
+      "parentUuid": "10fd3c79_393be381",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
