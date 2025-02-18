@@ -70,6 +70,24 @@
       "parentUuid": "7b879bb9_3a38f764",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d51f14_e1cb943f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16051
+      },
+      "writtenOn": "2025-02-18T19:04:15Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve requested access to the doc in the bug, since it sounds like that is necessary context for this CL.\n\nYou should have access now. The TLDR; is that we\u0027re going to have more than a Cronet import into AOSP. As a side effect of this, I need to make sure the build rules/files for these separate imports don\u0027t clash on each other.\n\nIn the context of Cronet\u0027s boringssl, we end up with:\n1. `//external/cronet/version_1/third_party/boringssl/{Android.bp, sources.bp}`\n2. `//external/cronet/version_2/third_party/boringssl/{Android.bp, sources.bp}`\n\nOne option (proposed here) is to have a way of generating these files with a custom prefix. Another option could be to have a templated `gen/cronet_sources.bp` (that our, tooling later on, can use to prefix targets). Another additional option is what you propose? Though I\u0027m not 100% sure what you mean by emit variable name and whether it could support the example above.\n\n\u003e Er, GN has already been migrated to this (I should probably delete the old GN generator).\n\u003e \n\u003e https://chromium-review.googlesource.com/c/chromium/src/+/5824143\n\u003e \n\u003e Why would you need a Cronet-specific source list in GN? It\u0027s just a bunch of variables, and GN has perfectly functional scoping and path manipulation functions.\n\nWhoops, I meant `gen/cronet_sources.bp`. I assume you\u0027ll eventually have a `gen/sources.bp` with contents equivalent to the output of `util/generate_build_files.py android`?",
+      "parentUuid": "4f156c23_d6c264af",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
