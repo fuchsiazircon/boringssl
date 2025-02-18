@@ -34,6 +34,24 @@
       "parentUuid": "10fd3c79_393be381",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b879bb9_3a38f764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16051
+      },
+      "writtenOn": "2025-02-18T18:10:28Z",
+      "side": 1,
+      "message": "\u003e Is the issue that cc_defaults targets need to be globally named? \n\nIt\u0027s way worse than that. Soong (Android\u0027s build system) doesn\u0027t namespace target by Android.bp\u0027s path, they all go into a global namespace. There is a way to namespace, but it\u0027s not recommended as it doesn\u0027t play well with other things (cmake\u0027s target/files used in other steps of the build pipeline).\n\nThis means that if `//external/cronet/Android.bp` and `//external/boringssl/Android.bp` both declare any type of target with the same name, they will clash and fail the build.\n\n\u003e Is that also true of variables containing source lists?\n\nI\u0027ve just checked. Things seem fine even if these have the same name.\n\n\u003e Hmm, this is somewhat the opposite of the direction I was hoping to go for our build files. As always it\u0027s mid-transition, but I\u0027ve been trying to move away from generate_build_files.py and towards just having the files pregenerated (see the gen directory). That way updating BoringSSL can stop requiring a random custom script.\n\nI\u0027ve taken a quick glance at `gen`. It\u0027s similar to what we\u0027re doing in AOSP ourselves (we pre-generate everything prior to an import; though, we don\u0027t check it in Chromium, only in AOSP).\n\nOnce you move Android to this way of doing things (http://crbug.com/boringssl/542), would you be against having a cronet specific `cronet_sources.gni`? Otherwise, do you have a better suggestion?",
+      "parentUuid": "b7a909ef_7e7d4d07",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
