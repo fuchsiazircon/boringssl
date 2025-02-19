@@ -16,6 +16,24 @@
       "message": "As this seems to be prompted by my using internals in the tests for tai, I\u0027d rather land that and then sort this out.",
       "revId": "9748cd8dcf681693f690e79325dbb9a0077eeff6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382dbafa_adc592c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T18:53:56Z",
+      "side": 1,
+      "message": "I mean, prompted by in that I was curious what the existing uses of the header were. These should still be tested by public APIs.\n\n(We can always add the header dep back if we need it. But I think whichever way we go on the TAI thing---sounds like we\u0027re settling on just keeping both APIs---I don\u0027t think it would have made sense to test internal APIs here.)",
+      "parentUuid": "2f0efb68_552f8d32",
+      "revId": "9748cd8dcf681693f690e79325dbb9a0077eeff6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
