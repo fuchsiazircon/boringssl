@@ -34,6 +34,58 @@
       "parentUuid": "5ba92a2f_cfd8b467",
       "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f557c4_c9641f9d",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-19T22:43:56Z",
+      "side": 1,
+      "message": "I mean, it\u0027s fine if the sets of supported things don\u0027t overlap, which they don\u0027t. so nvm..  The comment at the top of pkcs12_create could perhaps indicate that the set is either one or ther other, but meh.",
+      "parentUuid": "da95723a_a53bb720",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a797f93_518cb3f0",
+        "filename": "crypto/pkcs8/pkcs8_x509.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-19T22:43:56Z",
+      "side": 1,
+      "message": "nit: this does get a bit icky following the various flaviours of *_cipher being null, cert_nid being -1 etc.  might be a bit more readable to just give up and have an encrypt_pbes2, encrypt_pbes1, and cleartext flag, I dunno.",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13143118_74f7f9cb",
+        "filename": "include/openssl/pkcs8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-19T22:43:56Z",
+      "side": 1,
+      "message": "nit: this feels like it belongs either above, or below the \"they can be 0, or they can be -1 to be special\"",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
