@@ -1,0 +1,1245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5358e52_41513a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Got through most of the CL before I had to pop out.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f2b642_e8a07794",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Cite the draft and such. (Or maybe we just move it to the TAI section??) We also should probably talk about what doing this actually does. E.g. nowhere does it say the relationship between this and the issuer-matching bit.",
+      "range": {
+        "startLine": 832,
+        "startChar": 61,
+        "endLine": 833,
+        "endChar": 13
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030a8a99_1a272a88",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: I think `id` or `trust_anchor` are better names here than `tai`. We\u0027ve been using TAI as a shorthand for the draft, but I think that acronym is probably a bit too opaque and overloaded. (I mean, it doesn\u0027t appear in the draft *at all*.)",
+      "range": {
+        "startLine": 833,
+        "startChar": 18,
+        "endLine": 833,
+        "endChar": 21
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81a3942_041d5970",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Optional: while I don\u0027t really like \"TAI\" show up in APIs, WDYT about just using `id` instead of `identifier` and just doing `SSL_CREDENTIAL_set1_trust_anchor_id`?",
+      "range": {
+        "startLine": 837,
+        "startChar": 19,
+        "endLine": 837,
+        "endChar": 62
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f44d14_80065307",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Storing this in a `CRYPTO_BUFFER`, with its refcounting and double heap indirection, seems kinda overkill consider that this is all of four bytes.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa7145d_685b2d13",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "cannot",
+      "range": {
+        "startLine": 844,
+        "startChar": 47,
+        "endLine": 844,
+        "endChar": 54
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186a00ab_23f60933",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "This (will soon be) citing the wrong draft. ;-)",
+      "range": {
+        "startLine": 2997,
+        "startChar": 36,
+        "endLine": 2997,
+        "endChar": 68
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05abab68_6f86ca65",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Same comment as before. I don\u0027t think we should be using \"tai\" in our public API. It\u0027s too obscure of an acronym. Perhaps just `ids` or `trust_anchors`",
+      "range": {
+        "startLine": 3000,
+        "startChar": 13,
+        "endLine": 3000,
+        "endChar": 17
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c79af54_4cf6d41f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Similar comment as on the Go side that I think we need to separate the _requested_ and _advertised_ IDs. Perhaps `SSL_CTX_set_requested_trust_anchor_ids` or `SSL_CTX_set_requested_trust_anchors`?",
+      "range": {
+        "startLine": 3005,
+        "startChar": 19,
+        "endLine": 3005,
+        "endChar": 55
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5916b40_93875643",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3957e8a_85e7e567",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nits:\n- s/connection peer/peer/\n- for better or worse our API docs always say \"certificate chain\" instead of \"certification path\"\n- this doesn\u0027t say what the caller is meant to do with this information\n\n\u003e SSL_peer_matched_trust_anchor returns one if the peer reported that its certificate chain matched one of the trust anchor IDs requested by |ssl|, and zero otherwise. If this function returns one, callers can safely treat the peer\u0027s certificate chain as a pre-built path and skip path-building in certificate verification.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967896a9_89e92fc9",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "The line wrapping on these looks a little funny. (Wrapping at fewer than 80 chars.) Editor put in newlines too early?",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad0738a_6b0644bb",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Very unclear from the documentation whether this is the peer\u0027s _available_ trust anchor IDs or the peer\u0027s requested ones. I assume it\u0027s the available ones, in which case `SSL_get0_peer_available_trust_anchor_ids` or `SSL_get0_peer_available_trust_anchors`.\n\nSome other notes:\n\n* We should say a bit about how it will only be available on the server.\n* We should say what format it is in",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162f8aec_cf2465d6",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Is it? Surely it\u0027s meant to be called on certificate verification failure, in which case the info callback mess does not apply. It\u0027s also meant to be used as part of a retry flow on error.\n\nThe info callback is really only relevant if you want to peek at it for _successful_ certificate verifications. There are some use cases for this, but it\u0027s really kinda rare and vague.",
+      "range": {
+        "startLine": 3029,
+        "startChar": 3,
+        "endLine": 3029,
+        "endChar": 51
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f54a3e0_24c89421",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Since, per the spec, this list cannot be empty, it seems we don\u0027t need a 1/0 return value and can just say it outputs the empty list if the peer didn\u0027t request anything.",
+      "range": {
+        "startLine": 3030,
+        "startChar": 15,
+        "endLine": 3030,
+        "endChar": 18
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8422a4_f8df5f9f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Accidental change? (Did you set your editor to a funny column width?)",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780667c1_01b8bf3c",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "TODO(bbe): Replace this with the final codepoint once the mechanism has finished standardization.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7db7990_c5f99562",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Hahaha, I like how `random.randint` happened to land on something that starts with 0xca.",
+      "range": {
+        "startLine": 138,
+        "startChar": 34,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dede69b7_58be9529",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2557,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "enterprise OID?",
+      "range": {
+        "startLine": 2557,
+        "startChar": 48,
+        "endLine": 2557,
+        "endChar": 63
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41899ce_fd151d38",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Why at least 3 bytes long? I mean, `1.1` is totally plausible. 32 also doesn\u0027t show up in the draft anywhere.\n\nI dunno, it seems like we should just enforce the bounds in the spec, which is 1..255. 255 is overkill, but ah well. (No need to check 255. That\u0027s implicit from u8 length prefix.)",
+      "range": {
+        "startLine": 2558,
+        "startChar": 0,
+        "endLine": 2559,
+        "endChar": 50
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc91c1fc_41bf1fa2",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Redundant with `CBS_get_u16_length_prefixed`",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdaecc2d_308de32f",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Just fold `|| CBS_len(\u0026child) \u003d\u003d 0` into line 2595.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a57ea8_1c01a394",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Is this going to cause us to accidentally send and/or accept them in TLS 1.2 ServerHellos? They should only appear in TLS 1.3 EncryptedExtensions.\n\n(Should add test when fixing this.)",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04407a43_c7153685",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "I think this just wants to iterate over the not-full list. See \nhttps://boringssl.googlesource.com/boringssl/+/a3de8eab3ecd8241976b929bb8304d4d460a947f",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd400793_079787f3",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: Instead of making a copy, we can just iterate over `creds` twice. Even can use `std::any` if you want to have some fun.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfc5008_dee6fdd1",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Stray change",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9048af8f_d5e78c39",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Stray change",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3a0ee6_a0b46f54",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: I\u0027m a fan of just punting the word \"identifier\" and maybe going back and fixing the draft and just saying ID, so `trust_anchor_id`. \"identifier\" was too long.",
+      "range": {
+        "startLine": 1945,
+        "startChar": 5,
+        "endLine": 1945,
+        "endChar": 28
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3a6bfa_e779ce84",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "EncryptedExtensions (one word)",
+      "range": {
+        "startLine": 2276,
+        "startChar": 68,
+        "endLine": 2277,
+        "endChar": 15
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb7badd_b77d43e0",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "If we actually need to store both like this, I think they should be separate fields. I.e. don\u0027t mix up the EncryptedExtensions list (available trust anchors) and the ClientHello list (requested trust anchors). They represent completely different concepts.\n\nOtherwise we will get ourselves into a mess if we ever implement the client certificate direction. (This especially if there is a public API, because that will constrain our behavior.)",
+      "range": {
+        "startLine": 2277,
+        "startChar": 18,
+        "endLine": 2277,
+        "endChar": 38
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23186c0_74eeacfd",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "matched_peer_tai (without the pipes)",
+      "range": {
+        "startLine": 2428,
+        "startChar": 5,
+        "endLine": 2428,
+        "endChar": 23
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d6437d_55057210",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "requested\n\n\"sent to us in the trust anchors extension\" is too ambiguous.",
+      "range": {
+        "startLine": 2429,
+        "startChar": 14,
+        "endLine": 2429,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73d6fd0_59ea6204",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "matched_peer_trust_anchor",
+      "range": {
+        "startLine": 2430,
+        "startChar": 7,
+        "endLine": 2430,
+        "endChar": 23
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3682bd1f_49f453c3",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "ssl_is_valid_trust_anchor_list",
+      "range": {
+        "startLine": 2644,
+        "startChar": 3,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3cd98f_8d2a5579",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: trust anchor identifier list or trust anchor ID list",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af14f0e8_1482bb98",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Why do we need to store this on both SSL3_STATE (lives on after the handshake) and SSL_HANDSHAKE?\n\nIf it lives on after the handshake, it can just be here. If it doesn\u0027t live on, it can just be on SSL_HANDSHAKE.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9f70e0_9821d8b6",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf40f33_6e947a84",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Is this the requested or the available list? (Variable name should reflect it or we will just confused.)",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d9d5bf_dfcd47e0",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741a4736_7f784bda",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "ID",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad61d24_ea8f3a42",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: reflow to 80 chars",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2a552a_bc6c6fce",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "```suggestion\n    CBS cbs \u003d Span(hs-\u003etrust_anchors_list), candidate;\n```",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50c4214_633b5e04",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Need to add something to the error queue. (If we ever return an error without the error queue, `SSL_get_error` gets confused and misreads it as `SSL_ERROR_SYSCALL`.)",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98eb5497_24ff6bda",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "This is a syntax error, not an ignored match. It should be up in line 88.",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94c303c_cf8a4d09",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "spans \u003e memcmp :P\n\n```\nif (Span(candidate) \u003d\u003d Span(CRYPTO_BUFFER_data(cred-\u003etrust_anchor_identifier.get()), CRYPTO_BUFFER_len(cred-\u003etrust_anchor_identifier.get()))) {\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fec76c_284fbe93",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: Existing, but let\u0027s just remove this comment. I\u0027m not sure this actually carries its weight. 😊",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c300bada_8b7d1c8e",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: seems fine to let folks override it I guess? We generally allow it elsewhere.",
+      "range": {
+        "startLine": 635,
+        "startChar": 6,
+        "endLine": 635,
+        "endChar": 46
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb34c5e_d5692286",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Would be new here, but rather than a `bool` and a potentially uninitialized `CBS`, perhaps `std::optional`?",
+      "range": {
+        "startLine": 646,
+        "startChar": 7,
+        "endLine": 646,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7aafb67_084bf3d6",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "error queue here and below",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5567dd68_08193ce9",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "`trust_anchor \u003d cp_data`",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5201589b_e0d28949",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: Seems this fits on one line just fine.\n```suggestion\n      !ssl-\u003econfig-\u003etrust_anchors_list.CopyFrom(ctx-\u003etrust_anchors_list) ||\n```",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 37
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1b7a2c_0bf311b4",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "```suggestion\n  return ssl-\u003es3-\u003epeer_matched_tai;\n```",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9b6046_22129597",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "clang-format",
+      "range": {
+        "startLine": 3310,
+        "startChar": 19,
+        "endLine": 3310,
+        "endChar": 22
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5623c06a_5d160689",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "I guess we need to document in the header that configuring the empty list means you\u0027re turning it off.",
+      "range": {
+        "startLine": 3312,
+        "startChar": 6,
+        "endLine": 3312,
+        "endChar": 19
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea855286_f0554904",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: I think you generally don\u0027t need to do this. `bool` coerces to `int`. Ditto below.",
+      "range": {
+        "startLine": 3316,
+        "startChar": 47,
+        "endLine": 3316,
+        "endChar": 55
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6bea41_600e850e",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "clang-format",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf9fed9_6a62f446",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Trust anchors are never sent in the ServerHello. Guessing you mean EncryptedExtensions?\n\nBut both for clarity and to leave room for the client certificate direction, I would suggest splitting this into separate fields:\n\n* `RequestedTrustAnchorIDs` or `RequestedTrustAnchors` - the thing that goes in ClientHello (client) and CertificateRequest (server)\n* `AvailableTrustAnchorIDs` or `AvailableTrustAnchors` - the thing that goes in EncryptedExtensions",
+      "range": {
+        "startLine": 1908,
+        "startChar": 49,
+        "endLine": 1908,
+        "endChar": 60
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68017fcf_1369cb7f",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Perhaps `AlwaysMatchTrustAnchor` or `AlwaysMatchTrustAnchorID`?",
+      "range": {
+        "startLine": 1914,
+        "startChar": 1,
+        "endLine": 1914,
+        "endChar": 15
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86248b31_8e6bff33",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: trust (capitalization is weird)",
+      "range": {
+        "startLine": 2347,
+        "startChar": 46,
+        "endLine": 2347,
+        "endChar": 51
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7077145_25ab4b79",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "Nit: instead of \"associated with\" I think it\u0027s a bit more descriptive to say something like\n\n\u003e TrustAnchorID, if not nil, is the ID of the trust anchor that issued the certificate chain.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 4,
+        "endLine": 2348,
+        "endChar": 19
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f368e0_415f3524",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:55:33Z",
+      "side": 1,
+      "message": "For the sake of being shorter, let\u0027s just stick with \"TrustAnchorID\".\n\nI wonder if we should just be writing \"ID\" instead of \"identifier\" throughout the draft. Identifier is really irritatingly long.",
+      "range": {
+        "startLine": 2349,
+        "startChar": 1,
+        "endLine": 2349,
+        "endChar": 22
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
