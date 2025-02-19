@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba92a2f_cfd8b467",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-19T22:05:44Z",
+      "side": 1,
+      "message": "So doesn\u0027t this have the problem of, let\u0027s say, today, I am running a pile of stuff in a production environment with this using BoringSSL, and for (reasons), like I pulled the code in from third_party, I am passing in an nid that would get me a PBES2 scheme, I hae been saving these thigns to durable storage somewhere and expect to read them back as PBES1, Am I now going to silently start adding PBES2\u0027s to this bag by magic and blow up?",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
