@@ -124,6 +124,47 @@
       "parentUuid": "2ec971db_71474753",
       "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001b3b0d_90dbfcb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T20:01:14Z",
+      "side": 1,
+      "message": "Ugh. That\u0027s annoying. Okay, well, I guess we should just merge this for now and perhaps we pregenerate files for Cronet later, or Android just lives with running a custom script until Soong becomes less terrible.",
+      "parentUuid": "9f72086a_cde9c15a",
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c814491_65ec3316",
+        "filename": "util/generate_build_files.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T20:01:14Z",
+      "side": 1,
+      "message": "\"name\" feels a bit generic. Perhaps TargetName? Alternatively, maybe we just put it in `Android.PrintDefaults` and `Android.PrintVariableSection`, since this is an Android-specific goofiness.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "e3fabfb047a6dad4a38d98dea4598798a259b92b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
