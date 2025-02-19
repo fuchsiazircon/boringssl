@@ -16,6 +16,24 @@
       "message": "So doesn\u0027t this have the problem of, let\u0027s say, today, I am running a pile of stuff in a production environment with this using BoringSSL, and for (reasons), like I pulled the code in from third_party, I am passing in an nid that would get me a PBES2 scheme, I hae been saving these thigns to durable storage somewhere and expect to read them back as PBES1, Am I now going to silently start adding PBES2\u0027s to this bag by magic and blow up?",
       "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da95723a_a53bb720",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-19T22:14:08Z",
+      "side": 1,
+      "message": "I don\u0027t follow. This is an internal function that is now called in a slightly different context.\n\nAre you asking about the `PKCS12_create` function? If you were calling `PKCS12_create(NID_aes_128_cbc)` before, you would have gotten an error because that is not a PBES1 NID. We\u0027re only making more things work now.",
+      "parentUuid": "5ba92a2f_cfd8b467",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
