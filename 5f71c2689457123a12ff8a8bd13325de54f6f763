@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96af5a3_056769c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3766144
+      },
+      "writtenOn": "2025-02-20T21:17:21Z",
+      "side": 1,
+      "message": "What else is needed before submitting this CL? I abandoned the other CL that targeted the wrong branch.",
+      "revId": "5f71c2689457123a12ff8a8bd13325de54f6f763",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
