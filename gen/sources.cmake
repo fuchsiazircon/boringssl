@@ -678,6 +678,15 @@ set(
   third_party/fiat/p256_32.h
   third_party/fiat/p256_64.h
   third_party/fiat/p256_64_msvc.h
+  third_party/libcrux/eurydice_glue.h
+  third_party/libcrux/intrinsics/libcrux_intrinsics_avx2.h
+  third_party/libcrux/karamel/target.h
+  third_party/libcrux/libcrux_ct_ops.h
+  third_party/libcrux/libcrux_mlkem768_avx2.h
+  third_party/libcrux/libcrux_mlkem768_portable.h
+  third_party/libcrux/libcrux_mlkem_core.h
+  third_party/libcrux/libcrux_sha3_avx2.h
+  third_party/libcrux/libcrux_sha3_portable.h
 )
 
 set(
