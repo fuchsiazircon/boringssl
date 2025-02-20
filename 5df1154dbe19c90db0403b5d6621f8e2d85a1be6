@@ -63,6 +63,30 @@
       },
       "revId": "5df1154dbe19c90db0403b5d6621f8e2d85a1be6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea92e678_c51087b3",
+        "filename": "rust/bssl-sys/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T19:13:12Z",
+      "side": 1,
+      "message": "Yeah, just click the orange git logo (Open in Gitiles) at the top of the file.\nhttps://boringssl.googlesource.com/boringssl/+/refs/changes/07/76607/3/rust/bssl-sys/README.md",
+      "parentUuid": "4f610b15_83064ae6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "5df1154dbe19c90db0403b5d6621f8e2d85a1be6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
