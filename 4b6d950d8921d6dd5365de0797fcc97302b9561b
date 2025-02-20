@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c37594_a6ca5ca4",
+        "filename": "ssl/ssl_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 3902861
+      },
+      "writtenOn": "2025-02-20T14:55:48Z",
+      "side": 0,
+      "message": "Review if we need to remove this",
+      "revId": "4b6d950d8921d6dd5365de0797fcc97302b9561b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
