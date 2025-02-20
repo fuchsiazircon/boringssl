@@ -373,6 +373,7 @@ boringssl_crypto_sources := \
   crypto/md5/md5.cc \
   crypto/mem.cc \
   crypto/mldsa/mldsa.cc \
+  crypto/mlkem/libcrux_mlkem.cc \
   crypto/mlkem/mlkem.cc \
   crypto/obj/obj.cc \
   crypto/obj/obj_xref.cc \
@@ -632,6 +633,7 @@ boringssl_crypto_internal_headers := \
   crypto/kyber/internal.h \
   crypto/lhash/internal.h \
   crypto/md5/internal.h \
+  crypto/mlkem/libcrux_mlkem.h \
   crypto/obj/obj_dat.h \
   crypto/pem/internal.h \
   crypto/pkcs7/internal.h \
@@ -651,7 +653,16 @@ boringssl_crypto_internal_headers := \
   third_party/fiat/curve25519_64_msvc.h \
   third_party/fiat/p256_32.h \
   third_party/fiat/p256_64.h \
-  third_party/fiat/p256_64_msvc.h
+  third_party/fiat/p256_64_msvc.h \
+  third_party/libcrux/eurydice_glue.h \
+  third_party/libcrux/intrinsics/libcrux_intrinsics_avx2.h \
+  third_party/libcrux/karamel/target.h \
+  third_party/libcrux/libcrux_ct_ops.h \
+  third_party/libcrux/libcrux_mlkem768_avx2.h \
+  third_party/libcrux/libcrux_mlkem768_portable.h \
+  third_party/libcrux/libcrux_mlkem_core.h \
+  third_party/libcrux/libcrux_sha3_avx2.h \
+  third_party/libcrux/libcrux_sha3_portable.h
 
 boringssl_crypto_sources_asm := \
   crypto/curve25519/asm/x25519-asm-arm.S \

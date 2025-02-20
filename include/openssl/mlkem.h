@@ -17,6 +17,10 @@
 
 #include <openssl/base.h>   // IWYU pragma: export
 
+#ifdef OPENSSL_X86_64
+#include "immintrin.h"
+#endif
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -27,13 +31,16 @@ extern "C" {
 // This implements the Module-Lattice-Based Key-Encapsulation Mechanism from
 // https://csrc.nist.gov/pubs/fips/204/final
 
-
 // MLKEM768_public_key contains an ML-KEM-768 public key. The contents of this
 // object should never leave the address space since the format is unstable.
 struct MLKEM768_public_key {
   union {
     uint8_t bytes[512 * (3 + 9) + 32 + 32];
+#ifdef OPENSSL_X86_64
+    __m256i alignment;
+#else
     uint16_t alignment;
+#endif
   } opaque;
 };
 
@@ -42,7 +49,11 @@ struct MLKEM768_public_key {
 struct MLKEM768_private_key {
   union {
     uint8_t bytes[512 * (3 + 3 + 9) + 32 + 32 + 32];
+#ifdef OPENSSL_X86_64
+    __m256i alignment;
+#else
     uint16_t alignment;
+#endif
   } opaque;
 };
 
