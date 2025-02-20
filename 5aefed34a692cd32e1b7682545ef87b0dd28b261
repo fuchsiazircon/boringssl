@@ -1,0 +1,759 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845d88a9_d3cd4e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "I\u0027ll take a pass on addressing the comments while you\u0027re out.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55d5451_e11077ea",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4887,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "The style is kUpperCamelCase. But TAI is a pretty non-universal acronym, so let\u0027s avoid that.\n\nkTestTrustAnchorID",
+      "range": {
+        "startLine": 4887,
+        "startChar": 23,
+        "endLine": 4887,
+        "endChar": 31
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cbfe286_f65e0141",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4889,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "trust_trust_anchor_id or test_id or test_trust_anchor\n\nThat said, it seems most of these tests would be redundant with runner tests, so we might just be able to remove them?",
+      "range": {
+        "startLine": 4889,
+        "startChar": 33,
+        "endLine": 4889,
+        "endChar": 40
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77253c08_8f4a25ae",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4890,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Nit: Here and throughout, missing checks for malloc failures. (Among many many reasons why I really want to start doing infallible malloc.)",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd06040a_5bc37a9e",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 5002,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "containing\n\nditto throwout",
+      "range": {
+        "startLine": 5002,
+        "startChar": 11,
+        "endLine": 5002,
+        "endChar": 20
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d048e877_4792f3c5",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 5002,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "\"trust_anchors property\" is shorter and more accurate to the spec",
+      "range": {
+        "startLine": 5002,
+        "startChar": 23,
+        "endLine": 5002,
+        "endChar": 55
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a351087_fefa6dc7",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 5003,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "period at end\n\nditto throughout",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef780671_fb8cc48d",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 5005,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Likewise, kProperties or kTestProperties or kPropertyList or whatever.",
+      "range": {
+        "startLine": 5005,
+        "startChar": 23,
+        "endLine": 5005,
+        "endChar": 32
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6520d7_dc15f5c9",
+        "filename": "ssl/ssl_versions.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Stray change?",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605b6cdf_c06f135a",
+        "filename": "ssl/test/runner/handshake_client.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "The `if` check doesn\u0027t do anything, which means we can just fold this up into line 494.",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 2
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b17031_37920bb6",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\taddUint8LengthPrefixedBytes(trustAnchorList, s)\n```\n\nIt\u0027s already a `[]byte`.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a3ddf8_dad9ec3e",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\t\taddUint8LengthPrefixedBytes(trustAnchorList, s)\n```\n\nDitto",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50712e1b_f8704cda",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "matchedTrustAnchor",
+      "range": {
+        "startLine": 2062,
+        "startChar": 1,
+        "endLine": 2062,
+        "endChar": 11
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6048b4_7c89f850",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tfor i, cert :\u003d range m.certificates {\n```",
+      "range": {
+        "startLine": 2077,
+        "startChar": 0,
+        "endLine": 2078,
+        "endChar": 29
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e630d9a_b104390d",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "We should test what happens if you include the extension in not the leaf. (Client should reject it.)",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef64df1_d0a4a7b2",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\t\tif len(m.certificates) !\u003d 0 {\n```\n\nNot every empty slice is nil, and we specifically care about it being empty.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47a725d_1e474a43",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "parseTrustAnchorIDs or just parseTrustAnchors",
+      "range": {
+        "startLine": 2530,
+        "startChar": 5,
+        "endLine": 2530,
+        "endChar": 14
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114d39e0_b3848060",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "id",
+      "range": {
+        "startLine": 2536,
+        "startChar": 6,
+        "endLine": 2536,
+        "endChar": 9
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f888703c_00d4020c",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "id",
+      "range": {
+        "startLine": 1167,
+        "startChar": 11,
+        "endLine": 1167,
+        "endChar": 14
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e84bc3_df524f73",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18429,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "(I still need to skim over these tests and see if we\u0027ve covered a good set of cases.)",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16944b00_1ee7f1ad",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18430,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "addTrustAnchorTests",
+      "range": {
+        "startLine": 18430,
+        "startChar": 5,
+        "endLine": 18430,
+        "endChar": 26
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1bb10f_a4d5918a",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18440,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "We should also assert on the BoringSSL-side error in all of these.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2a8f7c_fdeee91e",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18444,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Unsolicited",
+      "range": {
+        "startLine": 18444,
+        "startChar": 20,
+        "endLine": 18444,
+        "endChar": 30
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73f1634_854a3ca6",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18556,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Mismatch (it\u0027s one word)",
+      "range": {
+        "startLine": 18556,
+        "startChar": 24,
+        "endLine": 18556,
+        "endChar": 32
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7e659c_9a35785d",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 18597,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "We should have some tests for when the CA list and trust anchor list mechanisms are used concurrently. (The former seems to not be tested at all right now.)\n\nPossibly this should just be moved to the existing cert selection tests.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca41a23d_492047e4",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "should-match-trust-anchor\n\n(I don\u0027t know why we did this to ourselves, but let\u0027s be consistent.)",
+      "range": {
+        "startLine": 508,
+        "startChar": 19,
+        "endLine": 508,
+        "endChar": 44
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c624db2_10dd5799",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "It\u0027s weird that we use StringFlag here and Base64Flag for the exact same thing on the credential side. We should be consistent.",
+      "range": {
+        "startLine": 512,
+        "startChar": 8,
+        "endLine": 512,
+        "endChar": 18
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ae814a_954be9a2",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "We should be asserting on the actual value.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fec410_b3eb6bfa",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Rather than doing this in info_callback, where this doesn\u0027t actually make sense to be called, we can just test this in the certificate verifier. We also don\u0027t need to set something and check it later. We can just check it.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945f29c0_5f90fe27",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "clang-format",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256dd29e_e3823000",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "Oh, why did we do this to ourselves? Let\u0027s just make this one function that takes a boolean.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432ce17f_674e385f",
+        "filename": "ssl/test/test_config.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "There\u0027s a lot of legacy `std::string`s in here, but let\u0027 use `std::vector\u003cuint8_t\u003e` because we can now.",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 13
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141ee3f4_3b3fcec7",
+        "filename": "ssl/test/test_state.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "\"sent\" could mean a lot of things, because this exists for client certs too.",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd42fd0c_e0a19f58",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "trust_anchors",
+      "range": {
+        "startLine": 237,
+        "startChar": 17,
+        "endLine": 237,
+        "endChar": 20
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe1cf8d_552d9411",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "```suggestion\n      if (CBS_len(\u0026tai.data) !\u003d 0) {\n        OPENSSL_PUT_ERROR(SSL, SSL_R_ERROR_PARSING_EXTENSION);\n        ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_DECODE_ERROR);\n        return false;\n      }\n      hs-\u003essl-\u003es3-\u003epeer_matched_tai \u003d true;\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 7
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd8eb0c_af9b0ef5",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "trust anchor",
+      "range": {
+        "startLine": 491,
+        "startChar": 74,
+        "endLine": 491,
+        "endChar": 77
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ce2653_8b5ee939",
+        "filename": "ssl/tls13_both.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T21:13:52Z",
+      "side": 1,
+      "message": "period at the end\n\n(Though I think a better comment might be \"Let the peer know we matched a requested trust anchor.\")",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
