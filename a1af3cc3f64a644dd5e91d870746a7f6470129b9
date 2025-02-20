@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843aa12b_183fc1b7",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T17:27:37Z",
+      "side": 1,
+      "message": "Oh yeah, they fundamentally cannot overlap because a PBES1 OID specifies more things than a cipher. Rephrased the docs to call it a \"PBES1 suite\" which hopefully makes the different kinds of animals clearer.",
+      "parentUuid": "c3f557c4_c9641f9d",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a797f93_518cb3f0",
@@ -71,6 +89,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f58fd5a_3d7b79ae",
+        "filename": "crypto/pkcs8/pkcs8_x509.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T17:27:37Z",
+      "side": 1,
+      "message": "Oh yeah, that is really gross. I\u0027ve moved code around to sidestep this issue. 😊",
+      "parentUuid": "4a797f93_518cb3f0",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13143118_74f7f9cb",
@@ -84,6 +120,24 @@
       "writtenOn": "2025-02-19T22:43:56Z",
       "side": 1,
       "message": "nit: this feels like it belongs either above, or below the \"they can be 0, or they can be -1 to be special\"",
+      "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4373254f_50e30500",
+        "filename": "include/openssl/pkcs8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T17:27:37Z",
+      "side": 1,
+      "message": "Hmm. Interleaving defaults with how the value is interpreted is kind of weird because you need to know what the values mean. But I\u0027ve reworked things to hopefully be a bit clearer.",
+      "parentUuid": "13143118_74f7f9cb",
       "revId": "a1af3cc3f64a644dd5e91d870746a7f6470129b9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
