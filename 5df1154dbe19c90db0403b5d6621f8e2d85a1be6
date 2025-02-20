@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fbf206_fce2fb5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T16:46:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5df1154dbe19c90db0403b5d6621f8e2d85a1be6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5d5792_d2bfb6cb",
+        "filename": "rust/bssl-sys/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-20T16:46:56Z",
+      "side": 1,
+      "message": "I think you need a handful more spaces for this to read as a code block within a list. The Markdown rule is 4 or more spaces, but if you\u0027re inside another block, indent within that block (three spaces to clear `1. `) doesn\u0027t count, so you actually need 7 spaces. (Why, yes, I did read the CommonMark specification a bit ago, and no I would not recommend that as a life decision. 😂)\n\n```suggestion\n       cmake -GNinja -B build -DRUST_BINDINGS\u003dx86_64-unknown-linux-gnu\n       ninja -C build\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "5df1154dbe19c90db0403b5d6621f8e2d85a1be6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
