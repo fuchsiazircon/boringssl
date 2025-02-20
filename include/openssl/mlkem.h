@@ -27,22 +27,30 @@ extern "C" {
 // This implements the Module-Lattice-Based Key-Encapsulation Mechanism from
 // https://csrc.nist.gov/pubs/fips/204/final
 
+#if defined(_MSC_VER)
+#define __align32 __declspec(align(32))
+#elif defined(__GNUC__)
+#define __align32 __attribute__ ((aligned(32)))
+#else
+#define __align32
+#warning "No alignment for keys with this compiler. AVX2 operations may not work"
+#endif
 
 // MLKEM768_public_key contains an ML-KEM-768 public key. The contents of this
 // object should never leave the address space since the format is unstable.
 struct MLKEM768_public_key {
+  __align32
   union {
     uint8_t bytes[512 * (3 + 9) + 32 + 32];
-    uint16_t alignment;
   } opaque;
 };
 
 // MLKEM768_private_key contains an ML-KEM-768 private key. The contents of this
 // object should never leave the address space since the format is unstable.
 struct MLKEM768_private_key {
+  __align32
   union {
     uint8_t bytes[512 * (3 + 3 + 9) + 32 + 32 + 32];
-    uint16_t alignment;
   } opaque;
 };
 
