@@ -64,6 +64,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4354ff3a_f94a1541",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "030a8a99_1a272a88",
+      "range": {
+        "startLine": 833,
+        "startChar": 18,
+        "endLine": 833,
+        "endChar": 21
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81a3942_041d5970",
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "I think I\u0027m pretty good with s/tai/id/ and s/identifier/id/ throughout, that makes is all a bit less long",
       "parentUuid": "c81a3942_041d5970",
+      "range": {
+        "startLine": 837,
+        "startChar": 19,
+        "endLine": 837,
+        "endChar": 62
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8feab3a_2d28b1eb",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ab5e35_74ed5155",
       "range": {
         "startLine": 837,
         "startChar": 19,
@@ -197,6 +245,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ed0e89_ca3a7412",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3000,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05abab68_6f86ca65",
+      "range": {
+        "startLine": 3000,
+        "startChar": 13,
+        "endLine": 3000,
+        "endChar": 17
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c79af54_4cf6d41f",
@@ -210,6 +282,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Similar comment as on the Go side that I think we need to separate the _requested_ and _advertised_ IDs. Perhaps `SSL_CTX_set_requested_trust_anchor_ids` or `SSL_CTX_set_requested_trust_anchors`?",
+      "range": {
+        "startLine": 3005,
+        "startChar": 19,
+        "endLine": 3005,
+        "endChar": 55
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b759be_ddd96392",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c79af54_4cf6d41f",
       "range": {
         "startLine": 3005,
         "startChar": 19,
@@ -585,6 +681,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb02f5ff_b5745ddf",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3a0ee6_a0b46f54",
+      "range": {
+        "startLine": 1945,
+        "startChar": 5,
+        "endLine": 1945,
+        "endChar": 28
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d3a6bfa_e779ce84",
@@ -654,6 +774,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0421fa5b_85186032",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23186c0_74eeacfd",
+      "range": {
+        "startLine": 2428,
+        "startChar": 5,
+        "endLine": 2428,
+        "endChar": 23
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d6437d_55057210",
@@ -667,6 +811,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "requested\n\n\"sent to us in the trust anchors extension\" is too ambiguous.",
+      "range": {
+        "startLine": 2429,
+        "startChar": 14,
+        "endLine": 2429,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b0da2e_ba6ec1fb",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d6437d_55057210",
       "range": {
         "startLine": 2429,
         "startChar": 14,
@@ -700,6 +868,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea5bbf7_789c9568",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2430,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73d6fd0_59ea6204",
+      "range": {
+        "startLine": 2430,
+        "startChar": 7,
+        "endLine": 2430,
+        "endChar": 23
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3682bd1f_49f453c3",
@@ -723,6 +915,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a337a3dc_d493e218",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3682bd1f_49f453c3",
+      "range": {
+        "startLine": 2644,
+        "startChar": 3,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3cd98f_8d2a5579",
@@ -736,6 +952,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Nit: trust anchor identifier list or trust anchor ID list",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d31834_f735d998",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3cd98f_8d2a5579",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1256,6 +1490,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "For the sake of being shorter, let\u0027s just stick with \"TrustAnchorID\".\n\nI wonder if we should just be writing \"ID\" instead of \"identifier\" throughout the draft. Identifier is really irritatingly long.",
+      "range": {
+        "startLine": 2349,
+        "startChar": 1,
+        "endLine": 2349,
+        "endChar": 22
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd232f48_dd2adb11",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-20T01:00:00Z",
+      "side": 1,
+      "message": "yeah, I\u0027d be good with ID throughout the draft too ;)",
+      "parentUuid": "a8f368e0_415f3524",
       "range": {
         "startLine": 2349,
         "startChar": 1,
