@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bded5d5e_32a03ab7",
+        "filename": "rust/bssl-crypto/src/ed25519.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-02-21T15:35:38Z",
+      "side": 1,
+      "message": "Can we avoid calling this function twice? Is it problematic to directly call it on a non-null buffer of `PUBLIC_KEY_LEN` bytes?",
+      "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
