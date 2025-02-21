@@ -34,6 +34,47 @@
       "parentUuid": "bded5d5e_32a03ab7",
       "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88721d07_03feb1be",
+        "filename": "rust/bssl-crypto/src/ed25519.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-21T17:54:11Z",
+      "side": 1,
+      "message": "This is the correct way to drive these OpenSSL-style APIs. However, the return value shouldn\u0027t be ignored.",
+      "parentUuid": "4e8bd67f_2d7554ba",
+      "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d57800_e635c562",
+        "filename": "rust/bssl-crypto/src/ed25519.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-21T17:54:11Z",
+      "side": 1,
+      "message": "It\u0027s harmless that this hint is too small, but suboptimal. I\u0027m not sure exactly what the overhead will be, but perhaps 32 bytes?",
+      "range": {
+        "startLine": 203,
+        "startChar": 22,
+        "endLine": 203,
+        "endChar": 40
+      },
+      "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
