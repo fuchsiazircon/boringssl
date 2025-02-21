@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afdbd55b_d1444de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-21T21:53:03Z",
+      "side": 1,
+      "message": "Leaving a note so I remember, but I\u0027ll fix this in a preceding CL: the TLS 1.2 handshake is missing a call to `ssl_credential_matches_requested_issuers`, so actually the whole `must_issue` API is not safe to use right now. I\u0027m going to take a CL to beef up the tests and iterate on that.",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55d5451_e11077ea",
         "filename": "ssl/ssl_test.cc",
         "patchSetId": 27
