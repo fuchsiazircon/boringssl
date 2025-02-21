@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67807b0_2e04035b",
+        "filename": "rust/bssl-crypto/src/ed25519.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 17301
+      },
+      "writtenOn": "2025-02-21T23:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88721d07_03feb1be",
+      "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d57800_e635c562",
@@ -67,6 +85,30 @@
       "writtenOn": "2025-02-21T17:54:11Z",
       "side": 1,
       "message": "It\u0027s harmless that this hint is too small, but suboptimal. I\u0027m not sure exactly what the overhead will be, but perhaps 32 bytes?",
+      "range": {
+        "startLine": 203,
+        "startChar": 22,
+        "endLine": 203,
+        "endChar": 40
+      },
+      "revId": "841d923134334a4ece454f27dcc8e69274f2d248",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d05988_42c33192",
+        "filename": "rust/bssl-crypto/src/ed25519.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 17301
+      },
+      "writtenOn": "2025-02-21T23:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d57800_e635c562",
       "range": {
         "startLine": 203,
         "startChar": 22,
