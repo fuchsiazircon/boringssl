@@ -31,6 +31,9 @@ extern "C" {
 // MLDSA_SEED_BYTES is the number of bytes in an ML-DSA seed value.
 #define MLDSA_SEED_BYTES 32
 
+// MLDSA_MU_BYTES is the number of bytes in an ML-DSA mu value.
+#define MLDSA_MU_BYTES 64
+
 
 // ML-DSA-65.
 
@@ -50,6 +53,10 @@ struct MLDSA65_public_key {
     uint8_t bytes[32 + 64 + 256 * 4 * 6];
     uint32_t alignment;
   } opaque;
+};
+
+struct MLDSA_prehash {
+  struct BORINGSSL_keccak_st keccak_ctx;
 };
 
 // MLDSA65_PRIVATE_KEY_BYTES is the number of bytes in an encoded ML-DSA-65
@@ -108,6 +115,26 @@ OPENSSL_EXPORT int MLDSA65_verify(const struct MLDSA65_public_key *public_key,
                                   size_t signature_len, const uint8_t *msg,
                                   size_t msg_len, const uint8_t *context,
                                   size_t context_len);
+
+// TODO
+OPENSSL_EXPORT int MLDSA65_sign_init(
+    struct MLDSA_prehash *out_state,
+    const struct MLDSA65_public_key *public_key, const uint8_t *context,
+    size_t context_len);
+
+// TODO
+OPENSSL_EXPORT int MLDSA65_sign_update(struct MLDSA_prehash *inout_state,
+                                       const uint8_t *msg, size_t msg_len);
+
+// TODO
+OPENSSL_EXPORT int MLDSA65_compute_message_representative(
+    uint8_t out_msg_rep[MLDSA_MU_BYTES], struct MLDSA_prehash *inout_state);
+
+// TODO
+OPENSSL_EXPORT int MLDSA65_sign_message_representative(
+    uint8_t out_encoded_signature[MLDSA65_SIGNATURE_BYTES],
+    const struct MLDSA65_private_key *private_key,
+    const uint8_t msg_rep[MLDSA_MU_BYTES]);
 
 // MLDSA65_marshal_public_key serializes |public_key| to |out| in the standard
 // format for ML-DSA-65 public keys. It returns 1 on success or 0 on
