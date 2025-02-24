@@ -1496,26 +1496,15 @@ int mldsa_public_from_private(struct public_key<K> *pub,
   return 1;
 }
 
-// FIPS 204, Algorithm 7 (`ML-DSA.Sign_internal`). Returns 1 on success and 0
-// on failure.
+// FIPS 204, Algorithm 7 (`ML-DSA.Sign_internal`), using a pre-computed mu.
+// Returns 1 on success and 0 on failure.
 template <int K, int L>
-int mldsa_sign_internal(
+int mldsa_sign_mu(
     uint8_t out_encoded_signature[signature_bytes<K>()],
-    const struct private_key<K, L> *priv, const uint8_t *msg, size_t msg_len,
-    const uint8_t *context_prefix, size_t context_prefix_len,
-    const uint8_t *context, size_t context_len,
+    const struct private_key<K, L> *priv, const uint8_t mu[kMuBytes],
     const uint8_t randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES]) {
-  uint8_t mu[kMuBytes];
-  struct BORINGSSL_keccak_st keccak_ctx;
-  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
-  BORINGSSL_keccak_absorb(&keccak_ctx, priv->public_key_hash,
-                          sizeof(priv->public_key_hash));
-  BORINGSSL_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, context, context_len);
-  BORINGSSL_keccak_absorb(&keccak_ctx, msg, msg_len);
-  BORINGSSL_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
-
   uint8_t rho_prime[kRhoPrimeBytes];
+  struct BORINGSSL_keccak_st keccak_ctx;
   BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
   BORINGSSL_keccak_absorb(&keccak_ctx, priv->k, sizeof(priv->k));
   BORINGSSL_keccak_absorb(&keccak_ctx, randomizer,
@@ -1637,6 +1626,28 @@ int mldsa_sign_internal(
   }
 }
 
+// FIPS 204, Algorithm 7 (`ML-DSA.Sign_internal`). Returns 1 on success and 0
+// on failure.
+template <int K, int L>
+int mldsa_sign_internal(
+    uint8_t out_encoded_signature[signature_bytes<K>()],
+    const struct private_key<K, L> *priv, const uint8_t *msg, size_t msg_len,
+    const uint8_t *context_prefix, size_t context_prefix_len,
+    const uint8_t *context, size_t context_len,
+    const uint8_t randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES]) {
+  uint8_t mu[kMuBytes];
+  struct BORINGSSL_keccak_st keccak_ctx;
+  BORINGSSL_keccak_init(&keccak_ctx, boringssl_shake256);
+  BORINGSSL_keccak_absorb(&keccak_ctx, priv->public_key_hash,
+                          sizeof(priv->public_key_hash));
+  BORINGSSL_keccak_absorb(&keccak_ctx, context_prefix, context_prefix_len);
+  BORINGSSL_keccak_absorb(&keccak_ctx, context, context_len);
+  BORINGSSL_keccak_absorb(&keccak_ctx, msg, msg_len);
+  BORINGSSL_keccak_squeeze(&keccak_ctx, mu, kMuBytes);
+
+  return mldsa_sign_mu(out_encoded_signature, priv, mu, randomizer);
+}
+
 // FIPS 204, Algorithm 8 (`ML-DSA.Verify_internal`).
 template <int K, int L>
 int mldsa_verify_internal(const struct public_key<K> *pub,
@@ -1724,19 +1735,19 @@ struct private_key<6, 5> *private_key_from_external_65(
   return (struct private_key<6, 5> *)external;
 }
 
-struct public_key<6> *
-public_key_from_external_65(const struct BCM_mldsa65_public_key *external) {
-  static_assert(sizeof(struct BCM_mldsa65_public_key) ==
-                    sizeof(struct public_key<6>),
-                "MLDSA65 public key size incorrect");
-  static_assert(alignof(struct BCM_mldsa65_public_key) ==
-                    alignof(struct public_key<6>),
-                "MLDSA65 public key align incorrect");
+struct public_key<6> *public_key_from_external_65(
+    const struct BCM_mldsa65_public_key *external) {
+  static_assert(
+      sizeof(struct BCM_mldsa65_public_key) == sizeof(struct public_key<6>),
+      "MLDSA65 public key size incorrect");
+  static_assert(
+      alignof(struct BCM_mldsa65_public_key) == alignof(struct public_key<6>),
+      "MLDSA65 public key align incorrect");
   return (struct public_key<6> *)external;
 }
 
-struct private_key<8, 7> *
-private_key_from_external_87(const struct BCM_mldsa87_private_key *external) {
+struct private_key<8, 7> *private_key_from_external_87(
+    const struct BCM_mldsa87_private_key *external) {
   static_assert(sizeof(struct BCM_mldsa87_private_key) ==
                     sizeof(struct private_key<8, 7>),
                 "MLDSA87 private key size incorrect");
@@ -1746,15 +1757,30 @@ private_key_from_external_87(const struct BCM_mldsa87_private_key *external) {
   return (struct private_key<8, 7> *)external;
 }
 
-struct public_key<8> *
-public_key_from_external_87(const struct BCM_mldsa87_public_key *external) {
-  static_assert(sizeof(struct BCM_mldsa87_public_key) ==
-                    sizeof(struct public_key<8>),
-                "MLDSA87 public key size incorrect");
-  static_assert(alignof(struct BCM_mldsa87_public_key) ==
-                    alignof(struct public_key<8>),
-                "MLDSA87 public key align incorrect");
+struct public_key<8> *public_key_from_external_87(
+    const struct BCM_mldsa87_public_key *external) {
+  static_assert(
+      sizeof(struct BCM_mldsa87_public_key) == sizeof(struct public_key<8>),
+      "MLDSA87 public key size incorrect");
+  static_assert(
+      alignof(struct BCM_mldsa87_public_key) == alignof(struct public_key<8>),
+      "MLDSA87 public key align incorrect");
   return (struct public_key<8> *)external;
+}
+
+struct prehash_context {
+  struct BORINGSSL_keccak_st keccak_ctx;
+};
+
+struct prehash_context *prehash_context_from_external(
+    const struct BCM_mldsa_prehash *external) {
+  static_assert(
+      sizeof(struct BCM_mldsa_prehash) == sizeof(struct prehash_context),
+      "MLDSA pre-hash context size incorrect");
+  static_assert(
+      alignof(struct BCM_mldsa_prehash) == alignof(struct prehash_context),
+      "MLDSA pre-hash context align incorrect");
+  return (struct prehash_context *)external;
 }
 
 }  // namespace
@@ -1847,6 +1873,63 @@ bcm_status BCM_mldsa65_sign(
   return BCM_mldsa65_sign_internal(
       out_encoded_signature, private_key, msg, msg_len, context_prefix,
       sizeof(context_prefix), context, context_len, randomizer);
+}
+
+// TODO
+bcm_status BCM_mldsa65_sign_init(
+    struct BCM_mldsa_prehash *out_prehash_ctx,
+    const struct BCM_mldsa65_public_key *public_key, const uint8_t *context,
+    size_t context_len) {
+  BSSL_CHECK(context_len <= 255);
+  struct mldsa::prehash_context *prehash_context =
+      mldsa::prehash_context_from_external(out_prehash_ctx);
+  BORINGSSL_keccak_init(&prehash_context->keccak_ctx, boringssl_shake256);
+
+  struct mldsa::public_key<6> *public_key_65 =
+      mldsa::public_key_from_external_65(public_key);
+  BORINGSSL_keccak_absorb(&prehash_context->keccak_ctx,
+                          public_key_65->public_key_hash,
+                          sizeof(public_key_65->public_key_hash));
+
+  const uint8_t context_prefix[2] = {0, static_cast<uint8_t>(context_len)};
+  BORINGSSL_keccak_absorb(&prehash_context->keccak_ctx, context_prefix,
+                          sizeof(context_prefix));
+  BORINGSSL_keccak_absorb(&prehash_context->keccak_ctx, context, context_len);
+  return bcm_as_approved_status(1);
+}
+
+// TODO
+bcm_status BCM_mldsa65_sign_update(struct BCM_mldsa_prehash *inout_prehash_ctx,
+                                   const uint8_t *msg, size_t msg_len) {
+  struct mldsa::prehash_context *prehash_context =
+      mldsa::prehash_context_from_external(inout_prehash_ctx);
+  BORINGSSL_keccak_absorb(&prehash_context->keccak_ctx, msg, msg_len);
+  return bcm_as_approved_status(1);
+}
+
+// TODO
+bcm_status BCM_mldsa65_compute_message_representative(
+    uint8_t out_msg_rep[BCM_MLDSA_MU_BYTES],
+    struct BCM_mldsa_prehash *inout_prehash_ctx) {
+  struct mldsa::prehash_context *prehash_context =
+      mldsa::prehash_context_from_external(inout_prehash_ctx);
+  BORINGSSL_keccak_squeeze(&prehash_context->keccak_ctx, out_msg_rep,
+                           BCM_MLDSA_MU_BYTES);
+  return bcm_as_approved_status(1);
+}
+
+// TODO
+bcm_status BCM_mldsa65_sign_message_representative(
+    uint8_t out_encoded_signature[BCM_MLDSA65_SIGNATURE_BYTES],
+    const struct BCM_mldsa65_private_key *private_key,
+    const uint8_t msg_rep[BCM_MLDSA_MU_BYTES]) {
+  uint8_t randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES];
+  BCM_rand_bytes(randomizer, sizeof(randomizer));
+  CONSTTIME_SECRET(randomizer, sizeof(randomizer));
+
+  return bcm_as_approved_status(mldsa::mldsa_sign_mu<6, 5>(
+      out_encoded_signature, mldsa::private_key_from_external_65(private_key),
+      msg_rep, randomizer));
 }
 
 // FIPS 204, Algorithm 3 (`ML-DSA.Verify`).
