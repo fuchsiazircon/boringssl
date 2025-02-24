@@ -31,6 +31,9 @@ extern "C" {
 // MLDSA_SEED_BYTES is the number of bytes in an ML-DSA seed value.
 #define MLDSA_SEED_BYTES 32
 
+// MLDSA_MU_BYTES is the number of bytes in an ML-DSA mu value.
+#define MLDSA_MU_BYTES 64
+
 
 // ML-DSA-65.
 
@@ -49,6 +52,16 @@ struct MLDSA65_public_key {
   union {
     uint8_t bytes[32 + 64 + 256 * 4 * 6];
     uint32_t alignment;
+  } opaque;
+};
+
+// MLDSA65_prehash contains a pre-hash context for ML-DSA-65. The contents of
+// this object should never leave the address space since the format is
+// unstable.
+struct MLDSA65_prehash {
+  union {
+    uint8_t bytes[4 + 4 + 200 + 4 * sizeof(size_t)];
+    uint64_t alignment;
   } opaque;
 };
 
@@ -108,6 +121,45 @@ OPENSSL_EXPORT int MLDSA65_verify(const struct MLDSA65_public_key *public_key,
                                   size_t signature_len, const uint8_t *msg,
                                   size_t msg_len, const uint8_t *context,
                                   size_t context_len);
+
+// MLDSA65_sign_init initializes a pre-hashing state using |public_key|. The
+// |context| argument can be used to include implicit contextual information
+// that isn't included in the message. The same value of |context| must be
+// presented to |MLDSA65_verify| in order for the generated signature to be
+// considered valid. |context| and |context_len| may be |NULL| and 0 to use an
+// empty context (this is common). Returns 1 on success and 0 on failure.
+OPENSSL_EXPORT int MLDSA65_sign_init(
+    struct MLDSA65_prehash *out_state,
+    const struct MLDSA65_public_key *public_key, const uint8_t *context,
+    size_t context_len);
+
+// MLDSA65_sign_update incorporates the given |msg| of length |msg_len| into the
+// pre-hashing state. This can be called multiple times on successive chunks of
+// the message. This should be called after MLDSA65_sign_init and before
+// MLDSA65_compute_message_representative. Returns 1 on success and 0 on
+// failure.
+OPENSSL_EXPORT int MLDSA65_sign_update(struct MLDSA65_prehash *inout_state,
+                                       const uint8_t *msg, size_t msg_len);
+
+// MLDSA65_compute_message_representative extracts a pre-hashed message
+// representative from the given pre-hashing state. This should be called after
+// MLDSA65_sign_init and MLDSA65_sign_update. The resulting |out_msg_rep| should
+// then be passed to MLDSA65_sign_message_representative to obtain a signature.
+// Returns 1 on success and 0 on failure.
+OPENSSL_EXPORT int MLDSA65_compute_message_representative(
+    uint8_t out_msg_rep[MLDSA_MU_BYTES], struct MLDSA65_prehash *inout_state);
+
+// MLDSA65_sign_message_representative generates a signature for the pre-hashed
+// message |msg_rep| using |private_key| (following the randomized algorithm),
+// and writes the encoded signature to |out_encoded_signature|. The |msg_rep|
+// should be obtained via calls to MLDSA65_sign_init, MLDSA65_sign_update
+// and MLDSA65_compute_message_representative using the public key from the
+// same key pair, otherwise the signature will not verify. Returns 1 on success
+// and 0 on failure.
+OPENSSL_EXPORT int MLDSA65_sign_message_representative(
+    uint8_t out_encoded_signature[MLDSA65_SIGNATURE_BYTES],
+    const struct MLDSA65_private_key *private_key,
+    const uint8_t msg_rep[MLDSA_MU_BYTES]);
 
 // MLDSA65_marshal_public_key serializes |public_key| to |out| in the standard
 // format for ML-DSA-65 public keys. It returns 1 on success or 0 on
