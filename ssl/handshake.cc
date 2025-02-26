@@ -156,7 +156,10 @@ size_t ssl_max_handshake_message_len(const SSL *ssl) {
     return 1;
   }
 
-  // Clients must accept NewSessionTicket, so allow the default size.
+  // Clients must accept NewSessionTicket, so allow the default size or max_cert_list, whichever is greater.
+  if (kMaxMessageLen < ssl->max_cert_list) {
+    return ssl->max_cert_list;
+  }
   return kMaxMessageLen;
 }
 
