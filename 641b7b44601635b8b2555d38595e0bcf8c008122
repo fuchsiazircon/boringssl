@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c90135_0fb0d2a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-26T22:59:48Z",
+      "side": 1,
+      "message": "Actually maybe don\u0027t merge this just yet, sigh.\nhttps://github.com/envoyproxy/envoy/blob/cc9188ab83771aa23f54d4cf20e755a9169d9206/.github/workflows/mobile-coverage.yml#L61-L67",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "641b7b44601635b8b2555d38595e0bcf8c008122",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
