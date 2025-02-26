@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73813c95_35775926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-02-26T15:24:34Z",
+      "side": 1,
+      "message": "(I\u0027m in the process of doing the FIPS validation for ML-DSA, which will require some changes. Since these need to be merged back to an older branch, I\u0027m afraid that I\u0027ll pause this change until the lab have reviewed and approved those changes and the merging is complete.)",
+      "revId": "22d996b3a738fd9a8c38ec7bd43c9f7ecbed0a4a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
