@@ -88,6 +88,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31364aef_33d08193",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f2b642_e8a07794",
+      "range": {
+        "startLine": 832,
+        "startChar": 61,
+        "endLine": 833,
+        "endChar": 13
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81a3942_041d5970",
@@ -199,6 +223,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8631e901_ee9aab48",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa7145d_685b2d13",
+      "range": {
+        "startLine": 844,
+        "startChar": 47,
+        "endLine": 844,
+        "endChar": 54
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "186a00ab_23f60933",
@@ -212,6 +260,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "This (will soon be) citing the wrong draft. ;-)",
+      "range": {
+        "startLine": 2997,
+        "startChar": 36,
+        "endLine": 2997,
+        "endChar": 68
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338552af_e61ce0bb",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "186a00ab_23f60933",
       "range": {
         "startLine": 2997,
         "startChar": 36,
@@ -316,6 +388,29 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcaba44_fd035ccc",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Realized this doesn\u0027t work because we need to be able to say empty list!",
+      "range": {
+        "startLine": 3011,
+        "startChar": 35,
+        "endLine": 3012,
+        "endChar": 26
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5916b40_93875643",
@@ -329,6 +424,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a4540b_da4b7019",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5916b40_93875643",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -367,6 +480,42 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c37727_b2d73270",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "967896a9_89e92fc9",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9588a3d4_9b174f6c",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3957e8a_85e7e567",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad0738a_6b0644bb",
@@ -384,6 +533,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9c1856_4f5391da",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad0738a_6b0644bb",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "162f8aec_cf2465d6",
@@ -397,6 +564,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Is it? Surely it\u0027s meant to be called on certificate verification failure, in which case the info callback mess does not apply. It\u0027s also meant to be used as part of a retry flow on error.\n\nThe info callback is really only relevant if you want to peek at it for _successful_ certificate verifications. There are some use cases for this, but it\u0027s really kinda rare and vague.",
+      "range": {
+        "startLine": 3029,
+        "startChar": 3,
+        "endLine": 3029,
+        "endChar": 51
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78e1418_fbfe5d81",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3029,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "162f8aec_cf2465d6",
       "range": {
         "startLine": 3029,
         "startChar": 3,
@@ -430,6 +621,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d65876_8702db0f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f54a3e0_24c89421",
+      "range": {
+        "startLine": 3030,
+        "startChar": 15,
+        "endLine": 3030,
+        "endChar": 18
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c8422a4_f8df5f9f",
@@ -447,6 +662,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba41199_752074cf",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c8422a4_f8df5f9f",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780667c1_01b8bf3c",
@@ -460,6 +693,54 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "TODO(bbe): Replace this with the final codepoint once the mechanism has finished standardization.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38dd805_a4904d19",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780667c1_01b8bf3c",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 48
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecaa239_3d5bc241",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780667c1_01b8bf3c",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -516,6 +797,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2f0850_78c2547d",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2557,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Removed the comment now that this just follows the spec without embellishment.",
+      "parentUuid": "dede69b7_58be9529",
+      "range": {
+        "startLine": 2557,
+        "startChar": 48,
+        "endLine": 2557,
+        "endChar": 63
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41899ce_fd151d38",
@@ -529,6 +834,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Why at least 3 bytes long? I mean, `1.1` is totally plausible. 32 also doesn\u0027t show up in the draft anywhere.\n\nI dunno, it seems like we should just enforce the bounds in the spec, which is 1..255. 255 is overkill, but ah well. (No need to check 255. That\u0027s implicit from u8 length prefix.)",
+      "range": {
+        "startLine": 2558,
+        "startChar": 0,
+        "endLine": 2559,
+        "endChar": 50
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3b6b60_b3e15d70",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41899ce_fd151d38",
       "range": {
         "startLine": 2558,
         "startChar": 0,
@@ -556,6 +885,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2a2cd5_88ca33f4",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc91c1fc_41bf1fa2",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdaecc2d_308de32f",
@@ -569,6 +916,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Just fold `|| CBS_len(\u0026child) \u003d\u003d 0` into line 2595.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5f119e_c12413e4",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done, although it\u0027s also redundant with ssl_is_valid_trust_anchor_list.",
+      "parentUuid": "fdaecc2d_308de32f",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -590,6 +955,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9dc713_01975f44",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a57ea8_1c01a394",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04407a43_c7153685",
@@ -603,6 +986,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "I think this just wants to iterate over the not-full list. See \nhttps://boringssl.googlesource.com/boringssl/+/a3de8eab3ecd8241976b929bb8304d4d460a947f",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06e05c3_cf9d09b8",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2630,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04407a43_c7153685",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -624,6 +1025,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14741154_0056998b",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd400793_079787f3",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfc5008_dee6fdd1",
@@ -641,6 +1060,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c897f60d_0672d29b",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc5008_dee6fdd1",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9048af8f_d5e78c39",
@@ -654,6 +1091,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Stray change",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5c382a_6a9b4ac3",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9048af8f_d5e78c39",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -741,6 +1196,54 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "If we actually need to store both like this, I think they should be separate fields. I.e. don\u0027t mix up the EncryptedExtensions list (available trust anchors) and the ClientHello list (requested trust anchors). They represent completely different concepts.\n\nOtherwise we will get ourselves into a mess if we ever implement the client certificate direction. (This especially if there is a public API, because that will constrain our behavior.)",
+      "range": {
+        "startLine": 2277,
+        "startChar": 18,
+        "endLine": 2277,
+        "endChar": 38
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57453a02_1ecb483a",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3a6bfa_e779ce84",
+      "range": {
+        "startLine": 2276,
+        "startChar": 68,
+        "endLine": 2277,
+        "endChar": 15
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb262e5_e8941dcd",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb7badd_b77d43e0",
       "range": {
         "startLine": 2277,
         "startChar": 18,
@@ -991,6 +1494,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de347b6_0977c251",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af14f0e8_1482bb98",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f9f70e0_9821d8b6",
@@ -1004,6 +1525,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Same comment as above.",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d56220_41a45ee5",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f9f70e0_9821d8b6",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1025,6 +1564,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40f223c_567b8173",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf40f33_6e947a84",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91d9d5bf_dfcd47e0",
@@ -1038,6 +1595,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf0e19b_720c4be7",
+        "filename": "ssl/internal.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d9d5bf_dfcd47e0",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1065,6 +1640,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be9632a_4a1a04df",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741a4736_7f784bda",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad61d24_ea8f3a42",
@@ -1078,6 +1677,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Nit: reflow to 80 chars",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59466132_6c82c645",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ad61d24_ea8f3a42",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1099,6 +1716,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e11eaee_95ca50f3",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd2a552a_bc6c6fce",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50c4214_633b5e04",
@@ -1116,6 +1751,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cb4a7f_b3420822",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50c4214_633b5e04",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98eb5497_24ff6bda",
@@ -1129,6 +1782,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "This is a syntax error, not an ignored match. It should be up in line 88.",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b86c8c_6e7708c7",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98eb5497_24ff6bda",
       "range": {
         "startLine": 91,
         "startChar": 10,
@@ -1162,6 +1839,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4796a676_4a70c3cf",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94c303c_cf8a4d09",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8fec76c_284fbe93",
@@ -1179,6 +1880,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e44afc2_4d3ec266",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8fec76c_284fbe93",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c300bada_8b7d1c8e",
@@ -1192,6 +1911,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Nit: seems fine to let folks override it I guess? We generally allow it elsewhere.",
+      "range": {
+        "startLine": 635,
+        "startChar": 6,
+        "endLine": 635,
+        "endChar": 46
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e21133_c5b99f4d",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c300bada_8b7d1c8e",
       "range": {
         "startLine": 635,
         "startChar": 6,
@@ -1282,6 +2025,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb8599f_8ac1bc15",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5201589b_e0d28949",
+      "range": {
+        "startLine": 530,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 37
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b1b7a2c_0bf311b4",
@@ -1299,6 +2066,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e27bf7e_78e8cdfe",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1b7a2c_0bf311b4",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9b6046_22129597",
@@ -1312,6 +2097,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "clang-format",
+      "range": {
+        "startLine": 3310,
+        "startChar": 19,
+        "endLine": 3310,
+        "endChar": 22
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc6cbb2_127195eb",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9b6046_22129597",
       "range": {
         "startLine": 3310,
         "startChar": 19,
@@ -1345,6 +2154,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a116293d_3cbbca60",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Edit, no we don\u0027t. That was just wrong in the first place.",
+      "parentUuid": "5623c06a_5d160689",
+      "range": {
+        "startLine": 3312,
+        "startChar": 6,
+        "endLine": 3312,
+        "endChar": 19
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea855286_f0554904",
@@ -1358,6 +2191,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Nit: I think you generally don\u0027t need to do this. `bool` coerces to `int`. Ditto below.",
+      "range": {
+        "startLine": 3316,
+        "startChar": 47,
+        "endLine": 3316,
+        "endChar": 55
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28e68e9_b629c637",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea855286_f0554904",
       "range": {
         "startLine": 3316,
         "startChar": 47,
@@ -1385,6 +2242,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f419518f_42ee33ad",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6bea41_600e850e",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcf9fed9_6a62f446",
@@ -1398,6 +2273,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Trust anchors are never sent in the ServerHello. Guessing you mean EncryptedExtensions?\n\nBut both for clarity and to leave room for the client certificate direction, I would suggest splitting this into separate fields:\n\n* `RequestedTrustAnchorIDs` or `RequestedTrustAnchors` - the thing that goes in ClientHello (client) and CertificateRequest (server)\n* `AvailableTrustAnchorIDs` or `AvailableTrustAnchors` - the thing that goes in EncryptedExtensions",
+      "range": {
+        "startLine": 1908,
+        "startChar": 49,
+        "endLine": 1908,
+        "endChar": 60
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f118b3_3befffc7",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf9fed9_6a62f446",
       "range": {
         "startLine": 1908,
         "startChar": 49,
@@ -1431,6 +2330,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "403b3fc1_1591065d",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68017fcf_1369cb7f",
+      "range": {
+        "startLine": 1914,
+        "startChar": 1,
+        "endLine": 1914,
+        "endChar": 15
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86248b31_8e6bff33",
@@ -1454,6 +2377,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58a2b5c_9a36cb66",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86248b31_8e6bff33",
+      "range": {
+        "startLine": 2347,
+        "startChar": 46,
+        "endLine": 2347,
+        "endChar": 51
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7077145_25ab4b79",
@@ -1467,6 +2414,30 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "Nit: instead of \"associated with\" I think it\u0027s a bit more descriptive to say something like\n\n\u003e TrustAnchorID, if not nil, is the ID of the trust anchor that issued the certificate chain.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 4,
+        "endLine": 2348,
+        "endChar": 19
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9d1ef8_64da6804",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7077145_25ab4b79",
       "range": {
         "startLine": 2348,
         "startChar": 4,
