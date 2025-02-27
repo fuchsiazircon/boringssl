@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "937c086d_33a708e6",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-27T17:36:45Z",
+      "side": 1,
+      "message": "good catch\n\n```\nnealpatel-mac.roam.internal\n~/code/public/go/src bogo-forreal ✗\n% cat logs-wnil-strict | grep FAIL | wc -l                                                           X bogo-forreal\n     132\n\nnealpatel-mac.roam.internal\n~/code/public/go/src bogo-forreal ✗\n% cat logs-rmnil-strict| grep FAIL | wc -l                                                           X bogo-forreal\n     132\n```",
+      "parentUuid": "b3f226d3_f25166a0",
+      "revId": "ac6b42819ec4d0d6ac482e7236f0b2ad327d0721",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c519df_c43011f3",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-26T18:25:28Z",
       "side": 1,
       "message": "Might be worth a comment here or in matchError because this is kinda subtle: if you don\u0027t specify an expected error, it\u0027s the empty string, which matches everything by virtue of the empty string always being a substring of anything.",
+      "revId": "ac6b42819ec4d0d6ac482e7236f0b2ad327d0721",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc56b63_d10c31e5",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-27T17:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c519df_c43011f3",
       "revId": "ac6b42819ec4d0d6ac482e7236f0b2ad327d0721",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

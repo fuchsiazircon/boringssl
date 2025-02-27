@@ -206,6 +206,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef7c9fd_691fe065",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-27T17:36:45Z",
+      "side": 1,
+      "message": "sweet - back to %s",
+      "parentUuid": "40ed7ba6_7e701d95",
+      "range": {
+        "startLine": 1466,
+        "startChar": 71,
+        "endLine": 1466,
+        "endChar": 73
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86d9db9_ebe77137",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "So I\u0027m just looking at what this does with BoringSSL proper, which is what we care about and doesn\u0027t use any error mapping. If I break one of the tests, I get:\n\n```\nunexpected error\ngot:\n\tstderr: \"SSL error: SSL\\nConnection 1 failed.\\n94825356090720:error:100000df:SSL routines:OPENSSL_internal:UNEXPECTED_MESSAGE:/usr/local/google/home/davidben/boringssl/ssl/handshake_client.cc:974:\\n\"\n\tlocal: \"remote error: unexpected message\"\n\tchild: \"exit status 1\"\n\tstdout: \n\nwant:\n\tlocal: \"\"\n\tremote: \":dslfjsdlkfjdslfjdsk:\" mapped to one of: []\n```\n\nThe stderr output is now difficult to read (the `%q` comment) and this bit of the want line is kind of confusing:\n\n```\n        remote: \":dslfjsdlkfjdslfjdsk:\" mapped to one of: []\n```\n\nISTM that, if we aren\u0027t using any error mapping, it should just say:\n\n```\n        remote: \":dslfjsdlkfjdslfjdsk:\"\n```\n\n(We mostly only pay attention to bogo as a test suite for BoringSSL because, well, this is our only test suite. Its use as a general-purpose test suite is more of a convenient thing than something we design around. I\u0027d love to do a v2 of this to fix some things that have been breaking at the seams, and maybe think better on how to capture the needs of other stacks, but time.)",
       "parentUuid": "6f4ea831_ed33940c",
+      "range": {
+        "startLine": 1469,
+        "startChar": 22,
+        "endLine": 1469,
+        "endChar": 26
+      },
+      "revId": "b76d862cc64ae7f928365e9d19186c247e0ff3b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa609da_75ef252e",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-02-27T17:36:45Z",
+      "side": 1,
+      "message": "sounds reasonable to me - done",
+      "parentUuid": "cdaa287c_450e4c88",
       "range": {
         "startLine": 1469,
         "startChar": 22,
