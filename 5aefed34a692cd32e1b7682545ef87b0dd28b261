@@ -95,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26f96c61_07608803",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-27T21:30:51Z",
+      "side": 1,
+      "message": "Oh, the reason I made it set1 is that _someday_ we\u0027ll probably have a sufficiently large field in here (SCTs?) to warrant not making a copy. At that point we\u0027ll probably need to event a CRYPTO_BUFFER substring and retain the CRYPTO_BUFFER, because it makes sense to just alias the CRYPTO_BUFFER.\n\nMight want a brief comment to that effect or something, I dunno.",
+      "parentUuid": "1b760f2b_56ab5824",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d885c17b_f27aac39",
         "filename": "ssl/ssl_test.cc",
         "patchSetId": 27
