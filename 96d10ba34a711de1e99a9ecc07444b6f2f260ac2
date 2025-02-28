@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fa2868_7cb320e4",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "Was this meant to be `abort()`, `BORINGSSL_FIPS_abort()`, or `return 0`?\n\n(I\u0027d have assumed `return 0`.)",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 30
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b023fc_6a407b1b",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "`CRYPTO_memcmp`?\n\n(`OPENSSL_memcmp` is the N3322 workaround and `CRYPTO_memcmp` is the constant-time one. This is a horrible name collision.)",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4a5526_f0f7a25d",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1156,
+        "startChar": 6,
+        "endLine": 1156,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3d5cd9_18ea86a6",
+        "filename": "util/fipstools/break-kat.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "crbug.com/399818730",
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a70368b_8d2a305e",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "Hmm, WDYT about doing this instead?\nhttps://boringssl-review.googlesource.com/c/boringssl/+/76847",
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986158bb_cf4ce1bb",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:51:39Z",
+      "side": 1,
+      "message": "removePrefix",
+      "range": {
+        "startLine": 1821,
+        "startChar": 3,
+        "endLine": 1821,
+        "endChar": 15
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
