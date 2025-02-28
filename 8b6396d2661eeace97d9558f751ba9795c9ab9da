@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7333fd0b_3bab3577",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-02-28T22:52:57Z",
+      "side": 1,
+      "message": "Oh that\u0027s not actually what\u0027s going on. It\u0027s appearing in both inner and outer because you didn\u0027t add code to check `type`. If we\u0027re already resigned to do that, we should compress it rather than wasting bytes.",
+      "revId": "8b6396d2661eeace97d9558f751ba9795c9ab9da",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
