@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "157499dd_084ebfc1",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T21:03:57Z",
+      "side": 1,
+      "message": "Hmm.. I would presume this can just end up in the outer client hello in the presensce of ECH - correct?  so we should just use out_compressible for this instead of out?",
+      "parentUuid": "eea66c7d_a0917e65",
+      "range": {
+        "startLine": 2567,
+        "startChar": 51,
+        "endLine": 2567,
+        "endChar": 67
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b760f2b_56ab5824",
         "filename": "ssl/ssl_credential.cc",
         "patchSetId": 27
