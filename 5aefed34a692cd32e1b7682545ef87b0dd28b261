@@ -100,6 +100,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecffb37_8a2c3dce",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T22:36:25Z",
+      "side": 1,
+      "message": "As per offline, leave it in out_compressible for now so it shows up in both, and we will ponder what we want here.",
+      "parentUuid": "157499dd_084ebfc1",
+      "range": {
+        "startLine": 2567,
+        "startChar": 51,
+        "endLine": 2567,
+        "endChar": 67
+      },
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b760f2b_56ab5824",
