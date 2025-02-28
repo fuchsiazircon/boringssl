@@ -200,6 +200,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c55162_288166a4",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T19:55:39Z",
+      "side": 1,
+      "message": "Changed over to an array of bytes.",
+      "parentUuid": "c0f44d14_80065307",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa7145d_685b2d13",
@@ -1968,6 +1986,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af7c05f_706bd659",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T19:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb34c5e_d5692286",
+      "range": {
+        "startLine": 646,
+        "startChar": 7,
+        "endLine": 646,
+        "endChar": 24
+      },
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7aafb67_084bf3d6",
@@ -1985,6 +2027,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c146e435_c4f93c5c",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T19:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7aafb67_084bf3d6",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5567dd68_08193ce9",
@@ -1998,6 +2058,24 @@
       "writtenOn": "2025-02-19T22:55:33Z",
       "side": 1,
       "message": "`trust_anchor \u003d cp_data`",
+      "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbccfb2b_8bc38d42",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-02-28T19:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5567dd68_08193ce9",
       "revId": "8b9351255139395185b50fa417b49a338ccb2c31",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
