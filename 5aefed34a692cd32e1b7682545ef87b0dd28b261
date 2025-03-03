@@ -159,6 +159,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19501b81_c4be476c",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-03T17:43:06Z",
+      "side": 1,
+      "message": "I have tossed a comment in there indicating this might need revisiting when we get large certificate property lists.",
+      "parentUuid": "26f96c61_07608803",
+      "revId": "5aefed34a692cd32e1b7682545ef87b0dd28b261",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d885c17b_f27aac39",
