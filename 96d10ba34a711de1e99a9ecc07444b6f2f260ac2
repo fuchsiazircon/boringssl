@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08243c4b_d8e945ad",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:16:20Z",
+      "side": 1,
+      "message": "Well, `private_key` is secret. Though, ah yeah, `shared_secret` is totally public and presumably `shared_secret2` will always be equal and therefore public, so... yes agreed.\n\nDunno if that\u0027s subtle enough to be worth a comment. Your call. (I expect the valgrind analysis will flag it and want it declassified.)",
+      "parentUuid": "0002ede4_fc45a26d",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a4a5526_f0f7a25d",
         "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
         "patchSetId": 3
@@ -108,6 +132,30 @@
       "writtenOn": "2025-02-28T22:51:39Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 1156,
+        "startChar": 6,
+        "endLine": 1156,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b368a2_d3eeca09",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:16:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a4a5526_f0f7a25d",
       "range": {
         "startLine": 1156,
         "startChar": 6,
