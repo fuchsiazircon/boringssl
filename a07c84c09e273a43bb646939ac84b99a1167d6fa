@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d46b69d_102564fe",
+        "filename": "crypto/fipsmodule/mldsa/fips_known_values.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T23:05:50Z",
+      "side": 1,
+      "message": "Yeeesh",
+      "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20f519a_20ad85d2",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T23:05:50Z",
+      "side": 1,
+      "message": "Optional: this works, but we can probably have slightly fewer casts by just writing:\n\n```\nuint8_t message[4] \u003d {};\n... message, sizeof(message) ...\n\nmessage[0] \u003d 123;\n... message, sizeof(message) ...\n```",
+      "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ba9372_5d88b868",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T23:05:50Z",
+      "side": 1,
+      "message": "Optional: ditto",
+      "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
