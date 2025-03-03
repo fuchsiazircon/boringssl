@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fb89cf_65c6fc55",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T20:11:47Z",
+      "side": 1,
+      "message": "Thanks. This was debugging left in.",
+      "parentUuid": "42fa2868_7cb320e4",
+      "range": {
+        "startLine": 1006,
+        "startChar": 0,
+        "endLine": 1007,
+        "endChar": 30
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b023fc_6a407b1b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-28T22:51:39Z",
       "side": 1,
       "message": "`CRYPTO_memcmp`?\n\n(`OPENSSL_memcmp` is the N3322 workaround and `CRYPTO_memcmp` is the constant-time one. This is a horrible name collision.)",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0002ede4_fc45a26d",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T20:11:47Z",
+      "side": 1,
+      "message": "I think `OPENSSL_memcmp` is correct? There are no secrets here since it\u0027s all just test data.",
+      "parentUuid": "a2b023fc_6a407b1b",
       "range": {
         "startLine": 1095,
         "startChar": 6,
@@ -104,6 +152,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383c5900_0429d712",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T20:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a70368b_8d2a305e",
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986158bb_cf4ce1bb",
@@ -117,6 +183,30 @@
       "writtenOn": "2025-02-28T22:51:39Z",
       "side": 1,
       "message": "removePrefix",
+      "range": {
+        "startLine": 1821,
+        "startChar": 3,
+        "endLine": 1821,
+        "endChar": 15
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a32e5a_70245315",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T20:11:47Z",
+      "side": 1,
+      "message": "(mooted.)",
+      "parentUuid": "986158bb_cf4ce1bb",
       "range": {
         "startLine": 1821,
         "startChar": 3,
