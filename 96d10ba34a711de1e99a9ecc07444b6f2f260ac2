@@ -119,6 +119,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3777cab_131b90c8",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T23:44:07Z",
+      "side": 1,
+      "message": "Ah, good point. Not worth the extra line of code. I\u0027ll switch to CRYPTO_memcmp.",
+      "parentUuid": "08243c4b_d8e945ad",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 20
+      },
+      "revId": "96d10ba34a711de1e99a9ecc07444b6f2f260ac2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4a5526_f0f7a25d",
