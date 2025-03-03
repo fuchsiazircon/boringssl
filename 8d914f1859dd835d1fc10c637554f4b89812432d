@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024c92eb_3b3d0d85",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "Rather than adding this clause to everything, which gets kind of repetitive (and is missing on some sentences), I might suggest we instead just write:\n\n\u003e SSL_CREDENTIAL_set1_trust_anchor_id sets |cred|\u0027s trust anchor ID to |id|, or clears it if |id_len| is zero. It returns one on success and zero on error. If not clearing, |id| must be [...], and describe [...].\n\nAnd then I think we can just revert the changes to the second paragraph from there.\n\nAlternatively we can just make SSL_CREDENTIAL_set1_trust_anchor_id return on error on empty inputs and not support clearing. Then the CertificatePropertyList parser also doesn\u0027t need a special case. (No preference. I don\u0027t think it matters either way if we provide that featur.)",
+      "range": {
+        "startLine": 3019,
+        "startChar": 2,
+        "endLine": 3019,
+        "endChar": 33
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4677aa4a_6e3df63b",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "clang-format",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cfb51e_bd0aa474",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "effect",
+      "range": {
+        "startLine": 3021,
+        "startChar": 26,
+        "endLine": 3021,
+        "endChar": 33
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af18b2e2_cc8d9c90",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "Ended up writing \"For this value to take effect, [...] for this value to take effect\".",
+      "range": {
+        "startLine": 3022,
+        "startChar": 56,
+        "endLine": 3023,
+        "endChar": 10
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83af5fb3_522f7a1c",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 2629,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "Oops, good catch. Although `CBB_flush` is fallible:\n\n```suggestion\n    if (!cred-\u003etrust_anchor_id.empty()) {\n      CBB child;\n      if (!CBB_add_u8_length_prefixed(\u0026list, \u0026child) ||  //\n          !CBB_add_bytes(\u0026child, cred-\u003etrust_anchor_id.data(),\n                         cred-\u003etrust_anchor_id.size()) ||\n          !CBB_flush(\u0026list)) {\n        return false;\n      }\n    }\n```",
+      "range": {
+        "startLine": 2621,
+        "startChar": 0,
+        "endLine": 2629,
+        "endChar": 5
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de00c285_1d3978aa",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027ll ever care about making a copy of the trust anchor field. Rather...\n\n```suggestion\n\n  // We do not currently retain |cert_property_list|, but if we define another\n  // property with larger fields (e.g. stapled SCTs), it may make sense for\n  // those fields to retain |cert_property_list| and alias into it.\n```",
+      "range": {
+        "startLine": 669,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 70
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6488f458_8ba88b4a",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "(Between this and the docs, I\u0027m not sure whether empty \u003d\u003d clear is actually that convenient of a property. Meh.)",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00252a9b_8dd86d04",
+        "filename": "ssl/ssl_credential.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "clang-format (not quite correctly indented)",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb47ba49_18125964",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4955,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "Nit: s/Property List/CertificatePropertyList/ to match the name in the drafat.",
+      "range": {
+        "startLine": 4955,
+        "startChar": 7,
+        "endLine": 4955,
+        "endChar": 20
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d5c0fd_9132df81",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 4957,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "ASSERT_TRUE(cred) because malloc failures :-( Likewise with all the CRYPTO_BUFFER_new calls.",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72dc202_ba6359a6",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "```suggestion\n\t// SendNonEmptyTrustAnchorMatch sends a non-empty trust anchor ID\n```",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecc15f5_eb48944b",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "```suggestion\n\t// extension to indicate a match.\n```",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae132be_d07cd3dc",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tcertMsg.sendTrustAnchorWrongCertificate \u003d config.Bugs.SendTrustAnchorWrongCertificate\n\t\tcertMsg.sendNonEmptyTrustAnchorMatch \u003d config.Bugs.SendNonEmptyTrustAnchorMatch\n```",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1177,
+        "endChar": 3
+      },
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66916ccc_71c7b28e",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 18479,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "I think we can delete the two `-expect` flags because the connection is going to fail anyway.",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e18ba9_9c03668d",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 18501,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-03T22:54:51Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "8d914f1859dd835d1fc10c637554f4b89812432d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
