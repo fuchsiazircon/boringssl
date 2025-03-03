@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0bf14c_4fd2ecef",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b20f519a_20ad85d2",
+      "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ba9372_5d88b868",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-03T23:05:50Z",
       "side": 1,
       "message": "Optional: ditto",
+      "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e598e846_f0a617dd",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-03T23:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ba9372_5d88b868",
       "revId": "a07c84c09e273a43bb646939ac84b99a1167d6fa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
