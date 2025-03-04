@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caf6b3c_1b893ada",
+        "filename": "util/fipstools/delocate/testdata/x86_64-LabelRewrite/in2.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-04T19:39:38Z",
+      "side": 1,
+      "message": "(nit: not new here, but extra \u0027n\u0027 at the end.)",
+      "range": {
+        "startLine": 1,
+        "startChar": 34,
+        "endLine": 1,
+        "endChar": 44
+      },
+      "revId": "24cfd4548bd4bc47d10728df7b7fdcfa4e9c2ce3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
