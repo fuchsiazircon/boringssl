@@ -16,6 +16,24 @@
       "message": "Ah fun. Something about scopers and delocate do not play well. Lovely.",
       "revId": "7e22baed763ea125ab50d7b21f9e82bcf79146fb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4811dbd_fd0b9b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-04T19:29:38Z",
+      "side": 1,
+      "message": "Hopefully resolved now, at least in local testing.",
+      "parentUuid": "04bb9070_2baa76ec",
+      "revId": "7e22baed763ea125ab50d7b21f9e82bcf79146fb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
