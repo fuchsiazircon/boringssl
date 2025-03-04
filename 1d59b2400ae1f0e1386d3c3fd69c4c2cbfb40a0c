@@ -16,6 +16,24 @@
       "message": "Think you didn\u0027t mean to include this file. Also this is probably why Gerrit asked for a restamp. :P",
       "revId": "1d59b2400ae1f0e1386d3c3fd69c4c2cbfb40a0c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048497d7_c2b22f3e",
+        "filename": "ssl/extensions.cc.orig",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-04T18:58:33Z",
+      "side": 1,
+      "message": "ugh, it got added accidentally when it conflicted with itself and I had to patch here to fix it.  lesson to self, give up on gerrit \"apply fix\"",
+      "parentUuid": "55ee4e86_9a0bdc53",
+      "revId": "1d59b2400ae1f0e1386d3c3fd69c4c2cbfb40a0c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
