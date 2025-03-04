@@ -16,6 +16,24 @@
       "message": "Oh hmm I missed this in the original change, but was it intentional to leave iths in there?",
       "revId": "c26f84ef8b5af7d1739878726e9fc44479b2e452",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702d73d4_74bff331",
+        "filename": "util/fipstools/test_fips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-04T17:54:59Z",
+      "side": 1,
+      "message": "Thanks. Shouldn\u0027t have left this in. Doesn\u0027t matter on the FIPS branch, but will fix on main.",
+      "parentUuid": "e52549f8_5c4482a1",
+      "revId": "c26f84ef8b5af7d1739878726e9fc44479b2e452",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
