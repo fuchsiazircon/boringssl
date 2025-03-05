@@ -186,6 +186,14 @@ OPENSSL_EXPORT const EVP_AEAD *EVP_aead_aes_128_ccm_matter(void);
 // constant-time AES-GCM.
 OPENSSL_EXPORT int EVP_has_aes_hardware(void);
 
+/* EVP_aead_aes_128_eax is AES-128 in EAX mode. See
+ * |EVP_aead_aes_128_ctr_hmac_sha256| for details. */
+ OPENSSL_EXPORT const EVP_AEAD *EVP_aead_aes_128_eax(void);
+
+ /* EVP_aead_aes_256_eax is AES-256 in EAX mode. See
+  * |EVP_aead_aes_256_ctr_hmac_sha256| for details. */
+ OPENSSL_EXPORT const EVP_AEAD *EVP_aead_aes_256_eax(void);
+
 
 // Utility functions.
 
