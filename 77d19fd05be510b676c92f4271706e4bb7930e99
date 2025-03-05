@@ -46,6 +46,30 @@
       },
       "revId": "77d19fd05be510b676c92f4271706e4bb7930e99",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3e5173_2197c04f",
+        "filename": "crypto/fipsmodule/aes/gcm.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-05T17:06:45Z",
+      "side": 1,
+      "message": "https://boringssl-review.googlesource.com/c/boringssl/+/77047",
+      "parentUuid": "6501b794_43e17a7d",
+      "range": {
+        "startLine": 599,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 36
+      },
+      "revId": "77d19fd05be510b676c92f4271706e4bb7930e99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
