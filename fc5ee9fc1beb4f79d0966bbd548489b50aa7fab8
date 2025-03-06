@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ffb52ee_ec47c894",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-03-06T18:15:16Z",
+      "side": 1,
+      "message": "Also availalbe at: https://www.iacr.org/archive/fse2004/30170391/30170391.pdf",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa16d21d_969dd8b4",
         "filename": "crypto/cipher/e_aeseax.cc",
         "patchSetId": 25
@@ -202,6 +225,29 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "assert(extra_in_len \u003d\u003d 0);",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5c3629_3e9dd6f6",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-03-06T18:15:16Z",
+      "side": 1,
+      "message": "Is EAX limited to 2^32 invocations blocks per invocation? In normal counter mode, the whole IV space is used as a 128 bit counter. It\u0027s kind of wild to throw 64GiB of data at a contigious buffer. But let\u0027s double check before.",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
