@@ -254,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33028ac9_2ceeb91a",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-06T18:19:52Z",
+      "side": 1,
+      "message": "BoringSSL\u0027s underlying counter mode generally designed for cases where the counter is just 32 bits and overflows within those 32 bits. So if EAX is defined differently then you also need to worry about the case where, say, the counter randomly starts near 2^32 and it\u0027ll overflow in 32 bits where the spec things it should carry up into the other bits of the nonce.",
+      "parentUuid": "ee5c3629_3e9dd6f6",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "875ee404_d9e8f158",
         "filename": "include/openssl/aead.h",
         "patchSetId": 25
