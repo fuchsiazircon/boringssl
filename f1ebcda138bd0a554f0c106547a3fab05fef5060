@@ -16,6 +16,24 @@
       "message": "Looks like this lost the useful error output in this case. (No worries, I\u0027ll go fix it.)",
       "revId": "f1ebcda138bd0a554f0c106547a3fab05fef5060",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c28f01_93330fa2",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-06T22:56:00Z",
+      "side": 1,
+      "message": "https://boringssl-review.googlesource.com/c/boringssl/+/77127",
+      "parentUuid": "b5442ae2_d58f366e",
+      "revId": "f1ebcda138bd0a554f0c106547a3fab05fef5060",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
