@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fb8fbf_296ae09d",
+        "filename": "crypto/bytestring/bytestring_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-06T18:17:39Z",
+      "side": 1,
+      "message": "```suggestion\n  // We should be able to ignore the contents and get the tag.\n```",
+      "revId": "d97721639c52bd1658428f5527a5f875ca33ec5a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d321ef00_0f9d4b72",
+        "filename": "crypto/bytestring/bytestring_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-06T18:17:39Z",
+      "side": 1,
+      "message": "```suggestion\n  // We should be able to ignore the tag and get the contents.\n```",
+      "revId": "d97721639c52bd1658428f5527a5f875ca33ec5a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
