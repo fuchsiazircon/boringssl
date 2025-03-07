@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de1e639_2d795eab",
+        "filename": "build.json",
+        "patchSetId": 25
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-07T17:23:15Z",
+      "side": 1,
+      "message": "Ah, thanks. Didn\u0027t know that David had added wildcard support to this tool.",
+      "parentUuid": "115a9fba_68f9c00e",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffb52ee_ec47c894",
@@ -512,6 +530,30 @@
       "side": 1,
       "message": "IIUC, in http://google3/third_party/openssl/boringssl/src/crypto/fipsmodule/modes/ctr.c;l\u003d160;rcl\u003d734251443 when the 32 bits counter overflows the carry is propagated to the remaining 96 bits, and as long as the total number of blocks is below 2^32, we never repeat a 32bit counter, so this is safe. Thus this check here should guard us against this case. Is my understaning correct?",
       "parentUuid": "33028ac9_2ceeb91a",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d3a081_58591b08",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-07T17:23:15Z",
+      "side": 1,
+      "message": "Points that need to be resolved:\n\n* Is EAX defined with the counter just in the lower 32 bits, or does it consider the whole AES block to be one big counter?\n\nBased on https://www.iacr.org/archive/fse2004/30170391/30170391.pdf fig 1, it looks like it considers the whole block to be one large counter, but someone should confirm that.\n\nIf so, what\u0027s this check doing? It assumes a 32-bit limit, but where\u0027s that coming from?\n\n* Is there test coverage of the overflow case?\n\nYou\u0027re correct that the cited code handles carrying into the rest of the counter block, but most of the underlying code doesn\u0027t. So if EAX considers the whole block to be a counter then it\u0027s a good idea to have a test case (probably in Wycheproof) where the initial counter block is very close to 2^32 in the lower bits, and which exercises the rollover.\n\nAlternatively, if EAX counts only in the lower 32 bits then it\u0027s also a very good idea to have that test case (which will have a different result) because then the current CL is probably incorrect.",
+      "parentUuid": "bcf8360e_8f3817aa",
       "range": {
         "startLine": 165,
         "startChar": 2,
