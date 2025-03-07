@@ -588,6 +588,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb8b60b_359a15cb",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T20:59:49Z",
+      "side": 1,
+      "message": "\u003e If so, what\u0027s this check doing? It assumes a 32-bit limit, but where\u0027s that coming from?\n\nI switched to `AES_ctr128_encrypt` and `AES_set_encrypt_key` for encryption/key initialization, and removed the check for the plaintext size as it is not realistic to have a buffer that causes issues. This is what Tink does: see [here](http://google3/third_party/tink/cc/subtle/aes_eax_boringssl.cc;l\u003d239;rcl\u003d733266642) which [calls `AES_ctr128_encrypt`](http://google3/third_party/tink/cc/internal/aes_util.cc;l\u003d64;rcl\u003d734652637).\n\nThe (probably naive) reason why I used the lower 32 bits was to be able to use `CRYPTO_ctr128_encrypt_ctr32`, which IIUC can use an optimized `ctr` function. This made sense to me given that 2^32 * 16 is anyways a reasonable upper bound for the input size. Starting from any value in the lower 32 bits will indeed wrap around the counter, but the lower 32 bits won\u0027t repeat as long as we cap the plaintext size to 2^32, thus the check (is my understanding/assumption correct?)\n\n\u003e You\u0027re correct that the cited code handles carrying into the rest of the counter block, but most of the underlying code doesn\u0027t. So if EAX considers the whole block to be a counter then it\u0027s a good idea to have a test case (probably in Wycheproof) where the initial counter block is very close to 2^32 in the lower bits, and which exercises the rollover.\n\nAs mentioned by Fernando, it seems these are already present in Whycheproof.",
+      "parentUuid": "14c33577_de1ab8c3",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875ee404_d9e8f158",
