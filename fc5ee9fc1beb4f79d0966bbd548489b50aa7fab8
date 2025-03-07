@@ -564,6 +564,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c33577_de1ab8c3",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 16447
+      },
+      "writtenOn": "2025-03-07T19:38:59Z",
+      "side": 1,
+      "message": "My understanding of the spec is that it also uses the whole block as counter, but I don\u0027t think it\u0027s fully called out.\n\nLooking at wycheproof test cases 11-18 there are cases for counter overlow on different limbs of the 128 bit value: https://github.com/C2SP/wycheproof/blob/master/testvectors_v1/aes_eax_test.json#L192.\n\nShould the code use `AES_ctr128_encrypt` instead of `CRYPTO_ctr128_encrypt_ctr32`? `AES_ctr128_encrypt` handles the IV as a 128 bit counter:  https://commondatastorage.googleapis.com/chromium-boringssl-docs/modes.h.html#CRYPTO_ctr128_encrypt?\n\n\nI don\u0027t think the check is needed, we can restrict the input size to 2^32 AES blocks, but it\u0027s an artificial limit.",
+      "parentUuid": "bcf8360e_8f3817aa",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875ee404_d9e8f158",
