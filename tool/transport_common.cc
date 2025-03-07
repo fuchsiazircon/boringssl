@@ -23,6 +23,7 @@
 #include <openssl/base.h>
 
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <errno.h>
@@ -67,15 +68,6 @@ OPENSSL_MSVC_PRAGMA(comment(lib, "Ws2_32.lib"))
 #include "transport_common.h"
 
 
-#if defined(OPENSSL_WINDOWS)
-using socket_result_t = int;
-#else
-using socket_result_t = ssize_t;
-static int closesocket(int sock) {
-  return close(sock);
-}
-#endif
-
 bool InitSocketLibrary() {
 #if defined(OPENSSL_WINDOWS)
   WSADATA wsaData;
@@ -88,11 +80,10 @@ bool InitSocketLibrary() {
   return true;
 }
 
-static void SplitHostPort(std::string *out_hostname, std::string *out_port,
-                          const std::string &hostname_and_port) {
+static std::pair<std::string_view, std::string_view> SplitHostPort(
+    std::string_view hostname_and_port) {
   size_t colon_offset = hostname_and_port.find_last_of(':');
   const size_t bracket_offset = hostname_and_port.find_last_of(']');
-  std::string hostname, port;
 
   // An IPv6 literal may have colons internally, guarded by square brackets.
   if (bracket_offset != std::string::npos &&
@@ -101,11 +92,10 @@ static void SplitHostPort(std::string *out_hostname, std::string *out_port,
   }
 
   if (colon_offset == std::string::npos) {
-    *out_hostname = hostname_and_port;
-    *out_port = "443";
+    return {hostname_and_port, "443"};
   } else {
-    *out_hostname = hostname_and_port.substr(0, colon_offset);
-    *out_port = hostname_and_port.substr(colon_offset + 1);
+    return {hostname_and_port.substr(0, colon_offset),
+            hostname_and_port.substr(colon_offset + 1)};
   }
 }
 
@@ -136,12 +126,8 @@ static void PrintSocketError(const char *function) {
   fprintf(stderr, "%s: %s\n", function, error.c_str());
 }
 
-// Connect sets |*out_sock| to be a socket connected to the destination given
-// in |hostname_and_port|, which should be of the form "www.example.com:123".
-// It returns true on success and false otherwise.
-bool Connect(int *out_sock, const std::string &hostname_and_port) {
-  std::string hostname, port;
-  SplitHostPort(&hostname, &port, hostname_and_port);
+OwnedSocket Connect(std::string_view hostname_and_port) {
+  auto [hostname, port] = SplitHostPort(hostname_and_port);
 
   // Handle IPv6 literals.
   if (hostname.size() >= 2 && hostname[0] == '[' &&
@@ -154,7 +140,8 @@ bool Connect(int *out_sock, const std::string &hostname_and_port) {
   hint.ai_family = AF_UNSPEC;
   hint.ai_socktype = SOCK_STREAM;
 
-  int ret = getaddrinfo(hostname.c_str(), port.c_str(), &hint, &result);
+  int ret = getaddrinfo(std::string(hostname).c_str(),
+                        std::string(port).c_str(), &hint, &result);
   if (ret != 0) {
 #if defined(OPENSSL_WINDOWS)
     const char *error = gai_strerrorA(ret);
@@ -162,17 +149,22 @@ bool Connect(int *out_sock, const std::string &hostname_and_port) {
     const char *error = gai_strerror(ret);
 #endif
     fprintf(stderr, "getaddrinfo returned: %s\n", error);
-    return false;
+    return OwnedSocket();
   }
 
-  bool ok = false;
+  struct ScopedFreeAddrInfo {
+    explicit ScopedFreeAddrInfo(addrinfo *info) : info_(info) {}
+    ~ScopedFreeAddrInfo() { freeaddrinfo(info_); }
+    addrinfo *info_;
+  } free_result(result);
+
   char buf[256];
 
-  *out_sock =
-      socket(result->ai_family, result->ai_socktype, result->ai_protocol);
-  if (*out_sock < 0) {
+  OwnedSocket sock(
+      socket(result->ai_family, result->ai_socktype, result->ai_protocol));
+  if (!sock.is_valid()) {
     PrintSocketError("socket");
-    goto out;
+    OwnedSocket();
   }
 
   switch (result->ai_family) {
@@ -194,25 +186,16 @@ bool Connect(int *out_sock, const std::string &hostname_and_port) {
     }
   }
 
-  if (connect(*out_sock, result->ai_addr, result->ai_addrlen) != 0) {
+  if (connect(sock.get(), result->ai_addr, result->ai_addrlen) != 0) {
     PrintSocketError("connect");
-    goto out;
+    return OwnedSocket();
   }
-  ok = true;
 
-out:
-  freeaddrinfo(result);
-  return ok;
+  return sock;
 }
 
-Listener::~Listener() {
-  if (server_sock_ >= 0) {
-    closesocket(server_sock_);
-  }
-}
-
-bool Listener::Init(const std::string &port) {
-  if (server_sock_ >= 0) {
+bool Listener::Init(std::string_view port) {
+  if (server_sock_.is_valid()) {
     return false;
   }
 
@@ -228,7 +211,7 @@ bool Listener::Init(const std::string &port) {
 #else
   addr.sin6_addr = IN6ADDR_ANY_INIT;
 #endif
-  addr.sin6_port = htons(atoi(port.c_str()));
+  addr.sin6_port = htons(atoi(std::string(port).c_str()));
 
 #if defined(OPENSSL_WINDOWS)
   const BOOL enable = TRUE;
@@ -236,49 +219,45 @@ bool Listener::Init(const std::string &port) {
   const int enable = 1;
 #endif
 
-  server_sock_ = socket(addr.sin6_family, SOCK_STREAM, 0);
-  if (server_sock_ < 0) {
+  server_sock_.reset(socket(addr.sin6_family, SOCK_STREAM, 0));
+  if (!server_sock_.is_valid()) {
     PrintSocketError("socket");
     return false;
   }
 
-  if (setsockopt(server_sock_, SOL_SOCKET, SO_REUSEADDR, (const char *)&enable,
-                 sizeof(enable)) < 0) {
+  if (setsockopt(server_sock_.get(), SOL_SOCKET, SO_REUSEADDR,
+                 (const char *)&enable, sizeof(enable)) < 0) {
     PrintSocketError("setsockopt");
     return false;
   }
 
-  if (bind(server_sock_, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+  if (bind(server_sock_.get(), (struct sockaddr *)&addr, sizeof(addr)) != 0) {
     PrintSocketError("connect");
     return false;
   }
 
-  listen(server_sock_, SOMAXCONN);
+  listen(server_sock_.get(), SOMAXCONN);
   return true;
 }
 
-bool Listener::Accept(int *out_sock) {
+OwnedSocket Listener::Accept() {
   struct sockaddr_in6 addr;
   socklen_t addr_len = sizeof(addr);
-  *out_sock = accept(server_sock_, (struct sockaddr *)&addr, &addr_len);
-  return *out_sock >= 0;
+  return OwnedSocket(
+      accept(server_sock_.get(), (struct sockaddr *)&addr, &addr_len));
 }
 
-bool VersionFromString(uint16_t *out_version, const std::string &version) {
+std::optional<uint16_t> VersionFromString(std::string_view version) {
   if (version == "tls1" || version == "tls1.0") {
-    *out_version = TLS1_VERSION;
-    return true;
+    return TLS1_VERSION;
   } else if (version == "tls1.1") {
-    *out_version = TLS1_1_VERSION;
-    return true;
+    return TLS1_1_VERSION;
   } else if (version == "tls1.2") {
-    *out_version = TLS1_2_VERSION;
-    return true;
+    return TLS1_2_VERSION;
   } else if (version == "tls1.3") {
-    *out_version = TLS1_3_VERSION;
-    return true;
+    return TLS1_3_VERSION;
   }
-  return false;
+  return std::nullopt;
 }
 
 void PrintConnectionInfo(BIO *bio, const SSL *ssl) {
@@ -351,7 +330,7 @@ void PrintConnectionInfo(BIO *bio, const SSL *ssl) {
   }
 }
 
-bool SocketSetNonBlocking(int sock, bool is_non_blocking) {
+bool SocketSetNonBlocking(Socket sock, bool is_non_blocking) {
   bool ok;
 
 #if defined(OPENSSL_WINDOWS)
@@ -386,7 +365,7 @@ enum class StdinWait {
 // between Windows and POSIX.
 class SocketWaiter {
  public:
-  explicit SocketWaiter(int sock) : sock_(sock) {}
+  explicit SocketWaiter(Socket sock) : sock_(sock) {}
   SocketWaiter(const SocketWaiter &) = delete;
   SocketWaiter &operator=(const SocketWaiter &) = delete;
 
@@ -448,7 +427,7 @@ class SocketWaiter {
 
  private:
    bool stdin_open_ = true;
-   int sock_;
+   Socket sock_;
 };
 
 #else // OPENSSL_WINDOWs
@@ -498,7 +477,7 @@ class ScopedWSAEVENT {
 // socket.
 class SocketWaiter {
  public:
-  explicit SocketWaiter(int sock) : sock_(sock) {}
+  explicit SocketWaiter(Socket sock) : sock_(sock) {}
   SocketWaiter(const SocketWaiter &) = delete;
   SocketWaiter &operator=(const SocketWaiter &) = delete;
 
@@ -646,7 +625,7 @@ class SocketWaiter {
     bool error = false;
   };
 
-  int sock_;
+  Socket sock_;
   std::shared_ptr<StdinState> stdin_;
   // listen_stdin_ is set to false when we have consumed an EOF or error from
   // |stdin_|. This is separate from |stdin_->open| because the signal may not
@@ -679,7 +658,7 @@ void PrintSSLError(FILE *file, const char *msg, int ssl_err, int ret) {
   ERR_print_errors_fp(file);
 }
 
-bool TransferData(SSL *ssl, int sock) {
+bool TransferData(SSL *ssl, Socket sock) {
   if (!SocketSetNonBlocking(sock, true)) {
     return false;
   }
@@ -768,12 +747,11 @@ bool TransferData(SSL *ssl, int sock) {
 // protocols.
 class SocketLineReader {
  public:
-  explicit SocketLineReader(int sock) : sock_(sock) {}
+  explicit SocketLineReader(Socket sock) : sock_(sock) {}
 
-  // Next reads a '\n'- or '\r\n'-terminated line from the socket and, on
-  // success, sets |*out_line| to it and returns true. Otherwise it returns
-  // false.
-  bool Next(std::string *out_line) {
+  // Next reads a '\n'- or '\r\n'-terminated line from the socket and returns
+  // the line on success or std::nullopt on error.
+  std::optional<std::string> Next() {
     for (;;) {
       for (size_t i = 0; i < buf_len_; i++) {
         if (buf_[i] != '\n') {
@@ -785,26 +763,25 @@ class SocketLineReader {
           length--;
         }
 
-        out_line->assign(buf_, length);
+        std::string line(buf_, length);
         buf_len_ -= i + 1;
         OPENSSL_memmove(buf_, &buf_[i + 1], buf_len_);
-
-        return true;
+        return line;
       }
 
       if (buf_len_ == sizeof(buf_)) {
         fprintf(stderr, "Received line too long!\n");
-        return false;
+        return std::nullopt;
       }
 
-      socket_result_t n;
+      SocketIOResult n;
       do {
         n = recv(sock_, &buf_[buf_len_], sizeof(buf_) - buf_len_, 0);
       } while (n == -1 && errno == EINTR);
 
       if (n < 0) {
         fprintf(stderr, "Read error from socket\n");
-        return false;
+        return std::nullopt;
       }
 
       buf_len_ += n;
@@ -824,21 +801,21 @@ class SocketLineReader {
     // reply.
     static const unsigned kMaxLines = 512;
     for (unsigned i = 0; i < kMaxLines; i++) {
-      std::string line;
-      if (!Next(&line)) {
+      std::optional<std::string> line = Next();
+      if (!line) {
         return false;
       }
 
-      if (line.size() < 4) {
-        fprintf(stderr, "Short line from SMTP server: %s\n", line.c_str());
+      if (line->size() < 4) {
+        fprintf(stderr, "Short line from SMTP server: %s\n", line->c_str());
         return false;
       }
 
-      const std::string code_str = line.substr(0, 3);
+      const std::string code_str = line->substr(0, 3);
       char *endptr;
       const unsigned long code = strtoul(code_str.c_str(), &endptr, 10);
       if (*endptr || code > UINT_MAX) {
-        fprintf(stderr, "Failed to parse code from line: %s\n", line.c_str());
+        fprintf(stderr, "Failed to parse code from line: %s\n", line->c_str());
         return false;
       }
 
@@ -851,17 +828,17 @@ class SocketLineReader {
         return false;
       }
 
-      if (line[3] == ' ') {
+      if ((*line)[3] == ' ') {
         // End of reply.
-        *out_content += line.substr(4, std::string::npos);
+        *out_content += line->substr(4, std::string::npos);
         return true;
-      } else if (line[3] == '-') {
+      } else if ((*line)[3] == '-') {
         // Another line of reply will follow this one.
-        *out_content += line.substr(4, std::string::npos);
+        *out_content += line->substr(4, std::string::npos);
         out_content->push_back('\n');
       } else {
         fprintf(stderr, "Bad character after code in SMTP reply: %s\n",
-                line.c_str());
+                line->c_str());
         return false;
       }
     }
@@ -871,20 +848,18 @@ class SocketLineReader {
   }
 
  private:
-  const int sock_;
+  const Socket sock_;
   char buf_[512];
   size_t buf_len_ = 0;
 };
 
 // SendAll writes |data_len| bytes from |data| to |sock|. It returns true on
 // success and false otherwise.
-static bool SendAll(int sock, const char *data, size_t data_len) {
-  size_t done = 0;
-
-  while (done < data_len) {
-    socket_result_t n;
+static bool SendAll(Socket sock, std::string_view data) {
+  while (!data.empty()) {
+    SocketIOResult n;
     do {
-      n = send(sock, &data[done], data_len - done, 0);
+      n = send(sock, data.data(), data.size(), 0);
     } while (n == -1 && errno == EINTR);
 
     if (n < 0) {
@@ -892,13 +867,13 @@ static bool SendAll(int sock, const char *data, size_t data_len) {
       return false;
     }
 
-    done += n;
+    data.remove_prefix(n);
   }
 
   return true;
 }
 
-bool DoSMTPStartTLS(int sock) {
+bool DoSMTPStartTLS(Socket sock) {
   SocketLineReader line_reader(sock);
 
   unsigned code_220 = 0;
@@ -913,8 +888,7 @@ bool DoSMTPStartTLS(int sock) {
     return false;
   }
 
-  static const char kHelloLine[] = "EHLO BoringSSL\r\n";
-  if (!SendAll(sock, kHelloLine, sizeof(kHelloLine) - 1)) {
+  if (!SendAll(sock, "EHLO BoringSSL\r\n")) {
     return false;
   }
 
@@ -935,8 +909,7 @@ bool DoSMTPStartTLS(int sock) {
     return false;
   }
 
-  static const char kSTARTTLSLine[] = "STARTTLS\r\n";
-  if (!SendAll(sock, kSTARTTLSLine, sizeof(kSTARTTLSLine) - 1)) {
+  if (!SendAll(sock, "STARTTLS\r\n")) {
     return false;
   }
 
@@ -955,30 +928,30 @@ bool DoSMTPStartTLS(int sock) {
   return true;
 }
 
-bool DoHTTPTunnel(int sock, const std::string &hostname_and_port) {
-  std::string hostname, port;
-  SplitHostPort(&hostname, &port, hostname_and_port);
+bool DoHTTPTunnel(Socket sock, std::string_view hostname_and_port) {
+  auto [hostname, port] = SplitHostPort(hostname_and_port);
+  std::string hostname_str(hostname), port_str(port);
 
-  fprintf(stderr, "Establishing HTTP tunnel to %s:%s.\n", hostname.c_str(),
-          port.c_str());
+  fprintf(stderr, "Establishing HTTP tunnel to %s:%s.\n", hostname_str.c_str(),
+          port_str.c_str());
   char buf[1024];
-  snprintf(buf, sizeof(buf), "CONNECT %s:%s HTTP/1.0\r\n\r\n", hostname.c_str(),
-           port.c_str());
-  if (!SendAll(sock, buf, strlen(buf))) {
+  snprintf(buf, sizeof(buf), "CONNECT %s:%s HTTP/1.0\r\n\r\n",
+           hostname_str.c_str(), port_str.c_str());
+  if (!SendAll(sock, buf)) {
     return false;
   }
 
   SocketLineReader line_reader(sock);
 
   // Read until an empty line, signaling the end of the HTTP response.
-  std::string line;
   for (;;) {
-    if (!line_reader.Next(&line)) {
+    std::optional<std::string> line = line_reader.Next();
+    if (!line) {
       return false;
     }
-    if (line.empty()) {
+    if (line->empty()) {
       return true;
     }
-    fprintf(stderr, "%s\n", line.c_str());
+    fprintf(stderr, "%s\n", line->c_str());
   }
 }

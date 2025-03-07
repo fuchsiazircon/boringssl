@@ -341,33 +341,36 @@ bool Server(const std::vector<std::string> &args) {
     return false;
   }
 
-  uint16_t max_version = TLS1_3_VERSION;
-  if (args_map.count("-max-version") != 0 &&
-      !VersionFromString(&max_version, args_map["-max-version"])) {
-    fprintf(stderr, "Unknown protocol version: '%s'\n",
-            args_map["-max-version"].c_str());
-    return false;
-  }
-
-  if (!SSL_CTX_set_max_proto_version(ctx.get(), max_version)) {
-    return false;
+  if (args_map.count("-max-version") != 0) {
+    std::optional<uint16_t> version =
+        VersionFromString(args_map["-max-version"]);
+    if (!version) {
+      fprintf(stderr, "Unknown protocol version: '%s'\n",
+              args_map["-max-version"].c_str());
+      return false;
+    }
+    if (!SSL_CTX_set_max_proto_version(ctx.get(), *version)) {
+      return false;
+    }
   }
 
   if (args_map.count("-min-version") != 0) {
-    uint16_t version;
-    if (!VersionFromString(&version, args_map["-min-version"])) {
+    std::optional<uint16_t> version =
+        VersionFromString(args_map["-min-version"]);
+    if (!version) {
       fprintf(stderr, "Unknown protocol version: '%s'\n",
               args_map["-min-version"].c_str());
       return false;
     }
-    if (!SSL_CTX_set_min_proto_version(ctx.get(), version)) {
+    if (!SSL_CTX_set_min_proto_version(ctx.get(), *version)) {
       return false;
     }
   }
 
   if (args_map.count("-ocsp-response") != 0 &&
       !LoadOCSPResponse(ctx.get(), args_map["-ocsp-response"].c_str())) {
-    fprintf(stderr, "Failed to load OCSP response: %s\n", args_map["-ocsp-response"].c_str());
+    fprintf(stderr, "Failed to load OCSP response: %s\n",
+            args_map["-ocsp-response"].c_str());
     return false;
   }
 
@@ -394,12 +397,14 @@ bool Server(const std::vector<std::string> &args) {
 
   bool result = true;
   do {
-    int sock = -1;
-    if (!listener.Accept(&sock)) {
+    OwnedSocket sock = listener.Accept();
+    if (!sock.is_valid()) {
       return false;
     }
 
-    BIO *bio = BIO_new_socket(sock, BIO_CLOSE);
+    Socket raw_sock = sock.get();
+    // TODO(crbug.com/401528889): Avoid casting Windows sockets.
+    BIO *bio = BIO_new_socket(static_cast<int>(sock.release()), BIO_CLOSE);
     bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
     SSL_set_bio(ssl.get(), bio, bio);
 
@@ -422,7 +427,7 @@ bool Server(const std::vector<std::string> &args) {
     if (args_map.count("-www") != 0) {
       result = HandleWWW(ssl.get());
     } else {
-      result = TransferData(ssl.get(), sock);
+      result = TransferData(ssl.get(), raw_sock);
     }
   } while (args_map.count("-loop") != 0);
 

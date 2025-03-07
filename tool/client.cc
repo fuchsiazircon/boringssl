@@ -205,7 +205,7 @@ static int NewSessionCallback(SSL *ssl, SSL_SESSION *session) {
   return 1;
 }
 
-static bool WaitForSession(SSL *ssl, int sock) {
+static bool WaitForSession(SSL *ssl, Socket sock) {
   fd_set read_fds;
   FD_ZERO(&read_fds);
 
@@ -214,15 +214,7 @@ static bool WaitForSession(SSL *ssl, int sock) {
   }
 
   while (!resume_session) {
-#if defined(OPENSSL_WINDOWS)
-    // Windows sockets are really of type SOCKET, not int, but everything here
-    // casts them to ints. Clang gets unhappy about signed values as a result.
-    //
-    // TODO(davidben): Keep everything as the appropriate platform type.
-    FD_SET(static_cast<SOCKET>(sock), &read_fds);
-#else
     FD_SET(sock, &read_fds);
-#endif
     int ret = select(sock + 1, &read_fds, NULL, NULL, NULL);
     if (ret <= 0) {
       perror("select");
@@ -247,21 +239,24 @@ static bool WaitForSession(SSL *ssl, int sock) {
 
 static bool DoConnection(SSL_CTX *ctx,
                          std::map<std::string, std::string> args_map,
-                         bool (*cb)(SSL *ssl, int sock)) {
-  int sock = -1;
+                         bool (*cb)(SSL *ssl, Socket sock)) {
+  OwnedSocket sock;
   if (args_map.count("-http-tunnel") != 0) {
-    if (!Connect(&sock, args_map["-http-tunnel"]) ||
-        !DoHTTPTunnel(sock, args_map["-connect"])) {
+    sock = Connect(args_map["-http-tunnel"]);
+    if (!sock.is_valid() || !DoHTTPTunnel(sock.get(), args_map["-connect"])) {
       return false;
     }
-  } else if (!Connect(&sock, args_map["-connect"])) {
-    return false;
+  } else {
+    sock = Connect(args_map["-connect"]);
+    if (!sock.is_valid()) {
+      return false;
+    }
   }
 
   if (args_map.count("-starttls") != 0) {
     const std::string& starttls = args_map["-starttls"];
     if (starttls == "smtp") {
-      if (!DoSMTPStartTLS(sock)) {
+      if (!DoSMTPStartTLS(sock.get())) {
         return false;
       }
     } else {
@@ -270,7 +265,10 @@ static bool DoConnection(SSL_CTX *ctx,
     }
   }
 
-  bssl::UniquePtr<BIO> bio(BIO_new_socket(sock, BIO_CLOSE));
+  Socket raw_sock = sock.get();
+  // TODO(crbug.com/401528889): Avoid casting Windows sockets.
+  bssl::UniquePtr<BIO> bio(
+      BIO_new_socket(static_cast<int>(sock.release()), BIO_CLOSE));
   bssl::UniquePtr<SSL> ssl(SSL_new(ctx));
 
   if (args_map.count("-server-name") != 0) {
@@ -361,7 +359,7 @@ static bool DoConnection(SSL_CTX *ctx,
   bssl::UniquePtr<BIO> bio_stderr(BIO_new_fp(stderr, BIO_NOCLOSE));
   PrintConnectionInfo(bio_stderr.get(), ssl.get());
 
-  return cb(ssl.get(), sock);
+  return cb(ssl.get(), raw_sock);
 }
 
 static void InfoCallback(const SSL *ssl, int type, int value) {
@@ -420,26 +418,28 @@ bool Client(const std::vector<std::string> &args) {
     return false;
   }
 
-  uint16_t max_version = TLS1_3_VERSION;
-  if (args_map.count("-max-version") != 0 &&
-      !VersionFromString(&max_version, args_map["-max-version"])) {
-    fprintf(stderr, "Unknown protocol version: '%s'\n",
-            args_map["-max-version"].c_str());
-    return false;
-  }
-
-  if (!SSL_CTX_set_max_proto_version(ctx.get(), max_version)) {
-    return false;
+  if (args_map.count("-max-version") != 0) {
+    std::optional<uint16_t> version =
+        VersionFromString(args_map["-max-version"]);
+    if (!version) {
+      fprintf(stderr, "Unknown protocol version: '%s'\n",
+              args_map["-max-version"].c_str());
+      return false;
+    }
+    if (!SSL_CTX_set_max_proto_version(ctx.get(), *version)) {
+      return false;
+    }
   }
 
   if (args_map.count("-min-version") != 0) {
-    uint16_t version;
-    if (!VersionFromString(&version, args_map["-min-version"])) {
+    std::optional<uint16_t> version =
+        VersionFromString(args_map["-min-version"]);
+    if (!version) {
       fprintf(stderr, "Unknown protocol version: '%s'\n",
               args_map["-min-version"].c_str());
       return false;
     }
-    if (!SSL_CTX_set_min_proto_version(ctx.get(), version)) {
+    if (!SSL_CTX_set_min_proto_version(ctx.get(), *version)) {
       return false;
     }
   }
@@ -456,24 +456,25 @@ bool Client(const std::vector<std::string> &args) {
   }
 
   if (args_map.count("-alpn-protos") != 0) {
-    const std::string &alpn_protos = args_map["-alpn-protos"];
+    std::string_view rest = args_map["-alpn-protos"];
     std::vector<uint8_t> wire;
-    size_t i = 0;
-    while (i <= alpn_protos.size()) {
-      size_t j = alpn_protos.find(',', i);
-      if (j == std::string::npos) {
-        j = alpn_protos.size();
+    while (!rest.empty()) {
+      size_t comma = rest.find(',');
+      std::string_view proto;
+      if (comma == std::string::npos) {
+        proto = rest;
+        rest = std::string_view();
+      } else {
+        proto = rest.substr(0, comma);
+        rest = rest.substr(comma + 1);
       }
-      size_t len = j - i;
-      if (len > 255) {
-        fprintf(stderr, "Invalid ALPN protocols: '%s'\n", alpn_protos.c_str());
+      if (proto.size() > 255) {
+        fprintf(stderr, "Invalid ALPN protocols: '%s'\n",
+                args_map["-alpn-protos"].c_str());
         return false;
       }
-      wire.push_back(static_cast<uint8_t>(len));
-      wire.resize(wire.size() + len);
-      OPENSSL_memcpy(wire.data() + wire.size() - len, alpn_protos.data() + i,
-                     len);
-      i = j + 1;
+      wire.push_back(static_cast<uint8_t>(proto.size()));
+      wire.insert(wire.end(), proto.begin(), proto.end());
     }
     if (SSL_CTX_set_alpn_protos(ctx.get(), wire.data(), wire.size()) != 0) {
       return false;
