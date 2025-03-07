@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "115a9fba_68f9c00e",
+        "filename": "build.json",
+        "patchSetId": 25
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "They should be included by `\"crypto/cipher/test/*.txt\"` and `\"third_party/wycheproof_testvectors/*.txt\"`",
+      "parentUuid": "f7020e0f_b6048748",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffb52ee_ec47c894",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-06T18:15:16Z",
       "side": 1,
       "message": "Also availalbe at: https://www.iacr.org/archive/fse2004/30170391/30170391.pdf",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1561a94_aaad7a73",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ffb52ee_ec47c894",
       "range": {
         "startLine": 31,
         "startChar": 3,
@@ -76,6 +118,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a68e461_178b5639",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "fa16d21d_969dd8b4",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0955583f_be4b0452",
@@ -89,6 +149,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "BoringSSL uses C argument ordering. (I.e. out-args before in-args.) See https://boringssl.googlesource.com/boringssl/+/HEAD/STYLE.md#parameters",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e199caa5_86c68d7e",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Ooop, fixed.",
+      "parentUuid": "0955583f_be4b0452",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -110,6 +188,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f36a6e_9648437b",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "I modified this line to using `constant_time_conditional_memxor` to conditionally XOR with `0x87` based on the MSB obtained with `constant_time_msb_w`.",
+      "parentUuid": "570f03dd_8ffdee1b",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e67b55_9235ce4a",
@@ -123,6 +219,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "This seems like a common case, thus it would be nice to avoid copying `in` to `out` and then overwriting it.",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8008949f_4420e99b",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e67b55_9235ce4a",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -144,6 +258,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b743debc_69950b68",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b688e8_a76c9f7e",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ab7ee7a_35ebec3e",
@@ -157,6 +289,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "`len` isn\u0027t useful as a separate variable.",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98a2eca_7b09d01e",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "4ab7ee7a_35ebec3e",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -178,6 +328,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec48d6d6_1becd851",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "46cac371_25d3b6c2",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a438fd_c479b0bc",
@@ -191,6 +359,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "ditto about argument order.",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eefaaf_cceb83b0",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a438fd_c479b0bc",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -212,6 +398,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2146e9a6_c05cd82e",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4381c598_229c8f8d",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12b89d7_c5181b45",
@@ -225,6 +429,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "assert(extra_in_len \u003d\u003d 0);",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e15e56_227442e4",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12b89d7_c5181b45",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -276,6 +498,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf8360e_8f3817aa",
+        "filename": "crypto/cipher/e_aeseax.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "IIUC, in http://google3/third_party/openssl/boringssl/src/crypto/fipsmodule/modes/ctr.c;l\u003d160;rcl\u003d734251443 when the 32 bits counter overflows the carry is propagated to the remaining 96 bits, and as long as the total number of blocks is below 2^32, we never repeat a 32bit counter, so this is safe. Thus this check here should guard us against this case. Is my understaning correct?",
+      "parentUuid": "33028ac9_2ceeb91a",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875ee404_d9e8f158",
@@ -293,6 +539,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a49b0bf_d546d0bf",
+        "filename": "include/openssl/aead.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Not needed, removed.",
+      "parentUuid": "875ee404_d9e8f158",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c10dbff1_25a5da8a",
@@ -306,6 +570,24 @@
       "writtenOn": "2025-03-06T18:08:38Z",
       "side": 1,
       "message": "Update the list in `convert_wycheproof.go`?",
+      "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8cbcfe_5e7f5f5d",
+        "filename": "third_party/wycheproof_testvectors/aes_eax_test.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15761
+      },
+      "writtenOn": "2025-03-07T10:50:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10dbff1_25a5da8a",
       "revId": "fc5ee9fc1beb4f79d0966bbd548489b50aa7fab8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
