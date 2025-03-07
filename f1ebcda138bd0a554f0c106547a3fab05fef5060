@@ -34,6 +34,24 @@
       "parentUuid": "b5442ae2_d58f366e",
       "revId": "f1ebcda138bd0a554f0c106547a3fab05fef5060",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfd6744_258f097b",
+        "filename": "ssl/test/runner/runner.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 14536
+      },
+      "writtenOn": "2025-03-07T14:21:37Z",
+      "side": 1,
+      "message": "thanks david!",
+      "parentUuid": "17c28f01_93330fa2",
+      "revId": "f1ebcda138bd0a554f0c106547a3fab05fef5060",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
