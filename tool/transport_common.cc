@@ -23,6 +23,7 @@
 #include <openssl/base.h>
 
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -260,7 +261,8 @@ std::optional<uint16_t> VersionFromString(std::string_view version) {
   return std::nullopt;
 }
 
-void PrintConnectionInfo(BIO *bio, const SSL *ssl) {
+void PrintConnectionInfo(BIO *bio, const SSL *ssl,
+                         const std::map<std::string, std::string> &args_map) {
   const SSL_CIPHER *cipher = SSL_get_current_cipher(ssl);
 
   BIO_printf(bio, "  Version: %s\n", SSL_get_version(ssl));
@@ -326,6 +328,28 @@ void PrintConnectionInfo(BIO *bio, const SSL *ssl) {
     BIO_printf(bio, "\n  Cert issuer: ");
     X509_NAME_print_ex(bio, X509_get_issuer_name(peer.get()), 0,
                        XN_FLAG_ONELINE);
+    BIO_printf(bio, "\n");
+  }
+
+  if (auto length_it = args_map.find("-export-keying-material-length");
+      length_it != args_map.end()) {
+    std::vector<uint8_t> out(atoi(length_it->second.c_str()));
+    auto label_it = args_map.find("-export-keying-material-label");
+    std::string_view label =
+        label_it != args_map.end() ? label_it->second : std::string_view();
+    auto context_it = args_map.find("-export-keying-material-context");
+    auto context = bssl::StringAsBytes(
+        context_it != args_map.end() ? context_it->second : std::string_view());
+    BIO_printf(bio, "  Exported keying material: ");
+    if (SSL_export_keying_material(ssl, out.data(), out.size(), label.data(),
+                                   label.size(), context.data(), context.size(),
+                                   context_it != args_map.end())) {
+      for (uint8_t b : out) {
+        BIO_printf(bio, "%02x", b);
+      }
+    } else {
+      BIO_printf(bio, "<error>");
+    }
     BIO_printf(bio, "\n");
   }
 }

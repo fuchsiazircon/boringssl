@@ -18,6 +18,8 @@
 #include <openssl/base.h>
 
 #include <optional>
+#include <map>
+#include <string>
 #include <string_view>
 #include <utility>
 
@@ -93,7 +95,8 @@ class Listener {
 
 std::optional<uint16_t> VersionFromString(std::string_view version);
 
-void PrintConnectionInfo(BIO *bio, const SSL *ssl);
+void PrintConnectionInfo(BIO *bio, const SSL *ssl,
+                         const std::map<std::string, std::string> &args_map);
 
 bool SocketSetNonBlocking(Socket sock, bool is_non_blocking);
 

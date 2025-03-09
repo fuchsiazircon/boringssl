@@ -157,6 +157,18 @@ static const struct argument kArguments[] = {
         "Allow renegotiations from the peer.",
     },
     {
+        "-export-keying-material-length", kOptionalArgument,
+        "The number of bytes of keying material to export.",
+    },
+    {
+        "-export-keying-material-label", kOptionalArgument,
+        "The label string to use with export keying material.",
+    },
+    {
+        "-export-keying-material-context", kOptionalArgument,
+        "The context string to use with export keying material.",
+    },
+    {
         "-debug", kBooleanArgument,
         "Print debug information about the handshake",
     },
@@ -357,7 +369,7 @@ static bool DoConnection(SSL_CTX *ctx,
 
   fprintf(stderr, "Connected.\n");
   bssl::UniquePtr<BIO> bio_stderr(BIO_new_fp(stderr, BIO_NOCLOSE));
-  PrintConnectionInfo(bio_stderr.get(), ssl.get());
+  PrintConnectionInfo(bio_stderr.get(), ssl.get(), args_map);
 
   return cb(ssl.get(), raw_sock);
 }

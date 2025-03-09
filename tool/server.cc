@@ -96,6 +96,18 @@ static const struct argument kArguments[] = {
         "Enable the JDK 11 workaround",
     },
     {
+        "-export-keying-material-length", kOptionalArgument,
+        "The number of bytes of keying material to export.",
+    },
+    {
+        "-export-keying-material-label", kOptionalArgument,
+        "The label string to use with export keying material.",
+    },
+    {
+        "-export-keying-material-context", kOptionalArgument,
+        "The context string to use with export keying material.",
+    },
+    {
         "", kOptionalArgument, "",
     },
 };
@@ -196,7 +208,8 @@ static void KeyLogCallback(const SSL *ssl, const char *line) {
   fflush(g_keylog_file);
 }
 
-static bool HandleWWW(SSL *ssl) {
+static bool HandleWWW(SSL *ssl,
+                      const std::map<std::string, std::string> &args_map) {
   bssl::UniquePtr<BIO> bio(BIO_new(BIO_s_mem()));
   if (!bio) {
     fprintf(stderr, "Cannot create BIO for response\n");
@@ -204,7 +217,7 @@ static bool HandleWWW(SSL *ssl) {
   }
 
   BIO_puts(bio.get(), "HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n");
-  PrintConnectionInfo(bio.get(), ssl);
+  PrintConnectionInfo(bio.get(), ssl, args_map);
 
   char request[4];
   size_t request_len = 0;
@@ -422,10 +435,10 @@ bool Server(const std::vector<std::string> &args) {
 
     fprintf(stderr, "Connected.\n");
     bssl::UniquePtr<BIO> bio_stderr(BIO_new_fp(stderr, BIO_NOCLOSE));
-    PrintConnectionInfo(bio_stderr.get(), ssl.get());
+    PrintConnectionInfo(bio_stderr.get(), ssl.get(), args_map);
 
     if (args_map.count("-www") != 0) {
-      result = HandleWWW(ssl.get());
+      result = HandleWWW(ssl.get(), args_map);
     } else {
       result = TransferData(ssl.get(), raw_sock);
     }
