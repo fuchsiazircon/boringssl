@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f6e90db_9a282720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T21:59:54Z",
+      "side": 1,
+      "message": "Right, there is no perlasm-driven prolog generation right now. The translator you\u0027re thinking of only shuffles general-purpose registers around.\n\n(Aside: the way that translator works is also not compatible with emitting Windows unwind codes correctly. That translator saves Windows-specific volatile in the parameter save area. This is valid and pretty sensible (it\u0027s Windows\u0027 version of the red zone), but Windows is very strict about the order of things. PUSH-based saves, before fixed stack allocations, before frame pointer establishment, before MOV-based saves. This is because all the offsets are relative to the top of the fixed stack allocation. Needing to interleave these right is the main reason I\u0027ve been planning to solve Windows unwind by just having perlasm generate prologs declaratively. But I haven\u0027t had time for that yet.)",
+      "parentUuid": "ab6b1382_ef494693",
+      "revId": "6d746200cca7fc9119f070b66656f4822643c00e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1a58f39c_12b625e6",
         "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx10-x86_64.pl",
         "patchSetId": 1
