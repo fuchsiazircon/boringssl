@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc0f802_fc1889fa",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T22:20:23Z",
+      "side": 1,
+      "message": "Empty comes from `opaque flags\u003c1..255\u003e`, which is part of the declarative syntax and thus is `decode_error`. (Oh how I hate that we made that distinction matter. Such a waste of time.)",
+      "parentUuid": "419e09de_21485d20",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e364564_9fcd5355",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-10T16:41:49Z",
       "side": 1,
       "message": "Nit: This or the top needs a link to draft-ietf-tls-tlsflags-14, and then I think this is 3.0 at the moment.",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e734b437_0ae7fdc9",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T22:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e364564_9fcd5355",
       "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ff7d1f_f6c134eb",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2708,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T22:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524eabd4_f4bf3628",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf5bb46_e148ed75",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-10T16:41:49Z",
       "side": 1,
       "message": "Is this IANA assigned?",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98908f81_6f3938fe",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T22:20:23Z",
+      "side": 1,
+      "message": "Yes. We got an early codepoint allocation. (The TLS flags draft is all done but waiting for implementation, so a codepoint was a prereq.)",
+      "parentUuid": "9bf5bb46_e148ed75",
       "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
