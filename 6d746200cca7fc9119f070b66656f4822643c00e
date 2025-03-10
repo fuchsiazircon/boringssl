@@ -34,6 +34,23 @@
       "parentUuid": "2bda34d9_a63933e0",
       "revId": "6d746200cca7fc9119f070b66656f4822643c00e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a58f39c_12b625e6",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-10T21:48:19Z",
+      "side": 1,
+      "message": "Ah hmm, something to keep in mind when/if we get around to having perlasm synthesize all this. I\u0027ll leave a note on the bug.",
+      "revId": "6d746200cca7fc9119f070b66656f4822643c00e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
