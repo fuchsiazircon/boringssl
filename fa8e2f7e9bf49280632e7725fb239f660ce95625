@@ -39,6 +39,30 @@
       },
       "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2557819c_320fa1f2",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-10T21:27:12Z",
+      "side": 1,
+      "message": "This is consistent with the existing comments in the respective files.  aes-gcm-avx10-x86_64.pl is intentionally a bit more verbose with the comments than aes-gcm-avx2-x86_64.pl.",
+      "parentUuid": "b148850f_33822fa7",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 1
+      },
+      "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

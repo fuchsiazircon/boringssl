@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc2e332_8e89a85a",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-10T21:27:12Z",
+      "side": 0,
+      "message": "That would work, but it would effectively require generating %ymm* from %xmm* using string substitutions to prevent them from getting out of sync.  It would cause a greater divergence from `_aes_gcm_update()`.  I think I\u0027d prefer to stay with the current style for now, and consider both the vzeroupper and Windows xmm register save/restore to be part of the unconditional prologue/epilogue similar to what a compiler would produce.",
+      "parentUuid": "47e1522c_afc3e0e0",
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c845be9d_64c53a20",
@@ -41,6 +59,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cbd4a1_e26d7bcb",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-10T21:27:12Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "c845be9d_64c53a20",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 18
+      },
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed4b403_1482f5d9",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-03-10T19:49:19Z",
       "side": 0,
       "message": "If you take my suggestion to limit the scope of the YMM-using code to a separate code block, then IMO it would make a lot of sense for this vzeroupper to stay here, within that block.",
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb324ac_69d0a3db",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-10T21:27:12Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "9ed4b403_1482f5d9",
       "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
