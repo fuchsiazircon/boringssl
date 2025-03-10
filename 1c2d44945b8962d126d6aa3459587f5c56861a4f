@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419e09de_21485d20",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-10T16:41:49Z",
+      "side": 1,
+      "message": "Nit: draft-ietf-tls-tlsflags-14 specifies that an illegal flags extension (of which an empty flag extension is said to be illegal with a MUST NOT) has to get illegal_parameter, not decode error - (so I think just move it to the next if and adjust the runner test for this)",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e364564_9fcd5355",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-10T16:41:49Z",
+      "side": 1,
+      "message": "Nit: This or the top needs a link to draft-ietf-tls-tlsflags-14, and then I think this is 3.0 at the moment.",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524eabd4_f4bf3628",
+        "filename": "ssl/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2708,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-10T16:41:49Z",
+      "side": 1,
+      "message": "nit: now 14",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf5bb46_e148ed75",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-10T16:41:49Z",
+      "side": 1,
+      "message": "Is this IANA assigned?",
+      "revId": "1c2d44945b8962d126d6aa3459587f5c56861a4f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
