@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7a6186_a4091783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-10T22:01:10Z",
+      "side": 1,
+      "message": "Great!  Yeah, Windows was slightly more affected by this performance issue due to the xmm register restore epilogue.  Also, your project seems to always call this function with len\u003d16, and uses it for padded partial blocks instead of `gcm_gmult_vpclmulqdq_avx2()` which upstream BoringSSL uses.  So that made your project more likely to be affected too.",
+      "parentUuid": "64907ce8_b746690b",
+      "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b148850f_33822fa7",
