@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bda34d9_a63933e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:58:51Z",
+      "side": 1,
+      "message": "\u003e it was the only use of legacy SSE instructions in these files.\n\nA good reason for this change.\n\n\u003e Since these files\ncontain AVX code, use the VEX encoded forms of these instructions\ninstead.  They are not any longer (in fact they\u0027re one byte shorter for\nxmm8 and higher)\n\nAnother good reason for this change.\n\n\u003e they have the added bonus of not having their performance be dependent on whether other code executed vzeroupper.\n\nWill vzeroupper followed by a legacy (non-VEX) SSE instruction be slower than vzeroupper followed by a VEX-encoded SSE instruction? If so, then this is another good reason to do this. Otherwise, I think it doesn\u0027t matter because we need to do the vzeroupper in the correct spots anyway.\n\nIf this change is made then it may be worth following up by doing the same for other AVX-using funtions, by changing the Windows save/restore logic is in perlasm translator.",
+      "revId": "6d746200cca7fc9119f070b66656f4822643c00e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
