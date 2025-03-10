@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bab3892_d3adad94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T21:41:07Z",
+      "side": 1,
+      "message": "On my Tiger Lake laptop, this change indeed turns the aes-gcm-avx2 code from a performance regression (compared to the aesni-gcm code) for small input sizes into a performance improvement. Note that the version I tested is slightly tweaked (without the vzeroupper, but with the other changes).",
+      "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b148850f_33822fa7",
