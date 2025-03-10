@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e1522c_afc3e0e0",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:49:19Z",
+      "side": 0,
+      "message": "Something that would have helped to avoid this bug: declare the ymm*-using variables after the `jb .Lghash_lastblock` line and limited the with a separate `$code .\u003d \u003c\u003c__;` block.",
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c845be9d_64c53a20",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:49:19Z",
+      "side": 0,
+      "message": "Good catch.\n\n(Speaking for myself, when reviewing this I simply misunderstood what the `128` meant in these vbroadcasti128\u0027s during the code review.)",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 18
+      },
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed4b403_1482f5d9",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx2-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:49:19Z",
+      "side": 0,
+      "message": "If you take my suggestion to limit the scope of the YMM-using code to a separate code block, then IMO it would make a lot of sense for this vzeroupper to stay here, within that block.",
+      "revId": "382bbab5bf26a17c5b334095f3e1a0dd8aa20d57",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

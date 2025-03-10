@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afb14bd_eb531af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:49:19Z",
+      "side": 1,
+      "message": "Thanks for finding this!",
+      "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b148850f_33822fa7",
+        "filename": "crypto/fipsmodule/aes/asm/aes-gcm-avx10-x86_64.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-03-10T19:49:19Z",
+      "side": 1,
+      "message": "NIT: We don\u0027t need a comment about why vzeroupper is needed; or, if we do, then we are missing many such comments throughout the code. We just simply overlooked that we were using larger registers before jumping to the XMM-only code, but a comment wouldn\u0027t have helped that, IMO.\n\nNotice that we didn\u0027t add such a comment to the other function in this CL.",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 1
+      },
+      "revId": "fa8e2f7e9bf49280632e7725fb239f660ce95625",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
