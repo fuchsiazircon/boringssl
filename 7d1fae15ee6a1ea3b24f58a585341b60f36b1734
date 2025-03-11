@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e24016_b7394032",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-mlsclientauth/make-mls-extensions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-11T20:24:29Z",
+      "side": 1,
+      "message": "This works, but a few things we could do to make this easier to read.\n\n1. Use https://pkg.go.dev/golang.org/x/crypto/cryptobyte to generate the ASN1.\n2. Better yet, there\u0027s an `UnknownExtKeyUsage` field that you could stick the OIDs into.",
+      "revId": "7d1fae15ee6a1ea3b24f58a585341b60f36b1734",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46461531_739f3e68",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-11T20:24:29Z",
+      "side": 1,
+      "message": "Given this is specifically RCS and not MLS in general, seems this should be called RCS_MLS_CLIENT_AUTH or something.",
+      "range": {
+        "startLine": 248,
+        "startChar": 42,
+        "endLine": 248,
+        "endChar": 57
+      },
+      "revId": "7d1fae15ee6a1ea3b24f58a585341b60f36b1734",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
