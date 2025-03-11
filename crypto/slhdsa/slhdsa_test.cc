@@ -222,4 +222,13 @@ TEST(SLHDSATest, NISTPrehashSignatureVerification) {
 
 TEST(SLHDSATest, Self) { boringssl_self_test_slhdsa(); }
 
+TEST(SLHDSATest, NullptrArgumentsToCreate) {
+  // For FIPS reasons, this should fail rather than crash.
+  ASSERT_EQ(BCM_slhdsa_sha2_128s_generate_key(nullptr, nullptr),
+            bcm_status::failure);
+  ASSERT_EQ(
+      BCM_slhdsa_sha2_128s_generate_key_from_seed(nullptr, nullptr, nullptr),
+      bcm_status::failure);
+}
+
 }  // namespace

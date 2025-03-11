@@ -32,7 +32,11 @@ static_assert(SLHDSA_SHA2_128S_SIGNATURE_BYTES ==
 void SLHDSA_SHA2_128S_generate_key(
     uint8_t out_public_key[SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
     uint8_t out_private_key[SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES]) {
-  BCM_slhdsa_sha2_128s_generate_key(out_public_key, out_private_key);
+  // For FIPS reasons, `BCM_slhdsa_sha2_128s_generate_key` fails iff these
+  // pointers are nullptr. Handling nullptr argument isn't useful in general so
+  // this function is infallible.
+  BSSL_CHECK(BCM_slhdsa_sha2_128s_generate_key(
+                 out_public_key, out_private_key) != bcm_status::failure);
 }
 
 void SLHDSA_SHA2_128S_public_from_private(

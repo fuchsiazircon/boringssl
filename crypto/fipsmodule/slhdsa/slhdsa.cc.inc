@@ -285,16 +285,19 @@ void ensure_verify_self_test(void) {}
 
 }  // namespace
 
-bcm_infallible BCM_slhdsa_sha2_128s_generate_key_from_seed(
+bcm_status BCM_slhdsa_sha2_128s_generate_key_from_seed(
     uint8_t out_public_key[BCM_SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
     uint8_t out_secret_key[BCM_SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES],
     const uint8_t seed[3 * BCM_SLHDSA_SHA2_128S_N]) {
+  if (out_public_key == nullptr || out_secret_key == nullptr) {
+    return bcm_status::failure;
+  }
   fips::ensure_keygen_self_test();
-  return generate_key_from_seed_no_self_test(out_public_key, out_secret_key,
-                                             seed);
+  generate_key_from_seed_no_self_test(out_public_key, out_secret_key, seed);
+  return bcm_status::approved;
 }
 
-bcm_infallible BCM_slhdsa_sha2_128s_generate_key(
+bcm_status BCM_slhdsa_sha2_128s_generate_key(
     uint8_t out_public_key[BCM_SLHDSA_SHA2_128S_PUBLIC_KEY_BYTES],
     uint8_t out_private_key[BCM_SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES]) {
   uint8_t seed[3 * BCM_SLHDSA_SHA2_128S_N];
