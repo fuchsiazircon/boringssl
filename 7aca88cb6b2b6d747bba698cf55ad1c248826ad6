@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eaede6f_fba3a34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Thanks for the feedback.\nI addressed most comments and we will look into some of them that require changes to the tooling.\nOnce the integration is updated, I\u0027ll update the CL.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1699da79_b656727e",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Nit: we\u0027ve been trying to keep this list sorted.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306c3e4f_7158fad5",
+        "filename": "build.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1699da79_b656727e",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0593af46_3aa66f9c",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Not the right integration point only for this FIPS check, or in general?\n\nFor FIPS I think I missunderstood how this was used. I\u0027ll move this to hopefully the right place.",
+      "parentUuid": "afc88fbd_9d4b898b",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58de3283_44c11889",
         "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
         "patchSetId": 7
@@ -65,6 +118,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Nit: Can you run this code (or the whole file if that\u0027s easier) through clang-format? Ditto for, well, most of the rest of the file. https://google.github.io/styleguide/cppguide.html#Line_Length",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec681d23_df74f750",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Sure, do you have a specific clang-format version that I should be using? I\u0027ve been using clang-format-18 with the style in the root directory and it didn\u0027t always cut at 80 characters.",
+      "parentUuid": "58de3283_44c11889",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -88,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a70749b_f719a7e8",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Ack, I misunderstood how this was supposed to work I think.\nI moved this over to the fips module into `libcrux_mlkem.cc.inc` and dropped the header.",
+      "parentUuid": "a9f89d95_326418cb",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db53173b_3b4ded69",
         "filename": "crypto/mlkem/libcrux_mlkem.cc",
         "patchSetId": 7
@@ -99,6 +188,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Missing copyright and license notice.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13724265_bdee826a",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db53173b_3b4ded69",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -120,6 +227,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b675f349_2bb6a55f",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5db633e_85e6b84f",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad3d796_809b5866",
@@ -133,6 +258,30 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "`const_cast\u003cuint8_t*\u003e`. Once we have that, I don\u0027t think the `/*nonconst*/` comments are doing anything useful.\n\nBut the comment we do need is an answer to: What is going on with this cast? Is the verified code not const-correct??",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b466f8fa_a22e7521",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Ack, updated to a `const_cast` I think this was leftover from the C code.\n\nTowards the question of why we need non-const here: Karamel right now doesn\u0027t generate `const`. If I understand correctly, this is historic. However, we have that information now and will look into generating `const` for immutable slices from Rust.",
+      "parentUuid": "6ad3d796_809b5866",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -166,6 +315,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ea8bd3_011c3383",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d36672c_68115d5a",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4c443c_9625d6af",
@@ -179,6 +352,30 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "What is going on with these casts? While, admittedly, the thing we\u0027re doing with the external vs. internal struct types is already strict-aliasing-violating (I would like to fix this at some point), writing a byte buffer as a random struct is a strict aliasing violating and forbidden in C and C++. And unlike the external/internal struct type business, we cannot fix this by judicious application of `std::start_lifetime_as` or giving up on letting the caller allocate the private key. (Honestly, giving up on that is probably the way to go. Everyone will want to malloc it anyway.) The public key is an array that is owned by the caller and we need to treat it as such.\n\nFor background, read up on strict aliasing. See also https://boringssl.googlesource.com/boringssl/+/refs/heads/main/API-CONVENTIONS.md#:~:text\u003dFor%20purposes%20of%20C%20and%20C%2B%2B%27s%20strict%20aliasing%20requirements\n\n(While we do have known strict aliasing bugs, I don\u0027t want to add things that will make it impossible for us to fix this. Since problems in formally verified code are much, much expensive to fix after the fact, the bar here is higher.)",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d5ba35_4ce05f56",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Ack. We\u0027ll change these casts to copy the values out, like we do for the avx2 variant already.",
+      "parentUuid": "8f4c443c_9625d6af",
       "range": {
         "startLine": 76,
         "startChar": 5,
@@ -223,6 +420,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1486b5_084e060a",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3caf5008_b5ec5f93",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a2b884_d7bf8a44",
@@ -236,6 +451,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "What is this comment referring to? The next line is a `return 1` not writing out the public key.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4968ae1e_03d455e4",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Oops, this line somehow moved too far down.",
+      "parentUuid": "d5a2b884_d7bf8a44",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -286,6 +519,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13147fdb_f1410051",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d738ac7f_900ebd2e",
+      "range": {
+        "startLine": 207,
+        "startChar": 25,
+        "endLine": 207,
+        "endChar": 36
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1db5606_f9b074fc",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23d48484_902a7496",
+      "range": {
+        "startLine": 207,
+        "startChar": 14,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e544526_ca2f2396",
@@ -299,6 +580,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770e0840_e1bc5cbc",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3e544526_ca2f2396",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -322,6 +621,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d550c19_39b357b6",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Ack, can we run this on CI?",
+      "parentUuid": "b32cef82_dfd413cd",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1832b9f_59fa1e2e",
         "filename": "crypto/mlkem/libcrux_mlkem.h",
         "patchSetId": 7
@@ -333,6 +650,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Per https://boringssl.googlesource.com/boringssl/+/refs/heads/main/CONTRIBUTING.md#copyright-headers, we\u0027ve since switched this \"The BoringSSL Authors\".",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1a98b6_933ccf9d",
+        "filename": "crypto/mlkem/libcrux_mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1832b9f_59fa1e2e",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -354,6 +689,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15a9c82_9467a238",
+        "filename": "crypto/mlkem/libcrux_mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4ca28b4_4a810fce",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e02d9f_8cd4b32f",
@@ -367,6 +720,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Are you actually using this header?",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6335246_db844ca6",
+        "filename": "crypto/mlkem/libcrux_mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88e02d9f_8cd4b32f",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -388,6 +759,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6aabdcd_dd23048d",
+        "filename": "crypto/mlkem/libcrux_mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "890e4085_b2347830",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0f30eab_718cbdc6",
@@ -405,6 +794,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb90449_48f5dbf1",
+        "filename": "crypto/mlkem/libcrux_mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0f30eab_718cbdc6",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06645c01_b87ca5c8",
@@ -418,6 +825,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Mentioned in the email thread, but highly-aligned types in public types are... not really a thing that works.",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fdb8b6_37fadfe9",
+        "filename": "include/openssl/mlkem.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06645c01_b87ca5c8",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -456,6 +881,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a841cbe_9a9376a4",
+        "filename": "third_party/libcrux/README.chromium",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cbbca81a_5db7e125",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc4e192_56425d73",
@@ -473,6 +916,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069c8789_d2837831",
+        "filename": "third_party/libcrux/README.chromium",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3fc4e192_56425d73",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "045cef75_e98c0572",
@@ -486,6 +947,30 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "Can this be prefixed so you\u0027re not stomping over the global namespace as a library embedded in something else?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854eab03_fc464019",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "Yes, we will update the code generation and add prefix this.",
+      "parentUuid": "045cef75_e98c0572",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -521,6 +1006,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8d90e5d_190dae65",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "BoringSSL never interacts with these slices but calls the APIs with fixed sized values. Thus, we shouldn\u0027t have any issues where BoringSSL calls this with a NULL pointer.\n\nWe prove panic freedom in Rust. This, combined with the fact that we only call into the libcrux code with fixed sized values, I don\u0027t see how we could produce a NULL + 0. That being said, if the compiler is fine with it, I don\u0027t think that the code relies on the fact that ptr !\u003d NULL. This comment is written with the C flaw in mind.\n\nSince this header is used for both C and C++, guarding against some NULL + 0 issues on older C compilers. But we will update the comment here too.",
+      "parentUuid": "9aa0d26b_0d72736f",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6fb1670_e4c9a1da",
         "filename": "third_party/libcrux/libcrux_mlkem768_portable.h",
         "patchSetId": 7
@@ -532,6 +1041,24 @@
       "writtenOn": "2025-03-11T03:12:54Z",
       "side": 1,
       "message": "How hard is it to customize how this code gets emitted? While we do not currently have this requirement, we will likely need to give everything C++ linkage in the future, to so that `inline namespace` can be used to rename the symbols. (Being able to prefix symbols and multiply link BoringSSL is a frequent request and useful.)",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db09b7d0_00588061",
+        "filename": "third_party/libcrux/libcrux_mlkem768_portable.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-03-11T20:10:59Z",
+      "side": 1,
+      "message": "We can certainly customize the code, it depends on what exactly should be changed.\n\nDo you want to drop the `extern \"C\"` here? I think that\u0027s something we can\u0027t do right now, but something that should be doable without too much effort. We\u0027ll look into it.",
+      "parentUuid": "c6fb1670_e4c9a1da",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
