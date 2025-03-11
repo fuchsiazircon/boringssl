@@ -1,0 +1,5 @@
+This is an extraction of the certs/ and crls/ directory from the PKITS_data.zip
+test suite provided by NIST.
+
+pkits_testcases-inl.h is generated from the test descriptions in PKITS.pdf
+using generate_tests.py.
