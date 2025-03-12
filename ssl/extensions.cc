@@ -2694,30 +2694,39 @@ static bool ext_trust_anchors_parse_clienthello(SSL_HANDSHAKE *hs,
 
 static bool ext_trust_anchors_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
   SSL *const ssl = hs->ssl;
-  const auto &creds = hs->config->cert->credentials;
-  if (ssl_protocol_version(ssl) < TLS1_3_VERSION ||
-      // Check if any credentials have trust anchor IDs.
-      std::none_of(creds.begin(), creds.end(), [](const auto &cred) {
-        return !cred->trust_anchor_id.empty();
-      })) {
+  if (ssl_protocol_version(ssl) < TLS1_3_VERSION) {
     return true;
   }
-  CBB contents, list;
-  if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) ||  //
-      !CBB_add_u16_length_prefixed(out, &contents) ||  //
-      !CBB_add_u16_length_prefixed(&contents, &list)) {
+
+  CBB list;
+  if (!CBB_init(&list, 32)) {
     return false;
   }
+  const auto &creds = hs->config->cert->credentials;
   for (const auto &cred : creds) {
     if (!cred->trust_anchor_id.empty()) {
-      CBB child;
-      if (!CBB_add_u8_length_prefixed(&list, &child) ||  //
-          !CBB_add_bytes(&child, cred->trust_anchor_id.data(),
-                         cred->trust_anchor_id.size()) ||
-          !CBB_flush(&list)) {
-        return false;
+      uint16_t out_sigalg;
+      if (tls1_choose_signature_algorithm(hs, cred.get(), &out_sigalg)) {
+        CBB child;
+        if (!CBB_add_u8_length_prefixed(&list, &child) ||  //
+            !CBB_add_bytes(&child, cred->trust_anchor_id.data(),
+                           cred->trust_anchor_id.size()) ||
+            !CBB_flush(&list)) {
+          return false;
+        }
       }
     }
+  }
+  if (CBB_len(&list) == 0) {
+    return true;
+  }
+
+  CBB contents;
+  if (!CBB_add_u16(out, TLSEXT_TYPE_trust_anchors) ||  //
+      !CBB_add_u16_length_prefixed(out, &contents) ||  //
+      !CBB_add_u16(&contents, CBB_len(&list)) ||       //
+      !CBB_add_bytes(&contents, CBB_data(&list), CBB_len(&list))) {
+    return false;
   }
   return CBB_flush(out);
 }
