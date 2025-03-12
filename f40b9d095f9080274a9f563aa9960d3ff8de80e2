@@ -16,6 +16,24 @@
       "message": "That\u0027s pretty awful, when it\u0027s basically programmer error. eating null in a not null safe function is supposed to crash. \n\nI am presuming you have already determined you can\u0027t get away with telling them that and we\u0027re stuck with this \"you should check for null everywhere\" panacea leaking in. \n\nSo I am booping it under duress.",
       "revId": "f40b9d095f9080274a9f563aa9960d3ff8de80e2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6f5976_32190aa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-12T22:28:05Z",
+      "side": 1,
+      "message": "I see it\u0027s now contained to fips and am  ok :)",
+      "parentUuid": "28001ea2_d5afd8e6",
+      "revId": "f40b9d095f9080274a9f563aa9960d3ff8de80e2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
