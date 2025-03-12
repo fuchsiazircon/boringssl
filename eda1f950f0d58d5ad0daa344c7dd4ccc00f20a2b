@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ca7673_a804dbba",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-12T20:12:31Z",
+      "side": 1,
+      "message": "Meaning we won\u0027t send the extension if there is nothing usable. I\u0027m *not sure* if this is what we want and we should probaby specify in the draft. \n\nAssuming we have a client that sends a list, we as the server have trust anchor id\u0027s and we find no match (so we will not send the empty extension in a certificate message indicting support) and we then look through what we had compared to what the client supports. We now knock out everything we have, and we do not indicate we support the extension at all. \n\nDo we want to send an *empty* list in this case instead, so that the client is aware that the server supports TAI, but can\u0027t pick anything with what the client is supporting in the handshake?",
+      "revId": "eda1f950f0d58d5ad0daa344c7dd4ccc00f20a2b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
