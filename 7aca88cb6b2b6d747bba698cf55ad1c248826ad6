@@ -639,6 +639,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53581554_454f5255",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-03-12T16:29:06Z",
+      "side": 1,
+      "message": "Not in time for your CL -- it has been a wishlist item for a while, pending nontrivial infrastructure work.",
+      "parentUuid": "4d550c19_39b357b6",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1832b9f_59fa1e2e",
         "filename": "crypto/mlkem/libcrux_mlkem.h",
         "patchSetId": 7
