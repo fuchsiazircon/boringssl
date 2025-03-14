@@ -18,6 +18,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <algorithm>
+
 #include <openssl/err.h>
 #include <openssl/mem.h>
 
@@ -30,12 +32,8 @@
 static void bn_mul_normal(BN_ULONG *r, const BN_ULONG *a, size_t na,
                           const BN_ULONG *b, size_t nb) {
   if (na < nb) {
-    size_t itmp = na;
-    na = nb;
-    nb = itmp;
-    const BN_ULONG *ltmp = a;
-    a = b;
-    b = ltmp;
+    std::swap(na, nb);
+    std::swap(a, b);
   }
   BN_ULONG *rr = &(r[na]);
   if (nb == 0) {
@@ -156,47 +154,32 @@ static int bn_mul_impl(BIGNUM *r, const BIGNUM *a, const BIGNUM *b,
     return 1;
   }
 
-  int ret = 0, i, top;
+  bssl::BN_CTXScope scope(ctx);
   BIGNUM *rr;
-  BN_CTX_start(ctx);
   if (r == a || r == b) {
     rr = BN_CTX_get(ctx);
     if (rr == NULL) {
-      goto err;
+      return 0;
     }
   } else {
     rr = r;
   }
   rr->neg = a->neg ^ b->neg;
 
-  i = al - bl;
-  if (i == 0) {
-    if (al == 8) {
-      if (!bn_wexpand(rr, 16)) {
-        goto err;
-      }
-      rr->width = 16;
-      bn_mul_comba8(rr->d, a->d, b->d);
-      goto end;
-    }
+  int rl = al + bl;
+  if (!bn_wexpand(rr, rl)) {
+    return 0;
   }
+  rr->width = rl;
+  // TODO(crbug.com/42290433): Although this function is called |bn_mul_small|,
+  // it has no size constraint. When the other size constraints are removed,
+  // come up with a new convention for low-level bignum operations.
+  bn_mul_small(rr->d, rl, a->d, al, b->d, bl);
 
-  top = al + bl;
-  if (!bn_wexpand(rr, top)) {
-    goto err;
-  }
-  rr->width = top;
-  bn_mul_normal(rr->d, a->d, al, b->d, bl);
-
-end:
   if (r != rr && !BN_copy(r, rr)) {
-    goto err;
+    return 0;
   }
-  ret = 1;
-
-err:
-  BN_CTX_end(ctx);
-  return ret;
+  return 1;
 }
 
 int BN_mul(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx) {
@@ -221,11 +204,13 @@ int bn_mul_consttime(BIGNUM *r, const BIGNUM *a, const BIGNUM *b, BN_CTX *ctx) {
 
 void bn_mul_small(BN_ULONG *r, size_t num_r, const BN_ULONG *a, size_t num_a,
                   const BN_ULONG *b, size_t num_b) {
+  assert(r != a && r != b);
   if (num_r != num_a + num_b) {
     abort();
   }
-  // TODO(davidben): Should this call |bn_mul_comba4| too? |BN_mul| does not
-  // hit that code.
+  // TODO(davidben): Should this call |bn_mul_comba4| too? OpenSSL disabled it
+  // without explanation in 775c63fc023cbe1f2f6c2f512482a52986f55753. Either
+  // re-enable it or remove |bn_mul_comba4|.
   if (num_a == 8 && num_b == 8) {
     bn_mul_comba8(r, a, b);
   } else {
