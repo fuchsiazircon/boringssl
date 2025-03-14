@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04722ec6_61715292",
+        "filename": "crypto/fipsmodule/bn/mul.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-14T18:22:08Z",
+      "side": 1,
+      "message": "This is very silly, but I\u0027ve intentionally left it alone for now. Long run we\u0027ll want to slice this differently to avoid the `BN_CTX` dependency, but that\u0027s for later.",
+      "revId": "c3787004b567a13f0ce6588d705baa1bf749b428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
