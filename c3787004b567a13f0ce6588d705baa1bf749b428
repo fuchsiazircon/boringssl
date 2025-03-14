@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe38b870_ae54a698",
+        "filename": "crypto/fipsmodule/bn/mul.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-14T18:25:04Z",
+      "side": 1,
+      "message": "It occurs to me we could avoid having scratch space at all if we integrated the squaring pass with the adding pass...",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 31
+      },
+      "revId": "c3787004b567a13f0ce6588d705baa1bf749b428",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04722ec6_61715292",
         "filename": "crypto/fipsmodule/bn/mul.cc.inc",
         "patchSetId": 3
