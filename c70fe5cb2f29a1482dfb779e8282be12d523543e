@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9456284e_9754f108",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-14T18:03:26Z",
+      "side": 1,
+      "message": "Turns out this is just wrong and the 64-bit implementations do not handle num \u003d 1 either. Looking back at OpenSSL, they generically guard everything on num \u003e 1. So there is no opportunity (without significantly more plumbing to capture a \u003e\u003d 128-bit invariant) for the compiler to delete code.",
+      "range": {
+        "startLine": 15,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c70fe5cb2f29a1482dfb779e8282be12d523543e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623db131_be0be65e",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-14T18:03:26Z",
+      "side": 1,
+      "message": "This isn\u0027t right. See commit message comment. Given the limits work out to \u003e\u003d 128 bits on all but 32-bit Arm (where we can technically do \u003e\u003d 64 bits but this not useful), this can be a much simpler fix that just retains the original bound.",
+      "revId": "c70fe5cb2f29a1482dfb779e8282be12d523543e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
