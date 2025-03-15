@@ -1139,6 +1139,7 @@ set(
 set(
   PKI_SOURCES
 
+  include/openssl/pki/verify_c.cc
   pki/cert_error_id.cc
   pki/cert_error_params.cc
   pki/cert_errors.cc
@@ -1182,6 +1183,7 @@ set(
   include/openssl/pki/ocsp.h
   include/openssl/pki/signature_verify_cache.h
   include/openssl/pki/verify.h
+  include/openssl/pki/verify_c.h
   include/openssl/pki/verify_error.h
 )
 
@@ -2710,6 +2712,7 @@ set(
   rust/bssl-crypto/src/mem.rs
   rust/bssl-crypto/src/mldsa.rs
   rust/bssl-crypto/src/mlkem.rs
+  rust/bssl-crypto/src/pki.rs
   rust/bssl-crypto/src/rand.rs
   rust/bssl-crypto/src/rsa.rs
   rust/bssl-crypto/src/scoped.rs
