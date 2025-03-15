@@ -126,6 +126,12 @@ fn main() {
 
     println!(
         "cargo:rustc-link-search=native={}",
+        bssl_build_dir.join("pki").display()
+    );
+    println!("cargo:rustc-link-lib=static=pki");
+
+    println!(
+        "cargo:rustc-link-search=native={}",
         bssl_sys_build_dir.display()
     );
     println!("cargo:rustc-link-lib=static=rust_wrapper");

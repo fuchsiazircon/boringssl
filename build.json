@@ -617,6 +617,7 @@
             "pki/trust_store_collection.cc",
             "pki/trust_store_in_memory.cc",
             "pki/verify.cc",
+            "pki/verify_c.cc",
             "pki/verify_certificate_chain.cc",
             "pki/verify_error.cc",
             "pki/verify_name_match.cc",
@@ -627,6 +628,7 @@
             "include/openssl/pki/ocsp.h",
             "include/openssl/pki/signature_verify_cache.h",
             "include/openssl/pki/verify.h",
+            "include/openssl/pki/verify_c.h",
             "include/openssl/pki/verify_error.h"
         ],
         "internal_hdrs": [
