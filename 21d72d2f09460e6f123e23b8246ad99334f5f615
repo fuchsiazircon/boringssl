@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbac17f_e169c8c2",
+        "filename": "crypto/dsa/dsa.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:36:04Z",
+      "side": 1,
+      "message": "```suggestion\n              \"Max DSA size too big for Montgomery arithmetic\");\n```",
+      "revId": "21d72d2f09460e6f123e23b8246ad99334f5f615",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35877d2a_dfda9240",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:36:04Z",
+      "side": 1,
+      "message": "```suggestion\n// BN_MONTGOMERY_MAX_WORDS is the maximum number of words allowed in a |BIGNUM|\n```",
+      "range": {
+        "startLine": 266,
+        "startChar": 42,
+        "endLine": 266,
+        "endChar": 47
+      },
+      "revId": "21d72d2f09460e6f123e23b8246ad99334f5f615",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67179fa_969a997a",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:36:04Z",
+      "side": 1,
+      "message": "So is this comment still appropriate here or we just don\u0027t care anymore? delete it?",
+      "range": {
+        "startLine": 268,
+        "startChar": 31,
+        "endLine": 269,
+        "endChar": 31
+      },
+      "revId": "21d72d2f09460e6f123e23b8246ad99334f5f615",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ea180f_8d64e3d4",
+        "filename": "crypto/fipsmodule/dh/check.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:36:04Z",
+      "side": 1,
+      "message": "```suggestion\n              \"Max DH size too big for Montgomery arithmetic\");\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "21d72d2f09460e6f123e23b8246ad99334f5f615",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3b3902_de6537b6",
+        "filename": "crypto/fipsmodule/rsa/rsa_impl.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:36:04Z",
+      "side": 1,
+      "message": "```suggestion\n              \"Max RSA size too big for Montgomery arithmetic\");\n```",
+      "revId": "21d72d2f09460e6f123e23b8246ad99334f5f615",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
