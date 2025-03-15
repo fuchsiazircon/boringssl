@@ -587,6 +587,7 @@
     },
     "pki": {
         "srcs": [
+            "include/openssl/pki/verify_c.cc",
             "pki/cert_error_id.cc",
             "pki/cert_error_params.cc",
             "pki/cert_errors.cc",
@@ -627,6 +628,7 @@
             "include/openssl/pki/ocsp.h",
             "include/openssl/pki/signature_verify_cache.h",
             "include/openssl/pki/verify.h",
+            "include/openssl/pki/verify_c.h",
             "include/openssl/pki/verify_error.h"
         ],
         "internal_hdrs": [
