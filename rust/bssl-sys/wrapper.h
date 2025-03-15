@@ -78,5 +78,6 @@
 #include <openssl/x509.h>
 #include <openssl/x509_vfy.h>
 #include <openssl/x509v3.h>
+#include <openssl/pki/verify_c.h>
 
 #include "rust_wrapper.h"

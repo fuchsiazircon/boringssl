@@ -719,6 +719,7 @@ target_link_libraries(bssl ssl crypto)
 copy_post_build(crypto crypto crypto_test urandom_test)
 copy_post_build(ssl ssl ssl_test)
 copy_post_build(decrepit decrepit decrepit_test)
+copy_post_build(pki pki pki_test)
 copy_post_build(tool bssl)
 
 if(FUZZ)
