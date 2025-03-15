@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69211818_a22809d3",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:44:55Z",
+      "side": 1,
+      "message": "Not really, because it now returns void.",
+      "range": {
+        "startLine": 278,
+        "startChar": 41,
+        "endLine": 279,
+        "endChar": 42
+      },
+      "revId": "cc4c70524b2986b4fa68ee0bfeddb13d02fb9de5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d3d596_c88b924e",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T09:44:55Z",
+      "side": 1,
+      "message": "(Do we need to say anything here that you\u0027ll get effectively UB if you go outside\nthis range so callers are expected to have checked this?)",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 14
+      },
+      "revId": "cc4c70524b2986b4fa68ee0bfeddb13d02fb9de5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
