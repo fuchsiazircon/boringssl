@@ -87,6 +87,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd5982d_99cc0bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-15T05:12:21Z",
+      "side": 1,
+      "message": "Went ahead and finished this up. There was less to do than I thought; I thought the 64-bit ones tolerated num \u003d\u003d 1, but actually they don\u0027t.",
+      "parentUuid": "c1224a55_fbf94faa",
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d22e8a_3d71c6b7",
@@ -124,6 +142,30 @@
       "side": 1,
       "message": "Ah thanks! So it was the neon one rather than the nohw one. And I guess the pointer is just because something in the iteration (I haven\u0027t checked) happened to leave a pointer to one of the buffers in `r0`.\n\nGiven that the 64-bit ones seem to tolerate all sizes, I agree this makes sense. For the C side, we probably should arrange for a more accurate check than the current 128-bit one, so the static linker can delete the fallback on 32-bit.\n\nIt would also be nice to disentangle `bn_mul_mont` being conditionally available, the `BIGNUM` vs \"small\" flows, etc. Now that we have a tighter (TBH still not tight enough!) limit on Montgomery values, we probably can rejigger this.\n\nGot to get some other thing done right now, but I\u0027ll be stepping into BIGNUM in not too long, so I\u0027ll play with this then.",
       "parentUuid": "87d22e8a_3d71c6b7",
+      "range": {
+        "startLine": 711,
+        "startChar": 1,
+        "endLine": 711,
+        "endChar": 18
+      },
+      "revId": "7841e64d9f9757685ad122d6c244962f625c3022",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6d07e2_68c292d8",
+        "filename": "crypto/fipsmodule/bn/asm/armv4-mont.pl",
+        "patchSetId": 1
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-15T05:12:21Z",
+      "side": 1,
+      "message": "Turns out I was wrong. This isn\u0027t true:\n\n\u003e Given that the 64-bit ones seem to tolerate all sizes.",
+      "parentUuid": "a2289f4d_887b6212",
       "range": {
         "startLine": 711,
         "startChar": 1,
