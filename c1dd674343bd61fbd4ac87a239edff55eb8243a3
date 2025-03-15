@@ -16,6 +16,24 @@
       "message": "Hmm, we\u0027ve generally assumed `\u003copenssl/foo.h\u003e` always provides `\u003copenssl/base.h\u003e` and that `\u003copenssl/base.h\u003e` always provides `\u003cstdint.h\u003e` and `\u003cstddef.h\u003e`. I wonder if this is something we should fix with IWYU pragmas...",
       "revId": "c1dd674343bd61fbd4ac87a239edff55eb8243a3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03915eb_377e667d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-15T16:11:03Z",
+      "side": 1,
+      "message": "WDYT about https://boringssl-review.googlesource.com/c/boringssl/+/77687",
+      "parentUuid": "df030c3c_8ace84f5",
+      "revId": "c1dd674343bd61fbd4ac87a239edff55eb8243a3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
