@@ -16,6 +16,24 @@
       "message": "Meaning we won\u0027t send the extension if there is nothing usable. I\u0027m *not sure* if this is what we want and we should probaby specify in the draft. \n\nAssuming we have a client that sends a list, we as the server have trust anchor id\u0027s and we find no match (so we will not send the empty extension in a certificate message indicting support) and we then look through what we had compared to what the client supports. We now knock out everything we have, and we do not indicate we support the extension at all. \n\nDo we want to send an *empty* list in this case instead, so that the client is aware that the server supports TAI, but can\u0027t pick anything with what the client is supporting in the handshake?",
       "revId": "eda1f950f0d58d5ad0daa344c7dd4ccc00f20a2b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998a2fe8_4ae36183",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-15T10:15:29Z",
+      "side": 1,
+      "message": "I\u0027m trying to come up with my mind of a valid reason a client would send a list of sigalgs, with a set of Trust anchors, and then when getting the default cred back, being able to distinguish between the server did not support trust anchors at all, to the server just was not able to do the handshake within what the client supported with the trust anchors it had?\n\n- I could retry with different sigalgs - OR - I could retry with a different set of TAI\u0027s, assuming I knew the server actually supported trust anchors and I did not choose to send my full set. (Maybe it advertised 143 TAI\u0027s in the DNS and I chose to only pick 10 of them to send and guessed badly).  So I am convincing myself that if we can not choose any TAI\u0027s but support TAI we should send the empty extension here.",
+      "parentUuid": "71ca7673_a804dbba",
+      "revId": "eda1f950f0d58d5ad0daa344c7dd4ccc00f20a2b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
