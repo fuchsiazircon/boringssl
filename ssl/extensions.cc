@@ -20,6 +20,7 @@
 #include <string.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <utility>
 
 #include <openssl/aead.h>
@@ -34,6 +35,7 @@
 #include <openssl/mem.h>
 #include <openssl/nid.h>
 #include <openssl/rand.h>
+#include <openssl/tls1.h>
 
 #include "../crypto/internal.h"
 #include "../crypto/spake2plus/internal.h"

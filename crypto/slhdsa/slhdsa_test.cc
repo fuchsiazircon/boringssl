@@ -22,6 +22,7 @@
 #include <openssl/obj.h>
 #include <openssl/slhdsa.h>
 
+#include "../fipsmodule/bcm_interface.h"
 #include "../fipsmodule/slhdsa/params.h"
 #include "../test/file_test.h"
 #include "../test/test_util.h"

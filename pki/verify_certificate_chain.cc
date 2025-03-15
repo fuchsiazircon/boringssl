@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cstddef>
 
 #include <openssl/base.h>
 #include "cert_error_params.h"

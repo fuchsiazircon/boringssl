@@ -12,11 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <openssl/base.h>
 #include <openssl/bn.h>
+#include <openssl/err.h>
 
 #include <assert.h>
 
-#include <openssl/err.h>
+#include <cstddef>
 
 #include "../fipsmodule/bn/internal.h"
 
