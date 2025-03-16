@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f02ce3a_f469b9eb",
+        "filename": "crypto/cipher/e_aesgcmsiv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T07:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395ce87d_3e967010",
+      "revId": "e6ef816894c1e25ef23a1af6d040dc7c3727210d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2fb16b9_d411ddf3",
@@ -41,6 +59,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6248bdda_82d14560",
+        "filename": "crypto/cipher/e_aesgcmsiv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T07:33:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fb16b9_d411ddf3",
+      "range": {
+        "startLine": 664,
+        "startChar": 5,
+        "endLine": 664,
+        "endChar": 24
+      },
+      "revId": "e6ef816894c1e25ef23a1af6d040dc7c3727210d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66de0393_872e6f36",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-02-12T03:32:50Z",
       "side": 1,
       "message": "Kinda weird to close the anonymous namespace only to immediately open it again. 😊 Though I guess this is a style thing that we should figure out...\n\nHistorically, we\u0027d preferred `static` for functions, even though C++ had another way to say it. But we were also sloppy about types. Then we started needing to mark types, and I guess Adam wrapped only the types in the anonymous namespace.\n\nAnd now this CL is doing a mix of a more C++ style throughout, but it\u0027s getting mixed with another style.",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 11
+      },
+      "revId": "e6ef816894c1e25ef23a1af6d040dc7c3727210d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7793b0b5_dc170ce2",
+        "filename": "crypto/cipher/e_aesgcmsiv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T07:33:46Z",
+      "side": 1,
+      "message": "rototilled -- icky",
+      "parentUuid": "66de0393_872e6f36",
       "range": {
         "startLine": 740,
         "startChar": 0,
