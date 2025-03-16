@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f1c405_8a37750b",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd27755_c17b10ef",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc26d0f2_8ab2c3f8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-16T08:04:24Z",
       "side": 1,
       "message": "(Does this build right now?)\n\n```suggestion\n  assert_within(start, reinterpret_cast\u003cconst void *\u003e(BCM_aes_encrypt), end);\n```",
+      "range": {
+        "startLine": 201,
+        "startChar": 54,
+        "endLine": 201,
+        "endChar": 69
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0693773d_397479c9",
+        "filename": "crypto/fipsmodule/bcm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc26d0f2_8ab2c3f8",
       "range": {
         "startLine": 201,
         "startChar": 54,
@@ -70,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2f9b44_006d0332",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2738cd0_669dd3b5",
+      "range": {
+        "startLine": 797,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 34
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c8186d_b23b85b1",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-16T08:04:24Z",
       "side": 1,
       "message": "```suggestion\n// BCM_aes_decrypt decrypts a single block from |in| to |out| with |key|. The\n// |in| and |out| pointers may overlap.\n```",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 34
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5692a0b1_66d41f72",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c8186d_b23b85b1",
       "range": {
         "startLine": 801,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a910d13_2154a629",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86816803_4393f579",
+      "range": {
+        "startLine": 806,
+        "startChar": 3,
+        "endLine": 806,
+        "endChar": 22
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2449a7d0_c2f34d79",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-03-16T08:04:24Z",
       "side": 1,
       "message": "BCM_aes_set_decrypt_key and then clang-format",
+      "range": {
+        "startLine": 813,
+        "startChar": 3,
+        "endLine": 813,
+        "endChar": 22
+      },
+      "revId": "a02bdea8d97842b1822cc7e59ab3e02f18d63d6b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b7746e_26cbfa03",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T08:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2449a7d0_c2f34d79",
       "range": {
         "startLine": 813,
         "startChar": 3,
