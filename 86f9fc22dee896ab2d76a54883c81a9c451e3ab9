@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907ed549_3e1ca95a",
+        "filename": "crypto/aes/aes.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-16T08:09:45Z",
+      "side": 1,
+      "message": "Optional: I see you removed the AES_encrypt function pointer parameter (fine by me!). TBH, if we\u0027re going to do that, we could go a step further and just\n\n1. Move this wrapper into cfb.cc\n2. Inline CRYPTO_cfb128_encrypt into AES_cfb128_encrypt\n\nThen we don\u0027t need to declare this random helper function in internal.h and everything.",
+      "revId": "86f9fc22dee896ab2d76a54883c81a9c451e3ab9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
