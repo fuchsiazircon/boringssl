@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80b2b50_a82ac551",
+        "filename": "crypto/aes/aes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2bc290_10bd847a",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da1c16e0_a6b2e3e6",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-12T03:29:40Z",
       "side": 1,
       "message": "Hmm, we weren\u0027t previously setting the silly LED on these. Not sure off hand: do individual AES block operations count as operations here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edfb723_3c469006",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Ahh yes, this is far too low level to make that decision, I suppose that means that these come back \"not approved\"",
+      "parentUuid": "da1c16e0_a6b2e3e6",
       "range": {
         "startLine": 30,
         "startChar": 25,
@@ -75,6 +117,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d852957e_c545da43",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "984e6de5_8ddb644d",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7910280_1092bf9c",
@@ -92,6 +152,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7de86e4_e935b88c",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7910280_1092bf9c",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e85019f_136157f0",
@@ -105,6 +183,24 @@
       "writtenOn": "2025-02-12T03:29:40Z",
       "side": 1,
       "message": "```suggestion\n  return bcm_status::approved;\n```",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52fff34_723f2a20",
+        "filename": "crypto/fipsmodule/aes/aes.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e85019f_136157f0",
       "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -132,6 +228,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3098108_84b72964",
+        "filename": "crypto/fipsmodule/aes/internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aad25ef_f3288259",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81a5933_9b58dcaa",
@@ -149,6 +269,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c141af_22588e36",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81a5933_9b58dcaa",
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c7fc5f_da6a668f",
@@ -162,6 +300,30 @@
       "writtenOn": "2025-02-12T03:29:40Z",
       "side": 1,
       "message": "Nit: `BCM_aes_encrypt`, etc., to match the other functions",
+      "range": {
+        "startLine": 730,
+        "startChar": 30,
+        "endLine": 730,
+        "endChar": 45
+      },
+      "revId": "ebb9853f5f0a9172548cba21cc0dc1e030055274",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394d7cbc_d2ec000c",
+        "filename": "crypto/fipsmodule/bcm_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-16T04:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c7fc5f_da6a668f",
       "range": {
         "startLine": 730,
         "startChar": 30,
