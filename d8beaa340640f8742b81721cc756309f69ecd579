@@ -16,6 +16,24 @@
       "message": "\u003e Also, make both functions just execute vzeroupper unconditionally, so\nthat it won\u0027t be missed again.  It\u0027s actually only 1 cycle on the CPUs\nthis code runs on, and it no longer seems worth executing conditionally.\n\nIs it intentional that `gcm_gmult_vpclmulqdq_avx10` and `gcm_gmult_vpclmulqdq_avx2` avoid calling vzeroupper? If so, I think it is worth adding a comment to each of them.\n\n(Also, `gcm_gmult_vpclmulqdq_avx2` is in the middle of its file, but `gcm_gmult_vpclmulqdq_avx10` is at the end of its file, so it is harder to do a side-by-side comparison of those two functions than it is to compare the rest of the AVX10 vs. AVX2 implementation.)\n\nI have read that there are other reasons, especially for AVX512, to do vzeroupper at the end of an AVX512-using function as some CPUs may have a separate bit indicating that the upper halves of AVX registers are dirty for the purpose of OS context switching save/restore logic, that is different than the dirty tracking for the SSE/AVX transition. I ran out of time researching this but by the same logic as quoted from the commit message above, it seems putting a vzeroupper in these functions may be beneficial.\n\nFurther, perhaps it would be better to put the `vzeroupper` at the end of `_end_func`, notably after the Win64 XMM restoring logic. Then the `vzeroupper` would be after the last VEX-encoded instruction which would avoid having to research which VEX-encoded instructions reset the dirty bit(s).",
       "revId": "d8beaa340640f8742b81721cc756309f69ecd579",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11679630_30a63387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-17T20:58:26Z",
+      "side": 1,
+      "message": "\u003e Is it intentional that gcm_gmult_vpclmulqdq_avx10 and gcm_gmult_vpclmulqdq_avx2 avoid calling vzeroupper? If so, I think it is worth adding a comment to each of them.\n\nYes, since they use only xmm registers.  vzeroupper is only needed if you write to ymm or zmm registers.\n\n\u003e (Also, gcm_gmult_vpclmulqdq_avx2 is in the middle of its file, but gcm_gmult_vpclmulqdq_avx10 is at the end of its file, so it is harder to do a side-by-side comparison of those two functions than it is to compare the rest of the AVX10 vs. AVX2 implementation.)\n\nYes, they ended up in slightly different places due to the avx10 code being (originally) split into avx10_256 and avx10_512 versions.  I\u0027ll fix that.\n\n\u003e I have read that there are other reasons, especially for AVX512, to do vzeroupper at the end of an AVX512-using function as some CPUs may have a separate bit indicating that the upper halves of AVX registers are dirty for the purpose of OS context switching save/restore logic, that is different than the dirty tracking for the SSE/AVX transition. I ran out of time researching this but by the same logic as quoted from the commit message above, it seems putting a vzeroupper in these functions may be beneficial.\n\nI don\u0027t see how this would result in vzeroupper being needed after writing to xmm registers only.\n\n\u003e Further, perhaps it would be better to put the vzeroupper at the end of _end_func, notably after the Win64 XMM restoring logic. Then the vzeroupper would be after the last VEX-encoded instruction which would avoid having to research which VEX-encoded instructions reset the dirty bit(s).\n\nThose instructions are writing to xmm registers, so vzeroupper is not needed after them.",
+      "parentUuid": "e90cc0b5_fe5199c8",
+      "revId": "d8beaa340640f8742b81721cc756309f69ecd579",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
