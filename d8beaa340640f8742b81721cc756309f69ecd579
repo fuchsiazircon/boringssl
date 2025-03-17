@@ -34,6 +34,24 @@
       "parentUuid": "e90cc0b5_fe5199c8",
       "revId": "d8beaa340640f8742b81721cc756309f69ecd579",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d42fc44_0a598d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11611
+      },
+      "writtenOn": "2025-03-17T21:18:49Z",
+      "side": 1,
+      "message": "But yes, just putting the vzeroupper in `_end_func` and not worrying about it anywhere else would certainly be a reasonable approach.  Though, one of the general guidelines I\u0027ve been trying to follow is that manually written asm should not be \"worse\" than what a compiler would generate.  This would go against that very slightly, since compilers do not generate vzeroupper in functions using xmm registers only.  But it would certainly be simpler.  I will consider it.",
+      "parentUuid": "11679630_30a63387",
+      "revId": "d8beaa340640f8742b81721cc756309f69ecd579",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
