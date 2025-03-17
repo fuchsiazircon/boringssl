@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821047aa_28919a7b",
+        "filename": "build.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-17T02:46:04Z",
+      "side": 1,
+      "message": "Suspect the Bazel bots break right now.\n\n```suggestion\n            \"crypto/aes/internal.h\",\n```",
+      "revId": "ab03f516bdff12c9ac6e0ce031b18c0398f61316",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
