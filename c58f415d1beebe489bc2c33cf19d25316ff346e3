@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559b877c_271b3643",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T00:21:08Z",
+      "side": 1,
+      "message": "I am *so* happy we started checking in the generated assembly code. Kinda annoying that we have to remember to run a script, but gosh does it make it easier to see this in review. :-)",
+      "revId": "c58f415d1beebe489bc2c33cf19d25316ff346e3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
