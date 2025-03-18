@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de79505_ea084799",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-18T11:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c0bc4e_9bf43633",
+      "revId": "f796ad4bbeb597debea89cab74197bb34b291298",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "930d7fa9_742bfda2",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-18T11:40:28Z",
       "side": 1,
       "message": "```suggestion\n    // 3) should have document signing and/or email protection\n```",
+      "range": {
+        "startLine": 309,
+        "startChar": 10,
+        "endLine": 309,
+        "endChar": 16
+      },
+      "revId": "f796ad4bbeb597debea89cab74197bb34b291298",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7445f0_15cd7486",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-18T11:57:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930d7fa9_742bfda2",
       "range": {
         "startLine": 309,
         "startChar": 10,
