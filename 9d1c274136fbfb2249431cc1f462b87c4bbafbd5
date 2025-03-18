@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92650a4b_17ee1023",
+        "filename": "pki/common_cert_errors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:24:09Z",
+      "side": 1,
+      "message": "```suggestion\n                     \"KeyUsage must have only the digitalSignature bit set for \"\n```\n\nTo match both RFC 5280 and the immediately preceding line.",
+      "range": {
+        "startLine": 34,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3280dd7_29e76fe2",
+        "filename": "pki/common_cert_errors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:24:09Z",
+      "side": 1,
+      "message": "```suggestion\n// The certificate is being used for RCS MLS but the required digitalSignature\n```\n\nTo match both RFC 5280 and the immediately preceding comment.",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454967f1_a0e0e11c",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:24:09Z",
+      "side": 1,
+      "message": "OK asserting it here, though it is a little odd that, e.g., we don\u0027t check it for TLS and instead assume the TLS library is checking this. (I.e. why isn\u0027t the MLS library checking it?)\n\n*shrug*",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19f7218_88928b40",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:24:09Z",
+      "side": 1,
+      "message": "This check wasn\u0027t very obvious to me. It specifically only works because `KEY_USAGE_BIT_DIGITAL_SIGNATURE` is bit 0. So we\u0027re checking that the caller gave us a BIT STRING of length 1. Probably worth a comment.",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
