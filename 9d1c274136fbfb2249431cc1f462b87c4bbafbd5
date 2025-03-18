@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a385e23_bbeaa540",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:34:43Z",
+      "side": 0,
+      "message": "Stray change?",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

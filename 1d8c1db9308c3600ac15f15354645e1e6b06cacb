@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5988166_8059eeaa",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-18T11:34:43Z",
+      "side": 1,
+      "message": "I think this library does outputs after inputs (per C++ style guide), even though the rest of BoringSSL is outputs before inputs.",
+      "revId": "1d8c1db9308c3600ac15f15354645e1e6b06cacb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
