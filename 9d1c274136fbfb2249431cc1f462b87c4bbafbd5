@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdb29f7_406a46f6",
+        "filename": "pki/common_cert_errors.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-18T11:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92650a4b_17ee1023",
+      "range": {
+        "startLine": 34,
+        "startChar": 50,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3280dd7_29e76fe2",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-18T11:24:09Z",
       "side": 1,
       "message": "```suggestion\n// The certificate is being used for RCS MLS but the required digitalSignature\n```\n\nTo match both RFC 5280 and the immediately preceding comment.",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f371dcfc_551ad522",
+        "filename": "pki/common_cert_errors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-18T11:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3280dd7_29e76fe2",
       "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2025-03-18T11:24:09Z",
       "side": 1,
       "message": "This check wasn\u0027t very obvious to me. It specifically only works because `KEY_USAGE_BIT_DIGITAL_SIGNATURE` is bit 0. So we\u0027re checking that the caller gave us a BIT STRING of length 1. Probably worth a comment.",
+      "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3f0c62_ad7e0c59",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-18T11:55:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19f7218_88928b40",
       "revId": "9d1c274136fbfb2249431cc1f462b87c4bbafbd5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
