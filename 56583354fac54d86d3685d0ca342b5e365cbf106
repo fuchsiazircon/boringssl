@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a706f6_1f7ecc20",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-19T14:22:40Z",
+      "side": 1,
+      "message": "clang-format\n\nI recommend hitting the gear and configuring Gerrit to use an 80 char width. Then it becomes very obvious when things aren\u0027t formatted. I\u0027ve also configured a ruler in my editor.",
+      "revId": "56583354fac54d86d3685d0ca342b5e365cbf106",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f21a97_822d4c29",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-19T14:22:40Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "56583354fac54d86d3685d0ca342b5e365cbf106",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
