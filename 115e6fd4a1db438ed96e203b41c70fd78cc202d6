@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60496367_1575ac6a",
+        "filename": "include/openssl/pki/verify_c.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 17301
+      },
+      "writtenOn": "2025-03-21T00:46:44Z",
+      "side": 1,
+      "message": "[boringssl q] Ideally, this C API is not part of the public API.",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
