@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dbf42a2_f763dc8d",
+        "filename": "include/openssl/pki/verify_c.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-21T02:31:13Z",
+      "side": 1,
+      "message": "given what I think we want to use this for this should probably be named BORINGSSL_RUST_certificate_verify_wrapper or something similarly obvious as to what should be using it. \n\nIt also needs a comment ahead of it that this is only for use from a rust binding, and is not something that should be called anywhere else - you should use the interface via openssl/pki/verify.h",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26e7252f_cedf9ab5",
         "filename": "rust/bssl-crypto/src/pki.rs",
         "patchSetId": 6
