@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c62663f_41ac8e71",
+        "filename": "include/openssl/pki/verify_c.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-21T03:54:06Z",
+      "side": 1,
+      "message": "I don\u0027t love the name of this file but perhaps wait for a full blown naming bikeshed with my co-conspiritors.  I think if we take this file into boringssl (as opposed to leaving it external in android) we want to clearly\nmake this part of the rust API and not something that would be considered to be called either publicly or from anywhere else in the library internally. \n\nSo maybe this file also belongs in the rust directory and not in pki if we leave it in boring.",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60496367_1575ac6a",
         "filename": "include/openssl/pki/verify_c.h",
         "patchSetId": 6
