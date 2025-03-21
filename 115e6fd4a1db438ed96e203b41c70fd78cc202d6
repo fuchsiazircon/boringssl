@@ -16,6 +16,41 @@
       "message": "[boringssl q] Ideally, this C API is not part of the public API.",
       "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c07d96_b4c25b8b",
+        "filename": "include/openssl/pki/verify_c.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-21T02:07:52Z",
+      "side": 1,
+      "message": "Which means possibly this should really just live with the rust stuff, and not be publically callable api to be abused by anyone in boring. while we may *have* to do this for a rust binding, I really don\u0027t think we want to support this for any other purpose",
+      "parentUuid": "60496367_1575ac6a",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b385ca7a_4067c29f",
+        "filename": "include/openssl/pki/verify_c.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-21T02:07:52Z",
+      "side": 1,
+      "message": "Assuming we pull this into boring, this is now I think the fourth copy of this enum we need to keep in sync for not exposing a lower level copy of the same thing..  While this is fine for now, I may wish to simply pull the one you end up doin the switch/match of same same *again* away by making the real API enum extern C for everyone.  because this has gotten silly.  \n\nPleas add a little comment here for TODO: Consider unifying the multiple copies of this. (and BTW, this is already out of sync) :)",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
