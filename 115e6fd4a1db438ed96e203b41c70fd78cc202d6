@@ -51,6 +51,23 @@
       "message": "Assuming we pull this into boring, this is now I think the fourth copy of this enum we need to keep in sync for not exposing a lower level copy of the same thing..  While this is fine for now, I may wish to simply pull the one you end up doin the switch/match of same same *again* away by making the real API enum extern C for everyone.  because this has gotten silly.  \n\nPleas add a little comment here for TODO: Consider unifying the multiple copies of this. (and BTW, this is already out of sync) :)",
       "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e7252f_cedf9ab5",
+        "filename": "rust/bssl-crypto/src/pki.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-21T02:28:39Z",
+      "side": 1,
+      "message": "This will need a comment as to what it needs to be kept in sync with (it\u0027s already out of date)",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
