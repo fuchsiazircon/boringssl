@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf1a967_87340614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-22T00:29:10Z",
+      "side": 1,
+      "message": "Another self-comment before I forget: account for weak symbols, used by C++ inlines. We need to rename all weak symbols defined in the module.",
+      "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
