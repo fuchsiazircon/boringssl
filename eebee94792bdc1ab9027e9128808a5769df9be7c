@@ -16,6 +16,29 @@
       "message": "Another self-comment before I forget: account for weak symbols, used by C++ inlines. We need to rename all weak symbols defined in the module.",
       "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c6401e_4d891348",
+        "filename": "crypto/fipsmodule/bcm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-22T00:30:04Z",
+      "side": 1,
+      "message": "399818730",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
