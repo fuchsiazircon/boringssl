@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181273fc_06d177a1",
+        "filename": "include/openssl/crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-25T17:51:20Z",
+      "side": 1,
+      "message": "```suggestion\n// BORINGSSL_self_test_all triggers all of the FIPS KAT-based self tests. This\n// is the \u0027self-test\u0027 entry point required by FIPS 140. It returns one on\n// success and zero on error. This test will take a very long time to run. You\n// probably do not want to run this in a resource or time constrained test.\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "e6ce971c5db802046a608b62280d77cff3cc8dac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
