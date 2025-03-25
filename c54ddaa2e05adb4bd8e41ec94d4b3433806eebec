@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37007803_78467e0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-25T17:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b85a491_32865fd1",
+      "revId": "c54ddaa2e05adb4bd8e41ec94d4b3433806eebec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "168293e9_99a40fd9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-24T18:44:17Z",
       "side": 1,
       "message": "\"This is the \u0027self-test\u0027 entry point required by FIPS 140.\"",
+      "revId": "c54ddaa2e05adb4bd8e41ec94d4b3433806eebec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f255a94_513fecc5",
+        "filename": "include/openssl/crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-25T17:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168293e9_99a40fd9",
       "revId": "c54ddaa2e05adb4bd8e41ec94d4b3433806eebec",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
