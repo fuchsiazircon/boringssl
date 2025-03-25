@@ -22,6 +22,54 @@
       },
       "revId": "e6ce971c5db802046a608b62280d77cff3cc8dac",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cac667_0149b32b",
+        "filename": "include/openssl/crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-25T18:00:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "181273fc_06d177a1",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "e6ce971c5db802046a608b62280d77cff3cc8dac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33404263_17c60db2",
+        "filename": "include/openssl/crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-25T18:00:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "181273fc_06d177a1",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 66
+      },
+      "revId": "e6ce971c5db802046a608b62280d77cff3cc8dac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
