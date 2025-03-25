@@ -33,6 +33,24 @@
       "message": "I think this is probably ok, although it does emphasize non-forward-secure encryption which, while sometimes unavoidable, is never ideal. Keeping in mind that this is public, and thus an private channel may be more suitable, how is this function useful to you?",
       "revId": "8761263020840da59e3e93a06da35ee0e30db149",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db6a724_39353635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-03-25T22:10:35Z",
+      "side": 1,
+      "message": "Thanks, Adam! And yeah, I wasn\u0027t sure if the bssl-crypto crate was aiming to be hard to misuse (like Tink) or more of a low-level interface (like openssl/boringssl). I definitely agree that this function falls more into the latter camp.\n\n[My project](https://github.com/google-parfait/confidential-federated-compute) contains a KMS that runs in a Trusted Execution Environment (TEE). We need a lot of per-entity HPKE keys, and since everything is held in memory, we instead store IKM and use key derivation for each entity (`HKDF` + `EVP_HPKE_KEY_init` + `EVP_HPKE_KEY_public_key`). Or more precisely, we store IKM keysets with different key rotation cadences and derive per-entity HPKE keysets. AFAIK, the bssl-crypto crate doesn\u0027t (currently) provide a way to do this derivation process.\n\nTwo thoughts:\n\n * Maybe a higher-level function that supported derivation of HPKE keys would be preferable? The interface sounds a little trickier to design, though...\n * We currently patch boringssl to add BUILD files bssl-crypto and bssl-sys; we could easily patch in this function if it isn\u0027t a good match for bssl-crypto right now. We\u0027re doing a security review as part of a migration from RustCrypto to bssl-crypto, and maybe that\u0027ll turn up an alternative that doesn\u0027t require `Kem::get_public_key`.\n \nWhat\u0027s your preference on how to proceed?",
+      "parentUuid": "9e5f5649_124bb174",
+      "revId": "8761263020840da59e3e93a06da35ee0e30db149",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
