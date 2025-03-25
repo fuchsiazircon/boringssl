@@ -69,6 +69,24 @@
       "parentUuid": "6db6a724_39353635",
       "revId": "8761263020840da59e3e93a06da35ee0e30db149",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d416e2_f364311e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-03-25T22:53:58Z",
+      "side": 1,
+      "message": "Your understanding is correct -- and thanks for catching that! We\u0027re in the process of migrating from using the `hpke` crate, which has a [`Kem::derive_keypair`](https://docs.rs/hpke/latest/hpke/kem/trait.Kem.html) method that we were currently using. I didn\u0027t see that function doing any of the masking that `X25519_keypair` does (I probably missed it), but you\u0027re right that I shouldn\u0027t assume that it\u0027s valid to use in general. (We can pretty easily fix this my project by adding the appropriate masking before calling `Kem::get_public_key` since we only support X25519 right now, but that doesn\u0027t mean this API addition is good...)\n\nFor this change to bssl-crypto, I guess it comes down to whether potentially-misused APIs should be avoided, as well as APIs that might not be widely used. On the other hand, the public key can be derived from a (valid) private key, so it wouldn\u0027t be _incorrect_ (just inefficient) for someone to choose to use this function and only store the private key. So it\u0027s not inherently a bad API...\n\n¯\\\\_(ツ)_/¯",
+      "parentUuid": "db46d343_83b7c1e1",
+      "revId": "8761263020840da59e3e93a06da35ee0e30db149",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
