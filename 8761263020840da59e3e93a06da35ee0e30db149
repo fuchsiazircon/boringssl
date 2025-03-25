@@ -16,6 +16,23 @@
       "message": "Hi, I added all three of you per CONTRIBUTING.md, but if there\u0027s a better set of reviewers for Rust changes, please let me know!\n\nContext: my project uses key derivation to produce HPKE private keys, and we need to call `EVP_HPKE_KEY_init` + `EVP_HPKE_KEY_public_key` to obtain the corresponding public key. We\u0027re currently patching in this function, but I figured it\u0027s generally useful enough that it could make sense to upstream. Thanks!",
       "revId": "8761263020840da59e3e93a06da35ee0e30db149",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5f5649_124bb174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-25T20:49:28Z",
+      "side": 1,
+      "message": "I think this is probably ok, although it does emphasize non-forward-secure encryption which, while sometimes unavoidable, is never ideal. Keeping in mind that this is public, and thus an private channel may be more suitable, how is this function useful to you?",
+      "revId": "8761263020840da59e3e93a06da35ee0e30db149",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
