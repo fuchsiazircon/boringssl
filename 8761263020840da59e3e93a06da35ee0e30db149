@@ -87,6 +87,24 @@
       "parentUuid": "db46d343_83b7c1e1",
       "revId": "8761263020840da59e3e93a06da35ee0e30db149",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae225c4_f767fa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-03-25T23:14:05Z",
+      "side": 1,
+      "message": "I think storing a private key is reasonable and doing public-key encryption can be reasonable, so I\u0027m inclined to accept this. Could you just rename the function to `public_from_private` to match a convention that we have elsewhere in BoringSSL?",
+      "parentUuid": "65d416e2_f364311e",
+      "revId": "8761263020840da59e3e93a06da35ee0e30db149",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
