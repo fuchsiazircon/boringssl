@@ -180,7 +180,7 @@ class OPENSSL_EXPORT ByteReader {
   // Reads a single byte from the input source, putting the byte read in
   // |*byte_p|. If a byte cannot be read from the input (because there is
   // no input left), then this method returns false.
-  [[nodiscard]] bool ReadByte(uint8_t *out);
+  [[nodiscard]] bool ReadByte(uint8_t *byte_p);
 
   // Reads |len| bytes from the input source, and initializes an Input to
   // point to that data. If there aren't enough bytes left in the input source,

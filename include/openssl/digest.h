@@ -143,10 +143,9 @@ OPENSSL_EXPORT int EVP_DigestFinal(EVP_MD_CTX *ctx, uint8_t *md_out,
 // are written, which is at most |EVP_MAX_MD_SIZE|. If |out_size| is not NULL
 // then |*out_size| is set to the number of bytes written. It returns one on
 // success and zero otherwise.
-OPENSSL_EXPORT int EVP_Digest(const void *data, size_t len, uint8_t *md_out,
+OPENSSL_EXPORT int EVP_Digest(const void *data, size_t count, uint8_t *out_md,
                               unsigned int *md_out_size, const EVP_MD *type,
                               ENGINE *impl);
-
 
 // Digest function accessors.
 //

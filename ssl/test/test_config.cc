@@ -1487,6 +1487,7 @@ static bssl::UniquePtr<SSL_CREDENTIAL> CredentialFromConfig(
       }
     }
     std::vector<CRYPTO_BUFFER *> buffers_raw;
+    buffers_raw.reserve(buffers.size());
     for (const auto &buffer : buffers) {
       buffers_raw.push_back(buffer.get());
     }

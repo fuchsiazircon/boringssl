@@ -31,7 +31,7 @@ struct TestState {
   // resumption, and |msg_callback_text| is especially useful.  In the general
   // case, checks of state updated during the handshake can be skipped when
   // |config->handoff|.
-  bool Serialize(CBB *out) const;
+  bool Serialize(CBB *cbb) const;
 
   // Deserialize returns a new |TestState| from data written by |Serialize|.
   static std::unique_ptr<TestState> Deserialize(CBS *cbs, SSL_CTX *ctx);
@@ -80,7 +80,7 @@ struct timeval *GetClock();
 
 void AdvanceClock(unsigned seconds);
 
-void CopySessions(SSL_CTX *dest, const SSL_CTX *src);
+void CopySessions(SSL_CTX *dst, const SSL_CTX *src);
 
 // SerializeContextState writes session material (sessions and ticket keys) from
 // |ctx| into |cbb|.
@@ -88,6 +88,6 @@ bool SerializeContextState(SSL_CTX *ctx, CBB *cbb);
 
 // DeserializeContextState updates |out| with material previously serialized by
 // SerializeContextState.
-bool DeserializeContextState(CBS *in, SSL_CTX *out);
+bool DeserializeContextState(CBS *cbs, SSL_CTX *ctx);
 
 #endif  // HEADER_TEST_STATE

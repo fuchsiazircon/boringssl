@@ -557,8 +557,8 @@ OPENSSL_EXPORT int EVP_PKEY_encrypt_init(EVP_PKEY_CTX *ctx);
 //
 // It returns one on success or zero on error.
 OPENSSL_EXPORT int EVP_PKEY_encrypt(EVP_PKEY_CTX *ctx, uint8_t *out,
-                                    size_t *out_len, const uint8_t *in,
-                                    size_t in_len);
+                                    size_t *outlen, const uint8_t *in,
+                                    size_t inlen);
 
 // EVP_PKEY_decrypt_init initialises an |EVP_PKEY_CTX| for a decryption
 // operation. It should be called before |EVP_PKEY_decrypt|.
@@ -577,8 +577,8 @@ OPENSSL_EXPORT int EVP_PKEY_decrypt_init(EVP_PKEY_CTX *ctx);
 //
 // It returns one on success or zero on error.
 OPENSSL_EXPORT int EVP_PKEY_decrypt(EVP_PKEY_CTX *ctx, uint8_t *out,
-                                    size_t *out_len, const uint8_t *in,
-                                    size_t in_len);
+                                    size_t *outlen, const uint8_t *in,
+                                    size_t inlen);
 
 // EVP_PKEY_verify_recover_init initialises an |EVP_PKEY_CTX| for a public-key
 // decryption operation. It should be called before |EVP_PKEY_verify_recover|.
@@ -606,7 +606,7 @@ OPENSSL_EXPORT int EVP_PKEY_verify_recover_init(EVP_PKEY_CTX *ctx);
 // It returns one on success or zero on error.
 OPENSSL_EXPORT int EVP_PKEY_verify_recover(EVP_PKEY_CTX *ctx, uint8_t *out,
                                            size_t *out_len, const uint8_t *sig,
-                                           size_t siglen);
+                                           size_t sig_len);
 
 // EVP_PKEY_derive_init initialises an |EVP_PKEY_CTX| for a key derivation
 // operation. It should be called before |EVP_PKEY_derive_set_peer| and
@@ -848,7 +848,7 @@ OPENSSL_EXPORT void EVP_MD_do_all(void (*callback)(const EVP_MD *cipher,
 // EC keys are serialized as a DER-encoded ECPrivateKey (RFC 5915) structure.
 //
 // Use |RSA_marshal_private_key| or |EC_KEY_marshal_private_key| instead.
-OPENSSL_EXPORT int i2d_PrivateKey(const EVP_PKEY *key, uint8_t **outp);
+OPENSSL_EXPORT int i2d_PrivateKey(const EVP_PKEY *a, uint8_t **pp);
 
 // i2d_PublicKey marshals a public key from |key| to a type-specific format, as
 // described in |i2d_SAMPLE|.

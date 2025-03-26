@@ -154,8 +154,7 @@ OPENSSL_EXPORT int EC_POINT_copy(EC_POINT *dest, const EC_POINT *src);
 
 // EC_POINT_dup returns a fresh |EC_POINT| that contains the same values as
 // |src|, or NULL on error.
-OPENSSL_EXPORT EC_POINT *EC_POINT_dup(const EC_POINT *src,
-                                      const EC_GROUP *group);
+OPENSSL_EXPORT EC_POINT *EC_POINT_dup(const EC_POINT *a, const EC_GROUP *group);
 
 // EC_POINT_set_to_infinity sets |point| to be the "point at infinity" for the
 // given group.
@@ -286,9 +285,8 @@ OPENSSL_EXPORT int EC_POINT_invert(const EC_GROUP *group, EC_POINT *a,
 // EC_POINT_mul sets r = generator*n + q*m. It returns one on success and zero
 // otherwise. If |ctx| is not NULL, it may be used.
 OPENSSL_EXPORT int EC_POINT_mul(const EC_GROUP *group, EC_POINT *r,
-                                const BIGNUM *n, const EC_POINT *q,
-                                const BIGNUM *m, BN_CTX *ctx);
-
+                                const BIGNUM *g_scalar, const EC_POINT *p,
+                                const BIGNUM *p_scalar, BN_CTX *ctx);
 
 // Hash-to-curve.
 //
@@ -330,7 +328,7 @@ OPENSSL_EXPORT void EC_GROUP_free(EC_GROUP *group);
 // This function exists for OpenSSL compatibilty, and to manage dynamic
 // |EC_GROUP|s constructed by |EC_GROUP_new_curve_GFp|. Callers that do not need
 // either may ignore this function.
-OPENSSL_EXPORT EC_GROUP *EC_GROUP_dup(const EC_GROUP *group);
+OPENSSL_EXPORT EC_GROUP *EC_GROUP_dup(const EC_GROUP *a);
 
 // EC_GROUP_new_curve_GFp creates a new, arbitrary elliptic curve group based
 // on the equation y² = x³ + a·x + b. It returns the new group or NULL on

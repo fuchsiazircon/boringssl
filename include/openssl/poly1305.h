@@ -34,7 +34,7 @@ OPENSSL_EXPORT void CRYPTO_poly1305_init(poly1305_state *state,
 // CRYPTO_poly1305_update processes |in_len| bytes from |in|. It can be called
 // zero or more times after poly1305_init.
 OPENSSL_EXPORT void CRYPTO_poly1305_update(poly1305_state *state,
-                                           const uint8_t *in, size_t in_len);
+                                           const uint8_t *m, size_t bytes);
 
 // CRYPTO_poly1305_finish completes the poly1305 calculation and writes a 16
 // byte authentication tag to |mac|.

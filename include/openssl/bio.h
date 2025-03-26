@@ -63,7 +63,7 @@ OPENSSL_EXPORT int BIO_up_ref(BIO *bio);
 
 // BIO_read attempts to read |len| bytes into |data|. It returns the number of
 // bytes read, zero on EOF, or a negative number on error.
-OPENSSL_EXPORT int BIO_read(BIO *bio, void *data, int len);
+OPENSSL_EXPORT int BIO_read(BIO *bio, void *buf, int len);
 
 // BIO_gets reads a line from |bio| and writes at most |size| bytes into |buf|.
 // It returns the number of bytes read or a negative number on error. This
@@ -73,11 +73,11 @@ OPENSSL_EXPORT int BIO_read(BIO *bio, void *data, int len);
 // If the function read a complete line, the output will include the newline
 // character, '\n'. If no newline was found before |size - 1| bytes or EOF, it
 // outputs the bytes which were available.
-OPENSSL_EXPORT int BIO_gets(BIO *bio, char *buf, int size);
+OPENSSL_EXPORT int BIO_gets(BIO *bio, char *buf, int len);
 
 // BIO_write writes |len| bytes from |data| to |bio|. It returns the number of
 // bytes written or a negative number on error.
-OPENSSL_EXPORT int BIO_write(BIO *bio, const void *data, int len);
+OPENSSL_EXPORT int BIO_write(BIO *bio, const void *in, int inl);
 
 // BIO_write_all writes |len| bytes from |data| to |bio|, looping as necessary.
 // It returns one if all bytes were successfully written and zero on error.
@@ -85,7 +85,7 @@ OPENSSL_EXPORT int BIO_write_all(BIO *bio, const void *data, size_t len);
 
 // BIO_puts writes a NUL terminated string from |buf| to |bio|. It returns the
 // number of bytes written or a negative number on error.
-OPENSSL_EXPORT int BIO_puts(BIO *bio, const char *buf);
+OPENSSL_EXPORT int BIO_puts(BIO *bio, const char *in);
 
 // BIO_flush flushes any buffered output. It returns one on success and zero
 // otherwise.
@@ -458,7 +458,7 @@ OPENSSL_EXPORT BIO *BIO_new_file(const char *filename, const char *mode);
 // opening the file. If targeting just BoringSSL, this is sufficient. If
 // targeting both OpenSSL and BoringSSL, callers should set |BIO_FP_TEXT| to
 // match the desired state of the file.
-OPENSSL_EXPORT BIO *BIO_new_fp(FILE *file, int flags);
+OPENSSL_EXPORT BIO *BIO_new_fp(FILE *stream, int flags);
 
 // BIO_get_fp sets |*out_file| to the current |FILE| for |bio|. It returns one
 // on success and zero otherwise.
@@ -626,8 +626,8 @@ OPENSSL_EXPORT int BIO_do_connect(BIO *bio);
 // data written to one can be read from the other and vice versa. The
 // |writebuf1| argument gives the size of the buffer used in |*out1| and
 // |writebuf2| for |*out2|. It returns one on success and zero on error.
-OPENSSL_EXPORT int BIO_new_bio_pair(BIO **out1, size_t writebuf1, BIO **out2,
-                                    size_t writebuf2);
+OPENSSL_EXPORT int BIO_new_bio_pair(BIO **bio1_p, size_t writebuf1,
+                                    BIO **bio2_p, size_t writebuf2);
 
 // BIO_ctrl_get_read_request returns the number of bytes that the other side of
 // |bio| tried (unsuccessfully) to read.
@@ -778,7 +778,7 @@ OPENSSL_EXPORT int BIO_get_ex_new_index(long argl, void *argp,
                                         CRYPTO_EX_unused *unused,
                                         CRYPTO_EX_dup *dup_unused,
                                         CRYPTO_EX_free *free_func);
-OPENSSL_EXPORT int BIO_set_ex_data(BIO *bio, int idx, void *arg);
+OPENSSL_EXPORT int BIO_set_ex_data(BIO *bio, int idx, void *data);
 OPENSSL_EXPORT void *BIO_get_ex_data(const BIO *bio, int idx);
 
 #define BIO_set_app_data(bio, arg) (BIO_set_ex_data(bio, 0, (char *)(arg)))

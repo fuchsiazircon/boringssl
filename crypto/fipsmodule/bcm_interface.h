@@ -87,7 +87,7 @@ OPENSSL_EXPORT bcm_infallible BCM_rand_bytes(uint8_t *out, size_t out_len);
 // the CPU hardware random number generator if one is present.
 // bcm_status_approved is returned on success, and a failure status is
 // returned otherwise.
-bcm_status BCM_rand_bytes_hwrng(uint8_t *out, size_t len);
+bcm_status BCM_rand_bytes_hwrng(uint8_t *buf, size_t len);
 
 // BCM_rand_bytes_with_additional_data samples from the RNG after mixing 32
 // bytes from |user_additional_data| in.
@@ -143,14 +143,13 @@ bcm_infallible BCM_fips_186_2_prf(uint8_t *out, size_t out_len,
 bcm_infallible BCM_sha224_init(SHA256_CTX *sha);
 
 // BCM_sha224_update adds |len| bytes from |data| to |sha|.
-bcm_infallible BCM_sha224_update(SHA256_CTX *sha, const void *data, size_t len);
+bcm_infallible BCM_sha224_update(SHA256_CTX *ctx, const void *data, size_t len);
 
 // BCM_sha224_final adds the final padding to |sha| and writes the resulting
 // digest to |out|, which must have at least |SHA224_DIGEST_LENGTH| bytes of
 // space. It aborts on programmer error.
 bcm_infallible BCM_sha224_final(uint8_t out[BCM_SHA224_DIGEST_LENGTH],
-                                SHA256_CTX *sha);
-
+                                SHA256_CTX *ctx);
 
 // SHA-256
 
@@ -161,19 +160,19 @@ bcm_infallible BCM_sha224_final(uint8_t out[BCM_SHA224_DIGEST_LENGTH],
 bcm_infallible BCM_sha256_init(SHA256_CTX *sha);
 
 // BCM_sha256_update adds |len| bytes from |data| to |sha|.
-bcm_infallible BCM_sha256_update(SHA256_CTX *sha, const void *data, size_t len);
+bcm_infallible BCM_sha256_update(SHA256_CTX *c, const void *data, size_t len);
 
 // BCM_sha256_final adds the final padding to |sha| and writes the resulting
 // digest to |out|, which must have at least |BCM_SHA256_DIGEST_LENGTH| bytes of
 // space. It aborts on programmer error.
 bcm_infallible BCM_sha256_final(uint8_t out[BCM_SHA256_DIGEST_LENGTH],
-                                SHA256_CTX *sha);
+                                SHA256_CTX *c);
 
 // BCM_sha256_transform is a low-level function that performs a single, SHA-256
 // block transformation using the state from |sha| and |BCM_SHA256_CBLOCK| bytes
 // from |block|.
-bcm_infallible BCM_sha256_transform(SHA256_CTX *sha,
-                                    const uint8_t block[BCM_SHA256_CBLOCK]);
+bcm_infallible BCM_sha256_transform(SHA256_CTX *c,
+                                    const uint8_t data[BCM_SHA256_CBLOCK]);
 
 // BCM_sha256_transform_blocks is a low-level function that takes |num_blocks| *
 // |BCM_SHA256_CBLOCK| bytes of data and performs SHA-256 transforms on it to
@@ -210,7 +209,7 @@ bcm_infallible BCM_sha384_final(uint8_t out[BCM_SHA384_DIGEST_LENGTH],
 bcm_infallible BCM_sha512_init(SHA512_CTX *sha);
 
 // BCM_sha512_update adds |len| bytes from |data| to |sha|.
-bcm_infallible BCM_sha512_update(SHA512_CTX *sha, const void *data, size_t len);
+bcm_infallible BCM_sha512_update(SHA512_CTX *c, const void *data, size_t len);
 
 // BCM_sha512_final adds the final padding to |sha| and writes the resulting
 // digest to |out|, which must have at least |BCM_sha512_DIGEST_LENGTH| bytes of
@@ -221,9 +220,8 @@ bcm_infallible BCM_sha512_final(uint8_t out[BCM_SHA512_DIGEST_LENGTH],
 // BCM_sha512_transform is a low-level function that performs a single, SHA-512
 // block transformation using the state from |sha| and |BCM_sha512_CBLOCK| bytes
 // from |block|.
-bcm_infallible BCM_sha512_transform(SHA512_CTX *sha,
+bcm_infallible BCM_sha512_transform(SHA512_CTX *c,
                                     const uint8_t block[BCM_SHA512_CBLOCK]);
-
 
 // SHA-512-256
 //

@@ -30,7 +30,7 @@ extern "C" {
 // OPENSSL_gmtime converts a time_t value in |time| which must be in the range
 // of year 0000 to 9999 to a broken out time value in |tm|. On success |tm| is
 // returned. On failure NULL is returned.
-OPENSSL_EXPORT struct tm *OPENSSL_gmtime(const time_t *time, struct tm *result);
+OPENSSL_EXPORT struct tm *OPENSSL_gmtime(const time_t *time, struct tm *out_tm);
 
 // OPENSSL_gmtime_adj returns one on success, and updates |tm| by adding
 // |offset_day| days and |offset_sec| seconds. It returns zero on failure. |tm|
@@ -149,7 +149,7 @@ int asn1_enc_restore(int *len, unsigned char **out, ASN1_VALUE **pval,
 // asn1_enc_save saves |inlen| bytes from |in| as |*pval|'s saved encoding. It
 // returns one on success and zero on error. If |buf| is non-NULL, |in| must
 // point into |buf|.
-int asn1_enc_save(ASN1_VALUE **pval, const uint8_t *in, size_t inlen,
+int asn1_enc_save(ASN1_VALUE **pval, const uint8_t *in, size_t in_len,
                   const ASN1_ITEM *it, CRYPTO_BUFFER *buf);
 
 // asn1_encoding_clear clears the cached encoding in |enc|.

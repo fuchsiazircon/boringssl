@@ -83,7 +83,7 @@ bcm_infallible BCM_sha512_256_init(SHA512_CTX *sha) {
 }
 
 #if !defined(SHA512_ASM)
-static void sha512_block_data_order(uint64_t state[8], const uint8_t *in,
+static void sha512_block_data_order(uint64_t state[8], const uint8_t *data,
                                     size_t num_blocks);
 #endif
 

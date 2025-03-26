@@ -52,7 +52,7 @@ bcm_infallible BCM_sha256_init(SHA256_CTX *sha) {
 }
 
 #if !defined(SHA256_ASM)
-static void sha256_block_data_order(uint32_t state[8], const uint8_t *in,
+static void sha256_block_data_order(uint32_t state[8], const uint8_t *data,
                                     size_t num);
 #endif
 

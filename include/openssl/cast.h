@@ -36,7 +36,7 @@ typedef struct cast_key_st {
 OPENSSL_EXPORT void CAST_set_key(CAST_KEY *key, size_t len,
                                  const uint8_t *data);
 OPENSSL_EXPORT void CAST_ecb_encrypt(const uint8_t *in, uint8_t *out,
-                                     const CAST_KEY *key, int enc);
+                                     const CAST_KEY *ks, int enc);
 OPENSSL_EXPORT void CAST_encrypt(uint32_t *data, const CAST_KEY *key);
 OPENSSL_EXPORT void CAST_decrypt(uint32_t *data, const CAST_KEY *key);
 OPENSSL_EXPORT void CAST_cbc_encrypt(const uint8_t *in, uint8_t *out,

@@ -297,8 +297,7 @@ inline void CRYPTO_xor16(uint8_t out[16], const uint8_t a[16],
 void CRYPTO_ctr128_encrypt_ctr32(const uint8_t *in, uint8_t *out, size_t len,
                                  const AES_KEY *key, uint8_t ivec[16],
                                  uint8_t ecount_buf[16], unsigned *num,
-                                 ctr128_f ctr);
-
+                                 ctr128_f func);
 
 // GCM.
 //
@@ -409,7 +408,7 @@ void CRYPTO_gcm128_tag(const GCM128_KEY *key, GCM128_CONTEXT *ctx, uint8_t *tag,
 
 // GCM assembly.
 
-void gcm_init_nohw(u128 Htable[16], const uint64_t H[2]);
+void gcm_init_nohw(u128 Htable[16], const uint64_t Xi[2]);
 void gcm_gmult_nohw(uint8_t Xi[16], const u128 Htable[16]);
 void gcm_ghash_nohw(uint8_t Xi[16], const u128 Htable[16], const uint8_t *inp,
                     size_t len);
@@ -423,7 +422,7 @@ void gcm_gmult_clmul(uint8_t Xi[16], const u128 Htable[16]);
 void gcm_ghash_clmul(uint8_t Xi[16], const u128 Htable[16], const uint8_t *inp,
                      size_t len);
 
-void gcm_init_ssse3(u128 Htable[16], const uint64_t Xi[2]);
+void gcm_init_ssse3(u128 Htable[16], const uint64_t H[2]);
 void gcm_gmult_ssse3(uint8_t Xi[16], const u128 Htable[16]);
 void gcm_ghash_ssse3(uint8_t Xi[16], const u128 Htable[16], const uint8_t *in,
                      size_t len);

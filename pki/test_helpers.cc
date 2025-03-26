@@ -14,18 +14,17 @@
 
 #include "test_helpers.h"
 
+#include <gtest/gtest.h>
+#include <openssl/bytestring.h>
+#include <openssl/mem.h>
+#include <openssl/pool.h>
+
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <streambuf>
 #include <string>
 #include <string_view>
-
-#include <gtest/gtest.h>
-
-#include <openssl/bytestring.h>
-#include <openssl/mem.h>
-#include <openssl/pool.h>
 
 #include "../crypto/test/test_data.h"
 #include "cert_error_params.h"
@@ -34,6 +33,7 @@
 #include "pem.h"
 #include "simple_path_builder_delegate.h"
 #include "string_util.h"
+#include "third_party/absl/strings/match.h"
 #include "trust_store.h"
 
 BSSL_NAMESPACE_BEGIN
@@ -97,6 +97,7 @@ std::vector<std::string> SplitString(std::string_view str) {
   std::vector<std::string_view> split = string_util::SplitString(str, ',');
 
   std::vector<std::string> out;
+  out.reserve(split.size());
   for (const auto &s : split) {
     out.push_back(StripString(s));
   }
@@ -149,6 +150,7 @@ der::Input SequenceValueFromString(std::string_view s) {
 
   // Build the |pem_headers| vector needed for PEMTokenzier.
   std::vector<std::string> pem_headers;
+  pem_headers.reserve(mappings_copy.size());
   for (const auto &mapping : mappings_copy) {
     pem_headers.push_back(mapping.block_name);
   }
@@ -200,7 +202,7 @@ bool VerifyCertChainTest::HasHighSeverityErrors() const {
 
   // Do a simple substring test (not perfect, but good enough for our test
   // corpus).
-  return expected_errors.find("ERROR: ") != std::string::npos;
+  return absl::StrContains(expected_errors, "ERROR: ");
 }
 
 bool ReadCertChainFromFile(const std::string &file_path_ascii,

@@ -118,7 +118,8 @@ OPENSSL_EXPORT bool operator>=(const GeneralizedTime &lhs,
 
 // Reads a DER-encoded ASN.1 UTCTime value from |in| and puts the resulting
 // value in |out|, returning true if the UTCTime could be parsed successfully.
-[[nodiscard]] OPENSSL_EXPORT bool ParseUTCTime(Input in, GeneralizedTime *out);
+[[nodiscard]] OPENSSL_EXPORT bool ParseUTCTime(Input in,
+                                               GeneralizedTime *value);
 
 // Reads a DER-encoded ASN.1 GeneralizedTime value from |in| and puts the
 // resulting value in |out|, returning true if the GeneralizedTime could
@@ -126,7 +127,7 @@ OPENSSL_EXPORT bool operator>=(const GeneralizedTime &lhs,
 // DER rules - it follows the rules from RFC5280, which does not allow for
 // fractional seconds.
 [[nodiscard]] OPENSSL_EXPORT bool ParseGeneralizedTime(Input in,
-                                                       GeneralizedTime *out);
+                                                       GeneralizedTime *value);
 
 // Reads a DER-encoded ASN.1 IA5String value from |in| and stores the result in
 // |out| as ASCII, returning true if successful.

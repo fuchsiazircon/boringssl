@@ -347,8 +347,7 @@ struct x509_store_ctx_st {
 
 ASN1_TYPE *ASN1_generate_v3(const char *str, const X509V3_CTX *cnf);
 
-int X509_CERT_AUX_print(BIO *bp, X509_CERT_AUX *x, int indent);
-
+int X509_CERT_AUX_print(BIO *out, X509_CERT_AUX *x, int indent);
 
 // RSA-PSS functions.
 

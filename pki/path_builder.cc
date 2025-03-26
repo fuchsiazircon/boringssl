@@ -496,8 +496,8 @@ class CertPathIter {
                    CertificateTrust *out_last_cert_trust,
                    CertPathErrors *out_errors,
                    CertPathBuilderDelegate *delegate, uint32_t *iteration_count,
-                   const uint32_t max_iteration_count,
-                   const uint32_t max_path_building_depth);
+                   uint32_t max_iteration_count,
+                   uint32_t max_path_building_depth);
 
  private:
   // Stores the next candidate issuer, until it is used during the

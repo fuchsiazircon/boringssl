@@ -1601,7 +1601,7 @@ static bool TDES_CBC(const Span<const uint8_t> args[],
     return false;
   }
 
-  if (args[1].size() % 8 || args[1].size() == 0) {
+  if (args[1].size() % 8 || args[1].empty()) {
     LOG_ERROR("Bad input length %u for 3DES.\n",
               static_cast<unsigned>(args[1].size()));
     return false;
@@ -1762,7 +1762,7 @@ static bool DRBG(const Span<const uint8_t> args[], ReplyCallback write_reply) {
       (!reseed_entropy.empty() &&
        reseed_entropy.size() != CTR_DRBG_ENTROPY_LEN) ||
       // nonces are not supported
-      nonce.size() != 0) {
+      !nonce.empty()) {
     return false;
   }
   memcpy(&out_len, out_len_bytes.data(), sizeof(out_len));

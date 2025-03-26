@@ -113,7 +113,7 @@ bool GetUnsigned(unsigned *out, const std::string &arg_name,
                  unsigned default_value,
                  const std::map<std::string, std::string> &args);
 
-bool ReadAll(std::vector<uint8_t> *out, FILE *in);
+bool ReadAll(std::vector<uint8_t> *out, FILE *file);
 bool WriteToFile(const std::string &path, bssl::Span<const uint8_t> in);
 
 bool Ciphers(const std::vector<std::string> &args);

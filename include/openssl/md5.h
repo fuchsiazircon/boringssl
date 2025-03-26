@@ -35,12 +35,12 @@ extern "C" {
 OPENSSL_EXPORT int MD5_Init(MD5_CTX *md5);
 
 // MD5_Update adds |len| bytes from |data| to |md5| and returns one.
-OPENSSL_EXPORT int MD5_Update(MD5_CTX *md5, const void *data, size_t len);
+OPENSSL_EXPORT int MD5_Update(MD5_CTX *c, const void *data, size_t len);
 
 // MD5_Final adds the final padding to |md5| and writes the resulting digest to
 // |out|, which must have at least |MD5_DIGEST_LENGTH| bytes of space. It
 // returns one.
-OPENSSL_EXPORT int MD5_Final(uint8_t out[MD5_DIGEST_LENGTH], MD5_CTX *md5);
+OPENSSL_EXPORT int MD5_Final(uint8_t out[MD5_DIGEST_LENGTH], MD5_CTX *c);
 
 // MD5 writes the digest of |len| bytes from |data| to |out| and returns |out|.
 // There must be at least |MD5_DIGEST_LENGTH| bytes of space in |out|.
@@ -49,8 +49,7 @@ OPENSSL_EXPORT uint8_t *MD5(const uint8_t *data, size_t len,
 
 // MD5_Transform is a low-level function that performs a single, MD5 block
 // transformation using the state from |md5| and 64 bytes from |block|.
-OPENSSL_EXPORT void MD5_Transform(MD5_CTX *md5,
-                                  const uint8_t block[MD5_CBLOCK]);
+OPENSSL_EXPORT void MD5_Transform(MD5_CTX *c, const uint8_t data[MD5_CBLOCK]);
 
 struct md5_state_st {
   uint32_t h[4];

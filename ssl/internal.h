@@ -806,8 +806,7 @@ const EVP_MD *ssl_get_handshake_digest(uint16_t version,
 // considered an error regardless of |strict|. |has_aes_hw| indicates if the
 // list should be ordered based on having support for AES in hardware or not.
 bool ssl_create_cipher_list(UniquePtr<SSLCipherPreferenceList> *out_cipher_list,
-                            const bool has_aes_hw, const char *rule_str,
-                            bool strict);
+                            bool has_aes_hw, const char *rule_str, bool strict);
 
 // ssl_cipher_auth_mask_for_key returns the mask of cipher |algorithm_auth|
 // values suitable for use with |key| in TLS 1.2 and below. |sign_ok| indicates
@@ -1079,12 +1078,12 @@ class DTLSReplayBitmap {
  public:
   // ShouldDiscard returns true if |seq_num| has been seen in
   // |bitmap| or is stale. Otherwise it returns false.
-  bool ShouldDiscard(uint64_t seqnum) const;
+  bool ShouldDiscard(uint64_t seq_num) const;
 
   // Record updates the bitmap to record receipt of sequence number
   // |seq_num|. It slides the window forward if needed. It is an error to call
   // this function on a stale sequence number.
-  void Record(uint64_t seqnum);
+  void Record(uint64_t seq_num);
 
   uint64_t max_seq_num() const { return max_seq_num_; }
 
@@ -1495,7 +1494,7 @@ class SSLBuffer {
 
   // DidWrite extends the buffer by |len|. The caller must have filled in to
   // this point.
-  void DidWrite(size_t len);
+  void DidWrite(size_t new_size);
 
   // Consume consumes |len| bytes from the front of the buffer.  The memory
   // consumed will remain valid until the next call to |DiscardConsumed| or
@@ -3934,7 +3933,7 @@ int tls_flush(SSL *ssl);
 
 bool dtls1_init_message(const SSL *ssl, CBB *cbb, CBB *body, uint8_t type);
 bool dtls1_finish_message(const SSL *ssl, CBB *cbb, Array<uint8_t> *out_msg);
-bool dtls1_add_message(SSL *ssl, Array<uint8_t> msg);
+bool dtls1_add_message(SSL *ssl, Array<uint8_t> data);
 bool dtls1_add_change_cipher_spec(SSL *ssl);
 void dtls1_finish_flight(SSL *ssl);
 void dtls1_schedule_ack(SSL *ssl);
@@ -4012,11 +4011,11 @@ bool tls1_generate_master_secret(SSL_HANDSHAKE *hs, Span<uint8_t> out,
                                  Span<const uint8_t> premaster);
 
 // tls1_get_grouplist returns the locally-configured group preference list.
-Span<const uint16_t> tls1_get_grouplist(const SSL_HANDSHAKE *ssl);
+Span<const uint16_t> tls1_get_grouplist(const SSL_HANDSHAKE *hs);
 
 // tls1_check_group_id returns whether |group_id| is consistent with locally-
 // configured group preferences.
-bool tls1_check_group_id(const SSL_HANDSHAKE *ssl, uint16_t group_id);
+bool tls1_check_group_id(const SSL_HANDSHAKE *hs, uint16_t group_id);
 
 // tls1_get_shared_group sets |*out_group_id| to the first preferred shared
 // group between client and server preferences and returns true. If none may be
@@ -4044,7 +4043,7 @@ bool ssl_add_clienthello_tlsext(SSL_HANDSHAKE *hs, CBB *out, CBB *out_encoded,
 bool ssl_add_serverhello_tlsext(SSL_HANDSHAKE *hs, CBB *out);
 bool ssl_parse_clienthello_tlsext(SSL_HANDSHAKE *hs,
                                   const SSL_CLIENT_HELLO *client_hello);
-bool ssl_parse_serverhello_tlsext(SSL_HANDSHAKE *hs, const CBS *extensions);
+bool ssl_parse_serverhello_tlsext(SSL_HANDSHAKE *hs, const CBS *cbs);
 
 #define tlsext_tick_md EVP_sha256
 

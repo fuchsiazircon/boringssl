@@ -219,7 +219,7 @@ static STACK_OF(TRUST_TOKEN_PRETOKEN) *voprf_blind(const VOPRF_METHOD *method,
 
     RAND_bytes(pretoken->salt, sizeof(pretoken->salt));
     if (include_message) {
-      assert(SHA512_DIGEST_LENGTH == TRUST_TOKEN_NONCE_SIZE);
+      static_assert(SHA512_DIGEST_LENGTH == TRUST_TOKEN_NONCE_SIZE);
       SHA512_Init(&hash_ctx);
       SHA512_Update(&hash_ctx, pretoken->salt, sizeof(pretoken->salt));
       SHA512_Update(&hash_ctx, msg, msg_len);
@@ -1073,7 +1073,7 @@ static int voprf_read(const VOPRF_METHOD *method,
 
   if (include_message) {
     SHA512_CTX hash_ctx;
-    assert(SHA512_DIGEST_LENGTH == TRUST_TOKEN_NONCE_SIZE);
+    static_assert(SHA512_DIGEST_LENGTH == TRUST_TOKEN_NONCE_SIZE);
     SHA512_Init(&hash_ctx);
     SHA512_Update(&hash_ctx, CBS_data(&salt), CBS_len(&salt));
     SHA512_Update(&hash_ctx, msg, msg_len);

@@ -38,10 +38,10 @@ static int do_i2r_name_constraints(const X509V3_EXT_METHOD *method,
 static int print_nc_ipadd(BIO *bp, const ASN1_OCTET_STRING *ip);
 
 static int nc_match(GENERAL_NAME *gen, NAME_CONSTRAINTS *nc);
-static int nc_match_single(GENERAL_NAME *sub, GENERAL_NAME *gen);
-static int nc_dn(X509_NAME *sub, X509_NAME *nm);
-static int nc_dns(const ASN1_IA5STRING *sub, const ASN1_IA5STRING *dns);
-static int nc_email(const ASN1_IA5STRING *sub, const ASN1_IA5STRING *eml);
+static int nc_match_single(GENERAL_NAME *gen, GENERAL_NAME *base);
+static int nc_dn(X509_NAME *nm, X509_NAME *base);
+static int nc_dns(const ASN1_IA5STRING *dns, const ASN1_IA5STRING *base);
+static int nc_email(const ASN1_IA5STRING *eml, const ASN1_IA5STRING *base);
 static int nc_uri(const ASN1_IA5STRING *uri, const ASN1_IA5STRING *base);
 
 const X509V3_EXT_METHOD v3_name_constraints = {

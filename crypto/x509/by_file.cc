@@ -20,8 +20,7 @@
 
 #include "internal.h"
 
-
-static int by_file_ctrl(X509_LOOKUP *ctx, int cmd, const char *argc, long argl,
+static int by_file_ctrl(X509_LOOKUP *ctx, int cmd, const char *argp, long argl,
                         char **ret);
 static const X509_LOOKUP_METHOD x509_file_lookup = {
     NULL,          // new

@@ -286,7 +286,7 @@ OPENSSL_EXPORT int PEM_read_bio(BIO *bp, char **name, char **header,
 // as data. |name| and |hdr| are NUL-terminated C strings containing the PEM
 // type and header block, respectively. This function returns zero on error and
 // the number of bytes written on success.
-OPENSSL_EXPORT int PEM_write_bio(BIO *bp, const char *name, const char *hdr,
+OPENSSL_EXPORT int PEM_write_bio(BIO *bp, const char *name, const char *header,
                                  const unsigned char *data, long len);
 
 OPENSSL_EXPORT int PEM_bytes_read_bio(unsigned char **pdata, long *plen,
@@ -298,7 +298,7 @@ OPENSSL_EXPORT void *PEM_ASN1_read_bio(d2i_of_void *d2i, const char *name,
 OPENSSL_EXPORT int PEM_ASN1_write_bio(i2d_of_void *i2d, const char *name,
                                       BIO *bp, void *x, const EVP_CIPHER *enc,
                                       const unsigned char *pass, int pass_len,
-                                      pem_password_cb *cb, void *u);
+                                      pem_password_cb *callback, void *u);
 
 // PEM_X509_INFO_read_bio reads PEM blocks from |bp| and decodes any
 // certificates, CRLs, and private keys found. It returns a
@@ -336,7 +336,7 @@ OPENSSL_EXPORT STACK_OF(X509_INFO) *PEM_X509_INFO_read(FILE *fp,
 
 OPENSSL_EXPORT int PEM_read(FILE *fp, char **name, char **header,
                             unsigned char **data, long *len);
-OPENSSL_EXPORT int PEM_write(FILE *fp, const char *name, const char *hdr,
+OPENSSL_EXPORT int PEM_write(FILE *fp, const char *name, const char *header,
                              const unsigned char *data, long len);
 OPENSSL_EXPORT void *PEM_ASN1_read(d2i_of_void *d2i, const char *name, FILE *fp,
                                    void **x, pem_password_cb *cb, void *u);
@@ -434,8 +434,7 @@ OPENSSL_EXPORT EVP_PKEY *d2i_PKCS8PrivateKey_fp(FILE *fp, EVP_PKEY **x,
 OPENSSL_EXPORT int PEM_write_PKCS8PrivateKey(FILE *fp, const EVP_PKEY *x,
                                              const EVP_CIPHER *enc,
                                              const char *pass, int pass_len,
-                                             pem_password_cb *cd, void *u);
-
+                                             pem_password_cb *cb, void *u);
 
 #ifdef __cplusplus
 }  // extern "C"

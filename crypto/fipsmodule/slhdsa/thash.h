@@ -27,7 +27,7 @@ extern "C" {
 // (Section 4.1, page 11)
 void slhdsa_thash_prfmsg(uint8_t output[BCM_SLHDSA_SHA2_128S_N],
                          const uint8_t sk_prf[BCM_SLHDSA_SHA2_128S_N],
-                         const uint8_t opt_rand[BCM_SLHDSA_SHA2_128S_N],
+                         const uint8_t entropy[BCM_SLHDSA_SHA2_128S_N],
                          const uint8_t header[BCM_SLHDSA_M_PRIME_HEADER_LEN],
                          const uint8_t *ctx, size_t ctx_len, const uint8_t *msg,
                          size_t msg_len);

@@ -51,14 +51,14 @@ OPENSSL_EXPORT EC_KEY *EC_KEY_new_method(const ENGINE *engine);
 OPENSSL_EXPORT EC_KEY *EC_KEY_new_by_curve_name(int nid);
 
 // EC_KEY_free frees all the data owned by |key| and |key| itself.
-OPENSSL_EXPORT void EC_KEY_free(EC_KEY *key);
+OPENSSL_EXPORT void EC_KEY_free(EC_KEY *r);
 
 // EC_KEY_dup returns a fresh copy of |src| or NULL on error.
 OPENSSL_EXPORT EC_KEY *EC_KEY_dup(const EC_KEY *src);
 
 // EC_KEY_up_ref increases the reference count of |key| and returns one. It does
 // not mutate |key| for thread-safety purposes and may be used concurrently.
-OPENSSL_EXPORT int EC_KEY_up_ref(EC_KEY *key);
+OPENSSL_EXPORT int EC_KEY_up_ref(EC_KEY *r);
 
 // EC_KEY_is_opaque returns one if |key| is opaque and doesn't expose its key
 // material. Otherwise it return zero.
@@ -245,9 +245,8 @@ OPENSSL_EXPORT int EC_KEY_get_ex_new_index(long argl, void *argp,
                                            CRYPTO_EX_unused *unused,
                                            CRYPTO_EX_dup *dup_unused,
                                            CRYPTO_EX_free *free_func);
-OPENSSL_EXPORT int EC_KEY_set_ex_data(EC_KEY *r, int idx, void *arg);
-OPENSSL_EXPORT void *EC_KEY_get_ex_data(const EC_KEY *r, int idx);
-
+OPENSSL_EXPORT int EC_KEY_set_ex_data(EC_KEY *d, int idx, void *arg);
+OPENSSL_EXPORT void *EC_KEY_get_ex_data(const EC_KEY *d, int idx);
 
 // ECDSA method.
 
@@ -329,7 +328,7 @@ OPENSSL_EXPORT int i2d_ECParameters(const EC_KEY *key, uint8_t **outp);
 // |len| bytes. It returns |*out_key| or NULL on error.
 //
 // Use |EC_POINT_oct2point| instead.
-OPENSSL_EXPORT EC_KEY *o2i_ECPublicKey(EC_KEY **out_key, const uint8_t **inp,
+OPENSSL_EXPORT EC_KEY *o2i_ECPublicKey(EC_KEY **keyp, const uint8_t **inp,
                                        long len);
 
 // i2o_ECPublicKey marshals an EC point from |key|, as described in

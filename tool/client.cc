@@ -331,7 +331,7 @@ static bool DoConnection(SSL_CTX *ctx,
 
   if (args_map.count("-early-data") != 0 && SSL_in_early_data(ssl.get())) {
     std::string early_data = args_map["-early-data"];
-    if (early_data.size() > 0 && early_data[0] == '@') {
+    if (!early_data.empty() && early_data[0] == '@') {
       const char *filename = early_data.c_str() + 1;
       std::vector<uint8_t> data;
       ScopedFILE f(fopen(filename, "rb"));

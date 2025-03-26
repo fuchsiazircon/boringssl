@@ -1087,7 +1087,7 @@ static enum ssl_hs_wait_t do_send_server_certificate(SSL_HANDSHAKE *hs) {
 static enum ssl_hs_wait_t do_send_server_key_exchange(SSL_HANDSHAKE *hs) {
   SSL *const ssl = hs->ssl;
 
-  if (hs->server_params.size() == 0) {
+  if (hs->server_params.empty()) {
     hs->state = state12_send_server_hello_done;
     return ssl_hs_ok;
   }

@@ -461,10 +461,8 @@ OPENSSL_EXPORT int EVP_AEAD_CTX_get_iv(const EVP_AEAD_CTX *ctx,
 // on success or zero on error. |in_len| and |extra_in_len| must equal the
 // arguments of the same names passed to |EVP_AEAD_CTX_seal_scatter|.
 OPENSSL_EXPORT int EVP_AEAD_CTX_tag_len(const EVP_AEAD_CTX *ctx,
-                                        size_t *out_tag_len,
-                                        const size_t in_len,
-                                        const size_t extra_in_len);
-
+                                        size_t *out_tag_len, size_t in_len,
+                                        size_t extra_in_len);
 
 #if defined(__cplusplus)
 }  // extern C

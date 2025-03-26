@@ -56,8 +56,7 @@ OPENSSL_EXPORT uint8_t *RIPEMD160(const uint8_t *data, size_t len,
 // RIPEMD160 block transformation using the state from |ctx| and 64 bytes from
 // |block|.
 OPENSSL_EXPORT void RIPEMD160_Transform(RIPEMD160_CTX *ctx,
-                                        const uint8_t block[RIPEMD160_CBLOCK]);
-
+                                        const uint8_t data[RIPEMD160_CBLOCK]);
 
 #if defined(__cplusplus)
 }  // extern C

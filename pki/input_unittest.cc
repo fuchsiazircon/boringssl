@@ -65,7 +65,7 @@ TEST(InputTest, StaticArray) {
 
 TEST(InputTest, ConstExpr) {
   constexpr Input default_input;
-  static_assert(default_input.size() == 0);
+  static_assert(default_input.empty());
   static_assert(default_input.data() == nullptr);
 
   constexpr Input const_array_input(kInput);

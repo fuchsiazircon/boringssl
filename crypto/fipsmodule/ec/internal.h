@@ -632,7 +632,7 @@ int ec_GFp_simple_group_get_curve(const EC_GROUP *, BIGNUM *p, BIGNUM *a,
 void ec_GFp_simple_point_init(EC_JACOBIAN *);
 void ec_GFp_simple_point_copy(EC_JACOBIAN *, const EC_JACOBIAN *);
 void ec_GFp_simple_point_set_to_infinity(const EC_GROUP *, EC_JACOBIAN *);
-void ec_GFp_mont_add(const EC_GROUP *, EC_JACOBIAN *r, const EC_JACOBIAN *a,
+void ec_GFp_mont_add(const EC_GROUP *, EC_JACOBIAN *out, const EC_JACOBIAN *a,
                      const EC_JACOBIAN *b);
 void ec_GFp_mont_dbl(const EC_GROUP *, EC_JACOBIAN *r, const EC_JACOBIAN *a);
 void ec_GFp_simple_invert(const EC_GROUP *, EC_JACOBIAN *);

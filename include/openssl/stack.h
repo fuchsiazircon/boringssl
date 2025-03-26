@@ -257,7 +257,7 @@ OPENSSL_EXPORT OPENSSL_STACK *OPENSSL_sk_new_null(void);
 OPENSSL_EXPORT size_t OPENSSL_sk_num(const OPENSSL_STACK *sk);
 OPENSSL_EXPORT void OPENSSL_sk_zero(OPENSSL_STACK *sk);
 OPENSSL_EXPORT void *OPENSSL_sk_value(const OPENSSL_STACK *sk, size_t i);
-OPENSSL_EXPORT void *OPENSSL_sk_set(OPENSSL_STACK *sk, size_t i, void *p);
+OPENSSL_EXPORT void *OPENSSL_sk_set(OPENSSL_STACK *sk, size_t i, void *value);
 OPENSSL_EXPORT void OPENSSL_sk_free(OPENSSL_STACK *sk);
 OPENSSL_EXPORT void OPENSSL_sk_pop_free_ex(
     OPENSSL_STACK *sk, OPENSSL_sk_call_free_func call_free_func,

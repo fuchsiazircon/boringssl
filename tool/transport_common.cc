@@ -62,6 +62,7 @@ OPENSSL_MSVC_PRAGMA(comment(lib, "Ws2_32.lib"))
 
 #include "../crypto/internal.h"
 #include "internal.h"
+#include "third_party/absl/strings/match.h"
 #include "transport_common.h"
 
 
@@ -928,7 +929,7 @@ bool DoSMTPStartTLS(int sock) {
   }
 
   // https://tools.ietf.org/html/rfc1869#section-4.3
-  if (("\n" + reply_250 + "\n").find("\nSTARTTLS\n") == std::string::npos) {
+  if (!absl::StrContains(("\n" + reply_250 + "\n"), "\nSTARTTLS\n")) {
     fprintf(stderr, "Server does not support STARTTLS\n");
     return false;
   }

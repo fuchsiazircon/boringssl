@@ -275,7 +275,7 @@ OPENSSL_EXPORT DH *DH_generate_parameters(int prime_len, int generator,
 // bytes at |*inp|, as in |d2i_SAMPLE|.
 //
 // Use |DH_parse_parameters| instead.
-OPENSSL_EXPORT DH *d2i_DHparams(DH **ret, const unsigned char **inp, long len);
+OPENSSL_EXPORT DH *d2i_DHparams(DH **out, const unsigned char **inp, long len);
 
 // i2d_DHparams marshals |in| to a DER-encoded DHParameter structure (PKCS #3),
 // as described in |i2d_SAMPLE|.

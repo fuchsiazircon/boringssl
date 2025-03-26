@@ -137,10 +137,10 @@ OPENSSL_EXPORT const ASN1_TIME *X509_get0_notBefore(const X509 *x509);
 OPENSSL_EXPORT const ASN1_TIME *X509_get0_notAfter(const X509 *x509);
 
 // X509_get_issuer_name returns |x509|'s issuer.
-OPENSSL_EXPORT X509_NAME *X509_get_issuer_name(const X509 *x509);
+OPENSSL_EXPORT X509_NAME *X509_get_issuer_name(const X509 *a);
 
 // X509_get_subject_name returns |x509|'s subject.
-OPENSSL_EXPORT X509_NAME *X509_get_subject_name(const X509 *x509);
+OPENSSL_EXPORT X509_NAME *X509_get_subject_name(const X509 *a);
 
 // X509_get_X509_PUBKEY returns the public key of |x509|. Note this function is
 // not const-correct for legacy reasons. Callers should not modify the returned
@@ -168,8 +168,7 @@ OPENSSL_EXPORT ASN1_BIT_STRING *X509_get0_pubkey_bitstr(const X509 *x509);
 
 // X509_check_private_key returns one if |x509|'s public key matches |pkey| and
 // zero otherwise.
-OPENSSL_EXPORT int X509_check_private_key(const X509 *x509,
-                                          const EVP_PKEY *pkey);
+OPENSSL_EXPORT int X509_check_private_key(const X509 *x509, const EVP_PKEY *k);
 
 // X509_get0_uids sets |*out_issuer_uid| to a non-owning pointer to the
 // issuerUID field of |x509|, or NULL if |x509| has no issuerUID. It similarly
@@ -371,8 +370,8 @@ OPENSSL_EXPORT const X509_ALGOR *X509_get0_tbs_sigalg(const X509 *x509);
 // TBSCertificate, see |X509_get0_tbs_sigalg|. Certificates with mismatched
 // signature algorithms will successfully parse, but they will be rejected when
 // verifying.
-OPENSSL_EXPORT void X509_get0_signature(const ASN1_BIT_STRING **out_sig,
-                                        const X509_ALGOR **out_alg,
+OPENSSL_EXPORT void X509_get0_signature(const ASN1_BIT_STRING **psig,
+                                        const X509_ALGOR **palg,
                                         const X509 *x509);
 
 // X509_get_signature_nid returns the NID corresponding to |x509|'s signature
@@ -567,7 +566,7 @@ OPENSSL_EXPORT int X509_set1_signature_value(X509 *x509, const uint8_t *sig,
 // not behave correctly.
 //
 // TODO(crbug.com/boringssl/407): |x509| should be const.
-OPENSSL_EXPORT int i2d_X509_AUX(X509 *x509, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_AUX(X509 *a, uint8_t **pp);
 
 // d2i_X509_AUX parses up to |length| bytes from |*inp| as a DER-encoded X.509
 // Certificate (RFC 5280), followed optionally by a separate, OpenSSL-specific
@@ -582,8 +581,7 @@ OPENSSL_EXPORT int i2d_X509_AUX(X509 *x509, uint8_t **outp);
 // Unlike similarly-named functions, this function does not parse a single
 // ASN.1 element. Trying to parse data directly embedded in a larger ASN.1
 // structure will not behave correctly.
-OPENSSL_EXPORT X509 *d2i_X509_AUX(X509 **x509, const uint8_t **inp,
-                                  long length);
+OPENSSL_EXPORT X509 *d2i_X509_AUX(X509 **a, const uint8_t **pp, long length);
 
 // X509_alias_set1 sets |x509|'s alias to |len| bytes from |name|. If |name| is
 // NULL, the alias is cleared instead. Aliases are not part of the certificate
@@ -680,15 +678,15 @@ OPENSSL_EXPORT int X509_CRL_up_ref(X509_CRL *crl);
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |crl| was
 // mutated.
-OPENSSL_EXPORT X509_CRL *X509_CRL_dup(X509_CRL *crl);
+OPENSSL_EXPORT X509_CRL *X509_CRL_dup(X509_CRL *x);
 
 // X509_CRL_free decrements |crl|'s reference count and, if zero, releases
 // memory associated with |crl|.
-OPENSSL_EXPORT void X509_CRL_free(X509_CRL *crl);
+OPENSSL_EXPORT void X509_CRL_free(X509_CRL *a);
 
 // d2i_X509_CRL parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // CertificateList (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_CRL *d2i_X509_CRL(X509_CRL **out, const uint8_t **inp,
+OPENSSL_EXPORT X509_CRL *d2i_X509_CRL(X509_CRL **a, const uint8_t **inp,
                                       long len);
 
 // i2d_X509_CRL marshals |crl| as a X.509 CertificateList (RFC 5280), as
@@ -697,7 +695,7 @@ OPENSSL_EXPORT X509_CRL *d2i_X509_CRL(X509_CRL **out, const uint8_t **inp,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |crl| was
 // mutated.
-OPENSSL_EXPORT int i2d_X509_CRL(X509_CRL *crl, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_CRL(X509_CRL *a, uint8_t **outp);
 
 // X509_CRL_match compares |a| and |b| and returns zero if they are equal, a
 // negative number if |b| sorts after |a| and a negative number if |a| sorts
@@ -740,12 +738,12 @@ OPENSSL_EXPORT X509_NAME *X509_CRL_get_issuer(const X509_CRL *crl);
 // TODO(crbug.com/boringssl/600): Ideally |crl| would be const. It is broadly
 // thread-safe, but changes the order of entries in |crl|. It cannot be called
 // concurrently with |i2d_X509_CRL|.
-OPENSSL_EXPORT int X509_CRL_get0_by_serial(X509_CRL *crl, X509_REVOKED **out,
+OPENSSL_EXPORT int X509_CRL_get0_by_serial(X509_CRL *crl, X509_REVOKED **ret,
                                            const ASN1_INTEGER *serial);
 
 // X509_CRL_get0_by_cert behaves like |X509_CRL_get0_by_serial|, except it looks
 // for the entry that matches |x509|.
-OPENSSL_EXPORT int X509_CRL_get0_by_cert(X509_CRL *crl, X509_REVOKED **out,
+OPENSSL_EXPORT int X509_CRL_get0_by_cert(X509_CRL *crl, X509_REVOKED **ret,
                                          X509 *x509);
 
 // X509_CRL_get_REVOKED returns the list of revoked certificates in |crl|, or
@@ -802,8 +800,8 @@ OPENSSL_EXPORT void *X509_CRL_get_ext_d2i(const X509_CRL *crl, int nid,
 // TBSCertList. CRLs with mismatched signature algorithms will successfully
 // parse, but they will be rejected when verifying.
 OPENSSL_EXPORT void X509_CRL_get0_signature(const X509_CRL *crl,
-                                            const ASN1_BIT_STRING **out_sig,
-                                            const X509_ALGOR **out_alg);
+                                            const ASN1_BIT_STRING **psig,
+                                            const X509_ALGOR **palg);
 
 // X509_CRL_get_signature_nid returns the NID corresponding to |crl|'s signature
 // algorithm, or |NID_undef| if the signature algorithm does not correspond to
@@ -840,20 +838,20 @@ OPENSSL_EXPORT X509_CRL *X509_CRL_new(void);
 //
 // If unsure, use |X509_CRL_VERSION_2|. Note that, unlike certificates, CRL
 // versions are only defined up to v2. Callers should not use |X509_VERSION_3|.
-OPENSSL_EXPORT int X509_CRL_set_version(X509_CRL *crl, long version);
+OPENSSL_EXPORT int X509_CRL_set_version(X509_CRL *x, long version);
 
 // X509_CRL_set_issuer_name sets |crl|'s issuer to a copy of |name|. It returns
 // one on success and zero on error.
-OPENSSL_EXPORT int X509_CRL_set_issuer_name(X509_CRL *crl, X509_NAME *name);
+OPENSSL_EXPORT int X509_CRL_set_issuer_name(X509_CRL *x, X509_NAME *name);
 
 // X509_CRL_set1_lastUpdate sets |crl|'s thisUpdate time to |tm|. It returns one
 // on success and zero on error. The OpenSSL API refers to this field as
 // lastUpdate.
-OPENSSL_EXPORT int X509_CRL_set1_lastUpdate(X509_CRL *crl, const ASN1_TIME *tm);
+OPENSSL_EXPORT int X509_CRL_set1_lastUpdate(X509_CRL *x, const ASN1_TIME *tm);
 
 // X509_CRL_set1_nextUpdate sets |crl|'s nextUpdate time to |tm|. It returns one
 // on success and zero on error.
-OPENSSL_EXPORT int X509_CRL_set1_nextUpdate(X509_CRL *crl, const ASN1_TIME *tm);
+OPENSSL_EXPORT int X509_CRL_set1_nextUpdate(X509_CRL *x, const ASN1_TIME *tm);
 
 // X509_CRL_add0_revoked adds |rev| to |crl|. On success, it takes ownership of
 // |rev| and returns one. On error, it returns zero. If this function fails, the
@@ -893,8 +891,7 @@ OPENSSL_EXPORT int X509_CRL_add1_ext_i2d(X509_CRL *x, int nid, void *value,
 // zero on error. This function uses digest algorithm |md|, or |pkey|'s default
 // if NULL. Other signing parameters use |pkey|'s defaults. To customize them,
 // use |X509_CRL_sign_ctx|.
-OPENSSL_EXPORT int X509_CRL_sign(X509_CRL *crl, EVP_PKEY *pkey,
-                                 const EVP_MD *md);
+OPENSSL_EXPORT int X509_CRL_sign(X509_CRL *x, EVP_PKEY *pkey, const EVP_MD *md);
 
 // X509_CRL_sign_ctx signs |crl| with |ctx| and replaces the signature algorithm
 // and signature fields. It returns the length of the signature on success and
@@ -904,7 +901,7 @@ OPENSSL_EXPORT int X509_CRL_sign(X509_CRL *crl, EVP_PKEY *pkey,
 //
 // On success or failure, this function mutates |ctx| and resets it to the empty
 // state. Caller should not rely on its contents after the function returns.
-OPENSSL_EXPORT int X509_CRL_sign_ctx(X509_CRL *crl, EVP_MD_CTX *ctx);
+OPENSSL_EXPORT int X509_CRL_sign_ctx(X509_CRL *x, EVP_MD_CTX *ctx);
 
 // i2d_re_X509_CRL_tbs serializes the TBSCertList portion of |crl|, as described
 // in |i2d_SAMPLE|.
@@ -948,11 +945,11 @@ OPENSSL_EXPORT int X509_CRL_set1_signature_value(X509_CRL *crl,
 OPENSSL_EXPORT X509_REVOKED *X509_REVOKED_new(void);
 
 // X509_REVOKED_free releases memory associated with |rev|.
-OPENSSL_EXPORT void X509_REVOKED_free(X509_REVOKED *rev);
+OPENSSL_EXPORT void X509_REVOKED_free(X509_REVOKED *a);
 
 // d2i_X509_REVOKED parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // CRL entry, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_REVOKED *d2i_X509_REVOKED(X509_REVOKED **out,
+OPENSSL_EXPORT X509_REVOKED *d2i_X509_REVOKED(X509_REVOKED **a,
                                               const uint8_t **inp, long len);
 
 // i2d_X509_REVOKED marshals |alg| as a DER-encoded X.509 CRL entry, as
@@ -962,7 +959,7 @@ OPENSSL_EXPORT int i2d_X509_REVOKED(const X509_REVOKED *alg, uint8_t **outp);
 // X509_REVOKED_dup returns a newly-allocated copy of |rev|, or NULL on error.
 // This function works by serializing the structure, so if |rev| is incomplete,
 // it may fail.
-OPENSSL_EXPORT X509_REVOKED *X509_REVOKED_dup(const X509_REVOKED *rev);
+OPENSSL_EXPORT X509_REVOKED *X509_REVOKED_dup(const X509_REVOKED *x);
 
 // X509_REVOKED_get0_serialNumber returns the serial number of the certificate
 // revoked by |revoked|.
@@ -1073,14 +1070,14 @@ OPENSSL_EXPORT int X509_REVOKED_add1_ext_i2d(X509_REVOKED *x, int nid,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |req| was
 // mutated.
-OPENSSL_EXPORT X509_REQ *X509_REQ_dup(X509_REQ *req);
+OPENSSL_EXPORT X509_REQ *X509_REQ_dup(X509_REQ *x);
 
 // X509_REQ_free releases memory associated with |req|.
-OPENSSL_EXPORT void X509_REQ_free(X509_REQ *req);
+OPENSSL_EXPORT void X509_REQ_free(X509_REQ *a);
 
 // d2i_X509_REQ parses up to |len| bytes from |*inp| as a DER-encoded
 // CertificateRequest (RFC 2986), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_REQ *d2i_X509_REQ(X509_REQ **out, const uint8_t **inp,
+OPENSSL_EXPORT X509_REQ *d2i_X509_REQ(X509_REQ **a, const uint8_t **inp,
                                       long len);
 
 // i2d_X509_REQ marshals |req| as a CertificateRequest (RFC 2986), as described
@@ -1089,7 +1086,7 @@ OPENSSL_EXPORT X509_REQ *d2i_X509_REQ(X509_REQ **out, const uint8_t **inp,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |req| was
 // mutated.
-OPENSSL_EXPORT int i2d_X509_REQ(X509_REQ *req, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_REQ(X509_REQ *a, uint8_t **outp);
 
 // X509_REQ_VERSION_1 is the version constant for |X509_REQ| objects. No other
 // versions are defined.
@@ -1118,8 +1115,8 @@ OPENSSL_EXPORT EVP_PKEY *X509_REQ_get_pubkey(const X509_REQ *req);
 
 // X509_REQ_check_private_key returns one if |req|'s public key matches |pkey|
 // and zero otherwise.
-OPENSSL_EXPORT int X509_REQ_check_private_key(const X509_REQ *req,
-                                              const EVP_PKEY *pkey);
+OPENSSL_EXPORT int X509_REQ_check_private_key(const X509_REQ *x,
+                                              const EVP_PKEY *k);
 
 // X509_REQ_get_attr_count returns the number of attributes in |req|.
 OPENSSL_EXPORT int X509_REQ_get_attr_count(const X509_REQ *req);
@@ -1167,8 +1164,8 @@ OPENSSL_EXPORT STACK_OF(X509_EXTENSION) *X509_REQ_get_extensions(
 // signature algorithm of |req|, respectively. Either output pointer may be NULL
 // to ignore the value.
 OPENSSL_EXPORT void X509_REQ_get0_signature(const X509_REQ *req,
-                                            const ASN1_BIT_STRING **out_sig,
-                                            const X509_ALGOR **out_alg);
+                                            const ASN1_BIT_STRING **psig,
+                                            const X509_ALGOR **palg);
 
 // X509_REQ_get_signature_nid returns the NID corresponding to |req|'s signature
 // algorithm, or |NID_undef| if the signature algorithm does not correspond to
@@ -1206,16 +1203,16 @@ OPENSSL_EXPORT X509_REQ *X509_REQ_new(void);
 //
 // The only defined CSR version is |X509_REQ_VERSION_1|, so there is no need to
 // call this function.
-OPENSSL_EXPORT int X509_REQ_set_version(X509_REQ *req, long version);
+OPENSSL_EXPORT int X509_REQ_set_version(X509_REQ *x, long version);
 
 // X509_REQ_set_subject_name sets |req|'s subject to a copy of |name|. It
 // returns one on success and zero on error.
-OPENSSL_EXPORT int X509_REQ_set_subject_name(X509_REQ *req, X509_NAME *name);
+OPENSSL_EXPORT int X509_REQ_set_subject_name(X509_REQ *x, X509_NAME *name);
 
 // X509_REQ_set_pubkey sets |req|'s public key to |pkey|. It returns one on
 // success and zero on error. This function does not take ownership of |pkey|
 // and internally copies and updates reference counts as needed.
-OPENSSL_EXPORT int X509_REQ_set_pubkey(X509_REQ *req, EVP_PKEY *pkey);
+OPENSSL_EXPORT int X509_REQ_set_pubkey(X509_REQ *x, EVP_PKEY *pkey);
 
 // X509_REQ_delete_attr removes the attribute at index |loc| in |req|. It
 // returns the removed attribute to the caller, or NULL if |loc| was out of
@@ -1271,8 +1268,7 @@ OPENSSL_EXPORT int X509_REQ_add_extensions(
 // zero on error. This function uses digest algorithm |md|, or |pkey|'s default
 // if NULL. Other signing parameters use |pkey|'s defaults. To customize them,
 // use |X509_REQ_sign_ctx|.
-OPENSSL_EXPORT int X509_REQ_sign(X509_REQ *req, EVP_PKEY *pkey,
-                                 const EVP_MD *md);
+OPENSSL_EXPORT int X509_REQ_sign(X509_REQ *x, EVP_PKEY *pkey, const EVP_MD *md);
 
 // X509_REQ_sign_ctx signs |req| with |ctx| and replaces the signature algorithm
 // and signature fields. It returns the length of the signature on success and
@@ -1282,7 +1278,7 @@ OPENSSL_EXPORT int X509_REQ_sign(X509_REQ *req, EVP_PKEY *pkey,
 //
 // On success or failure, this function mutates |ctx| and resets it to the empty
 // state. Caller should not rely on its contents after the function returns.
-OPENSSL_EXPORT int X509_REQ_sign_ctx(X509_REQ *req, EVP_MD_CTX *ctx);
+OPENSSL_EXPORT int X509_REQ_sign_ctx(X509_REQ *x, EVP_MD_CTX *ctx);
 
 // i2d_re_X509_REQ_tbs serializes the CertificationRequestInfo (see RFC 2986)
 // portion of |req|, as described in |i2d_SAMPLE|.
@@ -1290,7 +1286,7 @@ OPENSSL_EXPORT int X509_REQ_sign_ctx(X509_REQ *req, EVP_MD_CTX *ctx);
 // This function re-encodes the CertificationRequestInfo and may not reflect
 // |req|'s original encoding. It may be used to manually generate a signature
 // for a new certificate request.
-OPENSSL_EXPORT int i2d_re_X509_REQ_tbs(X509_REQ *req, uint8_t **outp);
+OPENSSL_EXPORT int i2d_re_X509_REQ_tbs(X509_REQ *req, uint8_t **pp);
 
 // X509_REQ_set1_signature_algo sets |req|'s signature algorithm to |algo| and
 // returns one on success or zero on error.
@@ -1344,11 +1340,11 @@ DECLARE_ASN1_ITEM(X509_NAME)
 OPENSSL_EXPORT X509_NAME *X509_NAME_new(void);
 
 // X509_NAME_free releases memory associated with |name|.
-OPENSSL_EXPORT void X509_NAME_free(X509_NAME *name);
+OPENSSL_EXPORT void X509_NAME_free(X509_NAME *a);
 
 // d2i_X509_NAME parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // Name (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_NAME *d2i_X509_NAME(X509_NAME **out, const uint8_t **inp,
+OPENSSL_EXPORT X509_NAME *d2i_X509_NAME(X509_NAME **a, const uint8_t **inp,
                                         long len);
 
 // i2d_X509_NAME marshals |in| as a DER-encoded X.509 Name (RFC 5280), as
@@ -1357,14 +1353,14 @@ OPENSSL_EXPORT X509_NAME *d2i_X509_NAME(X509_NAME **out, const uint8_t **inp,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |in| was
 // mutated.
-OPENSSL_EXPORT int i2d_X509_NAME(X509_NAME *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_NAME(X509_NAME *a, uint8_t **outp);
 
 // X509_NAME_dup returns a newly-allocated copy of |name|, or NULL on error.
 //
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |name| was
 // mutated.
-OPENSSL_EXPORT X509_NAME *X509_NAME_dup(X509_NAME *name);
+OPENSSL_EXPORT X509_NAME *X509_NAME_dup(X509_NAME *x);
 
 // X509_NAME_cmp compares |a| and |b|'s canonicalized forms. It returns zero if
 // they are equal, one if |a| sorts after |b|, -1 if |b| sorts after |a|, and -2
@@ -1390,7 +1386,7 @@ OPENSSL_EXPORT int X509_NAME_cmp(const X509_NAME *a, const X509_NAME *b);
 // or const-correct. Depending on the resolution of
 // https://crbug.com/boringssl/407, this function may be removed or cause poor
 // performance.
-OPENSSL_EXPORT int X509_NAME_get0_der(X509_NAME *name, const uint8_t **out_der,
+OPENSSL_EXPORT int X509_NAME_get0_der(X509_NAME *nm, const uint8_t **out_der,
                                       size_t *out_der_len);
 
 // X509_NAME_set makes a copy of |name|. On success, it frees |*xn|, sets |*xn|
@@ -1480,22 +1476,21 @@ OPENSSL_EXPORT int X509_NAME_add_entry_by_txt(X509_NAME *name,
 OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_new(void);
 
 // X509_NAME_ENTRY_free releases memory associated with |entry|.
-OPENSSL_EXPORT void X509_NAME_ENTRY_free(X509_NAME_ENTRY *entry);
+OPENSSL_EXPORT void X509_NAME_ENTRY_free(X509_NAME_ENTRY *a);
 
 // X509_NAME_ENTRY_dup returns a newly-allocated copy of |entry|, or NULL on
 // error.
-OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_dup(
-    const X509_NAME_ENTRY *entry);
+OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_dup(const X509_NAME_ENTRY *x);
 
 // X509_NAME_ENTRY_get_object returns |entry|'s attribute type. This function
 // returns a non-const pointer for OpenSSL compatibility, but callers should not
 // mutate the result. Doing so will break internal invariants in the library.
 OPENSSL_EXPORT ASN1_OBJECT *X509_NAME_ENTRY_get_object(
-    const X509_NAME_ENTRY *entry);
+    const X509_NAME_ENTRY *ne);
 
 // X509_NAME_ENTRY_set_object sets |entry|'s attribute type to |obj|. It returns
 // one on success and zero on error.
-OPENSSL_EXPORT int X509_NAME_ENTRY_set_object(X509_NAME_ENTRY *entry,
+OPENSSL_EXPORT int X509_NAME_ENTRY_set_object(X509_NAME_ENTRY *ne,
                                               const ASN1_OBJECT *obj);
 
 // X509_NAME_ENTRY_get_data returns |entry|'s attribute value, represented as an
@@ -1507,8 +1502,7 @@ OPENSSL_EXPORT int X509_NAME_ENTRY_set_object(X509_NAME_ENTRY *entry,
 // TODO(https://crbug.com/boringssl/412): Although the spec says any ASN.1 type
 // is allowed, we currently only allow an ad-hoc set of types. Additionally, it
 // is unclear if some types can even be represented by this function.
-OPENSSL_EXPORT ASN1_STRING *X509_NAME_ENTRY_get_data(
-    const X509_NAME_ENTRY *entry);
+OPENSSL_EXPORT ASN1_STRING *X509_NAME_ENTRY_get_data(const X509_NAME_ENTRY *ne);
 
 // X509_NAME_ENTRY_set_data sets |entry|'s value to |len| bytes from |bytes|. It
 // returns one on success and zero on error. If |len| is -1, |bytes| must be a
@@ -1523,13 +1517,13 @@ OPENSSL_EXPORT ASN1_STRING *X509_NAME_ENTRY_get_data(
 // Otherwise, the value is an |ASN1_STRING| with type |type| and value |bytes|.
 // See |ASN1_STRING| for how to format ASN.1 types as an |ASN1_STRING|. If
 // |type| is |V_ASN1_UNDEF| the previous |ASN1_STRING| type is reused.
-OPENSSL_EXPORT int X509_NAME_ENTRY_set_data(X509_NAME_ENTRY *entry, int type,
+OPENSSL_EXPORT int X509_NAME_ENTRY_set_data(X509_NAME_ENTRY *ne, int type,
                                             const uint8_t *bytes,
                                             ossl_ssize_t len);
 
 // X509_NAME_ENTRY_set returns the zero-based index of the RDN which contains
 // |entry|. Consecutive entries with the same index are part of the same RDN.
-OPENSSL_EXPORT int X509_NAME_ENTRY_set(const X509_NAME_ENTRY *entry);
+OPENSSL_EXPORT int X509_NAME_ENTRY_set(const X509_NAME_ENTRY *ne);
 
 // X509_NAME_ENTRY_create_by_OBJ creates a new |X509_NAME_ENTRY| with attribute
 // type |obj|. The attribute value is determined from |type|, |bytes|, and |len|
@@ -1540,22 +1534,21 @@ OPENSSL_EXPORT int X509_NAME_ENTRY_set(const X509_NAME_ENTRY *entry);
 // result on success. If both |out| and |*out| are non-NULL, it updates the
 // object at |*out| instead of allocating a new one.
 OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_create_by_OBJ(
-    X509_NAME_ENTRY **out, const ASN1_OBJECT *obj, int type,
+    X509_NAME_ENTRY **ne, const ASN1_OBJECT *obj, int type,
     const uint8_t *bytes, ossl_ssize_t len);
 
 // X509_NAME_ENTRY_create_by_NID behaves like |X509_NAME_ENTRY_create_by_OBJ|
 // except the attribute type is |nid|, which should be one of the |NID_*|
 // constants.
 OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_create_by_NID(
-    X509_NAME_ENTRY **out, int nid, int type, const uint8_t *bytes,
+    X509_NAME_ENTRY **ne, int nid, int type, const uint8_t *bytes,
     ossl_ssize_t len);
 
 // X509_NAME_ENTRY_create_by_txt behaves like |X509_NAME_ENTRY_create_by_OBJ|
 // except the attribute type is |field|, which is passed to |OBJ_txt2obj|.
 OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_create_by_txt(
-    X509_NAME_ENTRY **out, const char *field, int type, const uint8_t *bytes,
+    X509_NAME_ENTRY **ne, const char *field, int type, const uint8_t *bytes,
     ossl_ssize_t len);
-
 
 // Public keys.
 //
@@ -1567,16 +1560,16 @@ OPENSSL_EXPORT X509_NAME_ENTRY *X509_NAME_ENTRY_create_by_txt(
 OPENSSL_EXPORT X509_PUBKEY *X509_PUBKEY_new(void);
 
 // X509_PUBKEY_free releases memory associated with |key|.
-OPENSSL_EXPORT void X509_PUBKEY_free(X509_PUBKEY *key);
+OPENSSL_EXPORT void X509_PUBKEY_free(X509_PUBKEY *a);
 
 // d2i_X509_PUBKEY parses up to |len| bytes from |*inp| as a DER-encoded
 // SubjectPublicKeyInfo, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_PUBKEY *d2i_X509_PUBKEY(X509_PUBKEY **out,
+OPENSSL_EXPORT X509_PUBKEY *d2i_X509_PUBKEY(X509_PUBKEY **a,
                                             const uint8_t **inp, long len);
 
 // i2d_X509_PUBKEY marshals |key| as a DER-encoded SubjectPublicKeyInfo, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_X509_PUBKEY(const X509_PUBKEY *key, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_PUBKEY(const X509_PUBKEY *a, uint8_t **outp);
 
 // X509_PUBKEY_set serializes |pkey| into a newly-allocated |X509_PUBKEY|
 // structure. On success, it frees |*x| if non-NULL, then sets |*x| to the new
@@ -1649,17 +1642,17 @@ DECLARE_ASN1_ITEM(X509_EXTENSION)
 OPENSSL_EXPORT X509_EXTENSION *X509_EXTENSION_new(void);
 
 // X509_EXTENSION_free releases memory associated with |ex|.
-OPENSSL_EXPORT void X509_EXTENSION_free(X509_EXTENSION *ex);
+OPENSSL_EXPORT void X509_EXTENSION_free(X509_EXTENSION *a);
 
 // d2i_X509_EXTENSION parses up to |len| bytes from |*inp| as a DER-encoded
 // X.509 Extension (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_EXTENSION *d2i_X509_EXTENSION(X509_EXTENSION **out,
+OPENSSL_EXPORT X509_EXTENSION *d2i_X509_EXTENSION(X509_EXTENSION **a,
                                                   const uint8_t **inp,
                                                   long len);
 
 // i2d_X509_EXTENSION marshals |ex| as a DER-encoded X.509 Extension (RFC
 // 5280), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_X509_EXTENSION(const X509_EXTENSION *ex, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_EXTENSION(const X509_EXTENSION *a, uint8_t **outp);
 
 // X509_EXTENSION_dup returns a newly-allocated copy of |ex|, or NULL on error.
 // This function works by serializing the structure, so if |ex| is incomplete,
@@ -1692,7 +1685,7 @@ OPENSSL_EXPORT ASN1_OBJECT *X509_EXTENSION_get_object(const X509_EXTENSION *ex);
 // a non-const pointer for OpenSSL compatibility, but callers should not mutate
 // the result.
 OPENSSL_EXPORT ASN1_OCTET_STRING *X509_EXTENSION_get_data(
-    const X509_EXTENSION *ne);
+    const X509_EXTENSION *ex);
 
 // X509_EXTENSION_get_critical returns one if |ex| is critical and zero
 // otherwise.
@@ -1724,7 +1717,7 @@ typedef STACK_OF(X509_EXTENSION) X509_EXTENSIONS;
 
 // d2i_X509_EXTENSIONS parses up to |len| bytes from |*inp| as a DER-encoded
 // SEQUENCE OF Extension (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_EXTENSIONS *d2i_X509_EXTENSIONS(X509_EXTENSIONS **out,
+OPENSSL_EXPORT X509_EXTENSIONS *d2i_X509_EXTENSIONS(X509_EXTENSIONS **a,
                                                     const uint8_t **inp,
                                                     long len);
 
@@ -1748,7 +1741,7 @@ OPENSSL_EXPORT int X509v3_get_ext_by_NID(const STACK_OF(X509_EXTENSION) *x,
 
 // X509v3_get_ext_by_OBJ behaves like |X509v3_get_ext_by_NID| but looks for
 // extensions matching |obj|.
-OPENSSL_EXPORT int X509v3_get_ext_by_OBJ(const STACK_OF(X509_EXTENSION) *x,
+OPENSSL_EXPORT int X509v3_get_ext_by_OBJ(const STACK_OF(X509_EXTENSION) * sk,
                                          const ASN1_OBJECT *obj, int lastpos);
 
 // X509v3_get_ext_by_critical returns the index of the first extension in |x|
@@ -1758,7 +1751,8 @@ OPENSSL_EXPORT int X509v3_get_ext_by_OBJ(const STACK_OF(X509_EXTENSION) *x,
 // If |lastpos| is non-negative, it begins searching at |lastpos| + 1. Callers
 // can thus loop over all matching extensions by first passing -1 and then
 // passing the previously-returned value until no match is returned.
-OPENSSL_EXPORT int X509v3_get_ext_by_critical(const STACK_OF(X509_EXTENSION) *x,
+OPENSSL_EXPORT int X509v3_get_ext_by_critical(const STACK_OF(X509_EXTENSION) *
+                                                  sk,
                                               int crit, int lastpos);
 
 // X509v3_get_ext returns the extension in |x| at index |loc|, or NULL if |loc|
@@ -1971,19 +1965,18 @@ DECLARE_ASN1_ITEM(BASIC_CONSTRAINTS)
 OPENSSL_EXPORT BASIC_CONSTRAINTS *BASIC_CONSTRAINTS_new(void);
 
 // BASIC_CONSTRAINTS_free releases memory associated with |bcons|.
-OPENSSL_EXPORT void BASIC_CONSTRAINTS_free(BASIC_CONSTRAINTS *bcons);
+OPENSSL_EXPORT void BASIC_CONSTRAINTS_free(BASIC_CONSTRAINTS *a);
 
 // d2i_BASIC_CONSTRAINTS parses up to |len| bytes from |*inp| as a DER-encoded
 // BasicConstraints (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT BASIC_CONSTRAINTS *d2i_BASIC_CONSTRAINTS(BASIC_CONSTRAINTS **out,
+OPENSSL_EXPORT BASIC_CONSTRAINTS *d2i_BASIC_CONSTRAINTS(BASIC_CONSTRAINTS **a,
                                                         const uint8_t **inp,
                                                         long len);
 
 // i2d_BASIC_CONSTRAINTS marshals |bcons| as a DER-encoded BasicConstraints (RFC
 // 5280), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_BASIC_CONSTRAINTS(const BASIC_CONSTRAINTS *bcons,
+OPENSSL_EXPORT int i2d_BASIC_CONSTRAINTS(const BASIC_CONSTRAINTS *a,
                                          uint8_t **outp);
-
 
 // Extended key usage.
 //
@@ -2002,18 +1995,17 @@ DECLARE_ASN1_ITEM(EXTENDED_KEY_USAGE)
 OPENSSL_EXPORT EXTENDED_KEY_USAGE *EXTENDED_KEY_USAGE_new(void);
 
 // EXTENDED_KEY_USAGE_free releases memory associated with |eku|.
-OPENSSL_EXPORT void EXTENDED_KEY_USAGE_free(EXTENDED_KEY_USAGE *eku);
+OPENSSL_EXPORT void EXTENDED_KEY_USAGE_free(EXTENDED_KEY_USAGE *a);
 
 // d2i_EXTENDED_KEY_USAGE parses up to |len| bytes from |*inp| as a DER-encoded
 // ExtKeyUsageSyntax (RFC 5280), as described in |d2i_SAMPLE|.
 OPENSSL_EXPORT EXTENDED_KEY_USAGE *d2i_EXTENDED_KEY_USAGE(
-    EXTENDED_KEY_USAGE **out, const uint8_t **inp, long len);
+    EXTENDED_KEY_USAGE **a, const uint8_t **inp, long len);
 
 // i2d_EXTENDED_KEY_USAGE marshals |eku| as a DER-encoded ExtKeyUsageSyntax (RFC
 // 5280), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_EXTENDED_KEY_USAGE(const EXTENDED_KEY_USAGE *eku,
+OPENSSL_EXPORT int i2d_EXTENDED_KEY_USAGE(const EXTENDED_KEY_USAGE *a,
                                           uint8_t **outp);
-
 
 // General names.
 //
@@ -2082,11 +2074,11 @@ struct GENERAL_NAME_st {
 OPENSSL_EXPORT GENERAL_NAME *GENERAL_NAME_new(void);
 
 // GENERAL_NAME_free releases memory associated with |gen|.
-OPENSSL_EXPORT void GENERAL_NAME_free(GENERAL_NAME *gen);
+OPENSSL_EXPORT void GENERAL_NAME_free(GENERAL_NAME *a);
 
 // d2i_GENERAL_NAME parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // GeneralName (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT GENERAL_NAME *d2i_GENERAL_NAME(GENERAL_NAME **out,
+OPENSSL_EXPORT GENERAL_NAME *d2i_GENERAL_NAME(GENERAL_NAME **a,
                                               const uint8_t **inp, long len);
 
 // i2d_GENERAL_NAME marshals |in| as a DER-encoded X.509 GeneralName (RFC 5280),
@@ -2095,7 +2087,7 @@ OPENSSL_EXPORT GENERAL_NAME *d2i_GENERAL_NAME(GENERAL_NAME **out,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |in| is an
 // directoryName and the |X509_NAME| has been modified.
-OPENSSL_EXPORT int i2d_GENERAL_NAME(GENERAL_NAME *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_GENERAL_NAME(GENERAL_NAME *a, uint8_t **outp);
 
 // GENERAL_NAME_dup returns a newly-allocated copy of |gen|, or NULL on error.
 // This function works by serializing the structure, so it will fail if |gen| is
@@ -2104,17 +2096,17 @@ OPENSSL_EXPORT int i2d_GENERAL_NAME(GENERAL_NAME *in, uint8_t **outp);
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if |gen| is an
 // directoryName and the |X509_NAME| has been modified.
-OPENSSL_EXPORT GENERAL_NAME *GENERAL_NAME_dup(GENERAL_NAME *gen);
+OPENSSL_EXPORT GENERAL_NAME *GENERAL_NAME_dup(GENERAL_NAME *x);
 
 // GENERAL_NAMES_new returns a new, empty |GENERAL_NAMES|, or NULL on error.
 OPENSSL_EXPORT GENERAL_NAMES *GENERAL_NAMES_new(void);
 
 // GENERAL_NAMES_free releases memory associated with |gens|.
-OPENSSL_EXPORT void GENERAL_NAMES_free(GENERAL_NAMES *gens);
+OPENSSL_EXPORT void GENERAL_NAMES_free(GENERAL_NAMES *a);
 
 // d2i_GENERAL_NAMES parses up to |len| bytes from |*inp| as a DER-encoded
 // SEQUENCE OF GeneralName, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT GENERAL_NAMES *d2i_GENERAL_NAMES(GENERAL_NAMES **out,
+OPENSSL_EXPORT GENERAL_NAMES *d2i_GENERAL_NAMES(GENERAL_NAMES **a,
                                                 const uint8_t **inp, long len);
 
 // i2d_GENERAL_NAMES marshals |in| as a DER-encoded SEQUENCE OF GeneralName, as
@@ -2123,13 +2115,13 @@ OPENSSL_EXPORT GENERAL_NAMES *d2i_GENERAL_NAMES(GENERAL_NAMES **out,
 // TODO(https://crbug.com/boringssl/407): This function should be const and
 // thread-safe but is currently neither in some cases, notably if some element
 // of |in| is an directoryName and the |X509_NAME| has been modified.
-OPENSSL_EXPORT int i2d_GENERAL_NAMES(GENERAL_NAMES *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_GENERAL_NAMES(GENERAL_NAMES *a, uint8_t **outp);
 
 // OTHERNAME_new returns a new, empty |OTHERNAME|, or NULL on error.
 OPENSSL_EXPORT OTHERNAME *OTHERNAME_new(void);
 
 // OTHERNAME_free releases memory associated with |name|.
-OPENSSL_EXPORT void OTHERNAME_free(OTHERNAME *name);
+OPENSSL_EXPORT void OTHERNAME_free(OTHERNAME *a);
 
 // EDIPARTYNAME_new returns a new, empty |EDIPARTYNAME|, or NULL on error.
 // EDIPartyName is rarely used in practice, so callers are unlikely to need this
@@ -2138,7 +2130,7 @@ OPENSSL_EXPORT EDIPARTYNAME *EDIPARTYNAME_new(void);
 
 // EDIPARTYNAME_free releases memory associated with |name|. EDIPartyName is
 // rarely used in practice, so callers are unlikely to need this function.
-OPENSSL_EXPORT void EDIPARTYNAME_free(EDIPARTYNAME *name);
+OPENSSL_EXPORT void EDIPARTYNAME_free(EDIPARTYNAME *a);
 
 // GENERAL_NAME_set0_value set |gen|'s type and value to |type| and |value|.
 // |type| must be a |GEN_*| constant and |value| must be an object of the
@@ -2148,7 +2140,7 @@ OPENSSL_EXPORT void EDIPARTYNAME_free(EDIPARTYNAME *name);
 // WARNING: |gen| must be empty (typically as returned from |GENERAL_NAME_new|)
 // before calling this function. If |gen| already contained a value, the
 // previous contents will be leaked.
-OPENSSL_EXPORT void GENERAL_NAME_set0_value(GENERAL_NAME *gen, int type,
+OPENSSL_EXPORT void GENERAL_NAME_set0_value(GENERAL_NAME *a, int type,
                                             void *value);
 
 // GENERAL_NAME_get0_value returns the in-memory representation of |gen|'s
@@ -2163,7 +2155,7 @@ OPENSSL_EXPORT void GENERAL_NAME_set0_value(GENERAL_NAME *gen, int type,
 //
 // WARNING: This function is not const-correct. The return value should be
 // const. Callers shoudl not mutate the returned object.
-OPENSSL_EXPORT void *GENERAL_NAME_get0_value(const GENERAL_NAME *gen,
+OPENSSL_EXPORT void *GENERAL_NAME_get0_value(const GENERAL_NAME *a,
                                              int *out_type);
 
 // GENERAL_NAME_set0_othername sets |gen| to be an OtherName with type |oid| and
@@ -2221,7 +2213,7 @@ OPENSSL_EXPORT void AUTHORITY_KEYID_free(AUTHORITY_KEYID *akid);
 
 // d2i_AUTHORITY_KEYID parses up to |len| bytes from |*inp| as a DER-encoded
 // AuthorityKeyIdentifier (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT AUTHORITY_KEYID *d2i_AUTHORITY_KEYID(AUTHORITY_KEYID **out,
+OPENSSL_EXPORT AUTHORITY_KEYID *d2i_AUTHORITY_KEYID(AUTHORITY_KEYID **a,
                                                     const uint8_t **inp,
                                                     long len);
 
@@ -2254,7 +2246,7 @@ DEFINE_STACK_OF(GENERAL_SUBTREE)
 OPENSSL_EXPORT GENERAL_SUBTREE *GENERAL_SUBTREE_new(void);
 
 // GENERAL_SUBTREE_free releases memory associated with |subtree|.
-OPENSSL_EXPORT void GENERAL_SUBTREE_free(GENERAL_SUBTREE *subtree);
+OPENSSL_EXPORT void GENERAL_SUBTREE_free(GENERAL_SUBTREE *a);
 
 // A NAME_CONSTRAINTS_st, aka |NAME_CONSTRAINTS|, represents a NameConstraints
 // structure (RFC 5280).
@@ -2272,8 +2264,7 @@ DECLARE_ASN1_ITEM(NAME_CONSTRAINTS)
 OPENSSL_EXPORT NAME_CONSTRAINTS *NAME_CONSTRAINTS_new(void);
 
 // NAME_CONSTRAINTS_free releases memory associated with |ncons|.
-OPENSSL_EXPORT void NAME_CONSTRAINTS_free(NAME_CONSTRAINTS *ncons);
-
+OPENSSL_EXPORT void NAME_CONSTRAINTS_free(NAME_CONSTRAINTS *a);
 
 // Authority information access.
 //
@@ -2296,7 +2287,7 @@ DEFINE_STACK_OF(ACCESS_DESCRIPTION)
 OPENSSL_EXPORT ACCESS_DESCRIPTION *ACCESS_DESCRIPTION_new(void);
 
 // ACCESS_DESCRIPTION_free releases memory associated with |desc|.
-OPENSSL_EXPORT void ACCESS_DESCRIPTION_free(ACCESS_DESCRIPTION *desc);
+OPENSSL_EXPORT void ACCESS_DESCRIPTION_free(ACCESS_DESCRIPTION *a);
 
 typedef STACK_OF(ACCESS_DESCRIPTION) AUTHORITY_INFO_ACCESS;
 
@@ -2316,7 +2307,7 @@ OPENSSL_EXPORT void AUTHORITY_INFO_ACCESS_free(AUTHORITY_INFO_ACCESS *aia);
 // DER-encoded AuthorityInfoAccessSyntax (RFC 5280), as described in
 // |d2i_SAMPLE|.
 OPENSSL_EXPORT AUTHORITY_INFO_ACCESS *d2i_AUTHORITY_INFO_ACCESS(
-    AUTHORITY_INFO_ACCESS **out, const uint8_t **inp, long len);
+    AUTHORITY_INFO_ACCESS **a, const uint8_t **inp, long len);
 
 // i2d_AUTHORITY_INFO_ACCESS marshals |aia| as a DER-encoded
 // AuthorityInfoAccessSyntax (RFC 5280), as described in |i2d_SAMPLE|.
@@ -2355,7 +2346,7 @@ typedef struct DIST_POINT_NAME_st {
 OPENSSL_EXPORT DIST_POINT_NAME *DIST_POINT_NAME_new(void);
 
 // DIST_POINT_NAME_free releases memory associated with |name|.
-OPENSSL_EXPORT void DIST_POINT_NAME_free(DIST_POINT_NAME *name);
+OPENSSL_EXPORT void DIST_POINT_NAME_free(DIST_POINT_NAME *a);
 
 // A DIST_POINT_st, aka |DIST_POINT|, represents a DistributionPoint structure
 // (RFC 5280).
@@ -2372,7 +2363,7 @@ DEFINE_STACK_OF(DIST_POINT)
 OPENSSL_EXPORT DIST_POINT *DIST_POINT_new(void);
 
 // DIST_POINT_free releases memory associated with |dp|.
-OPENSSL_EXPORT void DIST_POINT_free(DIST_POINT *dp);
+OPENSSL_EXPORT void DIST_POINT_free(DIST_POINT *a);
 
 typedef STACK_OF(DIST_POINT) CRL_DIST_POINTS;
 
@@ -2385,11 +2376,11 @@ DECLARE_ASN1_ITEM(CRL_DIST_POINTS)
 OPENSSL_EXPORT CRL_DIST_POINTS *CRL_DIST_POINTS_new(void);
 
 // CRL_DIST_POINTS_free releases memory associated with |crldp|.
-OPENSSL_EXPORT void CRL_DIST_POINTS_free(CRL_DIST_POINTS *crldp);
+OPENSSL_EXPORT void CRL_DIST_POINTS_free(CRL_DIST_POINTS *a);
 
 // d2i_CRL_DIST_POINTS parses up to |len| bytes from |*inp| as a DER-encoded
 // CRLDistributionPoints (RFC 5280), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT CRL_DIST_POINTS *d2i_CRL_DIST_POINTS(CRL_DIST_POINTS **out,
+OPENSSL_EXPORT CRL_DIST_POINTS *d2i_CRL_DIST_POINTS(CRL_DIST_POINTS **a,
                                                     const uint8_t **inp,
                                                     long len);
 
@@ -2398,7 +2389,7 @@ OPENSSL_EXPORT CRL_DIST_POINTS *d2i_CRL_DIST_POINTS(CRL_DIST_POINTS **out,
 //
 // TODO(https://crbug.com/boringssl/407): |crldp| is not const because it
 // contains an |X509_NAME|.
-OPENSSL_EXPORT int i2d_CRL_DIST_POINTS(CRL_DIST_POINTS *crldp, uint8_t **outp);
+OPENSSL_EXPORT int i2d_CRL_DIST_POINTS(CRL_DIST_POINTS *a, uint8_t **outp);
 
 // A ISSUING_DIST_POINT_st, aka |ISSUING_DIST_POINT|, represents a
 // IssuingDistributionPoint structure (RFC 5280).
@@ -2420,21 +2411,20 @@ DECLARE_ASN1_ITEM(ISSUING_DIST_POINT)
 OPENSSL_EXPORT ISSUING_DIST_POINT *ISSUING_DIST_POINT_new(void);
 
 // ISSUING_DIST_POINT_free releases memory associated with |idp|.
-OPENSSL_EXPORT void ISSUING_DIST_POINT_free(ISSUING_DIST_POINT *idp);
+OPENSSL_EXPORT void ISSUING_DIST_POINT_free(ISSUING_DIST_POINT *a);
 
 // d2i_ISSUING_DIST_POINT parses up to |len| bytes from |*inp| as a DER-encoded
 // IssuingDistributionPoint (RFC 5280), as described in |d2i_SAMPLE|.
 OPENSSL_EXPORT ISSUING_DIST_POINT *d2i_ISSUING_DIST_POINT(
-    ISSUING_DIST_POINT **out, const uint8_t **inp, long len);
+    ISSUING_DIST_POINT **a, const uint8_t **inp, long len);
 
 // i2d_ISSUING_DIST_POINT marshals |idp| as a DER-encoded
 // IssuingDistributionPoint (RFC 5280), as described in |i2d_SAMPLE|.
 //
 // TODO(https://crbug.com/boringssl/407): |idp| is not const because it
 // contains an |X509_NAME|.
-OPENSSL_EXPORT int i2d_ISSUING_DIST_POINT(ISSUING_DIST_POINT *idp,
+OPENSSL_EXPORT int i2d_ISSUING_DIST_POINT(ISSUING_DIST_POINT *a,
                                           uint8_t **outp);
-
 
 // Certificate policies.
 //
@@ -2457,7 +2447,7 @@ typedef struct NOTICEREF_st {
 OPENSSL_EXPORT NOTICEREF *NOTICEREF_new(void);
 
 // NOTICEREF_free releases memory associated with |ref|.
-OPENSSL_EXPORT void NOTICEREF_free(NOTICEREF *ref);
+OPENSSL_EXPORT void NOTICEREF_free(NOTICEREF *a);
 
 // A USERNOTICE represents a UserNotice structure (RFC 5280).
 typedef struct USERNOTICE_st {
@@ -2470,7 +2460,7 @@ typedef struct USERNOTICE_st {
 OPENSSL_EXPORT USERNOTICE *USERNOTICE_new(void);
 
 // USERNOTICE_free releases memory associated with |notice|.
-OPENSSL_EXPORT void USERNOTICE_free(USERNOTICE *notice);
+OPENSSL_EXPORT void USERNOTICE_free(USERNOTICE *a);
 
 // A POLICYQUALINFO represents a PolicyQualifierInfo structure (RFC 5280). |d|
 // contains the qualifier field of the PolicyQualifierInfo. Its type is
@@ -2496,7 +2486,7 @@ DEFINE_STACK_OF(POLICYQUALINFO)
 OPENSSL_EXPORT POLICYQUALINFO *POLICYQUALINFO_new(void);
 
 // POLICYQUALINFO_free releases memory associated with |info|.
-OPENSSL_EXPORT void POLICYQUALINFO_free(POLICYQUALINFO *info);
+OPENSSL_EXPORT void POLICYQUALINFO_free(POLICYQUALINFO *a);
 
 // A POLICYINFO represents a PolicyInformation structure (RFC 5280).
 typedef struct POLICYINFO_st {
@@ -2511,7 +2501,7 @@ DEFINE_STACK_OF(POLICYINFO)
 OPENSSL_EXPORT POLICYINFO *POLICYINFO_new(void);
 
 // POLICYINFO_free releases memory associated with |info|.
-OPENSSL_EXPORT void POLICYINFO_free(POLICYINFO *info);
+OPENSSL_EXPORT void POLICYINFO_free(POLICYINFO *a);
 
 typedef STACK_OF(POLICYINFO) CERTIFICATEPOLICIES;
 
@@ -2524,16 +2514,16 @@ DECLARE_ASN1_ITEM(CERTIFICATEPOLICIES)
 OPENSSL_EXPORT CERTIFICATEPOLICIES *CERTIFICATEPOLICIES_new(void);
 
 // CERTIFICATEPOLICIES_free releases memory associated with |policies|.
-OPENSSL_EXPORT void CERTIFICATEPOLICIES_free(CERTIFICATEPOLICIES *policies);
+OPENSSL_EXPORT void CERTIFICATEPOLICIES_free(CERTIFICATEPOLICIES *a);
 
 // d2i_CERTIFICATEPOLICIES parses up to |len| bytes from |*inp| as a DER-encoded
 // CertificatePolicies (RFC 5280), as described in |d2i_SAMPLE|.
 OPENSSL_EXPORT CERTIFICATEPOLICIES *d2i_CERTIFICATEPOLICIES(
-    CERTIFICATEPOLICIES **out, const uint8_t **inp, long len);
+    CERTIFICATEPOLICIES **a, const uint8_t **inp, long len);
 
 // i2d_CERTIFICATEPOLICIES marshals |policies| as a DER-encoded
 // CertificatePolicies (RFC 5280), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_CERTIFICATEPOLICIES(const CERTIFICATEPOLICIES *policies,
+OPENSSL_EXPORT int i2d_CERTIFICATEPOLICIES(const CERTIFICATEPOLICIES *a,
                                            uint8_t **outp);
 
 // A POLICY_MAPPING represents an individual element of a PolicyMappings
@@ -2550,7 +2540,7 @@ DEFINE_STACK_OF(POLICY_MAPPING)
 OPENSSL_EXPORT POLICY_MAPPING *POLICY_MAPPING_new(void);
 
 // POLICY_MAPPING_free releases memory associated with |mapping|.
-OPENSSL_EXPORT void POLICY_MAPPING_free(POLICY_MAPPING *mapping);
+OPENSSL_EXPORT void POLICY_MAPPING_free(POLICY_MAPPING *a);
 
 typedef STACK_OF(POLICY_MAPPING) POLICY_MAPPINGS;
 
@@ -2573,8 +2563,7 @@ DECLARE_ASN1_ITEM(POLICY_CONSTRAINTS)
 OPENSSL_EXPORT POLICY_CONSTRAINTS *POLICY_CONSTRAINTS_new(void);
 
 // POLICY_CONSTRAINTS_free releases memory associated with |pcons|.
-OPENSSL_EXPORT void POLICY_CONSTRAINTS_free(POLICY_CONSTRAINTS *pcons);
-
+OPENSSL_EXPORT void POLICY_CONSTRAINTS_free(POLICY_CONSTRAINTS *a);
 
 // Algorithm identifiers.
 //
@@ -2594,14 +2583,14 @@ OPENSSL_EXPORT X509_ALGOR *X509_ALGOR_new(void);
 // X509_ALGOR_dup returns a newly-allocated copy of |alg|, or NULL on error.
 // This function works by serializing the structure, so if |alg| is incomplete,
 // it may fail.
-OPENSSL_EXPORT X509_ALGOR *X509_ALGOR_dup(const X509_ALGOR *alg);
+OPENSSL_EXPORT X509_ALGOR *X509_ALGOR_dup(const X509_ALGOR *x);
 
 // X509_ALGOR_free releases memory associated with |alg|.
 OPENSSL_EXPORT void X509_ALGOR_free(X509_ALGOR *alg);
 
 // d2i_X509_ALGOR parses up to |len| bytes from |*inp| as a DER-encoded
 // AlgorithmIdentifier, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_ALGOR *d2i_X509_ALGOR(X509_ALGOR **out, const uint8_t **inp,
+OPENSSL_EXPORT X509_ALGOR *d2i_X509_ALGOR(X509_ALGOR **a, const uint8_t **inp,
                                           long len);
 
 // i2d_X509_ALGOR marshals |alg| as a DER-encoded AlgorithmIdentifier, as
@@ -2622,8 +2611,8 @@ OPENSSL_EXPORT int i2d_X509_ALGOR(const X509_ALGOR *alg, uint8_t **outp);
 // other. Consult the relevant specification before calling this function. The
 // correct parameter for an RSASSA-PKCS1-v1_5 signature is |V_ASN1_NULL|. The
 // correct one for an ECDSA or Ed25519 signature is |V_ASN1_UNDEF|.
-OPENSSL_EXPORT int X509_ALGOR_set0(X509_ALGOR *alg, ASN1_OBJECT *obj,
-                                   int param_type, void *param_value);
+OPENSSL_EXPORT int X509_ALGOR_set0(X509_ALGOR *alg, ASN1_OBJECT *obj, int ptype,
+                                   void *pval);
 
 // X509_ALGOR_get0 sets |*out_obj| to the |alg|'s algorithm. If |alg|'s
 // parameter is omitted, it sets |*out_param_type| and |*out_param_value| to
@@ -2684,14 +2673,14 @@ OPENSSL_EXPORT X509_ATTRIBUTE *X509_ATTRIBUTE_new(void);
 // X509_ATTRIBUTE_dup returns a newly-allocated copy of |attr|, or NULL on
 // error. This function works by serializing the structure, so if |attr| is
 // incomplete, it may fail.
-OPENSSL_EXPORT X509_ATTRIBUTE *X509_ATTRIBUTE_dup(const X509_ATTRIBUTE *attr);
+OPENSSL_EXPORT X509_ATTRIBUTE *X509_ATTRIBUTE_dup(const X509_ATTRIBUTE *x);
 
 // X509_ATTRIBUTE_free releases memory associated with |attr|.
 OPENSSL_EXPORT void X509_ATTRIBUTE_free(X509_ATTRIBUTE *attr);
 
 // d2i_X509_ATTRIBUTE parses up to |len| bytes from |*inp| as a DER-encoded
 // Attribute (RFC 2986), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_ATTRIBUTE *d2i_X509_ATTRIBUTE(X509_ATTRIBUTE **out,
+OPENSSL_EXPORT X509_ATTRIBUTE *d2i_X509_ATTRIBUTE(X509_ATTRIBUTE **a,
                                                   const uint8_t **inp,
                                                   long len);
 
@@ -2839,7 +2828,7 @@ OPENSSL_EXPORT X509_STORE *X509_STORE_new(void);
 OPENSSL_EXPORT int X509_STORE_up_ref(X509_STORE *store);
 
 // X509_STORE_free releases memory associated with |store|.
-OPENSSL_EXPORT void X509_STORE_free(X509_STORE *store);
+OPENSSL_EXPORT void X509_STORE_free(X509_STORE *vfy);
 
 // X509_STORE_add_cert adds |x509| to |store| as a trusted certificate. It
 // returns one on success and zero on error. This function internally increments
@@ -2853,7 +2842,7 @@ OPENSSL_EXPORT void X509_STORE_free(X509_STORE *store);
 // is a race condition whether |x509| is available for issuer lookups.
 // Moreover, the result may differ for each issuer lookup performed by a single
 // |X509_verify_cert| call.
-OPENSSL_EXPORT int X509_STORE_add_cert(X509_STORE *store, X509 *x509);
+OPENSSL_EXPORT int X509_STORE_add_cert(X509_STORE *ctx, X509 *x509);
 
 // X509_STORE_add_crl adds |crl| to |store|. It returns one on success and zero
 // on error. This function internally increments |crl|'s reference count, so the
@@ -2870,7 +2859,7 @@ OPENSSL_EXPORT int X509_STORE_add_cert(X509_STORE *store, X509 *x509);
 // To vary the set of CRLs over time, callers should either create a new
 // |X509_STORE| or configure CRLs on a per-verification basis with
 // |X509_STORE_CTX_set0_crls|.
-OPENSSL_EXPORT int X509_STORE_add_crl(X509_STORE *store, X509_CRL *crl);
+OPENSSL_EXPORT int X509_STORE_add_crl(X509_STORE *ctx, X509_CRL *x);
 
 // X509_STORE_get0_param returns |store|'s verification parameters. This object
 // is mutable and may be modified by the caller. For an individual certificate
@@ -2890,11 +2879,11 @@ OPENSSL_EXPORT int X509_STORE_add_crl(X509_STORE *store, X509_CRL *crl);
 // remove this notion of late defaults? The unsettable value at |X509_STORE| is
 // -1, which rejects everything but explicitly-trusted self-signed certificates.
 // |X509_V_FLAG_TRUSTED_FIRST| is mostly a workaround for poor path-building.
-OPENSSL_EXPORT X509_VERIFY_PARAM *X509_STORE_get0_param(X509_STORE *store);
+OPENSSL_EXPORT X509_VERIFY_PARAM *X509_STORE_get0_param(X509_STORE *ctx);
 
 // X509_STORE_set1_param copies verification parameters from |param| as in
 // |X509_VERIFY_PARAM_set1|. It returns one on success and zero on error.
-OPENSSL_EXPORT int X509_STORE_set1_param(X509_STORE *store,
+OPENSSL_EXPORT int X509_STORE_set1_param(X509_STORE *ctx,
                                          const X509_VERIFY_PARAM *param);
 
 // X509_STORE_set_flags enables all values in |flags| in |store|'s verification
@@ -2903,20 +2892,20 @@ OPENSSL_EXPORT int X509_STORE_set1_param(X509_STORE *store,
 // WARNING: These flags will be combined with default flags when copied to an
 // |X509_STORE_CTX|. This means it is impossible to unset those defaults from
 // the |X509_STORE|. See discussion in |X509_STORE_get0_param|.
-OPENSSL_EXPORT int X509_STORE_set_flags(X509_STORE *store, unsigned long flags);
+OPENSSL_EXPORT int X509_STORE_set_flags(X509_STORE *ctx, unsigned long flags);
 
 // X509_STORE_set_depth configures |store| to, by default, limit certificate
 // chains to |depth| intermediate certificates. This count excludes both the
 // target certificate and the trust anchor (root certificate).
-OPENSSL_EXPORT int X509_STORE_set_depth(X509_STORE *store, int depth);
+OPENSSL_EXPORT int X509_STORE_set_depth(X509_STORE *ctx, int depth);
 
 // X509_STORE_set_purpose configures the purpose check for |store|. See
 // |X509_VERIFY_PARAM_set_purpose| for details.
-OPENSSL_EXPORT int X509_STORE_set_purpose(X509_STORE *store, int purpose);
+OPENSSL_EXPORT int X509_STORE_set_purpose(X509_STORE *ctx, int purpose);
 
 // X509_STORE_set_trust configures the trust check for |store|. See
 // |X509_VERIFY_PARAM_set_trust| for details.
-OPENSSL_EXPORT int X509_STORE_set_trust(X509_STORE *store, int trust);
+OPENSSL_EXPORT int X509_STORE_set_trust(X509_STORE *ctx, int trust);
 
 // The following constants indicate the type of an |X509_OBJECT|.
 #define X509_LU_NONE 0
@@ -2935,11 +2924,11 @@ OPENSSL_EXPORT void X509_OBJECT_free(X509_OBJECT *obj);
 
 // X509_OBJECT_get_type returns the type of |obj|, which will be one of the
 // |X509_LU_*| constants.
-OPENSSL_EXPORT int X509_OBJECT_get_type(const X509_OBJECT *obj);
+OPENSSL_EXPORT int X509_OBJECT_get_type(const X509_OBJECT *a);
 
 // X509_OBJECT_get0_X509 returns |obj| as a certificate, or NULL if |obj| is not
 // a certificate.
-OPENSSL_EXPORT X509 *X509_OBJECT_get0_X509(const X509_OBJECT *obj);
+OPENSSL_EXPORT X509 *X509_OBJECT_get0_X509(const X509_OBJECT *a);
 
 // X509_STORE_get1_objects returns a newly-allocated stack containing the
 // contents of |store|, or NULL on error. The caller must release the result
@@ -3253,8 +3242,8 @@ OPENSSL_EXPORT void X509_VERIFY_PARAM_free(X509_VERIFY_PARAM *param);
 // X509_VERIFY_PARAM_inherit applies |from| as the default values for |to|. That
 // is, for each parameter that is unset in |to|, it copies the value in |from|.
 // This function returns one on success and zero on error.
-OPENSSL_EXPORT int X509_VERIFY_PARAM_inherit(X509_VERIFY_PARAM *to,
-                                             const X509_VERIFY_PARAM *from);
+OPENSSL_EXPORT int X509_VERIFY_PARAM_inherit(X509_VERIFY_PARAM *dest,
+                                             const X509_VERIFY_PARAM *src);
 
 // X509_VERIFY_PARAM_set1 copies parameters from |from| to |to|. If a parameter
 // is unset in |from|, the existing value in |to| is preserved. This function
@@ -3386,7 +3375,7 @@ OPENSSL_EXPORT int X509_VERIFY_PARAM_set1_policies(
 // https://crbug.com/boringssl/464 tracks fixing the default.
 OPENSSL_EXPORT int X509_VERIFY_PARAM_set1_host(X509_VERIFY_PARAM *param,
                                                const char *name,
-                                               size_t name_len);
+                                               size_t namelen);
 
 // X509_VERIFY_PARAM_add1_host adds |name| to the list of names checked by
 // |param|. If any configured DNS name matches the certificate, verification
@@ -3399,7 +3388,7 @@ OPENSSL_EXPORT int X509_VERIFY_PARAM_set1_host(X509_VERIFY_PARAM *param,
 // https://crbug.com/boringssl/464 tracks fixing the default.
 OPENSSL_EXPORT int X509_VERIFY_PARAM_add1_host(X509_VERIFY_PARAM *param,
                                                const char *name,
-                                               size_t name_len);
+                                               size_t namelen);
 
 // X509_CHECK_FLAG_NO_WILDCARDS disables wildcard matching for DNS names.
 #define X509_CHECK_FLAG_NO_WILDCARDS 0x2
@@ -3421,14 +3410,14 @@ OPENSSL_EXPORT void X509_VERIFY_PARAM_set_hostflags(X509_VERIFY_PARAM *param,
 // used to change this behavior.
 OPENSSL_EXPORT int X509_VERIFY_PARAM_set1_email(X509_VERIFY_PARAM *param,
                                                 const char *email,
-                                                size_t email_len);
+                                                size_t emaillen);
 
 // X509_VERIFY_PARAM_set1_ip configures |param| to check for the IP address
 // specified by |ip|. It returns one on success and zero on error. The IP
 // address is specified in its binary representation. |ip_len| must be 4 for an
 // IPv4 address and 16 for an IPv6 address.
 OPENSSL_EXPORT int X509_VERIFY_PARAM_set1_ip(X509_VERIFY_PARAM *param,
-                                             const uint8_t *ip, size_t ip_len);
+                                             const uint8_t *ip, size_t iplen);
 
 // X509_VERIFY_PARAM_set1_ip_asc decodes |ipasc| as the ASCII representation of
 // an IPv4 or IPv6 address, and configures |param| to check for it. It returns
@@ -3579,8 +3568,8 @@ OPENSSL_EXPORT int X509_VERIFY_PARAM_set_trust(X509_VERIFY_PARAM *param,
 // If |dir| is non-NULL, it configures |store| to load CRLs and trusted
 // certificates from the directory at |dir| in PEM format, as in
 // |X509_LOOKUP_add_dir| with |X509_FILETYPE_PEM|.
-OPENSSL_EXPORT int X509_STORE_load_locations(X509_STORE *store,
-                                             const char *file, const char *dir);
+OPENSSL_EXPORT int X509_STORE_load_locations(X509_STORE *ctx, const char *file,
+                                             const char *path);
 
 // X509_STORE_add_lookup returns an |X509_LOOKUP| associated with |store| with
 // type |method|, or NULL on error. The result is owned by |store|, so callers
@@ -3592,7 +3581,7 @@ OPENSSL_EXPORT int X509_STORE_load_locations(X509_STORE *store,
 // need to call this function multiple times for a single type. Calling it
 // multiple times will return the previous |X509_LOOKUP| of that type.
 OPENSSL_EXPORT X509_LOOKUP *X509_STORE_add_lookup(
-    X509_STORE *store, const X509_LOOKUP_METHOD *method);
+    X509_STORE *v, const X509_LOOKUP_METHOD *method);
 
 // X509_LOOKUP_hash_dir creates |X509_LOOKUP|s that may be used with
 // |X509_LOOKUP_add_dir|.
@@ -3619,7 +3608,7 @@ OPENSSL_EXPORT const X509_LOOKUP_METHOD *X509_LOOKUP_file(void);
 // If |type| is |X509_FILETYPE_DEFAULT|, it ignores |file| and instead uses some
 // default system path with |X509_FILETYPE_PEM|. See also
 // |X509_STORE_set_default_paths|.
-OPENSSL_EXPORT int X509_LOOKUP_load_file(X509_LOOKUP *lookup, const char *file,
+OPENSSL_EXPORT int X509_LOOKUP_load_file(X509_LOOKUP *lookup, const char *name,
                                          int type);
 
 // X509_LOOKUP_add_dir configures |lookup| to load CRLs and trusted certificates
@@ -3654,7 +3643,7 @@ OPENSSL_EXPORT int X509_LOOKUP_load_file(X509_LOOKUP *lookup, const char *file,
 // additional storage and memory. Instead, configure inputs that vary per
 // verification, such as CRLs, on each |X509_STORE_CTX| separately, using
 // functions like |X509_STORE_CTX_set0_crl|.
-OPENSSL_EXPORT int X509_LOOKUP_add_dir(X509_LOOKUP *lookup, const char *path,
+OPENSSL_EXPORT int X509_LOOKUP_add_dir(X509_LOOKUP *lookup, const char *name,
                                        int type);
 
 // X509_L_* are commands for |X509_LOOKUP_ctrl|.
@@ -3664,8 +3653,8 @@ OPENSSL_EXPORT int X509_LOOKUP_add_dir(X509_LOOKUP *lookup, const char *path,
 // X509_LOOKUP_ctrl implements commands on |lookup|. |cmd| specifies the
 // command. The other arguments specify the operation in a command-specific way.
 // Use |X509_LOOKUP_load_file| or |X509_LOOKUP_add_dir| instead.
-OPENSSL_EXPORT int X509_LOOKUP_ctrl(X509_LOOKUP *lookup, int cmd,
-                                    const char *argc, long argl, char **ret);
+OPENSSL_EXPORT int X509_LOOKUP_ctrl(X509_LOOKUP *ctx, int cmd, const char *argc,
+                                    long argl, char **ret);
 
 // X509_load_cert_file loads trusted certificates from |file| and adds them to
 // |lookup|'s |X509_STORE|. It returns one on success and zero on error.
@@ -3673,7 +3662,7 @@ OPENSSL_EXPORT int X509_LOOKUP_ctrl(X509_LOOKUP *lookup, int cmd,
 // If |type| is |X509_FILETYPE_ASN1|, it loads a single DER-encoded certificate.
 // If |type| is |X509_FILETYPE_PEM|, it loads a sequence of PEM-encoded
 // certificates. |type| may not be |X509_FILETYPE_DEFAULT|.
-OPENSSL_EXPORT int X509_load_cert_file(X509_LOOKUP *lookup, const char *file,
+OPENSSL_EXPORT int X509_load_cert_file(X509_LOOKUP *ctx, const char *file,
                                        int type);
 
 // X509_load_crl_file loads CRLs from |file| and add them it to |lookup|'s
@@ -3682,7 +3671,7 @@ OPENSSL_EXPORT int X509_load_cert_file(X509_LOOKUP *lookup, const char *file,
 // If |type| is |X509_FILETYPE_ASN1|, it loads a single DER-encoded CRL. If
 // |type| is |X509_FILETYPE_PEM|, it loads a sequence of PEM-encoded CRLs.
 // |type| may not be |X509_FILETYPE_DEFAULT|.
-OPENSSL_EXPORT int X509_load_crl_file(X509_LOOKUP *lookup, const char *file,
+OPENSSL_EXPORT int X509_load_crl_file(X509_LOOKUP *ctx, const char *file,
                                       int type);
 
 // X509_load_cert_crl_file loads CRLs and trusted certificates from |file| and
@@ -3693,8 +3682,8 @@ OPENSSL_EXPORT int X509_load_crl_file(X509_LOOKUP *lookup, const char *file,
 // This function cannot be used to load a DER-encoded CRL. If |type| is
 // |X509_FILETYPE_PEM|, it loads a sequence of PEM-encoded certificates and
 // CRLs. |type| may not be |X509_FILETYPE_DEFAULT|.
-OPENSSL_EXPORT int X509_load_cert_crl_file(X509_LOOKUP *lookup,
-                                           const char *file, int type);
+OPENSSL_EXPORT int X509_load_cert_crl_file(X509_LOOKUP *ctx, const char *file,
+                                           int type);
 
 // X509_NAME_hash returns a hash of |name|, or zero on error. This is the new
 // hash used by |X509_LOOKUP_add_dir|.
@@ -3707,7 +3696,7 @@ OPENSSL_EXPORT int X509_load_cert_crl_file(X509_LOOKUP *lookup,
 // TODO(https://crbug.com/boringssl/407): This should be const and thread-safe
 // but currently is neither, notably if |name| was modified from its parsed
 // value.
-OPENSSL_EXPORT uint32_t X509_NAME_hash(X509_NAME *name);
+OPENSSL_EXPORT uint32_t X509_NAME_hash(X509_NAME *x);
 
 // X509_NAME_hash_old returns a hash of |name|, or zero on error. This is the
 // legacy hash used by |X509_LOOKUP_add_dir|, which is still supported for
@@ -3720,7 +3709,7 @@ OPENSSL_EXPORT uint32_t X509_NAME_hash(X509_NAME *name);
 // TODO(https://crbug.com/boringssl/407): This should be const and thread-safe
 // but currently is neither, notably if |name| was modified from its parsed
 // value.
-OPENSSL_EXPORT uint32_t X509_NAME_hash_old(X509_NAME *name);
+OPENSSL_EXPORT uint32_t X509_NAME_hash_old(X509_NAME *x);
 
 // X509_STORE_set_default_paths configures |store| to read from some "default"
 // filesystem paths. It returns one on success and zero on error. The filesystem
@@ -3731,7 +3720,7 @@ OPENSSL_EXPORT uint32_t X509_NAME_hash_old(X509_NAME *name);
 // determined by OpenSSL's install prefix. There is no corresponding concept for
 // BoringSSL. Future versions of BoringSSL may change or remove this
 // functionality.
-OPENSSL_EXPORT int X509_STORE_set_default_paths(X509_STORE *store);
+OPENSSL_EXPORT int X509_STORE_set_default_paths(X509_STORE *ctx);
 
 // The following functions return filesystem paths used to determine the above
 // "default" paths, when the corresponding environment variables are not set.
@@ -3778,16 +3767,16 @@ struct Netscape_spki_st {
 OPENSSL_EXPORT NETSCAPE_SPKI *NETSCAPE_SPKI_new(void);
 
 // NETSCAPE_SPKI_free releases memory associated with |spki|.
-OPENSSL_EXPORT void NETSCAPE_SPKI_free(NETSCAPE_SPKI *spki);
+OPENSSL_EXPORT void NETSCAPE_SPKI_free(NETSCAPE_SPKI *a);
 
 // d2i_NETSCAPE_SPKI parses up to |len| bytes from |*inp| as a DER-encoded
 // SignedPublicKeyAndChallenge structure, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT NETSCAPE_SPKI *d2i_NETSCAPE_SPKI(NETSCAPE_SPKI **out,
+OPENSSL_EXPORT NETSCAPE_SPKI *d2i_NETSCAPE_SPKI(NETSCAPE_SPKI **a,
                                                 const uint8_t **inp, long len);
 
 // i2d_NETSCAPE_SPKI marshals |spki| as a DER-encoded
 // SignedPublicKeyAndChallenge structure, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_NETSCAPE_SPKI(const NETSCAPE_SPKI *spki, uint8_t **outp);
+OPENSSL_EXPORT int i2d_NETSCAPE_SPKI(const NETSCAPE_SPKI *a, uint8_t **outp);
 
 // NETSCAPE_SPKI_verify checks that |spki| has a valid signature by |pkey|. It
 // returns one if the signature is valid and zero otherwise.
@@ -3810,19 +3799,18 @@ OPENSSL_EXPORT char *NETSCAPE_SPKI_b64_encode(NETSCAPE_SPKI *spki);
 // NETSCAPE_SPKI_get_pubkey decodes and returns the public key in |spki| as an
 // |EVP_PKEY|, or NULL on error. The caller takes ownership of the resulting
 // pointer and must call |EVP_PKEY_free| when done.
-OPENSSL_EXPORT EVP_PKEY *NETSCAPE_SPKI_get_pubkey(const NETSCAPE_SPKI *spki);
+OPENSSL_EXPORT EVP_PKEY *NETSCAPE_SPKI_get_pubkey(const NETSCAPE_SPKI *x);
 
 // NETSCAPE_SPKI_set_pubkey sets |spki|'s public key to |pkey|. It returns one
 // on success or zero on error. This function does not take ownership of |pkey|,
 // so the caller may continue to manage its lifetime independently of |spki|.
-OPENSSL_EXPORT int NETSCAPE_SPKI_set_pubkey(NETSCAPE_SPKI *spki,
-                                            EVP_PKEY *pkey);
+OPENSSL_EXPORT int NETSCAPE_SPKI_set_pubkey(NETSCAPE_SPKI *x, EVP_PKEY *pkey);
 
 // NETSCAPE_SPKI_sign signs |spki| with |pkey| and replaces the signature
 // algorithm and signature fields. It returns the length of the signature on
 // success and zero on error. This function uses digest algorithm |md|, or
 // |pkey|'s default if NULL. Other signing parameters use |pkey|'s defaults.
-OPENSSL_EXPORT int NETSCAPE_SPKI_sign(NETSCAPE_SPKI *spki, EVP_PKEY *pkey,
+OPENSSL_EXPORT int NETSCAPE_SPKI_sign(NETSCAPE_SPKI *x, EVP_PKEY *pkey,
                                       const EVP_MD *md);
 
 // A Netscape_spkac_st, or |NETSCAPE_SPKAC|, represents a PublicKeyAndChallenge
@@ -3838,19 +3826,17 @@ struct Netscape_spkac_st {
 OPENSSL_EXPORT NETSCAPE_SPKAC *NETSCAPE_SPKAC_new(void);
 
 // NETSCAPE_SPKAC_free releases memory associated with |spkac|.
-OPENSSL_EXPORT void NETSCAPE_SPKAC_free(NETSCAPE_SPKAC *spkac);
+OPENSSL_EXPORT void NETSCAPE_SPKAC_free(NETSCAPE_SPKAC *a);
 
 // d2i_NETSCAPE_SPKAC parses up to |len| bytes from |*inp| as a DER-encoded
 // PublicKeyAndChallenge structure, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT NETSCAPE_SPKAC *d2i_NETSCAPE_SPKAC(NETSCAPE_SPKAC **out,
+OPENSSL_EXPORT NETSCAPE_SPKAC *d2i_NETSCAPE_SPKAC(NETSCAPE_SPKAC **a,
                                                   const uint8_t **inp,
                                                   long len);
 
 // i2d_NETSCAPE_SPKAC marshals |spkac| as a DER-encoded PublicKeyAndChallenge
 // structure, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_NETSCAPE_SPKAC(const NETSCAPE_SPKAC *spkac,
-                                      uint8_t **outp);
-
+OPENSSL_EXPORT int i2d_NETSCAPE_SPKAC(const NETSCAPE_SPKAC *a, uint8_t **outp);
 
 // RSASSA-PSS Parameters.
 //
@@ -3881,18 +3867,17 @@ DECLARE_ASN1_ITEM(RSA_PSS_PARAMS)
 OPENSSL_EXPORT RSA_PSS_PARAMS *RSA_PSS_PARAMS_new(void);
 
 // RSA_PSS_PARAMS_free releases memory associated with |params|.
-OPENSSL_EXPORT void RSA_PSS_PARAMS_free(RSA_PSS_PARAMS *params);
+OPENSSL_EXPORT void RSA_PSS_PARAMS_free(RSA_PSS_PARAMS *a);
 
 // d2i_RSA_PSS_PARAMS parses up to |len| bytes from |*inp| as a DER-encoded
 // RSASSA-PSS-params (RFC 4055), as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT RSA_PSS_PARAMS *d2i_RSA_PSS_PARAMS(RSA_PSS_PARAMS **out,
+OPENSSL_EXPORT RSA_PSS_PARAMS *d2i_RSA_PSS_PARAMS(RSA_PSS_PARAMS **a,
                                                   const uint8_t **inp,
                                                   long len);
 
 // i2d_RSA_PSS_PARAMS marshals |in| as a DER-encoded RSASSA-PSS-params (RFC
 // 4055), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_RSA_PSS_PARAMS(const RSA_PSS_PARAMS *in, uint8_t **outp);
-
+OPENSSL_EXPORT int i2d_RSA_PSS_PARAMS(const RSA_PSS_PARAMS *a, uint8_t **outp);
 
 // PKCS#8 private keys.
 //
@@ -3908,16 +3893,16 @@ OPENSSL_EXPORT int i2d_RSA_PSS_PARAMS(const RSA_PSS_PARAMS *in, uint8_t **outp);
 OPENSSL_EXPORT PKCS8_PRIV_KEY_INFO *PKCS8_PRIV_KEY_INFO_new(void);
 
 // PKCS8_PRIV_KEY_INFO_free releases memory associated with |key|.
-OPENSSL_EXPORT void PKCS8_PRIV_KEY_INFO_free(PKCS8_PRIV_KEY_INFO *key);
+OPENSSL_EXPORT void PKCS8_PRIV_KEY_INFO_free(PKCS8_PRIV_KEY_INFO *a);
 
 // d2i_PKCS8_PRIV_KEY_INFO parses up to |len| bytes from |*inp| as a DER-encoded
 // PrivateKeyInfo, as described in |d2i_SAMPLE|.
 OPENSSL_EXPORT PKCS8_PRIV_KEY_INFO *d2i_PKCS8_PRIV_KEY_INFO(
-    PKCS8_PRIV_KEY_INFO **out, const uint8_t **inp, long len);
+    PKCS8_PRIV_KEY_INFO **a, const uint8_t **inp, long len);
 
 // i2d_PKCS8_PRIV_KEY_INFO marshals |key| as a DER-encoded PrivateKeyInfo, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_PKCS8_PRIV_KEY_INFO(const PKCS8_PRIV_KEY_INFO *key,
+OPENSSL_EXPORT int i2d_PKCS8_PRIV_KEY_INFO(const PKCS8_PRIV_KEY_INFO *a,
                                            uint8_t **outp);
 
 // EVP_PKCS82PKEY returns |p8| as a newly-allocated |EVP_PKEY|, or NULL if the
@@ -3947,16 +3932,16 @@ OPENSSL_EXPORT PKCS8_PRIV_KEY_INFO *EVP_PKEY2PKCS8(const EVP_PKEY *pkey);
 OPENSSL_EXPORT X509_SIG *X509_SIG_new(void);
 
 // X509_SIG_free releases memory associated with |key|.
-OPENSSL_EXPORT void X509_SIG_free(X509_SIG *key);
+OPENSSL_EXPORT void X509_SIG_free(X509_SIG *a);
 
 // d2i_X509_SIG parses up to |len| bytes from |*inp| as a DER-encoded algorithm
 // and octet string pair, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT X509_SIG *d2i_X509_SIG(X509_SIG **out, const uint8_t **inp,
+OPENSSL_EXPORT X509_SIG *d2i_X509_SIG(X509_SIG **a, const uint8_t **inp,
                                       long len);
 
 // i2d_X509_SIG marshals |sig| as a DER-encoded algorithm
 // and octet string pair, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_X509_SIG(const X509_SIG *sig, uint8_t **outp);
+OPENSSL_EXPORT int i2d_X509_SIG(const X509_SIG *a, uint8_t **outp);
 
 // X509_SIG_get0 sets |*out_alg| and |*out_digest| to non-owning pointers to
 // |sig|'s algorithm and digest fields, respectively. Either |out_alg| and
@@ -4076,7 +4061,7 @@ OPENSSL_EXPORT int X509_print_fp(FILE *fp, X509 *x);
 
 // X509_CRL_print writes a human-readable representation of |x| to |bp|. It
 // returns one on success and zero on error.
-OPENSSL_EXPORT int X509_CRL_print(BIO *bp, X509_CRL *x);
+OPENSSL_EXPORT int X509_CRL_print(BIO *out, X509_CRL *x);
 
 // X509_CRL_print_fp behaves like |X509_CRL_print| but writes to |fp|.
 OPENSSL_EXPORT int X509_CRL_print_fp(FILE *fp, X509_CRL *x);
@@ -4085,15 +4070,15 @@ OPENSSL_EXPORT int X509_CRL_print_fp(FILE *fp, X509_CRL *x);
 // returns one on success and zero on error. |nmflags| is the flags parameter
 // for |X509_NAME_print_ex|, when printing the subject. |cflag| should be some
 // combination of the |X509_FLAG_*| and |X509V3_EXT_*| constants.
-OPENSSL_EXPORT int X509_REQ_print_ex(BIO *bp, X509_REQ *x, unsigned long nmflag,
-                                     unsigned long cflag);
+OPENSSL_EXPORT int X509_REQ_print_ex(BIO *bio, X509_REQ *x,
+                                     unsigned long nmflag, unsigned long cflag);
 
 // X509_REQ_print calls |X509_REQ_print_ex| with |XN_FLAG_COMPAT| and
 // |X509_FLAG_COMPAT| flags.
-OPENSSL_EXPORT int X509_REQ_print(BIO *bp, X509_REQ *req);
+OPENSSL_EXPORT int X509_REQ_print(BIO *bio, X509_REQ *req);
 
 // X509_REQ_print_fp behaves like |X509_REQ_print| but writes to |fp|.
-OPENSSL_EXPORT int X509_REQ_print_fp(FILE *fp, X509_REQ *req);
+OPENSSL_EXPORT int X509_REQ_print_fp(FILE *fp, X509_REQ *x);
 
 // The following flags are control |X509_NAME_print_ex|. They must not collide
 // with |ASN1_STRFLGS_*|.
@@ -4186,7 +4171,7 @@ OPENSSL_EXPORT int X509_NAME_print(BIO *bp, const X509_NAME *name, int obase);
 // This function outputs a legacy format that does not correctly handle string
 // encodings and other cases. Prefer |X509_NAME_print_ex| if printing a name for
 // debugging purposes.
-OPENSSL_EXPORT char *X509_NAME_oneline(const X509_NAME *name, char *buf, int size);
+OPENSSL_EXPORT char *X509_NAME_oneline(const X509_NAME *a, char *buf, int len);
 
 // X509_NAME_print_ex_fp behaves like |X509_NAME_print_ex| but writes to |fp|.
 OPENSSL_EXPORT int X509_NAME_print_ex_fp(FILE *fp, const X509_NAME *nm,
@@ -4194,12 +4179,12 @@ OPENSSL_EXPORT int X509_NAME_print_ex_fp(FILE *fp, const X509_NAME *nm,
 
 // X509_signature_dump writes a human-readable representation of |sig| to |bio|,
 // indented with |indent| spaces. It returns one on success and zero on error.
-OPENSSL_EXPORT int X509_signature_dump(BIO *bio, const ASN1_STRING *sig,
+OPENSSL_EXPORT int X509_signature_dump(BIO *bp, const ASN1_STRING *sig,
                                        int indent);
 
 // X509_signature_print writes a human-readable representation of |alg| and
 // |sig| to |bio|. It returns one on success and zero on error.
-OPENSSL_EXPORT int X509_signature_print(BIO *bio, const X509_ALGOR *alg,
+OPENSSL_EXPORT int X509_signature_print(BIO *bp, const X509_ALGOR *alg,
                                         const ASN1_STRING *sig);
 
 // X509V3_EXT_print prints a human-readable representation of |ext| to out. It
@@ -4217,7 +4202,7 @@ OPENSSL_EXPORT int X509V3_EXT_print(BIO *out, const X509_EXTENSION *ext,
 
 // X509V3_EXT_print_fp behaves like |X509V3_EXT_print| but writes to a |FILE|
 // instead of a |BIO|.
-OPENSSL_EXPORT int X509V3_EXT_print_fp(FILE *out, const X509_EXTENSION *ext,
+OPENSSL_EXPORT int X509V3_EXT_print_fp(FILE *fp, const X509_EXTENSION *ext,
                                        int flag, int indent);
 
 // X509V3_extensions_print prints |title|, followed by a human-readable
@@ -4225,8 +4210,9 @@ OPENSSL_EXPORT int X509V3_EXT_print_fp(FILE *out, const X509_EXTENSION *ext,
 // error. The output is indented by |indent| spaces. |flag| is one of the
 // |X509V3_EXT_*| constants and controls printing of unknown extensions and
 // syntax errors.
-OPENSSL_EXPORT int X509V3_extensions_print(BIO *out, const char *title,
-                                           const STACK_OF(X509_EXTENSION) *exts,
+OPENSSL_EXPORT int X509V3_extensions_print(BIO *bp, const char *title,
+                                           const STACK_OF(X509_EXTENSION) *
+                                               exts,
                                            unsigned long flag, int indent);
 
 // GENERAL_NAME_print prints a human-readable representation of |gen| to |out|.
@@ -4249,8 +4235,8 @@ OPENSSL_EXPORT int GENERAL_NAME_print(BIO *out, const GENERAL_NAME *gen);
 // also omits the AlgorithmIdentifier which describes the key type. It
 // corresponds to the OCSP KeyHash definition and is not suitable for other
 // purposes.
-OPENSSL_EXPORT int X509_pubkey_digest(const X509 *x509, const EVP_MD *md,
-                                      uint8_t *out, unsigned *out_len);
+OPENSSL_EXPORT int X509_pubkey_digest(const X509 *data, const EVP_MD *type,
+                                      uint8_t *md, unsigned *out_len);
 
 // X509_digest hashes |x509|'s DER encoding with |md| and writes the result to
 // |out|. |EVP_MD_CTX_size| bytes are written, which is at most
@@ -4265,8 +4251,8 @@ OPENSSL_EXPORT int X509_digest(const X509 *x509, const EVP_MD *md, uint8_t *out,
 // |EVP_MAX_MD_SIZE|. If |out_len| is not NULL, |*out_len| is set to the number
 // of bytes written. This function returns one on success and zero on error.
 // Note this digest covers the entire CRL, not just the signed portion.
-OPENSSL_EXPORT int X509_CRL_digest(const X509_CRL *crl, const EVP_MD *md,
-                                   uint8_t *out, unsigned *out_len);
+OPENSSL_EXPORT int X509_CRL_digest(const X509_CRL *data, const EVP_MD *type,
+                                   uint8_t *md, unsigned *out_len);
 
 // X509_REQ_digest hashes |req|'s DER encoding with |md| and writes the result
 // to |out|. |EVP_MD_CTX_size| bytes are written, which is at most
@@ -4274,60 +4260,60 @@ OPENSSL_EXPORT int X509_CRL_digest(const X509_CRL *crl, const EVP_MD *md,
 // of bytes written. This function returns one on success and zero on error.
 // Note this digest covers the entire certificate request, not just the signed
 // portion.
-OPENSSL_EXPORT int X509_REQ_digest(const X509_REQ *req, const EVP_MD *md,
-                                   uint8_t *out, unsigned *out_len);
+OPENSSL_EXPORT int X509_REQ_digest(const X509_REQ *data, const EVP_MD *type,
+                                   uint8_t *md, unsigned *out_len);
 
 // X509_NAME_digest hashes |name|'s DER encoding with |md| and writes the result
 // to |out|. |EVP_MD_CTX_size| bytes are written, which is at most
 // |EVP_MAX_MD_SIZE|. If |out_len| is not NULL, |*out_len| is set to the number
 // of bytes written. This function returns one on success and zero on error.
-OPENSSL_EXPORT int X509_NAME_digest(const X509_NAME *name, const EVP_MD *md,
-                                    uint8_t *out, unsigned *out_len);
+OPENSSL_EXPORT int X509_NAME_digest(const X509_NAME *data, const EVP_MD *type,
+                                    uint8_t *md, unsigned *out_len);
 
 // The following functions behave like the corresponding unsuffixed |d2i_*|
 // functions, but read the result from |bp| instead. Callers using these
 // functions with memory |BIO|s to parse structures already in memory should use
 // |d2i_*| instead.
-OPENSSL_EXPORT X509 *d2i_X509_bio(BIO *bp, X509 **x509);
+OPENSSL_EXPORT X509 *d2i_X509_bio(BIO *bio, X509 **obj);
 OPENSSL_EXPORT X509_CRL *d2i_X509_CRL_bio(BIO *bp, X509_CRL **crl);
 OPENSSL_EXPORT X509_REQ *d2i_X509_REQ_bio(BIO *bp, X509_REQ **req);
-OPENSSL_EXPORT RSA *d2i_RSAPrivateKey_bio(BIO *bp, RSA **rsa);
-OPENSSL_EXPORT RSA *d2i_RSAPublicKey_bio(BIO *bp, RSA **rsa);
-OPENSSL_EXPORT RSA *d2i_RSA_PUBKEY_bio(BIO *bp, RSA **rsa);
-OPENSSL_EXPORT DSA *d2i_DSA_PUBKEY_bio(BIO *bp, DSA **dsa);
-OPENSSL_EXPORT DSA *d2i_DSAPrivateKey_bio(BIO *bp, DSA **dsa);
-OPENSSL_EXPORT EC_KEY *d2i_EC_PUBKEY_bio(BIO *bp, EC_KEY **eckey);
-OPENSSL_EXPORT EC_KEY *d2i_ECPrivateKey_bio(BIO *bp, EC_KEY **eckey);
-OPENSSL_EXPORT X509_SIG *d2i_PKCS8_bio(BIO *bp, X509_SIG **p8);
+OPENSSL_EXPORT RSA *d2i_RSAPrivateKey_bio(BIO *bio, RSA **obj);
+OPENSSL_EXPORT RSA *d2i_RSAPublicKey_bio(BIO *bio, RSA **obj);
+OPENSSL_EXPORT RSA *d2i_RSA_PUBKEY_bio(BIO *bio, RSA **obj);
+OPENSSL_EXPORT DSA *d2i_DSA_PUBKEY_bio(BIO *bio, DSA **obj);
+OPENSSL_EXPORT DSA *d2i_DSAPrivateKey_bio(BIO *bio, DSA **obj);
+OPENSSL_EXPORT EC_KEY *d2i_EC_PUBKEY_bio(BIO *bio, EC_KEY **obj);
+OPENSSL_EXPORT EC_KEY *d2i_ECPrivateKey_bio(BIO *bio, EC_KEY **obj);
+OPENSSL_EXPORT X509_SIG *d2i_PKCS8_bio(BIO *bio, X509_SIG **obj);
 OPENSSL_EXPORT PKCS8_PRIV_KEY_INFO *d2i_PKCS8_PRIV_KEY_INFO_bio(
-    BIO *bp, PKCS8_PRIV_KEY_INFO **p8inf);
-OPENSSL_EXPORT EVP_PKEY *d2i_PUBKEY_bio(BIO *bp, EVP_PKEY **a);
-OPENSSL_EXPORT DH *d2i_DHparams_bio(BIO *bp, DH **dh);
+    BIO *bio, PKCS8_PRIV_KEY_INFO **obj);
+OPENSSL_EXPORT EVP_PKEY *d2i_PUBKEY_bio(BIO *bio, EVP_PKEY **obj);
+OPENSSL_EXPORT DH *d2i_DHparams_bio(BIO *bio, DH **obj);
 
 // d2i_PrivateKey_bio behaves like |d2i_AutoPrivateKey|, but reads from |bp|
 // instead.
-OPENSSL_EXPORT EVP_PKEY *d2i_PrivateKey_bio(BIO *bp, EVP_PKEY **a);
+OPENSSL_EXPORT EVP_PKEY *d2i_PrivateKey_bio(BIO *bio, EVP_PKEY **obj);
 
 // The following functions behave like the corresponding unsuffixed |i2d_*|
 // functions, but write the result to |bp|. They return one on success and zero
 // on error. Callers using them with memory |BIO|s to encode structures to
 // memory should use |i2d_*| directly instead.
-OPENSSL_EXPORT int i2d_X509_bio(BIO *bp, X509 *x509);
+OPENSSL_EXPORT int i2d_X509_bio(BIO *bio, X509 *obj);
 OPENSSL_EXPORT int i2d_X509_CRL_bio(BIO *bp, X509_CRL *crl);
 OPENSSL_EXPORT int i2d_X509_REQ_bio(BIO *bp, X509_REQ *req);
-OPENSSL_EXPORT int i2d_RSAPrivateKey_bio(BIO *bp, RSA *rsa);
-OPENSSL_EXPORT int i2d_RSAPublicKey_bio(BIO *bp, RSA *rsa);
-OPENSSL_EXPORT int i2d_RSA_PUBKEY_bio(BIO *bp, RSA *rsa);
-OPENSSL_EXPORT int i2d_DSA_PUBKEY_bio(BIO *bp, DSA *dsa);
-OPENSSL_EXPORT int i2d_DSAPrivateKey_bio(BIO *bp, DSA *dsa);
-OPENSSL_EXPORT int i2d_EC_PUBKEY_bio(BIO *bp, EC_KEY *eckey);
-OPENSSL_EXPORT int i2d_ECPrivateKey_bio(BIO *bp, EC_KEY *eckey);
-OPENSSL_EXPORT int i2d_PKCS8_bio(BIO *bp, X509_SIG *p8);
-OPENSSL_EXPORT int i2d_PKCS8_PRIV_KEY_INFO_bio(BIO *bp,
-                                               PKCS8_PRIV_KEY_INFO *p8inf);
-OPENSSL_EXPORT int i2d_PrivateKey_bio(BIO *bp, EVP_PKEY *pkey);
-OPENSSL_EXPORT int i2d_PUBKEY_bio(BIO *bp, EVP_PKEY *pkey);
-OPENSSL_EXPORT int i2d_DHparams_bio(BIO *bp, const DH *dh);
+OPENSSL_EXPORT int i2d_RSAPrivateKey_bio(BIO *bio, RSA *obj);
+OPENSSL_EXPORT int i2d_RSAPublicKey_bio(BIO *bio, RSA *obj);
+OPENSSL_EXPORT int i2d_RSA_PUBKEY_bio(BIO *bio, RSA *obj);
+OPENSSL_EXPORT int i2d_DSA_PUBKEY_bio(BIO *bio, DSA *obj);
+OPENSSL_EXPORT int i2d_DSAPrivateKey_bio(BIO *bio, DSA *obj);
+OPENSSL_EXPORT int i2d_EC_PUBKEY_bio(BIO *bio, EC_KEY *obj);
+OPENSSL_EXPORT int i2d_ECPrivateKey_bio(BIO *bio, EC_KEY *obj);
+OPENSSL_EXPORT int i2d_PKCS8_bio(BIO *bio, X509_SIG *obj);
+OPENSSL_EXPORT int i2d_PKCS8_PRIV_KEY_INFO_bio(BIO *bio,
+                                               PKCS8_PRIV_KEY_INFO *obj);
+OPENSSL_EXPORT int i2d_PrivateKey_bio(BIO *bio, EVP_PKEY *obj);
+OPENSSL_EXPORT int i2d_PUBKEY_bio(BIO *bio, EVP_PKEY *obj);
+OPENSSL_EXPORT int i2d_DHparams_bio(BIO *bio, const DH *obj);
 
 // i2d_PKCS8PrivateKeyInfo_bio encodes |key| as a PKCS#8 PrivateKeyInfo
 // structure (see |EVP_marshal_private_key|) and writes the result to |bp|. It
@@ -4336,40 +4322,40 @@ OPENSSL_EXPORT int i2d_PKCS8PrivateKeyInfo_bio(BIO *bp, EVP_PKEY *key);
 
 // The following functions behave like the corresponding |d2i_*_bio| functions,
 // but read from |fp| instead.
-OPENSSL_EXPORT X509 *d2i_X509_fp(FILE *fp, X509 **x509);
+OPENSSL_EXPORT X509 *d2i_X509_fp(FILE *fp, X509 **obj);
 OPENSSL_EXPORT X509_CRL *d2i_X509_CRL_fp(FILE *fp, X509_CRL **crl);
 OPENSSL_EXPORT X509_REQ *d2i_X509_REQ_fp(FILE *fp, X509_REQ **req);
-OPENSSL_EXPORT RSA *d2i_RSAPrivateKey_fp(FILE *fp, RSA **rsa);
-OPENSSL_EXPORT RSA *d2i_RSAPublicKey_fp(FILE *fp, RSA **rsa);
-OPENSSL_EXPORT RSA *d2i_RSA_PUBKEY_fp(FILE *fp, RSA **rsa);
-OPENSSL_EXPORT DSA *d2i_DSA_PUBKEY_fp(FILE *fp, DSA **dsa);
-OPENSSL_EXPORT DSA *d2i_DSAPrivateKey_fp(FILE *fp, DSA **dsa);
-OPENSSL_EXPORT EC_KEY *d2i_EC_PUBKEY_fp(FILE *fp, EC_KEY **eckey);
-OPENSSL_EXPORT EC_KEY *d2i_ECPrivateKey_fp(FILE *fp, EC_KEY **eckey);
-OPENSSL_EXPORT X509_SIG *d2i_PKCS8_fp(FILE *fp, X509_SIG **p8);
+OPENSSL_EXPORT RSA *d2i_RSAPrivateKey_fp(FILE *fp, RSA **obj);
+OPENSSL_EXPORT RSA *d2i_RSAPublicKey_fp(FILE *fp, RSA **obj);
+OPENSSL_EXPORT RSA *d2i_RSA_PUBKEY_fp(FILE *fp, RSA **obj);
+OPENSSL_EXPORT DSA *d2i_DSA_PUBKEY_fp(FILE *fp, DSA **obj);
+OPENSSL_EXPORT DSA *d2i_DSAPrivateKey_fp(FILE *fp, DSA **obj);
+OPENSSL_EXPORT EC_KEY *d2i_EC_PUBKEY_fp(FILE *fp, EC_KEY **obj);
+OPENSSL_EXPORT EC_KEY *d2i_ECPrivateKey_fp(FILE *fp, EC_KEY **obj);
+OPENSSL_EXPORT X509_SIG *d2i_PKCS8_fp(FILE *fp, X509_SIG **obj);
 OPENSSL_EXPORT PKCS8_PRIV_KEY_INFO *d2i_PKCS8_PRIV_KEY_INFO_fp(
-    FILE *fp, PKCS8_PRIV_KEY_INFO **p8inf);
-OPENSSL_EXPORT EVP_PKEY *d2i_PrivateKey_fp(FILE *fp, EVP_PKEY **a);
-OPENSSL_EXPORT EVP_PKEY *d2i_PUBKEY_fp(FILE *fp, EVP_PKEY **a);
+    FILE *fp, PKCS8_PRIV_KEY_INFO **obj);
+OPENSSL_EXPORT EVP_PKEY *d2i_PrivateKey_fp(FILE *fp, EVP_PKEY **obj);
+OPENSSL_EXPORT EVP_PKEY *d2i_PUBKEY_fp(FILE *fp, EVP_PKEY **obj);
 
 // The following functions behave like the corresponding |i2d_*_bio| functions,
 // but write to |fp| instead.
-OPENSSL_EXPORT int i2d_X509_fp(FILE *fp, X509 *x509);
+OPENSSL_EXPORT int i2d_X509_fp(FILE *fp, X509 *obj);
 OPENSSL_EXPORT int i2d_X509_CRL_fp(FILE *fp, X509_CRL *crl);
 OPENSSL_EXPORT int i2d_X509_REQ_fp(FILE *fp, X509_REQ *req);
-OPENSSL_EXPORT int i2d_RSAPrivateKey_fp(FILE *fp, RSA *rsa);
-OPENSSL_EXPORT int i2d_RSAPublicKey_fp(FILE *fp, RSA *rsa);
-OPENSSL_EXPORT int i2d_RSA_PUBKEY_fp(FILE *fp, RSA *rsa);
-OPENSSL_EXPORT int i2d_DSA_PUBKEY_fp(FILE *fp, DSA *dsa);
-OPENSSL_EXPORT int i2d_DSAPrivateKey_fp(FILE *fp, DSA *dsa);
-OPENSSL_EXPORT int i2d_EC_PUBKEY_fp(FILE *fp, EC_KEY *eckey);
-OPENSSL_EXPORT int i2d_ECPrivateKey_fp(FILE *fp, EC_KEY *eckey);
-OPENSSL_EXPORT int i2d_PKCS8_fp(FILE *fp, X509_SIG *p8);
+OPENSSL_EXPORT int i2d_RSAPrivateKey_fp(FILE *fp, RSA *obj);
+OPENSSL_EXPORT int i2d_RSAPublicKey_fp(FILE *fp, RSA *obj);
+OPENSSL_EXPORT int i2d_RSA_PUBKEY_fp(FILE *fp, RSA *obj);
+OPENSSL_EXPORT int i2d_DSA_PUBKEY_fp(FILE *fp, DSA *obj);
+OPENSSL_EXPORT int i2d_DSAPrivateKey_fp(FILE *fp, DSA *obj);
+OPENSSL_EXPORT int i2d_EC_PUBKEY_fp(FILE *fp, EC_KEY *obj);
+OPENSSL_EXPORT int i2d_ECPrivateKey_fp(FILE *fp, EC_KEY *obj);
+OPENSSL_EXPORT int i2d_PKCS8_fp(FILE *fp, X509_SIG *obj);
 OPENSSL_EXPORT int i2d_PKCS8_PRIV_KEY_INFO_fp(FILE *fp,
-                                              PKCS8_PRIV_KEY_INFO *p8inf);
+                                              PKCS8_PRIV_KEY_INFO *obj);
 OPENSSL_EXPORT int i2d_PKCS8PrivateKeyInfo_fp(FILE *fp, EVP_PKEY *key);
-OPENSSL_EXPORT int i2d_PrivateKey_fp(FILE *fp, EVP_PKEY *pkey);
-OPENSSL_EXPORT int i2d_PUBKEY_fp(FILE *fp, EVP_PKEY *pkey);
+OPENSSL_EXPORT int i2d_PrivateKey_fp(FILE *fp, EVP_PKEY *obj);
+OPENSSL_EXPORT int i2d_PUBKEY_fp(FILE *fp, EVP_PKEY *obj);
 
 // X509_find_by_issuer_and_serial returns the first |X509| in |sk| whose issuer
 // and serial are |name| and |serial|, respectively. If no match is found, it
@@ -4389,7 +4375,7 @@ OPENSSL_EXPORT X509 *X509_find_by_subject(const STACK_OF(X509) *sk,
 //
 // WARNING: Unlike most comparison functions, this function returns zero on
 // error, not equality.
-OPENSSL_EXPORT int X509_cmp_time(const ASN1_TIME *s, const time_t *t);
+OPENSSL_EXPORT int X509_cmp_time(const ASN1_TIME *ctm, const time_t *cmp_time);
 
 // X509_cmp_time_posix compares |s| against |t|. On success, it returns a
 // negative number if |s| <= |t| and a positive number if |s| > |t|. On error,
@@ -4397,20 +4383,21 @@ OPENSSL_EXPORT int X509_cmp_time(const ASN1_TIME *s, const time_t *t);
 //
 // WARNING: Unlike most comparison functions, this function returns zero on
 // error, not equality.
-OPENSSL_EXPORT int X509_cmp_time_posix(const ASN1_TIME *s, int64_t t);
+OPENSSL_EXPORT int X509_cmp_time_posix(const ASN1_TIME *ctm, int64_t cmp_time);
 
 // X509_cmp_current_time behaves like |X509_cmp_time| but compares |s| against
 // the current time.
-OPENSSL_EXPORT int X509_cmp_current_time(const ASN1_TIME *s);
+OPENSSL_EXPORT int X509_cmp_current_time(const ASN1_TIME *ctm);
 
 // X509_time_adj calls |X509_time_adj_ex| with |offset_day| equal to zero.
 OPENSSL_EXPORT ASN1_TIME *X509_time_adj(ASN1_TIME *s, long offset_sec,
-                                        const time_t *t);
+                                        const time_t *in_tm);
 
 // X509_time_adj_ex behaves like |ASN1_TIME_adj|, but adds an offset to |*t|. If
 // |t| is NULL, it uses the current time instead of |*t|.
 OPENSSL_EXPORT ASN1_TIME *X509_time_adj_ex(ASN1_TIME *s, int offset_day,
-                                           long offset_sec, const time_t *t);
+                                           long offset_sec,
+                                           const time_t *in_tm);
 
 // X509_gmtime_adj behaves like |X509_time_adj_ex| but adds |offset_sec| to the
 // current time.
@@ -4511,7 +4498,7 @@ OPENSSL_EXPORT int ASN1_digest(i2d_of_void *i2d, const EVP_MD *type, char *data,
 // WARNING: |data| must be a pointer with the same type as |it|'s corresponding
 // C type. Using the wrong type is a potentially exploitable memory error.
 OPENSSL_EXPORT int ASN1_item_digest(const ASN1_ITEM *it, const EVP_MD *type,
-                                    void *data, unsigned char *md,
+                                    void *asn, unsigned char *md,
                                     unsigned int *len);
 
 // ASN1_item_verify serializes |data| with |it| and then verifies |signature| is
@@ -4523,8 +4510,8 @@ OPENSSL_EXPORT int ASN1_item_digest(const ASN1_ITEM *it, const EVP_MD *type,
 // C type. Using the wrong type is a potentially exploitable memory error.
 OPENSSL_EXPORT int ASN1_item_verify(const ASN1_ITEM *it,
                                     const X509_ALGOR *algor1,
-                                    const ASN1_BIT_STRING *signature,
-                                    void *data, EVP_PKEY *pkey);
+                                    const ASN1_BIT_STRING *signature, void *asn,
+                                    EVP_PKEY *pkey);
 
 // ASN1_item_sign serializes |data| with |it| and then signs the result with
 // the private key |pkey|. It returns the length of the signature on success and
@@ -4538,7 +4525,7 @@ OPENSSL_EXPORT int ASN1_item_verify(const ASN1_ITEM *it,
 // C type. Using the wrong type is a potentially exploitable memory error.
 OPENSSL_EXPORT int ASN1_item_sign(const ASN1_ITEM *it, X509_ALGOR *algor1,
                                   X509_ALGOR *algor2,
-                                  ASN1_BIT_STRING *signature, void *data,
+                                  ASN1_BIT_STRING *signature, void *asn,
                                   EVP_PKEY *pkey, const EVP_MD *type);
 
 // ASN1_item_sign_ctx behaves like |ASN1_item_sign| except the signature is
@@ -4693,7 +4680,7 @@ OPENSSL_EXPORT int X509_STORE_CTX_get1_issuer(X509 **out_issuer,
 // some extensions in |x509| and may return zero on syntax error. Historically,
 // callers primarily used this function to trigger this parsing, but this is no
 // longer necessary. Functions acting on |X509| will internally parse as needed.
-OPENSSL_EXPORT int X509_check_purpose(X509 *x509, int purpose, int ca);
+OPENSSL_EXPORT int X509_check_purpose(X509 *x509, int id, int ca);
 
 #define X509_TRUST_TRUSTED 1
 #define X509_TRUST_REJECTED 2
@@ -4740,10 +4727,9 @@ OPENSSL_EXPORT STACK_OF(X509_CRL) *X509_STORE_CTX_get1_crls(X509_STORE_CTX *ctx,
 // |X509_STORE_CTX_get1_certs| or |X509_STORE_CTX_get1_crls| instead.
 //
 // TODO(crbug.com/boringssl/407): |name| should be const.
-OPENSSL_EXPORT int X509_STORE_CTX_get_by_subject(X509_STORE_CTX *ctx, int type,
+OPENSSL_EXPORT int X509_STORE_CTX_get_by_subject(X509_STORE_CTX *vs, int type,
                                                  X509_NAME *name,
                                                  X509_OBJECT *ret);
-
 
 // X.509 information.
 //
@@ -4768,8 +4754,7 @@ struct X509_info_st {
 DEFINE_STACK_OF(X509_INFO)
 
 // X509_INFO_free releases memory associated with |info|.
-OPENSSL_EXPORT void X509_INFO_free(X509_INFO *info);
-
+OPENSSL_EXPORT void X509_INFO_free(X509_INFO *x);
 
 // Deprecated custom extension registration.
 //
@@ -5043,7 +5028,7 @@ OPENSSL_EXPORT char *i2s_ASN1_ENUMERATED(const X509V3_EXT_METHOD *method,
                                          const ASN1_ENUMERATED *aint);
 
 // X509V3_conf_free releases memory associated with |CONF_VALUE|.
-OPENSSL_EXPORT void X509V3_conf_free(CONF_VALUE *val);
+OPENSSL_EXPORT void X509V3_conf_free(CONF_VALUE *conf);
 
 // i2v_GENERAL_NAME serializes |gen| as a |CONF_VALUE|. If |ret| is non-NULL, it
 // appends the value to |ret| and returns |ret| on success or NULL on error. If
@@ -5137,7 +5122,7 @@ OPENSSL_EXPORT ASN1_TIME *X509_CRL_get_nextUpdate(X509_CRL *crl);
 
 // X509_get_serialNumber returns a mutable pointer to |x509|'s serial number.
 // Prefer |X509_get0_serialNumber|.
-OPENSSL_EXPORT ASN1_INTEGER *X509_get_serialNumber(X509 *x509);
+OPENSSL_EXPORT ASN1_INTEGER *X509_get_serialNumber(X509 *a);
 
 // X509_NAME_get_text_by_OBJ finds the first attribute with type |obj| in
 // |name|. If found, it writes the value's UTF-8 representation to |buf|.
@@ -5175,7 +5160,7 @@ OPENSSL_EXPORT X509_STORE_CTX *X509_STORE_CTX_get0_parent_ctx(
 //
 // TODO(davidben): Unexport this function after rust-openssl is fixed to no
 // longer call it.
-OPENSSL_EXPORT void X509_OBJECT_free_contents(X509_OBJECT *obj);
+OPENSSL_EXPORT void X509_OBJECT_free_contents(X509_OBJECT *a);
 
 // X509_LOOKUP_free releases memory associated with |ctx|. This function should
 // never be used outside the library. No function in the public API hands
@@ -5240,7 +5225,7 @@ OPENSSL_EXPORT void X509_STORE_CTX_set_verify_cb(
 //
 // Do not use this function. See |X509_STORE_CTX_set_verify_cb| for details.
 OPENSSL_EXPORT void X509_STORE_set_verify_cb(
-    X509_STORE *store, X509_STORE_CTX_verify_cb verify_cb);
+    X509_STORE *ctx, X509_STORE_CTX_verify_cb verify_cb);
 
 // X509_STORE_set_verify_cb_func is a deprecated alias for
 // |X509_STORE_set_verify_cb|.
@@ -5309,7 +5294,7 @@ OPENSSL_EXPORT const X509_PURPOSE *X509_PURPOSE_get0(int id);
 
 // X509_PURPOSE_get_id returns |purpose|'s ID. This will be one of the
 // |X509_PURPOSE_*| constants.
-OPENSSL_EXPORT int X509_PURPOSE_get_id(const X509_PURPOSE *purpose);
+OPENSSL_EXPORT int X509_PURPOSE_get_id(const X509_PURPOSE *xp);
 
 // The following constants are values for the legacy Netscape certificate type
 // X.509 extension, a precursor to extended key usage. These values correspond

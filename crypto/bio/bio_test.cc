@@ -12,20 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <algorithm>
-#include <string>
-#include <utility>
-
 #include <gtest/gtest.h>
-
 #include <openssl/bio.h>
 #include <openssl/crypto.h>
 #include <openssl/err.h>
 #include <openssl/mem.h>
 
+#include <algorithm>
+#include <string>
+#include <utility>
+
 #include "../internal.h"
 #include "../test/file_util.h"
 #include "../test/test_util.h"
+#include "third_party/absl/strings/match.h"
 
 #if !defined(OPENSSL_WINDOWS)
 #include <arpa/inet.h>
@@ -644,7 +644,7 @@ TEST(BIOTest, Gets) {
 
       // TODO(crbug.com/boringssl/585): If the line has an embedded NUL, file
       // BIOs do not currently report the answer correctly.
-      if (t.bio.find('\0') == std::string::npos) {
+      if (!absl::StrContains(t.bio, '\0')) {
         SCOPED_TRACE("file");
 
         // Test |BIO_new_file|.

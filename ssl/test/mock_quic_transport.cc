@@ -168,7 +168,7 @@ bool MockQuicTransport::ReadHandshake() {
 }
 
 int MockQuicTransport::ReadApplicationData(uint8_t *out, size_t max_out) {
-  if (pending_app_data_.size() > 0) {
+  if (!pending_app_data_.empty()) {
     size_t len = pending_app_data_.size() - app_data_offset_;
     if (len > max_out) {
       len = max_out;

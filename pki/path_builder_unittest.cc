@@ -1564,7 +1564,7 @@ TEST_F(PathBuilderKeyRolloverTest, ExplorePathsWithPathLimit) {
     EXPECT_TRUE(result.HasValidPath());
     ASSERT_EQ(expectation.expected_num_paths, result.paths.size());
 
-    if (result.paths.size() > 0) {
+    if (!result.paths.empty()) {
       // Path builder will first build path: target <- newintermediate <-
       // newroot
       const auto &path0 = *result.paths[0];

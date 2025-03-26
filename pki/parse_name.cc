@@ -186,7 +186,7 @@ bool ReadRdn(der::Parser *parser, RelativeDistinguishedName *out) {
 
   // RFC 5280 section 4.1.2.4
   // RelativeDistinguishedName ::= SET SIZE (1..MAX) OF AttributeTypeAndValue
-  return out->size() != 0;
+  return !out->empty();
 }
 
 bool ParseName(der::Input name_tlv, RDNSequence *out) {

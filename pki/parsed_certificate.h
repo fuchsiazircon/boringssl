@@ -65,7 +65,7 @@ class OPENSSL_EXPORT ParsedCertificate {
   // On either success or failure, if |errors| is non-null it may have error
   // information added to it.
   static std::shared_ptr<const ParsedCertificate> Create(
-      bssl::UniquePtr<CRYPTO_BUFFER> cert_data,
+      bssl::UniquePtr<CRYPTO_BUFFER> backing_data,
       const ParseCertificateOptions &options, CertErrors *errors);
 
   // Creates a ParsedCertificate by copying the provided |data|, and appends it

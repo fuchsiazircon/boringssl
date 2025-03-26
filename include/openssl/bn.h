@@ -210,7 +210,7 @@ OPENSSL_EXPORT int BN_asc2bn(BIGNUM **outp, const char *in);
 
 // BN_print writes a hex encoding of |a| to |bio|. It returns one on success
 // and zero on error.
-OPENSSL_EXPORT int BN_print(BIO *bio, const BIGNUM *a);
+OPENSSL_EXPORT int BN_print(BIO *bp, const BIGNUM *a);
 
 // BN_print_fp acts like |BIO_print|, but wraps |fp| in a |BIO| first.
 OPENSSL_EXPORT int BN_print_fp(FILE *fp, const BIGNUM *a);
@@ -331,7 +331,7 @@ OPENSSL_EXPORT int BN_div(BIGNUM *quotient, BIGNUM *rem,
 
 // BN_div_word sets |numerator| = |numerator|/|divisor| and returns the
 // remainder or (BN_ULONG)-1 on error.
-OPENSSL_EXPORT BN_ULONG BN_div_word(BIGNUM *numerator, BN_ULONG divisor);
+OPENSSL_EXPORT BN_ULONG BN_div_word(BIGNUM *a, BN_ULONG w);
 
 // BN_sqrt sets |*out_sqrt| (which may be the same |BIGNUM| as |in|) to the
 // square root of |in|, using |ctx|. It returns one on success or zero on
@@ -377,8 +377,7 @@ OPENSSL_EXPORT int BN_is_word(const BIGNUM *bn, BN_ULONG w);
 OPENSSL_EXPORT int BN_is_odd(const BIGNUM *bn);
 
 // BN_is_pow2 returns 1 if |a| is a power of two, and 0 otherwise.
-OPENSSL_EXPORT int BN_is_pow2(const BIGNUM *a);
-
+OPENSSL_EXPORT int BN_is_pow2(const BIGNUM *bn);
 
 // Bitwise operations.
 
@@ -447,8 +446,8 @@ OPENSSL_EXPORT int BN_nnmod_pow2(BIGNUM *r, const BIGNUM *a, size_t e);
 // BN_nnmod is a non-negative modulo function. It acts like |BN_mod|, but 0 <=
 // |rem| < |divisor| is always true. It returns one on success and zero on
 // error.
-OPENSSL_EXPORT int BN_nnmod(BIGNUM *rem, const BIGNUM *numerator,
-                            const BIGNUM *divisor, BN_CTX *ctx);
+OPENSSL_EXPORT int BN_nnmod(BIGNUM *rem, const BIGNUM *m, const BIGNUM *divisor,
+                            BN_CTX *ctx);
 
 // BN_mod_add sets |r| = |a| + |b| mod |m|. It returns one on success and zero
 // on error.
@@ -671,10 +670,9 @@ OPENSSL_EXPORT int BN_enhanced_miller_rabin_primality_test(
 // comment above |BN_GENCB|.
 //
 // The function returns one on success and zero on error.
-OPENSSL_EXPORT int BN_primality_test(int *is_probably_prime,
-                                     const BIGNUM *candidate, int checks,
-                                     BN_CTX *ctx, int do_trial_division,
-                                     BN_GENCB *cb);
+OPENSSL_EXPORT int BN_primality_test(int *is_probably_prime, const BIGNUM *w,
+                                     int checks, BN_CTX *ctx,
+                                     int do_trial_division, BN_GENCB *cb);
 
 // BN_is_prime_fasttest_ex returns one if |candidate| is probably a prime
 // number by the Miller-Rabin test, zero if it's certainly not and -1 on error.
@@ -689,7 +687,7 @@ OPENSSL_EXPORT int BN_primality_test(int *is_probably_prime,
 // comment above |BN_GENCB|.
 //
 // WARNING: deprecated. Use |BN_primality_test|.
-OPENSSL_EXPORT int BN_is_prime_fasttest_ex(const BIGNUM *candidate, int checks,
+OPENSSL_EXPORT int BN_is_prime_fasttest_ex(const BIGNUM *a, int checks,
                                            BN_CTX *ctx, int do_trial_division,
                                            BN_GENCB *cb);
 
@@ -705,7 +703,7 @@ OPENSSL_EXPORT int BN_is_prime_ex(const BIGNUM *candidate, int checks,
 
 // BN_gcd sets |r| = gcd(|a|, |b|). It returns one on success and zero
 // otherwise.
-OPENSSL_EXPORT int BN_gcd(BIGNUM *r, const BIGNUM *a, const BIGNUM *b,
+OPENSSL_EXPORT int BN_gcd(BIGNUM *r, const BIGNUM *x, const BIGNUM *y,
                           BN_CTX *ctx);
 
 // BN_mod_inverse sets |out| equal to |a|^-1, mod |n|. If |out| is NULL, a

@@ -616,7 +616,7 @@ struct OPENSSL_EXPORT ParsedDistributionPoint {
 // DistributionPoint). Return true on success, and fills |distribution_points|
 // with values that reference data in |distribution_points_tlv|.
 [[nodiscard]] OPENSSL_EXPORT bool ParseCrlDistributionPoints(
-    der::Input distribution_points_tlv,
+    der::Input extension_value,
     std::vector<ParsedDistributionPoint> *distribution_points);
 
 // Represents the AuthorityKeyIdentifier extension defined by RFC 5280 section

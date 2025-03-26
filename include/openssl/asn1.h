@@ -292,7 +292,7 @@ OPENSSL_EXPORT void ASN1_item_free(ASN1_VALUE *val, const ASN1_ITEM *it);
 // pointer of the wrong type into this function, are potentially exploitable
 // memory errors. Callers must ensure |out| is consistent with |it|. Prefer
 // using type-specific functions such as |d2i_ASN1_OCTET_STRING|.
-OPENSSL_EXPORT ASN1_VALUE *ASN1_item_d2i(ASN1_VALUE **out,
+OPENSSL_EXPORT ASN1_VALUE *ASN1_item_d2i(ASN1_VALUE **pval,
                                          const unsigned char **inp, long len,
                                          const ASN1_ITEM *it);
 
@@ -330,8 +330,8 @@ OPENSSL_EXPORT void *ASN1_item_dup(const ASN1_ITEM *it, void *x);
 //
 // WARNING: These functions do not bound how much data is read from |in|.
 // Parsing an untrusted input could consume unbounded memory.
-OPENSSL_EXPORT void *ASN1_item_d2i_fp(const ASN1_ITEM *it, FILE *in, void *out);
-OPENSSL_EXPORT void *ASN1_item_d2i_bio(const ASN1_ITEM *it, BIO *in, void *out);
+OPENSSL_EXPORT void *ASN1_item_d2i_fp(const ASN1_ITEM *it, FILE *in, void *x);
+OPENSSL_EXPORT void *ASN1_item_d2i_bio(const ASN1_ITEM *it, BIO *in, void *x);
 
 // The following functions behave like |ASN1_item_i2d| but write to |out|
 // instead. |in| is the same parameter as in |ASN1_item_i2d|, but written with
@@ -339,8 +339,8 @@ OPENSSL_EXPORT void *ASN1_item_d2i_bio(const ASN1_ITEM *it, BIO *in, void *out);
 //
 // These functions may not be used with |ASN1_ITEM|s whose C type is
 // |ASN1_BOOLEAN|.
-OPENSSL_EXPORT int ASN1_item_i2d_fp(const ASN1_ITEM *it, FILE *out, void *in);
-OPENSSL_EXPORT int ASN1_item_i2d_bio(const ASN1_ITEM *it, BIO *out, void *in);
+OPENSSL_EXPORT int ASN1_item_i2d_fp(const ASN1_ITEM *it, FILE *out, void *x);
+OPENSSL_EXPORT int ASN1_item_i2d_bio(const ASN1_ITEM *it, BIO *out, void *x);
 
 // ASN1_item_unpack parses |oct|'s contents as |it|'s ASN.1 type. It returns a
 // newly-allocated instance of |it|'s C type on success, or NULL on error.
@@ -588,59 +588,59 @@ OPENSSL_EXPORT ASN1_UTF8STRING *ASN1_UTF8STRING_new(void);
 OPENSSL_EXPORT ASN1_VISIBLESTRING *ASN1_VISIBLESTRING_new(void);
 
 // The following functions call |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_BMPSTRING_free(ASN1_BMPSTRING *str);
-OPENSSL_EXPORT void ASN1_GENERALSTRING_free(ASN1_GENERALSTRING *str);
-OPENSSL_EXPORT void ASN1_IA5STRING_free(ASN1_IA5STRING *str);
-OPENSSL_EXPORT void ASN1_OCTET_STRING_free(ASN1_OCTET_STRING *str);
-OPENSSL_EXPORT void ASN1_PRINTABLESTRING_free(ASN1_PRINTABLESTRING *str);
-OPENSSL_EXPORT void ASN1_T61STRING_free(ASN1_T61STRING *str);
-OPENSSL_EXPORT void ASN1_UNIVERSALSTRING_free(ASN1_UNIVERSALSTRING *str);
-OPENSSL_EXPORT void ASN1_UTF8STRING_free(ASN1_UTF8STRING *str);
-OPENSSL_EXPORT void ASN1_VISIBLESTRING_free(ASN1_VISIBLESTRING *str);
+OPENSSL_EXPORT void ASN1_BMPSTRING_free(ASN1_BMPSTRING *x);
+OPENSSL_EXPORT void ASN1_GENERALSTRING_free(ASN1_GENERALSTRING *x);
+OPENSSL_EXPORT void ASN1_IA5STRING_free(ASN1_IA5STRING *x);
+OPENSSL_EXPORT void ASN1_OCTET_STRING_free(ASN1_OCTET_STRING *x);
+OPENSSL_EXPORT void ASN1_PRINTABLESTRING_free(ASN1_PRINTABLESTRING *x);
+OPENSSL_EXPORT void ASN1_T61STRING_free(ASN1_T61STRING *x);
+OPENSSL_EXPORT void ASN1_UNIVERSALSTRING_free(ASN1_UNIVERSALSTRING *x);
+OPENSSL_EXPORT void ASN1_UTF8STRING_free(ASN1_UTF8STRING *x);
+OPENSSL_EXPORT void ASN1_VISIBLESTRING_free(ASN1_VISIBLESTRING *x);
 
 // The following functions parse up to |len| bytes from |*inp| as a
 // DER-encoded ASN.1 value of the corresponding type, as described in
 // |d2i_SAMPLE|.
-OPENSSL_EXPORT ASN1_BMPSTRING *d2i_ASN1_BMPSTRING(ASN1_BMPSTRING **out,
+OPENSSL_EXPORT ASN1_BMPSTRING *d2i_ASN1_BMPSTRING(ASN1_BMPSTRING **a,
                                                   const uint8_t **inp,
                                                   long len);
 OPENSSL_EXPORT ASN1_GENERALSTRING *d2i_ASN1_GENERALSTRING(
-    ASN1_GENERALSTRING **out, const uint8_t **inp, long len);
-OPENSSL_EXPORT ASN1_IA5STRING *d2i_ASN1_IA5STRING(ASN1_IA5STRING **out,
+    ASN1_GENERALSTRING **a, const uint8_t **inp, long len);
+OPENSSL_EXPORT ASN1_IA5STRING *d2i_ASN1_IA5STRING(ASN1_IA5STRING **a,
                                                   const uint8_t **inp,
                                                   long len);
-OPENSSL_EXPORT ASN1_OCTET_STRING *d2i_ASN1_OCTET_STRING(ASN1_OCTET_STRING **out,
+OPENSSL_EXPORT ASN1_OCTET_STRING *d2i_ASN1_OCTET_STRING(ASN1_OCTET_STRING **a,
                                                         const uint8_t **inp,
                                                         long len);
 OPENSSL_EXPORT ASN1_PRINTABLESTRING *d2i_ASN1_PRINTABLESTRING(
-    ASN1_PRINTABLESTRING **out, const uint8_t **inp, long len);
-OPENSSL_EXPORT ASN1_T61STRING *d2i_ASN1_T61STRING(ASN1_T61STRING **out,
+    ASN1_PRINTABLESTRING **a, const uint8_t **inp, long len);
+OPENSSL_EXPORT ASN1_T61STRING *d2i_ASN1_T61STRING(ASN1_T61STRING **a,
                                                   const uint8_t **inp,
                                                   long len);
 OPENSSL_EXPORT ASN1_UNIVERSALSTRING *d2i_ASN1_UNIVERSALSTRING(
-    ASN1_UNIVERSALSTRING **out, const uint8_t **inp, long len);
-OPENSSL_EXPORT ASN1_UTF8STRING *d2i_ASN1_UTF8STRING(ASN1_UTF8STRING **out,
+    ASN1_UNIVERSALSTRING **a, const uint8_t **inp, long len);
+OPENSSL_EXPORT ASN1_UTF8STRING *d2i_ASN1_UTF8STRING(ASN1_UTF8STRING **a,
                                                     const uint8_t **inp,
                                                     long len);
 OPENSSL_EXPORT ASN1_VISIBLESTRING *d2i_ASN1_VISIBLESTRING(
-    ASN1_VISIBLESTRING **out, const uint8_t **inp, long len);
+    ASN1_VISIBLESTRING **a, const uint8_t **inp, long len);
 
 // The following functions marshal |in| as a DER-encoded ASN.1 value of the
 // corresponding type, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_BMPSTRING(const ASN1_BMPSTRING *in, uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_GENERALSTRING(const ASN1_GENERALSTRING *in,
+OPENSSL_EXPORT int i2d_ASN1_BMPSTRING(const ASN1_BMPSTRING *a, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_GENERALSTRING(const ASN1_GENERALSTRING *a,
                                           uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_IA5STRING(const ASN1_IA5STRING *in, uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_OCTET_STRING(const ASN1_OCTET_STRING *in,
+OPENSSL_EXPORT int i2d_ASN1_IA5STRING(const ASN1_IA5STRING *a, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_OCTET_STRING(const ASN1_OCTET_STRING *a,
                                          uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_PRINTABLESTRING(const ASN1_PRINTABLESTRING *in,
+OPENSSL_EXPORT int i2d_ASN1_PRINTABLESTRING(const ASN1_PRINTABLESTRING *a,
                                             uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_T61STRING(const ASN1_T61STRING *in, uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_UNIVERSALSTRING(const ASN1_UNIVERSALSTRING *in,
+OPENSSL_EXPORT int i2d_ASN1_T61STRING(const ASN1_T61STRING *a, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_UNIVERSALSTRING(const ASN1_UNIVERSALSTRING *a,
                                             uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_UTF8STRING(const ASN1_UTF8STRING *in,
+OPENSSL_EXPORT int i2d_ASN1_UTF8STRING(const ASN1_UTF8STRING *a,
                                        uint8_t **outp);
-OPENSSL_EXPORT int i2d_ASN1_VISIBLESTRING(const ASN1_VISIBLESTRING *in,
+OPENSSL_EXPORT int i2d_ASN1_VISIBLESTRING(const ASN1_VISIBLESTRING *a,
                                           uint8_t **outp);
 
 // The following |ASN1_ITEM|s have the ASN.1 type referred to in their name and
@@ -658,14 +658,14 @@ DECLARE_ASN1_ITEM(ASN1_VISIBLESTRING)
 
 // ASN1_OCTET_STRING_dup calls |ASN1_STRING_dup|.
 OPENSSL_EXPORT ASN1_OCTET_STRING *ASN1_OCTET_STRING_dup(
-    const ASN1_OCTET_STRING *a);
+    const ASN1_OCTET_STRING *x);
 
 // ASN1_OCTET_STRING_cmp calls |ASN1_STRING_cmp|.
 OPENSSL_EXPORT int ASN1_OCTET_STRING_cmp(const ASN1_OCTET_STRING *a,
                                          const ASN1_OCTET_STRING *b);
 
 // ASN1_OCTET_STRING_set calls |ASN1_STRING_set|.
-OPENSSL_EXPORT int ASN1_OCTET_STRING_set(ASN1_OCTET_STRING *str,
+OPENSSL_EXPORT int ASN1_OCTET_STRING_set(ASN1_OCTET_STRING *x,
                                          const unsigned char *data, int len);
 
 // ASN1_STRING_to_UTF8 converts |in| to UTF-8. On success, sets |*out| to a
@@ -788,7 +788,7 @@ OPENSSL_EXPORT int ASN1_STRING_TABLE_add(int nid, long minsize, long maxsize,
 OPENSSL_EXPORT ASN1_STRING *DIRECTORYSTRING_new(void);
 
 // DIRECTORYSTRING_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void DIRECTORYSTRING_free(ASN1_STRING *str);
+OPENSSL_EXPORT void DIRECTORYSTRING_free(ASN1_STRING *a);
 
 // d2i_DIRECTORYSTRING parses up to |len| bytes from |*inp| as a DER-encoded
 // X.509 DirectoryString (RFC 5280), as described in |d2i_SAMPLE|.
@@ -798,12 +798,12 @@ OPENSSL_EXPORT void DIRECTORYSTRING_free(ASN1_STRING *str);
 //
 // TODO(https://crbug.com/boringssl/449): DirectoryString's non-empty string
 // requirement is not currently enforced.
-OPENSSL_EXPORT ASN1_STRING *d2i_DIRECTORYSTRING(ASN1_STRING **out,
+OPENSSL_EXPORT ASN1_STRING *d2i_DIRECTORYSTRING(ASN1_STRING **a,
                                                 const uint8_t **inp, long len);
 
 // i2d_DIRECTORYSTRING marshals |in| as a DER-encoded X.509 DirectoryString (RFC
 // 5280), as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_DIRECTORYSTRING(const ASN1_STRING *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_DIRECTORYSTRING(const ASN1_STRING *a, uint8_t **outp);
 
 // DIRECTORYSTRING is an |ASN1_ITEM| whose ASN.1 type is X.509 DirectoryString
 // (RFC 5280) and C type is |ASN1_STRING*|.
@@ -821,7 +821,7 @@ DECLARE_ASN1_ITEM(DIRECTORYSTRING)
 OPENSSL_EXPORT ASN1_STRING *DISPLAYTEXT_new(void);
 
 // DISPLAYTEXT_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void DISPLAYTEXT_free(ASN1_STRING *str);
+OPENSSL_EXPORT void DISPLAYTEXT_free(ASN1_STRING *a);
 
 // d2i_DISPLAYTEXT parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // DisplayText (RFC 5280), as described in |d2i_SAMPLE|.
@@ -831,12 +831,12 @@ OPENSSL_EXPORT void DISPLAYTEXT_free(ASN1_STRING *str);
 //
 // TODO(https://crbug.com/boringssl/449): DisplayText's size limits are not
 // currently enforced.
-OPENSSL_EXPORT ASN1_STRING *d2i_DISPLAYTEXT(ASN1_STRING **out,
+OPENSSL_EXPORT ASN1_STRING *d2i_DISPLAYTEXT(ASN1_STRING **a,
                                             const uint8_t **inp, long len);
 
 // i2d_DISPLAYTEXT marshals |in| as a DER-encoded X.509 DisplayText (RFC 5280),
 // as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_DISPLAYTEXT(const ASN1_STRING *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_DISPLAYTEXT(const ASN1_STRING *a, uint8_t **outp);
 
 // DISPLAYTEXT is an |ASN1_ITEM| whose ASN.1 type is X.509 DisplayText (RFC
 // 5280) and C type is |ASN1_STRING*|.
@@ -882,24 +882,24 @@ DECLARE_ASN1_ITEM(DISPLAYTEXT)
 OPENSSL_EXPORT ASN1_BIT_STRING *ASN1_BIT_STRING_new(void);
 
 // ASN1_BIT_STRING_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_BIT_STRING_free(ASN1_BIT_STRING *str);
+OPENSSL_EXPORT void ASN1_BIT_STRING_free(ASN1_BIT_STRING *x);
 
 // d2i_ASN1_BIT_STRING parses up to |len| bytes from |*inp| as a DER-encoded
 // ASN.1 BIT STRING, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT ASN1_BIT_STRING *d2i_ASN1_BIT_STRING(ASN1_BIT_STRING **out,
+OPENSSL_EXPORT ASN1_BIT_STRING *d2i_ASN1_BIT_STRING(ASN1_BIT_STRING **a,
                                                     const uint8_t **inp,
                                                     long len);
 
 // i2d_ASN1_BIT_STRING marshals |in| as a DER-encoded ASN.1 BIT STRING, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_BIT_STRING(const ASN1_BIT_STRING *in,
+OPENSSL_EXPORT int i2d_ASN1_BIT_STRING(const ASN1_BIT_STRING *a,
                                        uint8_t **outp);
 
 // c2i_ASN1_BIT_STRING decodes |len| bytes from |*inp| as the contents of a
 // DER-encoded BIT STRING, excluding the tag and length. It behaves like
 // |d2i_SAMPLE| except, on success, it always consumes all |len| bytes.
-OPENSSL_EXPORT ASN1_BIT_STRING *c2i_ASN1_BIT_STRING(ASN1_BIT_STRING **out,
-                                                    const uint8_t **inp,
+OPENSSL_EXPORT ASN1_BIT_STRING *c2i_ASN1_BIT_STRING(ASN1_BIT_STRING **a,
+                                                    const uint8_t **pp,
                                                     long len);
 
 // i2c_ASN1_BIT_STRING encodes |in| as the contents of a DER-encoded BIT STRING,
@@ -915,8 +915,7 @@ OPENSSL_EXPORT ASN1_BIT_STRING *c2i_ASN1_BIT_STRING(ASN1_BIT_STRING **out,
 // TODO(davidben): This function currently returns zero on error instead of -1,
 // but it is also mostly infallible. I've currently documented <= 0 to suggest
 // callers work with both.
-OPENSSL_EXPORT int i2c_ASN1_BIT_STRING(const ASN1_BIT_STRING *in,
-                                       uint8_t **outp);
+OPENSSL_EXPORT int i2c_ASN1_BIT_STRING(const ASN1_BIT_STRING *a, uint8_t **pp);
 
 // ASN1_BIT_STRING is an |ASN1_ITEM| with ASN.1 type BIT STRING and C type
 // |ASN1_BIT_STRING*|.
@@ -936,7 +935,7 @@ OPENSSL_EXPORT int ASN1_BIT_STRING_num_bytes(const ASN1_BIT_STRING *str,
 //
 // TODO(davidben): Maybe it should? Wrapping a byte string in a bit string is a
 // common use case.
-OPENSSL_EXPORT int ASN1_BIT_STRING_set(ASN1_BIT_STRING *str,
+OPENSSL_EXPORT int ASN1_BIT_STRING_set(ASN1_BIT_STRING *x,
                                        const unsigned char *d,
                                        ossl_ssize_t length);
 
@@ -945,21 +944,20 @@ OPENSSL_EXPORT int ASN1_BIT_STRING_set(ASN1_BIT_STRING *str,
 // trailing zeros in |str| to align with the DER represention for a bit string
 // with named bits. It returns one on success and zero on error. |n| is indexed
 // beginning from zero.
-OPENSSL_EXPORT int ASN1_BIT_STRING_set_bit(ASN1_BIT_STRING *str, int n,
+OPENSSL_EXPORT int ASN1_BIT_STRING_set_bit(ASN1_BIT_STRING *a, int n,
                                            int value);
 
 // ASN1_BIT_STRING_get_bit returns one if bit |n| of |a| is in bounds and set,
 // and zero otherwise. |n| is indexed beginning from zero.
-OPENSSL_EXPORT int ASN1_BIT_STRING_get_bit(const ASN1_BIT_STRING *str, int n);
+OPENSSL_EXPORT int ASN1_BIT_STRING_get_bit(const ASN1_BIT_STRING *a, int n);
 
 // ASN1_BIT_STRING_check returns one if |str| only contains bits that are set in
 // the |flags_len| bytes pointed by |flags|. Otherwise it returns zero. Bits in
 // |flags| are arranged according to the DER representation, so bit 0
 // corresponds to the MSB of |flags[0]|.
-OPENSSL_EXPORT int ASN1_BIT_STRING_check(const ASN1_BIT_STRING *str,
+OPENSSL_EXPORT int ASN1_BIT_STRING_check(const ASN1_BIT_STRING *a,
                                          const unsigned char *flags,
                                          int flags_len);
-
 
 // Integers and enumerated values.
 //
@@ -983,25 +981,25 @@ DEFINE_STACK_OF(ASN1_INTEGER)
 OPENSSL_EXPORT ASN1_INTEGER *ASN1_INTEGER_new(void);
 
 // ASN1_INTEGER_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_INTEGER_free(ASN1_INTEGER *str);
+OPENSSL_EXPORT void ASN1_INTEGER_free(ASN1_INTEGER *x);
 
 // ASN1_INTEGER_dup calls |ASN1_STRING_dup|.
 OPENSSL_EXPORT ASN1_INTEGER *ASN1_INTEGER_dup(const ASN1_INTEGER *x);
 
 // d2i_ASN1_INTEGER parses up to |len| bytes from |*inp| as a DER-encoded
 // ASN.1 INTEGER, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT ASN1_INTEGER *d2i_ASN1_INTEGER(ASN1_INTEGER **out,
+OPENSSL_EXPORT ASN1_INTEGER *d2i_ASN1_INTEGER(ASN1_INTEGER **a,
                                               const uint8_t **inp, long len);
 
 // i2d_ASN1_INTEGER marshals |in| as a DER-encoded ASN.1 INTEGER, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_INTEGER(const ASN1_INTEGER *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_INTEGER(const ASN1_INTEGER *a, uint8_t **outp);
 
 // c2i_ASN1_INTEGER decodes |len| bytes from |*inp| as the contents of a
 // DER-encoded INTEGER, excluding the tag and length. It behaves like
 // |d2i_SAMPLE| except, on success, it always consumes all |len| bytes.
-OPENSSL_EXPORT ASN1_INTEGER *c2i_ASN1_INTEGER(ASN1_INTEGER **in,
-                                              const uint8_t **outp, long len);
+OPENSSL_EXPORT ASN1_INTEGER *c2i_ASN1_INTEGER(ASN1_INTEGER **out,
+                                              const uint8_t **inp, long len);
 
 // i2c_ASN1_INTEGER encodes |in| as the contents of a DER-encoded INTEGER,
 // excluding the tag and length. If |outp| is non-NULL, it writes the result to
@@ -1028,7 +1026,7 @@ OPENSSL_EXPORT int ASN1_INTEGER_set_uint64(ASN1_INTEGER *out, uint64_t v);
 
 // ASN1_INTEGER_set_int64 sets |a| to an INTEGER with value |v|. It returns one
 // on success and zero on error.
-OPENSSL_EXPORT int ASN1_INTEGER_set_int64(ASN1_INTEGER *out, int64_t v);
+OPENSSL_EXPORT int ASN1_INTEGER_set_int64(ASN1_INTEGER *a, int64_t v);
 
 // ASN1_INTEGER_get_uint64 converts |a| to a |uint64_t|. On success, it returns
 // one and sets |*out| to the result. If |a| did not fit or has the wrong type,
@@ -1064,17 +1062,17 @@ OPENSSL_EXPORT int ASN1_INTEGER_cmp(const ASN1_INTEGER *x,
 OPENSSL_EXPORT ASN1_ENUMERATED *ASN1_ENUMERATED_new(void);
 
 // ASN1_ENUMERATED_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_ENUMERATED_free(ASN1_ENUMERATED *str);
+OPENSSL_EXPORT void ASN1_ENUMERATED_free(ASN1_ENUMERATED *x);
 
 // d2i_ASN1_ENUMERATED parses up to |len| bytes from |*inp| as a DER-encoded
 // ASN.1 ENUMERATED, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT ASN1_ENUMERATED *d2i_ASN1_ENUMERATED(ASN1_ENUMERATED **out,
+OPENSSL_EXPORT ASN1_ENUMERATED *d2i_ASN1_ENUMERATED(ASN1_ENUMERATED **a,
                                                     const uint8_t **inp,
                                                     long len);
 
 // i2d_ASN1_ENUMERATED marshals |in| as a DER-encoded ASN.1 ENUMERATED, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_ENUMERATED(const ASN1_ENUMERATED *in,
+OPENSSL_EXPORT int i2d_ASN1_ENUMERATED(const ASN1_ENUMERATED *a,
                                        uint8_t **outp);
 
 // ASN1_ENUMERATED is an |ASN1_ITEM| with ASN.1 type ENUMERATED and C type
@@ -1087,7 +1085,7 @@ OPENSSL_EXPORT int ASN1_ENUMERATED_set_uint64(ASN1_ENUMERATED *out, uint64_t v);
 
 // ASN1_ENUMERATED_set_int64 sets |a| to an ENUMERATED with value |v|. It
 // returns one on success and zero on error.
-OPENSSL_EXPORT int ASN1_ENUMERATED_set_int64(ASN1_ENUMERATED *out, int64_t v);
+OPENSSL_EXPORT int ASN1_ENUMERATED_set_int64(ASN1_ENUMERATED *a, int64_t v);
 
 // ASN1_ENUMERATED_get_uint64 converts |a| to a |uint64_t|. On success, it
 // returns one and sets |*out| to the result. If |a| did not fit or has the
@@ -1139,26 +1137,26 @@ OPENSSL_EXPORT BIGNUM *ASN1_ENUMERATED_to_BN(const ASN1_ENUMERATED *ai,
 OPENSSL_EXPORT ASN1_UTCTIME *ASN1_UTCTIME_new(void);
 
 // ASN1_UTCTIME_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_UTCTIME_free(ASN1_UTCTIME *str);
+OPENSSL_EXPORT void ASN1_UTCTIME_free(ASN1_UTCTIME *x);
 
 // d2i_ASN1_UTCTIME parses up to |len| bytes from |*inp| as a DER-encoded
 // ASN.1 UTCTime, as described in |d2i_SAMPLE|.
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_UTCTIME *d2i_ASN1_UTCTIME(ASN1_UTCTIME **out,
+OPENSSL_EXPORT ASN1_UTCTIME *d2i_ASN1_UTCTIME(ASN1_UTCTIME **a,
                                               const uint8_t **inp, long len);
 
 // i2d_ASN1_UTCTIME marshals |in| as a DER-encoded ASN.1 UTCTime, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_UTCTIME(const ASN1_UTCTIME *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_UTCTIME(const ASN1_UTCTIME *a, uint8_t **outp);
 
 // ASN1_UTCTIME is an |ASN1_ITEM| with ASN.1 type UTCTime and C type
 // |ASN1_UTCTIME*|.
 DECLARE_ASN1_ITEM(ASN1_UTCTIME)
 
 // ASN1_UTCTIME_check returns one if |a| is a valid UTCTime and zero otherwise.
-OPENSSL_EXPORT int ASN1_UTCTIME_check(const ASN1_UTCTIME *a);
+OPENSSL_EXPORT int ASN1_UTCTIME_check(const ASN1_UTCTIME *d);
 
 // ASN1_UTCTIME_set represents |posix_time| as a UTCTime and writes the result
 // to |s|. It returns |s| on success and NULL on error. If |s| is NULL, it
@@ -1192,16 +1190,16 @@ OPENSSL_EXPORT int ASN1_UTCTIME_set_string(ASN1_UTCTIME *s, const char *str);
 OPENSSL_EXPORT ASN1_GENERALIZEDTIME *ASN1_GENERALIZEDTIME_new(void);
 
 // ASN1_GENERALIZEDTIME_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_GENERALIZEDTIME_free(ASN1_GENERALIZEDTIME *str);
+OPENSSL_EXPORT void ASN1_GENERALIZEDTIME_free(ASN1_GENERALIZEDTIME *x);
 
 // d2i_ASN1_GENERALIZEDTIME parses up to |len| bytes from |*inp| as a
 // DER-encoded ASN.1 GeneralizedTime, as described in |d2i_SAMPLE|.
 OPENSSL_EXPORT ASN1_GENERALIZEDTIME *d2i_ASN1_GENERALIZEDTIME(
-    ASN1_GENERALIZEDTIME **out, const uint8_t **inp, long len);
+    ASN1_GENERALIZEDTIME **a, const uint8_t **inp, long len);
 
 // i2d_ASN1_GENERALIZEDTIME marshals |in| as a DER-encoded ASN.1
 // GeneralizedTime, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_GENERALIZEDTIME(const ASN1_GENERALIZEDTIME *in,
+OPENSSL_EXPORT int i2d_ASN1_GENERALIZEDTIME(const ASN1_GENERALIZEDTIME *a,
                                             uint8_t **outp);
 
 // ASN1_GENERALIZEDTIME is an |ASN1_ITEM| with ASN.1 type GeneralizedTime and C
@@ -1210,7 +1208,7 @@ DECLARE_ASN1_ITEM(ASN1_GENERALIZEDTIME)
 
 // ASN1_GENERALIZEDTIME_check returns one if |a| is a valid GeneralizedTime and
 // zero otherwise.
-OPENSSL_EXPORT int ASN1_GENERALIZEDTIME_check(const ASN1_GENERALIZEDTIME *a);
+OPENSSL_EXPORT int ASN1_GENERALIZEDTIME_check(const ASN1_GENERALIZEDTIME *d);
 
 // ASN1_GENERALIZEDTIME_set represents |posix_time| as a GeneralizedTime and
 // writes the result to |s|. It returns |s| on success and NULL on error. If |s|
@@ -1248,19 +1246,19 @@ OPENSSL_EXPORT int ASN1_GENERALIZEDTIME_set_string(ASN1_GENERALIZEDTIME *s,
 OPENSSL_EXPORT ASN1_TIME *ASN1_TIME_new(void);
 
 // ASN1_TIME_free releases memory associated with |str|.
-OPENSSL_EXPORT void ASN1_TIME_free(ASN1_TIME *str);
+OPENSSL_EXPORT void ASN1_TIME_free(ASN1_TIME *a);
 
 // d2i_ASN1_TIME parses up to |len| bytes from |*inp| as a DER-encoded X.509
 // Time (RFC 5280), as described in |d2i_SAMPLE|.
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_TIME *d2i_ASN1_TIME(ASN1_TIME **out, const uint8_t **inp,
+OPENSSL_EXPORT ASN1_TIME *d2i_ASN1_TIME(ASN1_TIME **a, const uint8_t **inp,
                                         long len);
 
 // i2d_ASN1_TIME marshals |in| as a DER-encoded X.509 Time (RFC 5280), as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_TIME(const ASN1_TIME *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_TIME(const ASN1_TIME *a, uint8_t **outp);
 
 // ASN1_TIME is an |ASN1_ITEM| whose ASN.1 type is X.509 Time (RFC 5280) and C
 // type is |ASN1_TIME*|.
@@ -1314,7 +1312,7 @@ OPENSSL_EXPORT int ASN1_TIME_check(const ASN1_TIME *t);
 // |*out| to the result. If |out| and |*out| are non-NULL, it instead updates
 // the object pointed by |*out| and returns |*out| on success or NULL on error.
 OPENSSL_EXPORT ASN1_GENERALIZEDTIME *ASN1_TIME_to_generalizedtime(
-    const ASN1_TIME *t, ASN1_GENERALIZEDTIME **out);
+    const ASN1_TIME *in, ASN1_GENERALIZEDTIME **out);
 
 // ASN1_TIME_set_string behaves like |ASN1_UTCTIME_set_string| if |str| is a
 // valid UTCTime, and |ASN1_GENERALIZEDTIME_set_string| if |str| is a valid
@@ -1358,16 +1356,16 @@ OPENSSL_EXPORT int ASN1_TIME_to_posix_nonstandard(
 OPENSSL_EXPORT ASN1_NULL *ASN1_NULL_new(void);
 
 // ASN1_NULL_free does nothing.
-OPENSSL_EXPORT void ASN1_NULL_free(ASN1_NULL *null);
+OPENSSL_EXPORT void ASN1_NULL_free(ASN1_NULL *a);
 
 // d2i_ASN1_NULL parses a DER-encoded ASN.1 NULL value from up to |len| bytes
 // at |*inp|, as described in |d2i_SAMPLE|.
-OPENSSL_EXPORT ASN1_NULL *d2i_ASN1_NULL(ASN1_NULL **out, const uint8_t **inp,
+OPENSSL_EXPORT ASN1_NULL *d2i_ASN1_NULL(ASN1_NULL **a, const uint8_t **inp,
                                         long len);
 
 // i2d_ASN1_NULL marshals |in| as a DER-encoded ASN.1 NULL value, as described
 // in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_NULL(const ASN1_NULL *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_NULL(const ASN1_NULL *a, uint8_t **outp);
 
 // ASN1_NULL is an |ASN1_ITEM| with ASN.1 type NULL and C type |ASN1_NULL*|.
 DECLARE_ASN1_ITEM(ASN1_NULL)
@@ -1510,11 +1508,11 @@ OPENSSL_EXPORT void ASN1_TYPE_free(ASN1_TYPE *a);
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_TYPE *d2i_ASN1_TYPE(ASN1_TYPE **out, const uint8_t **inp,
+OPENSSL_EXPORT ASN1_TYPE *d2i_ASN1_TYPE(ASN1_TYPE **a, const uint8_t **inp,
                                         long len);
 
 // i2d_ASN1_TYPE marshals |in| as DER, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_TYPE(const ASN1_TYPE *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_TYPE(const ASN1_TYPE *a, uint8_t **outp);
 
 // ASN1_ANY is an |ASN1_ITEM| with ASN.1 type ANY and C type |ASN1_TYPE*|. Note
 // the |ASN1_ITEM| name and C type do not match.
@@ -1556,13 +1554,13 @@ typedef STACK_OF(ASN1_TYPE) ASN1_SEQUENCE_ANY;
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_SEQUENCE_ANY *d2i_ASN1_SEQUENCE_ANY(ASN1_SEQUENCE_ANY **out,
+OPENSSL_EXPORT ASN1_SEQUENCE_ANY *d2i_ASN1_SEQUENCE_ANY(ASN1_SEQUENCE_ANY **a,
                                                         const uint8_t **inp,
                                                         long len);
 
 // i2d_ASN1_SEQUENCE_ANY marshals |in| as a DER-encoded SEQUENCE OF ANY
 // structure, as described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_SEQUENCE_ANY(const ASN1_SEQUENCE_ANY *in,
+OPENSSL_EXPORT int i2d_ASN1_SEQUENCE_ANY(const ASN1_SEQUENCE_ANY *a,
                                          uint8_t **outp);
 
 // d2i_ASN1_SET_ANY parses up to |len| bytes from |*inp| as a DER-encoded ASN.1
@@ -1572,15 +1570,13 @@ OPENSSL_EXPORT int i2d_ASN1_SEQUENCE_ANY(const ASN1_SEQUENCE_ANY *in,
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_SEQUENCE_ANY *d2i_ASN1_SET_ANY(ASN1_SEQUENCE_ANY **out,
+OPENSSL_EXPORT ASN1_SEQUENCE_ANY *d2i_ASN1_SET_ANY(ASN1_SEQUENCE_ANY **a,
                                                    const uint8_t **inp,
                                                    long len);
 
 // i2d_ASN1_SET_ANY marshals |in| as a DER-encoded SET OF ANY structure, as
 // described in |i2d_SAMPLE|.
-OPENSSL_EXPORT int i2d_ASN1_SET_ANY(const ASN1_SEQUENCE_ANY *in,
-                                    uint8_t **outp);
-
+OPENSSL_EXPORT int i2d_ASN1_SET_ANY(const ASN1_SEQUENCE_ANY *a, uint8_t **outp);
 
 // Human-readable output.
 //
@@ -1590,21 +1586,21 @@ OPENSSL_EXPORT int i2d_ASN1_SET_ANY(const ASN1_SEQUENCE_ANY *in,
 
 // ASN1_UTCTIME_print writes a human-readable representation of |a| to |out|. It
 // returns one on success and zero on error.
-OPENSSL_EXPORT int ASN1_UTCTIME_print(BIO *out, const ASN1_UTCTIME *a);
+OPENSSL_EXPORT int ASN1_UTCTIME_print(BIO *bp, const ASN1_UTCTIME *tm);
 
 // ASN1_GENERALIZEDTIME_print writes a human-readable representation of |a| to
 // |out|. It returns one on success and zero on error.
-OPENSSL_EXPORT int ASN1_GENERALIZEDTIME_print(BIO *out,
-                                              const ASN1_GENERALIZEDTIME *a);
+OPENSSL_EXPORT int ASN1_GENERALIZEDTIME_print(BIO *bp,
+                                              const ASN1_GENERALIZEDTIME *tm);
 
 // ASN1_TIME_print writes a human-readable representation of |a| to |out|. It
 // returns one on success and zero on error.
-OPENSSL_EXPORT int ASN1_TIME_print(BIO *out, const ASN1_TIME *a);
+OPENSSL_EXPORT int ASN1_TIME_print(BIO *bp, const ASN1_TIME *tm);
 
 // ASN1_STRING_print writes a human-readable representation of |str| to |out|.
 // It returns one on success and zero on error. Unprintable characters are
 // replaced with '.'.
-OPENSSL_EXPORT int ASN1_STRING_print(BIO *out, const ASN1_STRING *str);
+OPENSSL_EXPORT int ASN1_STRING_print(BIO *bp, const ASN1_STRING *v);
 
 // The following flags must not collide with |XN_FLAG_*|.
 
@@ -1721,7 +1717,7 @@ OPENSSL_EXPORT int i2t_ASN1_OBJECT(char *buf, int buf_len,
 // This function is difficult to use correctly. Use |CBS_get_asn1| and related
 // functions from bytestring.h.
 OPENSSL_EXPORT int ASN1_get_object(const unsigned char **inp, long *out_length,
-                                   int *out_tag, int *out_class, long max_len);
+                                   int *out_tag, int *out_class, long in_len);
 
 // ASN1_put_object writes the header for a DER or BER element to |*outp| and
 // advances |*outp| by the number of bytes written. The caller is responsible
@@ -1733,14 +1729,14 @@ OPENSSL_EXPORT int ASN1_get_object(const unsigned char **inp, long *out_length,
 // indefinite-length encoding.
 //
 // Use |CBB_add_asn1| instead.
-OPENSSL_EXPORT void ASN1_put_object(unsigned char **outp, int constructed,
+OPENSSL_EXPORT void ASN1_put_object(unsigned char **pp, int constructed,
                                     int length, int tag, int xclass);
 
 // ASN1_put_eoc writes two zero bytes to |*outp|, advances |*outp| to point past
 // those bytes, and returns two.
 //
 // Use definite-length encoding instead.
-OPENSSL_EXPORT int ASN1_put_eoc(unsigned char **outp);
+OPENSSL_EXPORT int ASN1_put_eoc(unsigned char **pp);
 
 // ASN1_object_size returns the number of bytes needed to encode a DER or BER
 // value with length |length| and tag number |tag|, or -1 on error. |tag| should
@@ -1872,7 +1868,7 @@ OPENSSL_EXPORT void ASN1_STRING_TABLE_cleanup(void);
 OPENSSL_EXPORT ASN1_STRING *ASN1_PRINTABLE_new(void);
 
 // ASN1_PRINTABLE_free calls |ASN1_STRING_free|.
-OPENSSL_EXPORT void ASN1_PRINTABLE_free(ASN1_STRING *str);
+OPENSSL_EXPORT void ASN1_PRINTABLE_free(ASN1_STRING *a);
 
 // d2i_ASN1_PRINTABLE parses up to |len| bytes from |*inp| as a DER-encoded
 // CHOICE of an ad-hoc subset of string-like types, as described in
@@ -1883,14 +1879,14 @@ OPENSSL_EXPORT void ASN1_PRINTABLE_free(ASN1_STRING *str);
 //
 // TODO(https://crbug.com/boringssl/354): This function currently also accepts
 // BER, but this will be removed in the future.
-OPENSSL_EXPORT ASN1_STRING *d2i_ASN1_PRINTABLE(ASN1_STRING **out,
+OPENSSL_EXPORT ASN1_STRING *d2i_ASN1_PRINTABLE(ASN1_STRING **a,
                                                const uint8_t **inp, long len);
 
 // i2d_ASN1_PRINTABLE marshals |in| as DER, as described in |i2d_SAMPLE|.
 //
 // Do not use this. Despite the name, it has no connection to PrintableString or
 // printable characters. See https://crbug.com/boringssl/412.
-OPENSSL_EXPORT int i2d_ASN1_PRINTABLE(const ASN1_STRING *in, uint8_t **outp);
+OPENSSL_EXPORT int i2d_ASN1_PRINTABLE(const ASN1_STRING *a, uint8_t **outp);
 
 // ASN1_PRINTABLE is an |ASN1_ITEM| whose ASN.1 type is a CHOICE of an ad-hoc
 // subset of string-like types, and whose C type is |ASN1_STRING*|.

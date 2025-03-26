@@ -697,7 +697,7 @@ typedef void (*thread_local_destructor_t)(void *);
 
 // CRYPTO_get_thread_local gets the pointer value that is stored for the
 // current thread for the given index, or NULL if none has been set.
-OPENSSL_EXPORT void *CRYPTO_get_thread_local(thread_local_data_t value);
+OPENSSL_EXPORT void *CRYPTO_get_thread_local(thread_local_data_t index);
 
 // CRYPTO_set_thread_local sets a pointer value for the current thread at the
 // given index. This function should only be called once per thread for a given
@@ -756,7 +756,7 @@ OPENSSL_EXPORT int CRYPTO_set_ex_data(CRYPTO_EX_DATA *ad, int index, void *val);
 // CRYPTO_get_ex_data returns an extra data pointer for a given object, or NULL
 // if no such index exists. Each class of object should provide a wrapper
 // function.
-OPENSSL_EXPORT void *CRYPTO_get_ex_data(const CRYPTO_EX_DATA *ad, int index);
+OPENSSL_EXPORT void *CRYPTO_get_ex_data(const CRYPTO_EX_DATA *ad, int idx);
 
 // CRYPTO_new_ex_data initialises a newly allocated |CRYPTO_EX_DATA|.
 OPENSSL_EXPORT void CRYPTO_new_ex_data(CRYPTO_EX_DATA *ad);

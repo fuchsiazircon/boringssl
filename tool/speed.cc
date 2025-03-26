@@ -70,6 +70,7 @@
 #include "../crypto/internal.h"
 #include "../crypto/trust_token/internal.h"
 #include "internal.h"
+#include "third_party/absl/strings/match.h"
 
 // g_print_json is true if printed output is JSON formatted.
 static bool g_print_json = false;
@@ -265,6 +266,7 @@ static bool TimeFunctionParallel(TimeResults *results,
   std::vector<ThreadResult> thread_results(g_threads);
   Latch latch(g_threads);
   std::vector<std::thread> threads;
+  threads.reserve(g_threads);
   for (int i = 0; i < g_threads; i++) {
     threads.emplace_back([&, i] {
       // Wait for all the threads to be ready before running the benchmark.
@@ -298,7 +300,7 @@ static bool TimeFunctionParallel(TimeResults *results,
 #endif
 
 static bool SpeedRSA(const std::string &selected) {
-  if (!selected.empty() && selected.find("RSA") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "RSA")) {
     return true;
   }
 
@@ -865,7 +867,7 @@ static bool SpeedECDSA(const std::string &selected) {
 }
 
 static bool Speed25519(const std::string &selected) {
-  if (!selected.empty() && selected.find("25519") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "25519")) {
     return true;
   }
 
@@ -938,7 +940,7 @@ static bool Speed25519(const std::string &selected) {
 }
 
 static bool SpeedSPAKE2(const std::string &selected) {
-  if (!selected.empty() && selected.find("SPAKE2") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "SPAKE2")) {
     return true;
   }
 
@@ -984,7 +986,7 @@ static bool SpeedSPAKE2(const std::string &selected) {
 }
 
 static bool SpeedScrypt(const std::string &selected) {
-  if (!selected.empty() && selected.find("scrypt") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "scrypt")) {
     return true;
   }
 
@@ -1320,7 +1322,7 @@ static bool SpeedMLKEM1024(const std::string &selected) {
 }
 
 static bool SpeedSLHDSA(const std::string &selected) {
-  if (!selected.empty() && selected.find("SLH-DSA") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "SLH-DSA")) {
     return true;
   }
 
@@ -1371,7 +1373,7 @@ static bool SpeedSLHDSA(const std::string &selected) {
 }
 
 static bool SpeedHashToCurve(const std::string &selected) {
-  if (!selected.empty() && selected.find("hashtocurve") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "hashtocurve")) {
     return true;
   }
 
@@ -1420,7 +1422,7 @@ static bool SpeedHashToCurve(const std::string &selected) {
 }
 
 static bool SpeedBase64(const std::string &selected) {
-  if (!selected.empty() && selected.find("base64") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "base64")) {
     return true;
   }
 
@@ -1462,7 +1464,7 @@ static bool SpeedBase64(const std::string &selected) {
 }
 
 static bool SpeedSipHash(const std::string &selected) {
-  if (!selected.empty() && selected.find("siphash") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "siphash")) {
     return true;
   }
 
@@ -1492,7 +1494,7 @@ static TRUST_TOKEN_PRETOKEN *trust_token_pretoken_dup(
 
 static bool SpeedTrustToken(std::string name, const TRUST_TOKEN_METHOD *method,
                             size_t batchsize, const std::string &selected) {
-  if (!selected.empty() && selected.find("trusttoken") == std::string::npos) {
+  if (!selected.empty() && !absl::StrContains(selected, "trusttoken")) {
     return true;
   }
 

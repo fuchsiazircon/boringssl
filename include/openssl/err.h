@@ -334,7 +334,7 @@ OPENSSL_EXPORT const char *ERR_func_error_string(uint32_t packed_error);
 // Use |ERR_error_string_n| instead.
 //
 // TODO(fork): remove this function.
-OPENSSL_EXPORT char *ERR_error_string(uint32_t packed_error, char *buf);
+OPENSSL_EXPORT char *ERR_error_string(uint32_t packed_error, char *ret);
 #define ERR_ERROR_STRING_BUF_LEN 120
 
 // ERR_GET_FUNC returns zero. BoringSSL errors do not report a function code.
