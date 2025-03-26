@@ -14,6 +14,7 @@
 
 //go:build ignore
 
+// This package generates a test certificate chain.
 package main
 
 import (
