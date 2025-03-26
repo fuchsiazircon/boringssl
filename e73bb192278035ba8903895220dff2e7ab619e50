@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "903b902c_aa665335",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-26T19:49:28Z",
+      "side": 1,
+      "message": "Circling back here, I still think `allow` is the correct name. `preference` is definitely wrong. `tiebreaker` misses the more important function, which is that it still needs to show up in the list to be considered.",
+      "parentUuid": "fd0b49fe_069b9055",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 10
+      },
+      "revId": "e73bb192278035ba8903895220dff2e7ab619e50",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e9a9370_32cc3a57",
         "filename": "ssl/handshake_server.cc",
         "patchSetId": 2
