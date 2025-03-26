@@ -18,6 +18,42 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2dcd05_acdc0e85",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2pamanifest/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-26T22:36:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c63c482d_a5454f1d",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0306938_d02966f6",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2pamanifest/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-26T22:36:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c63c482d_a5454f1d",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "775ab6c8_4bf4dc86",
@@ -31,6 +67,42 @@
       "writtenOn": "2025-03-26T19:37:19Z",
       "side": 1,
       "message": "Ditto.\n\n\n\n```suggestion\n// make-chain generates a test certificate chain.\n```",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38295f8f_6fca3c4e",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2patimestamping/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-26T22:36:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "775ab6c8_4bf4dc86",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145d4736_81a77dc1",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2patimestamping/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-03-26T22:36:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "775ab6c8_4bf4dc86",
       "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
