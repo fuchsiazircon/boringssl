@@ -25,7 +25,6 @@
 #include "../internal.h"
 #include "../test/file_util.h"
 #include "../test/test_util.h"
-#include "third_party/absl/strings/match.h"
 
 #if !defined(OPENSSL_WINDOWS)
 #include <arpa/inet.h>
@@ -644,7 +643,7 @@ TEST(BIOTest, Gets) {
 
       // TODO(crbug.com/boringssl/585): If the line has an embedded NUL, file
       // BIOs do not currently report the answer correctly.
-      if (!absl::StrContains(t.bio, '\0')) {
+      if (t.bio.find('\0') == std::string::npos) {
         SCOPED_TRACE("file");
 
         // Test |BIO_new_file|.

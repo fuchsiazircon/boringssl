@@ -33,7 +33,6 @@
 #include "pem.h"
 #include "simple_path_builder_delegate.h"
 #include "string_util.h"
-#include "third_party/absl/strings/match.h"
 #include "trust_store.h"
 
 BSSL_NAMESPACE_BEGIN
@@ -202,7 +201,7 @@ bool VerifyCertChainTest::HasHighSeverityErrors() const {
 
   // Do a simple substring test (not perfect, but good enough for our test
   // corpus).
-  return absl::StrContains(expected_errors, "ERROR: ");
+  return expected_errors.find("ERROR: ") != std::string::npos;
 }
 
 bool ReadCertChainFromFile(const std::string &file_path_ascii,
