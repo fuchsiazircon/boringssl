@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63c482d_a5454f1d",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2pamanifest/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-26T19:37:19Z",
+      "side": 1,
+      "message": "Style nit: Go usually prefers comments to begin with the thing they are describing. For package comments it means starting with the name of the package or binary.\n\nhttps://google.github.io/styleguide/go/decisions#package-comments\n\n\n\n\n```suggestion\n// make-chain generates a test certificate chain.\n```",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775ab6c8_4bf4dc86",
+        "filename": "pki/testdata/verify_certificate_chain_unittest/intermediate-eku-c2patimestamping/make-chain.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-03-26T19:37:19Z",
+      "side": 1,
+      "message": "Ditto.\n\n\n\n```suggestion\n// make-chain generates a test certificate chain.\n```",
+      "revId": "25cf8ae8dbf83f39c4cc7de4c360e1bf1b3c6035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
