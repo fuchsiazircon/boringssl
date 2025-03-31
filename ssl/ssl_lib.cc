@@ -567,7 +567,7 @@ SSL *SSL_new(SSL_CTX *ctx) {
   return ssl.release();
 }
 
-SSL_CONFIG::SSL_CONFIG(SSL *ssl_arg)
+SSL_CONFIG::SSL_CONFIG(SSL* ssl_arg)
     : ssl(ssl_arg),
       ech_grease_enabled(false),
       signed_cert_timestamps_enabled(false),
@@ -580,7 +580,7 @@ SSL_CONFIG::SSL_CONFIG(SSL *ssl_arg)
       jdk11_workaround(false),
       quic_use_legacy_codepoint(false),
       permute_extensions(false),
-      alps_use_new_codepoint(false) {
+      alps_use_new_codepoint(true) {
   assert(ssl);
 }
 
