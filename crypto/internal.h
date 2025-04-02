@@ -1439,6 +1439,40 @@ inline int CRYPTO_fuzzer_mode_enabled(void) { return 0; }
 #endif
 
 
+// Assembly memory checking.
+
+#if defined(BORINGSSL_ASM_CHECK_MEMORY)
+class AsmMemoryAccessChecker {
+ public:
+  explicit AsmMemoryAccessChecker(const char *name);
+  AsmMemoryAccessChecker(const AsmMemoryAccessChecker &) = delete;
+  AsmMemoryAccessChecker &operator=(const AsmMemoryAccessChecker &) = delete;
+  ~AsmMemoryAccessChecker();
+
+  void AllowRead(const char *name, const void *addr, size_t len);
+  void AllowWrite(const char *name, void *addr, size_t len);
+
+ private:
+  void AllowAccess(bool is_write, const char *name, const void *addr,
+                   size_t len);
+
+  const char *name_;
+  size_t num_ranges_ = 0;
+};
+#else  // BORINGSSL_ASM_CHECK_MEMORY
+// A no-op implementation for release code.
+class AsmMemoryAccessChecker {
+ public:
+  explicit AsmMemoryAccessChecker(const char *name) {}
+  AsmMemoryAccessChecker(const AsmMemoryAccessChecker &) = delete;
+  AsmMemoryAccessChecker &operator=(const AsmMemoryAccessChecker &) = delete;
+  ~AsmMemoryAccessChecker() = default;
+  void AllowRead(const char *name, const void *addr, size_t len) {}
+  void AllowWrite(const char *name, void *addr, size_t len) {}
+};
+#endif  // BORINGSSL_ASM_CHECK_MEMORY
+
+
 #if defined(__cplusplus)
 }  // extern C
 #endif

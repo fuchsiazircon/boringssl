@@ -284,13 +284,16 @@ ${PREFIX}_encrypt:
 .extern	BORINGSSL_function_hit
 	movb \$1,BORINGSSL_function_hit+1(%rip)
 #endif
+	ASM_CHECK_READ($inp, 16)
 	movups	($inp),$inout0		# load input
+	ASM_CHECK_READ($key, 4)
 	mov	240($key),$rounds	# key->rounds
 ___
 	&aesni_generate1("enc",$key,$rounds);
 $code.=<<___;
 	 pxor	$rndkey0,$rndkey0	# clear register bank
 	 pxor	$rndkey1,$rndkey1
+	ASM_CHECK_WRITE($out, 16)
 	movups	$inout0,($out)		# output
 	 pxor	$inout0,$inout0
 	ret

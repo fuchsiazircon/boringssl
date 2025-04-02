@@ -97,6 +97,17 @@ void aes_hw_cbc_encrypt(const uint8_t *in, uint8_t *out, size_t length,
 void aes_hw_ctr32_encrypt_blocks(const uint8_t *in, uint8_t *out, size_t len,
                                  const AES_KEY *key, const uint8_t ivec[16]);
 
+// HACK:
+inline void aes_hw_encrypt_wrapper(const uint8_t *in, uint8_t *out,
+                                   const AES_KEY *key) {
+  AsmMemoryAccessChecker checker("aes_hw_encrypt");
+  checker.AllowRead("in", in, 16);
+  checker.AllowWrite("out", out, 16);
+  checker.AllowRead("key", key, sizeof(AES_KEY));
+  aes_hw_encrypt(in, out, key);
+}
+#define aes_hw_encrypt aes_hw_encrypt_wrapper
+
 #if defined(OPENSSL_X86) || defined(OPENSSL_X86_64)
 // On x86 and x86_64, |aes_hw_set_decrypt_key| is implemented in terms of
 // |aes_hw_set_encrypt_key| and a conversion function.

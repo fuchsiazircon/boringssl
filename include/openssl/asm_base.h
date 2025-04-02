@@ -66,6 +66,31 @@
 #define _CET_ENDBR
 #endif
 
+#if defined(OPENSSL_X86_64)
+#if defined(BORINGSSL_ASM_CHECK_MEMORY)
+#if defined(__APPLE__)
+#define ASM_CHECK_MEM_ACCESS _bssl_asm_check_mem_access
+#else
+#define ASM_CHECK_MEM_ACCESS bssl_asm_check_mem_access
+#endif  // __APPLE__
+#define ASM_CHECK_MEM_OP(op, addr, size) \
+  /* Clear the red zone. */ \
+  subq $128, %rsp; \
+  /* Pass parameters to bssl_asm_check_mem_access. */ \
+  pushq $ __LINE__ ; \
+  pushq $ size ; \
+  pushq addr; \
+  pushq $ op; \
+  callq ASM_CHECK_MEM_ACCESS; \
+  addq $ 160, %rsp;
+#define ASM_CHECK_READ(addr, size) ASM_CHECK_MEM_OP(0, addr, size)
+#define ASM_CHECK_WRITE(addr, size) ASM_CHECK_MEM_OP(1, addr, size)
+#else
+#define ASM_CHECK_READ(addr, size)
+#define ASM_CHECK_WRITE(addr, size)
+#endif  // BORINGSSL_ASM_CHECK_MEMORY
+#endif  // OPENSSL_X86_64
+
 #if defined(OPENSSL_ARM) || defined(OPENSSL_AARCH64)
 
 // We require the ARM assembler provide |__ARM_ARCH| from Arm C Language
