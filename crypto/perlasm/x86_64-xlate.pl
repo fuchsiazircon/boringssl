@@ -1391,6 +1391,12 @@ sub process_line {
     $line =~ s|^\s+||;		# ... and skip white spaces in beginning
     $line =~ s|\s+$||;		# ... and at the end
 
+    # FIXME: HACK
+    if ($line =~ /ASM_CHECK_/) {
+	print $line,"\n";
+	return;
+    }
+
     if (my $label=label->re(\$line))	{ print $label->out(); }
 
     if (my $directive=directive->re(\$line)) {

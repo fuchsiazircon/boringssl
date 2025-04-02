@@ -255,6 +255,7 @@ boringssl_bssl_internal_headers := \
 
 boringssl_crypto_sources := \
   crypto/aes/aes.cc \
+  crypto/asm_mem_check.cc \
   crypto/asn1/a_bitstr.cc \
   crypto/asn1/a_bool.cc \
   crypto/asn1/a_d2i_fp.cc \
@@ -677,6 +678,8 @@ boringssl_crypto_sources_asm := \
   gen/crypto/md5-586-linux.S \
   gen/crypto/md5-x86_64-apple.S \
   gen/crypto/md5-x86_64-linux.S \
+  gen/crypto/mem-check-x86_64-apple.S \
+  gen/crypto/mem-check-x86_64-linux.S \
   third_party/fiat/asm/fiat_curve25519_adx_mul.S \
   third_party/fiat/asm/fiat_curve25519_adx_square.S
 
@@ -686,7 +689,8 @@ boringssl_crypto_sources_nasm := \
   gen/crypto/chacha-x86_64-win.asm \
   gen/crypto/chacha20_poly1305_x86_64-win.asm \
   gen/crypto/md5-586-win.asm \
-  gen/crypto/md5-x86_64-win.asm
+  gen/crypto/md5-x86_64-win.asm \
+  gen/crypto/mem-check-x86_64-win.asm
 
 boringssl_crypto_test_sources := \
   crypto/abi_self_test.cc \

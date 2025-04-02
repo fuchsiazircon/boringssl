@@ -23,7 +23,9 @@ _CET_ENDBR
 EXTERN	BORINGSSL_function_hit
 	mov	BYTE[((BORINGSSL_function_hit+1))],1
 %endif
+ASM_CHECK_READ(%rcx, 16)
 	movups	xmm2,XMMWORD[rcx]
+ASM_CHECK_READ(%r8, 4)
 	mov	eax,DWORD[240+r8]
 	movups	xmm0,XMMWORD[r8]
 	movups	xmm1,XMMWORD[16+r8]
@@ -38,6 +40,7 @@ $L$oop_enc1_1:
 	aesenclast	xmm2,xmm1
 	pxor	xmm0,xmm0
 	pxor	xmm1,xmm1
+ASM_CHECK_WRITE(%rdx, 16)
 	movups	XMMWORD[rdx],xmm2
 	pxor	xmm2,xmm2
 	ret

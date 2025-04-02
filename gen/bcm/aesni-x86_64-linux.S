@@ -17,7 +17,9 @@ _CET_ENDBR
 .hidden BORINGSSL_function_hit
 	movb	$1,BORINGSSL_function_hit+1(%rip)
 #endif
+ASM_CHECK_READ(%rdi, 16)
 	movups	(%rdi),%xmm2
+ASM_CHECK_READ(%rdx, 4)
 	movl	240(%rdx),%eax
 	movups	(%rdx),%xmm0
 	movups	16(%rdx),%xmm1
@@ -32,6 +34,7 @@ _CET_ENDBR
 	aesenclast	%xmm1,%xmm2
 	pxor	%xmm0,%xmm0
 	pxor	%xmm1,%xmm1
+ASM_CHECK_WRITE(%rsi, 16)
 	movups	%xmm2,(%rsi)
 	pxor	%xmm2,%xmm2
 	ret

@@ -17,6 +17,9 @@ cmake_minimum_required(VERSION 3.16)
 # Defer enabling C and CXX languages.
 project(BoringSSL NONE)
 
+# HACK
+add_definitions(-DBORINGSSL_ASM_CHECK_MEMORY)
+
 # Don't install BoringSSL to system directories by default; it has no stable
 # ABI. Instead, default to an "install" directory under the source.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)

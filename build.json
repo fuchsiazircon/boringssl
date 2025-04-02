@@ -162,6 +162,7 @@
     "crypto": {
       "srcs": [
             "crypto/aes/aes.cc",
+            "crypto/asm_mem_check.cc",
             "crypto/asn1/a_bitstr.cc",
             "crypto/asn1/a_bool.cc",
             "crypto/asn1/a_d2i_fp.cc",
@@ -582,6 +583,7 @@
             {"src": "crypto/md5/asm/md5-586.pl"}
         ],
         "perlasm_x86_64": [
+            {"src": "crypto/asm/mem-check-x86_64.pl"},
             {"src": "crypto/chacha/asm/chacha-x86_64.pl"},
             {"src": "crypto/cipher/asm/aes128gcmsiv-x86_64.pl"},
             {"src": "crypto/cipher/asm/chacha20_poly1305_x86_64.pl"},
