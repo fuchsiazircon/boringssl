@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20c1c2f_81b8ef3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-04-02T18:33:28Z",
+      "side": 1,
+      "message": "Objectively truth, even if the Stockholm Syndrome for the qsort API being just fine for some of us makes the the acceptance of Bazel as just fine pale by comparison.",
+      "revId": "856b92f6853d3da0126cab4107ff7d2d7ab2828a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
