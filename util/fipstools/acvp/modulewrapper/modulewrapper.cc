@@ -443,7 +443,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 160, "increment": 8
+          "min": 160, "max": 160, "increment": 8
         }]
       },
       {
@@ -453,7 +453,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 224, "increment": 8
+          "min": 224, "max": 224, "increment": 8
         }]
       },
       {
@@ -463,7 +463,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 256, "increment": 8
+          "min": 256, "max": 256, "increment": 8
         }]
       },
       {
@@ -473,7 +473,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 384, "increment": 8
+          "min": 384, "max": 384, "increment": 8
         }]
       },
       {
@@ -483,7 +483,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 512, "increment": 8
+          "min": 512, "max": 512, "increment": 8
         }]
       },
       {
@@ -493,7 +493,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           "min": 8, "max": 524288, "increment": 8
         }],
         "macLen": [{
-          "min": 32, "max": 256, "increment": 8
+          "min": 256, "max": 256, "increment": 8
         }]
       },
       {
@@ -849,7 +849,7 @@ static bool GetConfig(const Span<const uint8_t> args[],
           }],
           "keyLen": [128, 256],
           "macLen": [{
-            "min": 8,
+            "min": 128,
             "max": 128,
             "increment": 8
           }]
@@ -1966,11 +1966,11 @@ static bool CMAC_AES(const Span<const uint8_t> args[],
     return false;
   }
   memcpy(&mac_len, args[0].data(), sizeof(mac_len));
-  if (mac_len > sizeof(mac)) {
+  if (mac_len != sizeof(mac)) {
     return false;
   }
 
-  return write_reply({Span<const uint8_t>(mac, mac_len)});
+  return write_reply({Span<const uint8_t>(mac, sizeof(mac))});
 }
 
 static bool CMAC_AESVerify(const Span<const uint8_t> args[],
