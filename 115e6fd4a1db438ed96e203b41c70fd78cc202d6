@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b16445f_52400648",
+        "filename": "include/openssl/pki/verify_c.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-04-03T15:40:58Z",
+      "side": 1,
+      "message": "To follow up with what we discussed in chat - for the moment (until rust has a better story for C++, etc.) it might be best for this to live with your code that wants it (and point us to it) until we either have a better rust story for the C++ bindings, or we decide we have other users for this and want to support it for other consumers in boring directly.  Point me at it where you might have it live.",
+      "parentUuid": "8c62663f_41ac8e71",
+      "revId": "115e6fd4a1db438ed96e203b41c70fd78cc202d6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60496367_1575ac6a",
         "filename": "include/openssl/pki/verify_c.h",
         "patchSetId": 6
