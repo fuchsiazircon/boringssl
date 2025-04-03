@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ab068a_e24b284b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 9619
+      },
+      "writtenOn": "2025-04-03T14:08:53Z",
+      "side": 1,
+      "message": "However adding .git to the module name seems to break Android builds which effectively do a `go run .../inject_hash.go`.\n\nPresumably we need to change the way we invoke inject_hash rather than revert the name change and break the go install command?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "b8291f83a1461693a5f58c772bdcd754cd78e045",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
