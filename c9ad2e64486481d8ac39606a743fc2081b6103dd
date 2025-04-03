@@ -68,6 +68,24 @@
       "message": "Whoops somehow this slipped through. Is there anything in this CL that we still want? Looking over it:\n\n* The tests seem largely redundant with bssl-crypto tests. After cleaning up the endless pain this caused, we\u0027ve largely since concluded that Android Rust\u0027s original theory of bssl-sys as a meaningful library in its own was wrong. It should be thought of purely as bindgen output + workarounds for bindgen deficiencies, since they tend to go unfixed for a long time.\n\n* Including a copy of the implementation of ERR_GET_* in the Rust files doesn\u0027t make sense as the whole point was to pick up the implementation from C, even if it changes later.\n\n* We\u0027ve since switched to having bindgen synthesize the wrappers. The only supported modes are those now (though Android hasn\u0027t fully moved to the supported model).\n\n* include_directories should get picked up via CMake dependencies now.\n\n* We\u0027re no longer listing authors in bssl-sys.\n\nI *think* that means we can now abandon this?",
       "revId": "c9ad2e64486481d8ac39606a743fc2081b6103dd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d443c7fa_ff78155d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11500
+      },
+      "writtenOn": "2025-04-03T05:43:36Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s anything useful left here -- the main aim was to make the bssl-sys crate more maintainable (add comments, add tests, rename a couple of things) but that\u0027s not really relevant if (as you say) bssl-sys is regarded purely as bindgen output",
+      "parentUuid": "7b2e08b7_70ee6f5c",
+      "revId": "c9ad2e64486481d8ac39606a743fc2081b6103dd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
