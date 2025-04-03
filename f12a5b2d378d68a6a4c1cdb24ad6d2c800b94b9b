@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bac8098_746b1133",
+        "filename": "crypto/asm/mem-check-x86_64.pl",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-03T15:41:22Z",
+      "side": 1,
+      "message": "Copy-paste error. Should be 2025.",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "f12a5b2d378d68a6a4c1cdb24ad6d2c800b94b9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e8bc8d_099fe996",
+        "filename": "crypto/asm_mem_check.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-03T15:41:22Z",
+      "side": 1,
+      "message": "Notes for myself for when I next get back to this:\n\n* We might be able to semi-automate the annotations in perlasm. Having one arch mostly annotated\n\n* Still need to do something about Windows, either cleanly shut it off or make it work.\n\n* Would be good to prototype in aarch64 too, to confirm the per-ISA work is manageable\n\n* This is not thread-safe. Either require `OPENSSL_NO_THREADS_CORRUPT_MEMORY_AND_LEAK_SECRETS_IF_THREADED` to be set in concert with this flag (which should turn off all multi-threaded tests) or take a global lock in the checker. Risk of a global lock is that if it makes things *too* much slower, running this + SDE will be annoying.\n\n* This currently does not add the stack frame to ranges, which in turn means it assumes stack accesses are uninstrumented.\n\n  In terms of catching bugs, I\u0027d say checking stack accesses are low-to-medium priority. If we accidentally access the caller\u0027s stack frame and *we have a test that exercises that* (if we don\u0027t, this whole design is moot), we will almost certainly crash or return the wrong answer anyway and don\u0027t need this to flag it. If we accidentally access below SP, we probably will not notice. The failure mode then will be that signal handlers might mess the program up.\n\n  However, distinguishing stack accesses from memory accesses, if instrumentation is automated, is tricky because we might access through the frame pointer. At that point, it might be easier to program in the range.\n\n  The end of the stack frame is very, very easy to find. The hook knows where SP was at the time of the access. The start is not easy to find. We probably need to call the function through another assembly trampoline, like the ABI tests.\n\n  In a pinch, we can overestimate the start of the stack frame by sampling the address of a local variable. Not amazing, but bearable for a v0 given the relative bug-finding priorities above.",
+      "revId": "f12a5b2d378d68a6a4c1cdb24ad6d2c800b94b9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
