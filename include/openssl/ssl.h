@@ -32,6 +32,8 @@
 #include <sys/time.h>
 #endif
 
+#include <stdbool.h>
+
 // Forward-declare struct timeval. On Windows, it is defined in winsock2.h and
 // Windows headers define too many macros to be included in public headers.
 // However, only a forward declaration is needed.
@@ -5183,6 +5185,14 @@ OPENSSL_EXPORT void SSL_set_jdk11_workaround(SSL *ssl, int enable);
 OPENSSL_EXPORT int SSL_parse_client_hello(const SSL *ssl, SSL_CLIENT_HELLO *out,
                                           const uint8_t *in, size_t len);
 
+// SSL_CTX_set_split_handshake_evenly configures whether sockets on |ctx| should
+// split handshake packets larger than the MTU evenly.
+OPENSSL_EXPORT void SSL_CTX_set_split_handshake_evenly(SSL_CTX *ctx,
+                                                       bool enabled);
+
+// SSL_set_split_handshake_evenly configures whether sockets on |ssl | should
+// split handshake packets larger than the MTU evenly.
+OPENSSL_EXPORT void SSL_set_split_handshake_evenly(SSL *ssl, bool enabled);
 
 // Deprecated functions.
 

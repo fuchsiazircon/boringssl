@@ -401,7 +401,8 @@ ssl_ctx_st::ssl_ctx_st(const SSL_METHOD *ssl_method)
       enable_early_data(false),
       aes_hw_override(false),
       aes_hw_override_value(false),
-      resumption_across_names_enabled(false) {
+      resumption_across_names_enabled(false),
+      split_handshake_evenly(false) {
   CRYPTO_MUTEX_init(&lock);
   CRYPTO_new_ex_data(&ex_data);
 }
@@ -524,6 +525,7 @@ SSL *SSL_new(SSL_CTX *ctx) {
   ssl->config->aes_hw_override = ctx->aes_hw_override;
   ssl->config->aes_hw_override_value = ctx->aes_hw_override_value;
   ssl->config->compliance_policy = ctx->compliance_policy;
+  ssl->config->split_handshake_evenly = ctx->split_handshake_evenly;
 
   if (!ssl->config->supported_group_list.CopyFrom(ctx->supported_group_list) ||
       !ssl->config->alpn_client_proto_list.CopyFrom(
@@ -3001,6 +3003,17 @@ void SSL_set_permute_extensions(SSL *ssl, int enabled) {
     return;
   }
   ssl->config->permute_extensions = !!enabled;
+}
+
+void SSL_CTX_set_split_handshake_evenly(SSL_CTX *ctx, bool enabled) {
+  ctx->split_handshake_evenly = enabled;
+}
+
+void SSL_set_split_handshake_evenly(SSL *ssl, bool enabled) {
+  if (!ssl->config) {
+    return;
+  }
+  ssl->config->split_handshake_evenly = enabled;
 }
 
 int32_t SSL_get_ticket_age_skew(const SSL *ssl) {

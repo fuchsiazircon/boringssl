@@ -596,6 +596,8 @@ const Flag<TestConfig> *FindFlag(const char *name) {
                              &TestConfig::expect_resumable_across_names),
         OptionalBoolFalseFlag("-expect-not-resumable-across-names",
                               &TestConfig::expect_resumable_across_names),
+        BoolFlag("-split-handshake-evenly",
+			&TestConfig::split_handshake_evenly),
     };
     std::sort(ret.begin(), ret.end(), FlagNameComparator{});
     return ret;
@@ -2035,6 +2037,10 @@ bssl::UniquePtr<SSL_CTX> TestConfig::SetupCtx(SSL_CTX *old_ctx) const {
 
   if (permute_extensions) {
     SSL_CTX_set_permute_extensions(ssl_ctx.get(), 1);
+  }
+
+  if (split_handshake_evenly) {
+    SSL_CTX_set_split_handshake_evenly(ssl_ctx.get(), 1);
   }
 
   if (!expect_server_name.empty()) {

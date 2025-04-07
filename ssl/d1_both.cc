@@ -887,10 +887,62 @@ static int send_flight(SSL *ssl) {
   dtls1_update_mtu(ssl);
 
   Array<uint8_t> packet;
-  if (!packet.InitForOverwrite(ssl->d1->mtu)) {
-    return -1;
+
+  auto mtu = ssl->d1->mtu;
+  if (ssl->config && ssl->config->split_handshake_evenly) {
+    fprintf(stderr, "MTU IS %u outgoing size %zu. Individual ", ssl->d1->mtu,
+            ssl->d1->outgoing_messages.size());
+    size_t bytes_pending = 0;
+    int packets = 1;
+    for (size_t i = ssl->d1->outgoing_written;
+         i < ssl->d1->outgoing_messages.size(); ++i) {
+      const auto &msg = ssl->d1->outgoing_messages[i];
+      if (msg.IsFullyAcked()) {
+        continue;
+      }
+      bytes_pending += dtls_record_header_write_len(ssl, msg.epoch);
+      if (msg.data.size() == 0 && msg.is_ccs) {
+        bytes_pending++;
+      } else if (msg.epoch == 0) {
+        bytes_pending += msg.data.size();
+      } else {
+        // TODO: how does crypto padding work?
+        bytes_pending += std::max(msg.data.size(), 48ul);
+        fprintf(stderr, " pad=%zu ", std::max(msg.data.size(), 48ul));
+      }
+      // This msg will get fragmented and have a record header from the current
+      // record.
+      // TODO: this needs to take care of the case where a single record is
+      // larger than the MTU. Testable e.g. with
+      // out/Default/peerconnection_unittests
+      // --gtest_filter=*CreateDataChannelAfterNegotiate/0"
+      // --force-fieldtrials=WebRTC-ForceDtls13/Enabled/WebRTC-EnableDtlsPqc/Enabled/
+      // and a MTU of 256 where the third flight of 469 bytes should be split
+      // into 2 packets but gets split into 3 packets (235, 235, 53).
+      while (bytes_pending > packets * ssl->d1->mtu) {
+        bytes_pending += dtls_record_header_write_len(ssl, msg.epoch);
+        bytes_pending += DTLS1_HM_HEADER_LENGTH;  // needed for fragmentation?
+        packets++;
+        fprintf(stderr, "boundary ");
+      }
+      fprintf(stderr, "%zu->%zu (prefix=%zu, epoch=%u) ", i, msg.data.size(),
+              dtls_record_header_write_len(ssl, msg.epoch), msg.epoch);
+    }
+
+    // Number of packets.
+    fprintf(stderr, "SUM: %zu %d packets\n", bytes_pending, packets);
+    if (bytes_pending > ssl->d1->mtu) {
+      mtu = 1 + bytes_pending / packets;
+      if (mtu < dtls1_min_mtu()) {
+        mtu = dtls1_min_mtu();
+      }
+    }
   }
 
+  if (!packet.InitForOverwrite(mtu)) {
+    return -1;
+  }
+  fprintf(stderr, "MTU ");
   while (ssl->d1->outgoing_written < ssl->d1->outgoing_messages.size()) {
     uint8_t old_written = ssl->d1->outgoing_written;
     uint32_t old_offset = ssl->d1->outgoing_offset;
@@ -899,6 +951,7 @@ static int send_flight(SSL *ssl) {
     if (!seal_next_packet(ssl, Span(packet), &packet_len)) {
       return -1;
     }
+    fprintf(stderr, "P=%zu ", packet_len);
 
     if (packet_len == 0 &&
         ssl->d1->outgoing_written < ssl->d1->outgoing_messages.size()) {
@@ -919,6 +972,7 @@ static int send_flight(SSL *ssl) {
       }
     }
   }
+  fprintf(stderr, "\n");
 
   if (BIO_flush(ssl->wbio.get()) <= 0) {
     ssl->s3->rwstate = SSL_ERROR_WANT_WRITE;

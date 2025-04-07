@@ -3786,6 +3786,10 @@ struct SSL_CONFIG {
   // alps_use_new_codepoint if set indicates we use new ALPS extension codepoint
   // to negotiate and convey application settings.
   bool alps_use_new_codepoint : 1;
+
+  // split_handshake_evenly if set indicates that the DTLS handshake should be
+  // split into evenly sized packets when being bigger than the MTU.
+  bool split_handshake_evenly : 1;
 };
 
 // From RFC 8446, used in determining PSK modes.
@@ -4432,6 +4436,10 @@ struct ssl_ctx_st : public bssl::RefCounted<ssl_ctx_st> {
   // resumption_across_names_enabled indicates whether a TLS 1.3 server should
   // signal its sessions may be resumed across names in the server certificate.
   bool resumption_across_names_enabled : 1;
+
+  // split_handshake_evenly if set indicates that the DTLS handshake should be
+  // split into evenly sized packets when being bigger than the MTU.
+  bool split_handshake_evenly : 1;
 
  private:
   friend RefCounted;

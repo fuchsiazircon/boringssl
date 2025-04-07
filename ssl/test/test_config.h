@@ -240,6 +240,7 @@ struct TestConfig {
   int private_key_delay_ms = 0;
   bool resumption_across_names_enabled = false;
   std::optional<bool> expect_resumable_across_names;
+  bool split_handshake_evenly = false;
 
   std::vector<const char *> handshaker_args;
 
