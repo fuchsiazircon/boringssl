@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3756042_5e9bec8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3559738
+      },
+      "writtenOn": "2025-04-07T16:15:24Z",
+      "side": 1,
+      "message": "Would love some early feedback on this. I tried avoiding actually generating the packets which might be the wrong approach.\n\nWith PQC we are getting into packet sizes where the currently hardcoded WebRTC MTU of 1200 is actually going to be hit in practice. And we know things get a bit more complicated (see e.g. https://issues.webrtc.org/issues/42222640). Splitting \"evenly\" avoids that.\n\nSee the WebRTC for the change iterating over MTUs between 256 and 1400 showing that in most cases there is no change in the number of packets sent on the wire. With two exceptions:\n1/ MTU is too small to fit the third flight (\u003c456 bytes) which might well be based on my lack of understanding pointed out below.\n2/ 876+886 bytes (possibly more values in between)",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c77096_0e0356e7",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 3559738
+      },
+      "writtenOn": "2025-04-07T16:15:24Z",
+      "side": 1,
+      "message": "the bit above is quite likely wrong.",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
