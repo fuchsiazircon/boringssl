@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85e5db6_66cfb64f",
+        "filename": "crypto/asn1/tasn_dec.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-07T20:13:22Z",
+      "side": 1,
+      "message": "This is actually stricter than our regular ASN1_BOOLEAN parsing, but I figure we may as well get the strictness in from day on. Our regular parsing falls prey to everyone accidentally passing the invalid booleans down, before https://boringssl-review.googlesource.com/c/boringssl/+/46924 fixed it all for them.",
+      "revId": "078ee89257a0c9172b44758ee561b0746d5b2f14",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
