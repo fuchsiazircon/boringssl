@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db057d59_75034ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3559738
+      },
+      "writtenOn": "2025-04-07T21:12:05Z",
+      "side": 1,
+      "message": "Yeah but it is a \"maximum\" so getting lower than that is somewhat expected.\n\n1200 is definitely too high for some cases where the packets get transmitted via a TURN server for NAT traversal which adds another four bytes (as channeldata) overhead. Likely worked by chance so far but would break in rare cases with PQC.\n\nAnd there is the whole thing about putting DTLS into STUN where the overhead needs very careful determination of the MTU (e.g. it uses TURN send indications instead of channeldata like currently) so the hardcoded 1200 will go away because of that.\n\nFrom what I hear QUIC pads to 1280, assuming that if the handshake does not go through, nothing else will. But WebRTC has smaller packets on average, many of them not even DTLS so that strategy does not sound great.\n\nThanks!",
+      "parentUuid": "4fc0c303_74af488a",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5c77096_0e0356e7",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 1
