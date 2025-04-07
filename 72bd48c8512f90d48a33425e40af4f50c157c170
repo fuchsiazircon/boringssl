@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fc0c303_74af488a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-07T16:36:22Z",
+      "side": 1,
+      "message": "Hmm, so the concern is that the MTU you actually want is different from the MTU you have specified. Would it not be better to more reliably hit the MTU you specify, so that the behavior is easier to understand? This even splitting design means:\n\n* When WebRTC configures an MTU of 1200, it might actually get an MTU of, say, 1100 and then varying the MTU won\u0027t actually give you the results you expect.\n\n* Depending on how close your messages are to a packet boundary (size of certificate, etc), your actual MTU might be exactly your configured MTU or wildly off of it.  So things might work on accident and then break for some websites, who happen to get closer to a packet boundary.\n\nBoth of these seem undesirable outcomes. If 1200 turns out to be too high, ISTM you all should configure a different MTU. Then you reliably get the behavior your want.\n\nHave you all talked to the QUIC folks? I know they\u0027ve spent a lot of time figuring out what their actual MTUs are in practice.",
+      "parentUuid": "c3756042_5e9bec8c",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5c77096_0e0356e7",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 1
