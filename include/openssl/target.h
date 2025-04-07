@@ -130,6 +130,7 @@
 // Defining this on any other platform is not supported. Other embedded
 // platforms must introduce their own defines.
 #if defined(ANDROID_BAREMETAL)
+#define OPENSSL_NO_ENV
 #define OPENSSL_NO_FILESYSTEM
 #define OPENSSL_NO_POSIX_IO
 #define OPENSSL_NO_SOCK

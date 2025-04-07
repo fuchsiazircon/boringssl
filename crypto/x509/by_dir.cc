@@ -71,7 +71,11 @@ static int dir_ctrl(X509_LOOKUP *ctx, int cmd, const char *argp, long argl,
   switch (cmd) {
     case X509_L_ADD_DIR:
       if (argl == X509_FILETYPE_DEFAULT) {
+#if !defined(OPENSSL_NO_ENV)
         dir = (char *)getenv(X509_get_default_cert_dir_env());
+#else
+        dir = NULL;
+#endif
         if (dir) {
           ret = add_cert_dir(ld, dir, X509_FILETYPE_PEM);
         } else {

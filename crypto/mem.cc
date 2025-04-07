@@ -120,6 +120,7 @@ static void malloc_exit_handler(void) {
 }
 
 static void init_malloc_failure(void) {
+#if !defined(OPENSSL_NO_ENV)
   const char *env = getenv("MALLOC_NUMBER_TO_FAIL");
   if (env != NULL && env[0] != 0) {
     char *endptr;
@@ -130,6 +131,7 @@ static void init_malloc_failure(void) {
     }
   }
   break_on_malloc_fail = getenv("MALLOC_BREAK_ON_FAIL") != NULL;
+#endif
 }
 
 // should_fail_allocation returns one if the current allocation should fail and

@@ -40,7 +40,11 @@ static int by_file_ctrl(X509_LOOKUP *ctx, int cmd, const char *argp, long argl,
   const char *file = argp;
   int type = argl;
   if (argl == X509_FILETYPE_DEFAULT) {
+#if !defined(OPENSSL_NO_ENV)
     if ((file = getenv(X509_get_default_cert_file_env())) == NULL) {
+#else
+    if (1) {
+#endif
       file = X509_get_default_cert_file();
     }
     type = X509_FILETYPE_PEM;

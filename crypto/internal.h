@@ -1072,7 +1072,7 @@ void boringssl_fips_inc_counter(enum fips_counter_t counter);
 inline void boringssl_fips_inc_counter(enum fips_counter_t counter) {}
 #endif
 
-#if defined(BORINGSSL_FIPS_BREAK_TESTS)
+#if defined(BORINGSSL_FIPS_BREAK_TESTS) && !defined(OPENSSL_NO_ENV)
 inline int boringssl_fips_break_test(const char *test) {
   const char *const value = getenv("BORINGSSL_FIPS_BREAK_TEST");
   return value != NULL && strcmp(value, test) == 0;
