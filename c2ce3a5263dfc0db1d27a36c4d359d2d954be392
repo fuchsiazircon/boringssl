@@ -16,6 +16,46 @@
       "message": "I\u0027ll run this through TGP before landing just to make sure nothing catches on fire.",
       "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d964ec2_b025faa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-07T20:20:46Z",
+      "side": 1,
+      "message": "\"\"\"\nHowever, OpenSSL only supported an ad-hoc subset of types. (See\ncrbug.com/42290275 for details). Fix this by doing two things:\n\"\"\"",
+      "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c839f35_a6721c48",
+        "filename": "crypto/asn1/tasn_enc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-07T20:20:46Z",
+      "side": 1,
+      "message": "uses",
+      "range": {
+        "startLine": 537,
+        "startChar": 63,
+        "endLine": 537,
+        "endChar": 66
+      },
+      "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
