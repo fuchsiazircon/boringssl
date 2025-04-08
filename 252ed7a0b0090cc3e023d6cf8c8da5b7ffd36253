@@ -70,6 +70,24 @@
       "parentUuid": "d916fade_3be1a9c0",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c6b7e4_5b03495a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-08T20:14:00Z",
+      "side": 1,
+      "message": "I put together https://boringssl-review.googlesource.com/c/boringssl/+/78367 with the `strtoull()` approach, although it needs more thorough testing (none of the existing tests actually seem to verify this parsing works as expected, since I can replace the parsing with `v \u003d 0` or `v \u003d 0x1234` and `ninja -C build run_tests` is still happy).\n\nAnyway, I agree that this is suboptimal (we are basically just hacking around the issue that OpenSSL/BoringSSL -totally reasonably - expects a fully functional libc, while various users want to use this as part of firmware or other bare-metal environments without a fully functional libc), but I\u0027m just sort of a middleman here :), attempting to help get some Android platform stuff working on x86 where it didn\u0027t before. @ptosi@google.com may be able to provide more context on the larger points you bring up.",
+      "parentUuid": "f0e7cf1a_fe1695c3",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
