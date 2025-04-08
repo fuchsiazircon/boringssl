@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b8b96e_6c813aca",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-08T22:08:34Z",
+      "side": 1,
+      "message": "Using `skip_first_byte` instead of `invert_op` here is actually fixing a bug, which I can send a separate first patch for if you prefer: the `|` prefix was checked above, but it was not considered when advancing the pointer to `sscanf()`, so that mode simply didn\u0027t work at all (e.g. `OPENSSL_ia32cap\u003d\u0027|0x4000000000000000\u0027 urandom_test` was exactly the same as running `urandom_test` with no environment variable set).",
+      "range": {
+        "startLine": 101,
+        "startChar": 39,
+        "endLine": 101,
+        "endChar": 54
+      },
+      "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
