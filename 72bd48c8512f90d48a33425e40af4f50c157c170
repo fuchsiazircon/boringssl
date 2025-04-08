@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89527364_2daa6030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3559738
+      },
+      "writtenOn": "2025-04-08T20:55:27Z",
+      "side": 1,
+      "message": "Determining the right MTU (or that 1200 is ok) is on the radar because things like the DTLS-in-STUN stuff is something BoringSSL should not be concerned with! \n\nWe already have that nondeterministic behavior after two timeouts because of DTLS1_MTU_TIMEOUTS here?\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/boringssl/ssl/d1_lib.cc;l\u003d171\n\nIn WebRTC (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/openssl_stream_adapter.cc) \nwe\n* do not set SSL_OP_NO_QUERY_MTU\n* implement BIO_CTRL_DGRAM_QUERY_MTU\n* do not implement BIO_CTRL_DGRAM_GET_FALLBACK_MTU\nWe should probably do the last and return the same value to effectively disable DTLS1_MTU_TIMEOUTS?\n\nLikewise we can return a different value before and after the handshake is complete (or for rollout safety only when PQC groups are set) by returning a different number from BIO_CTRL_DGRAM_QUERY_MTU?\n\nOr simply use SSL_set_mtu combined with SSL_OP_NO_QUERY_MTU (when using BoringSSL) and life gets much easier?\n\nSounds like I have a couple of things to try, thank you!",
+      "parentUuid": "236c9a36_7f9334c1",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5c77096_0e0356e7",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 1
