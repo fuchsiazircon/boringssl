@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1ffc36_63c6a4fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-08T01:00:49Z",
+      "side": 1,
+      "message": "We inherited a lot of the these #defines from OpenSSL, but we\u0027ve mostly gotten rid of them because they result in 2^n different build configurations to test. (And OpenSSL certainly used to be broken quite often in various configurations.)\n\nInstead I think we would initially suggest implementing `getenv` to always return nullptr in order to disable this processing.",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
