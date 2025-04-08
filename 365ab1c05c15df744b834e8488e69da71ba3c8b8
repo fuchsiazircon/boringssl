@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5faf87c_305f7ac7",
+        "filename": "crypto/rand/urandom_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-08T21:32:24Z",
+      "side": 1,
+      "message": "`OPENSSL_RAND_URANDOM` was missing here...",
+      "range": {
+        "startLine": 32,
+        "startChar": 50,
+        "endLine": 32,
+        "endChar": 70
+      },
+      "revId": "365ab1c05c15df744b834e8488e69da71ba3c8b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73160090_08043075",
+        "filename": "crypto/rand/urandom_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-08T21:32:24Z",
+      "side": 1,
+      "message": "... so we were getting a binary of only ~80 KB that did `puts(\"PASS\")` and didn\u0027t run any tests.",
+      "revId": "365ab1c05c15df744b834e8488e69da71ba3c8b8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
