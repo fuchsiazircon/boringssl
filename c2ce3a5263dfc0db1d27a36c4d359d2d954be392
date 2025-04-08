@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a7f366_798842be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-08T19:01:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1ed2ed_4b785f31",
+      "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d964ec2_b025faa3",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa28ce5_500b4ad4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-08T19:01:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d964ec2_b025faa3",
+      "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c839f35_a6721c48",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-04-07T20:20:46Z",
       "side": 1,
       "message": "uses",
+      "range": {
+        "startLine": 537,
+        "startChar": 63,
+        "endLine": 537,
+        "endChar": 66
+      },
+      "revId": "c2ce3a5263dfc0db1d27a36c4d359d2d954be392",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2a88f4_8c34dbf8",
+        "filename": "crypto/asn1/tasn_enc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-08T19:01:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c839f35_a6721c48",
       "range": {
         "startLine": 537,
         "startChar": 63,
