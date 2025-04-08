@@ -16,6 +16,24 @@
       "message": "We inherited a lot of the these #defines from OpenSSL, but we\u0027ve mostly gotten rid of them because they result in 2^n different build configurations to test. (And OpenSSL certainly used to be broken quite often in various configurations.)\n\nInstead I think we would initially suggest implementing `getenv` to always return nullptr in order to disable this processing.",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d916fade_3be1a9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-08T19:25:40Z",
+      "side": 1,
+      "message": "I agree that implementing `getenv()` that just returns NULL is a good plan. However, the thing we really want to avoid is the call to `sscanf()` to parse the environment variable, which (in Bionic at least) pulls in a whole bunch of printf and stdio that we don\u0027t have available in the bare-metal environment.\n\nWould it be reasonable to replace the `sscanf()` with `strtoul()`? I believe we already have that in the baremetal libc subset in Android.",
+      "parentUuid": "cd1ffc36_63c6a4fd",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
