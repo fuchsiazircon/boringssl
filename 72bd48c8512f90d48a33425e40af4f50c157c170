@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "236c9a36_7f9334c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-08T18:58:50Z",
+      "side": 1,
+      "message": "On the BoringSSL side, the MTU is just a number that WebRTC gives us. If WebRTC wants a different number, it can configure a different number.\n\nI\u0027m certainly not saying 1200 is a good idea. If 1200 was too high, give us a different number. (I spent quite a bit of time with DTLS 1.3 testing our MTU behavior! Indeed I suspect this CL will fail those tests.)\n\nMy point is that this CL won\u0027t save WebRTC from configuring the wrong number.  Let\u0027s suppose you configured 1000 but the true MTU was 900. The size of the ClientHello or ServerHello..Finished flights depends on a variety of factors. If the total length is...\n\n* 1..900: You\u0027re fine with either strategy\n* 901..1000: You\u0027re broken with either strategy (avg packet size \u003e 900)\n* 1001..1800: You\u0027re broken now (first packet \u003d 1000) but this saves you\n* 1801..2000: You\u0027re broken with either strategy (avg packet size \u003e 900)\n* 2001..2700: You\u0027re broken now (first packet \u003d 1000) but this saves you\n* 2701..3000: You\u0027re broken with either strategy (avg packet size \u003e 900)\n* 3001..3600: You\u0027re broken now (first packet \u003d 1000) but this saves you\n* 3601..4000: You\u0027re broken with either strategy (avg packet size \u003e 900)\n* And so on\n\nSo while this strategy would actually save you in some cases, as the length varies due to a variety of factors (BoringSSL changes, other features WebRTC launches, site-specific options, etc), you might still land in one of the bad ranges. That means, no matter what, you have a bug.\n\nAnd so given that we haven\u0027t actually removed the requirement to get the MTU right, ISTM a deterministic behavior is better because you have some hope of figuring out the right MTU. If your goal was just to shave \"a little bit\" off the MTU, rather than adding this complexity to the DTLS stack, just configure a smaller number. (Especially because filling things by averages is tricky across key changes, etc.)\n\nYou could even do things like ask lower the MTU on retransmits or whatever else, if that\u0027s a thing you all want to explore. But I don\u0027t think making the MTU sporadically lower than the number you configured is the right solution to you all getting the MTU wrong.",
+      "parentUuid": "db057d59_75034ffc",
+      "revId": "72bd48c8512f90d48a33425e40af4f50c157c170",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5c77096_0e0356e7",
         "filename": "ssl/d1_both.cc",
         "patchSetId": 1
