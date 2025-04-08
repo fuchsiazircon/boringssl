@@ -52,6 +52,24 @@
       "parentUuid": "d916fade_3be1a9c0",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e7cf1a_fe1695c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-08T19:49:00Z",
+      "side": 1,
+      "message": "Without having looked at the code, using `strtoul()` sounds quite plausible to address this.\n\nBut, more broadly, the concern would be that you\u0027re establishing a libc subset that you implicitly need us to fit within. But that subset isn\u0027t firmly defined (I think?) and the scope of it isn\u0027t either. (E.g. does it hold in all of libcrypto? Parts?)\n\nI think clarity on these constraints is probably the major thing to think about here, as well as being clear that there\u0027s a good feedback loop so that you don\u0027t fall all the update train for a year and find that an 8-month-ago change is terrible for you. (Because it probably can\u0027t be reverted at that point.)",
+      "parentUuid": "d916fade_3be1a9c0",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
