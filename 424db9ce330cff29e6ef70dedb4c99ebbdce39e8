@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3472d9_8b8f651c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 14196
+      },
+      "writtenOn": "2025-04-09T16:04:43Z",
+      "side": 1,
+      "message": "I\u0027m not yet convinced this is sufficient to fix it alone, I need to confirm there isn\u0027t another thing.",
+      "parentUuid": "732fb3ff_24ed59b1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "424db9ce330cff29e6ef70dedb4c99ebbdce39e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d713d11_6f21fdea",
