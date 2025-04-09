@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14627cd_e171c22b",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-09T15:52:16Z",
+      "side": 0,
+      "message": "Whoops, good catch! Yeah those `\u003d\u003d`s should have been `!\u003d`s.",
+      "revId": "434d7535ff120666f50581745f4182dfc9b18d3c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

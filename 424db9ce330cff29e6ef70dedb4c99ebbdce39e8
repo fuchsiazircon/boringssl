@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "732fb3ff_24ed59b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-09T15:52:16Z",
+      "side": 1,
+      "message": "To auto-close the bug:\n\n```suggestion\nFixed: 400486977\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "424db9ce330cff29e6ef70dedb4c99ebbdce39e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d713d11_6f21fdea",
         "filename": "crypto/x509/x509_vfy.cc",
         "patchSetId": 1
@@ -14,6 +37,23 @@
       "writtenOn": "2025-04-09T15:48:02Z",
       "side": 1,
       "message": "I think we always set this in the score by this time (and putting a BSSL_CHECK in here that we have it doesn\u0027t fail)... So I *think* that\u0027s correct.",
+      "revId": "424db9ce330cff29e6ef70dedb4c99ebbdce39e8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6aee526_f1b9a546",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-09T15:52:16Z",
+      "side": 1,
+      "message": "Worth adding a test maybe?",
       "revId": "424db9ce330cff29e6ef70dedb4c99ebbdce39e8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
