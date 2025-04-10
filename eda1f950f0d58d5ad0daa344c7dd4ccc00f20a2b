@@ -34,6 +34,24 @@
       "parentUuid": "71ca7673_a804dbba",
       "revId": "eda1f950f0d58d5ad0daa344c7dd4ccc00f20a2b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b66803_0fc79499",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-10T21:23:05Z",
+      "side": 1,
+      "message": "\u003e Meaning we won\u0027t send the extension if there is nothing usable. I\u0027m not sure if this is what we want and we should probaby specify in the draft.\n\nI think that is correct and what is already implied by the spec. Such a server does not participate in trust anchor IDs, when talking to this client.\n\n\u003e Do we want to send an empty list in this case instead, so that the client is aware that the server supports TAI, but can\u0027t pick anything with what the client is supporting in the handshake?\n\nI can\u0027t think of a reason why the client would care. (Also it is not allowed in the spec right now, so the spec is actually clear on what you do.)\n\n\u003e I could retry with different sigalgs - OR - I could retry with a different set of TAI\u0027s [...] So I am convincing myself that if we can not choose any TAI\u0027s but support TAI we should send the empty extension here.\n\nIn general, TLS does not believe that retrying with different sigalgs is a thing. If the client does do such a retry, it is essentially a separate attempt to connect via TLS and would start over from the top.\n\nAn empty extension wouldn\u0027t help the client here. Empty or no extension, the client knows it does not have a trust-anchor-based retry to fire.",
+      "parentUuid": "998a2fe8_4ae36183",
+      "revId": "eda1f950f0d58d5ad0daa344c7dd4ccc00f20a2b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

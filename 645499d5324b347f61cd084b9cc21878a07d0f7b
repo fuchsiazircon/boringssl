@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf04ec70_2fc99983",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2695,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-10T21:23:05Z",
+      "side": 1,
+      "message": "Tests? :-)",
+      "revId": "645499d5324b347f61cd084b9cc21878a07d0f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe521916_c5c8c4fd",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2701,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-10T21:23:05Z",
+      "side": 1,
+      "message": "Optional: Not thrilled by the extra allocation, but I guess it works.\n\nThere\u0027s `CBB_discard_child` but that would only discard the length prefix and not rewind `TLSEXT_TYPE_trust_anchors`. We could teach CBB to be able to rewrite that too. Some thoughts:\n\n* We could just add a `CBB_discard(N)` that rewinds a CBB back by that many bytes\n* We could add a no-length-prefix child just to bracket something that discards that many bytes.\n\nThoughts?",
+      "revId": "645499d5324b347f61cd084b9cc21878a07d0f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039ba696_9e102437",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2709,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-10T21:23:05Z",
+      "side": 1,
+      "message": "Hmm, there are other criteria too, such as whether this is a delegated credential but the client supports DCs. If we add another certificate type into the mix (MTCs), this will further need tweaking.\n\nCan we factor out the bits of `check_signature_credential` and just call into that?",
+      "revId": "645499d5324b347f61cd084b9cc21878a07d0f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
