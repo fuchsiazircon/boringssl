@@ -33,6 +33,24 @@
       "message": "This will just get out of date as we add new test files. That does not seem like the right way to do this.",
       "revId": "7be707be00d74f7396c90376ca18d0862e2922ea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110d85f0_448fc6ff",
+        "filename": "Package.swift",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3989676
+      },
+      "writtenOn": "2025-04-10T20:22:46Z",
+      "side": 1,
+      "message": "All files are included by default and wildcard exclude are not supported, the only way for exclusion is by specifying the directory path e.g. `/Tests` if tests reside in a dedicated directory, or excluding files individually.",
+      "parentUuid": "e6f48060_ac9a78d3",
+      "revId": "7be707be00d74f7396c90376ca18d0862e2922ea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

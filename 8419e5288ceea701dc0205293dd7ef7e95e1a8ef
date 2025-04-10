@@ -34,6 +34,24 @@
       "parentUuid": "5125cc31_63370117",
       "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c422bba1_e693c5c1",
+        "filename": "Package.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3989676
+      },
+      "writtenOn": "2025-04-10T20:22:46Z",
+      "side": 1,
+      "message": "This will enable other C++ projects that depend on BoringSSL to support SwiftPM without maintaining a fork of BoringSSL, an example is Firebase [https://github.com/firebase/boringSSL-SwiftPM]",
+      "parentUuid": "0fb73b6d_ff0f8f1c",
+      "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
