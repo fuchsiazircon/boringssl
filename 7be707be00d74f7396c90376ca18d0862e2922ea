@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c189df_1a89f6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3989676
+      },
+      "writtenOn": "2025-04-10T18:35:06Z",
+      "side": 1,
+      "message": "This change does not include CI integration. Future changes might break the manifest.\n\nRunning the following command `$ swift build` will guarantee that the project compile successfully.",
+      "revId": "7be707be00d74f7396c90376ca18d0862e2922ea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
