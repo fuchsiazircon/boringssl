@@ -52,6 +52,24 @@
       "parentUuid": "0fb73b6d_ff0f8f1c",
       "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210404e4_647f9248",
+        "filename": "Package.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3989676
+      },
+      "writtenOn": "2025-04-10T20:24:24Z",
+      "side": 1,
+      "message": "Or having to distribute BoringSSL as a compiled object, missing on future compiler improvements.",
+      "parentUuid": "c422bba1_e693c5c1",
+      "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
