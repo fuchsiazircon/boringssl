@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5125cc31_63370117",
+        "filename": "Package.swift",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-10T19:53:08Z",
+      "side": 1,
+      "message": "This looks like it\u0027s adding whole new build and packaging system for us to support. Can you say more about what this does and what it\u0027s for? Also per the README, we\u0027re not likely to add this without a clear need from our end, as interoperating with things like this is on the expensive side.",
+      "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
