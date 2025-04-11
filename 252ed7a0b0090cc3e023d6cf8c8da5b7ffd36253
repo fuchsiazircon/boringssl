@@ -88,6 +88,24 @@
       "parentUuid": "f0e7cf1a_fe1695c3",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1c5384_b1155074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15986
+      },
+      "writtenOn": "2025-04-11T07:39:05Z",
+      "side": 1,
+      "message": "\u003e we\u0027ve mostly gotten rid of them because they result in 2^n different build configurations to test\n\nThat makes sense but I thought (from disccusions around https://boringssl-review.googlesource.com/c/boringssl/+/58585, which resulted in https://boringssl-review.googlesource.com/c/boringssl/+/61726) that the way this was solved by BSSL was to \"officially\" support a set of targets such as `ANDROID_BAREMETAL` and only guarantee that those are WAI?\n\nIMO, adding a well-defined `NO_ENV` (clear scope \u0026 purpose) is a clean way to guard `getenv()` (and following processing) but an alternative could be to put that behind the less-clear but already-in-use `NO_POSIX` if the concern is about the number of preprocessor macros?\n\n\u003e But that subset isn\u0027t firmly defined (I think?) and the scope of it isn\u0027t either\n\nIt isn\u0027t but we basically draw the line when a libc function clearly assumes the presence of an OS, such as `getenv()`. `ANDROID_BAREMETAL` (the BSSL target) isn\u0027t POSIX and we\u0027re not attempting to be; in fact, BSSL actually runs in kernel space.\n\nWe have previously implemented some very basic (technically, not fully compliant) support for things such as `fwrite({stdout,stderr}, ...)` but would rather avoid doing so, for stability reasons.\n\nI agree that string operations don\u0027t require OS support and we should support them based on this reasoning. However, there is no trivial way to do so (as Daniel mentioned) and this particular case (where `sscanf`/`strtoul` is used to parse the `env`, which requires an OS) isn\u0027t very compelling to justify the effort/increase in complexity from merging basically dead code.\n\n\u003e Because it probably can\u0027t be reverted at that point\n\nRealistically, this would result in the merge into the Android BSSL fork failing and being blocked until the issue gets fixed, either upstream (here) or - more likely - in our code. I don\u0027t know of a better way to avoid this but also don\u0027t see how this CL changes this compared to today.",
+      "parentUuid": "85c6b7e4_5b03495a",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
