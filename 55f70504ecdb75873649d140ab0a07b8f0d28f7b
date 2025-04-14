@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bf60bf_19b4753c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-14T19:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10de9706_4eb7dcb9",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "55f70504ecdb75873649d140ab0a07b8f0d28f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7420ffb0_5529454a",
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "55f70504ecdb75873649d140ab0a07b8f0d28f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6c2f44_cc732249",
+        "filename": "crypto/cms/cms.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-14T19:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7420ffb0_5529454a",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 46
+      },
       "revId": "55f70504ecdb75873649d140ab0a07b8f0d28f7b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
