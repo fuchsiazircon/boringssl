@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10de9706_4eb7dcb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:24:14Z",
+      "side": 1,
+      "message": "\"overlaps\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "55f70504ecdb75873649d140ab0a07b8f0d28f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7420ffb0_5529454a",
+        "filename": "crypto/cms/cms.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:24:14Z",
+      "side": 1,
+      "message": "nit: double space",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85fbb286_4e33944e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/cms/cms.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  // We only support external signatures and do not support embedding\n"
+            }
+          ]
+        }
+      ],
+      "revId": "55f70504ecdb75873649d140ab0a07b8f0d28f7b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
