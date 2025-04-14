@@ -18,7 +18,6 @@
     defined(OPENSSL_LINUX) && !defined(OPENSSL_STATIC_ARMCAP)
 #include <errno.h>
 #include <fcntl.h>
-#include <sys/auxv.h>
 #include <sys/types.h>
 #include <unistd.h>
 
