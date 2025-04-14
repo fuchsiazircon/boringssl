@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcec1455_03c9c930",
+        "filename": "include/openssl/digest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:12:00Z",
+      "side": 1,
+      "message": "\"require\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 28,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "3d095a65661f37c33822ffdce31dfb92b535d037",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2e5fe2_2bcbe58f",
+        "filename": "include/openssl/digest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:12:00Z",
+      "side": 1,
+      "message": "\"RFC\"",
+      "range": {
+        "startLine": 227,
+        "startChar": 5,
+        "endLine": 227,
+        "endChar": 9
+      },
+      "revId": "3d095a65661f37c33822ffdce31dfb92b535d037",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
