@@ -17,6 +17,7 @@
 
 #include <openssl/base.h>
 
+#include <sys/auxv.h>
 #include <string.h>
 
 #include "internal.h"
@@ -33,10 +34,13 @@ extern "C" {
 
 // See /usr/include/asm/hwcap.h on an ARM installation for the source of
 // these values.
+// These values are exposed in glibc >= 2.41, so avoid re-defining them.
+#if !defined(__GLIBC_PREREQ) || !__GLIBC_PREREQ(2, 41)
 #define HWCAP2_AES (1 << 0)
 #define HWCAP2_PMULL (1 << 1)
 #define HWCAP2_SHA1 (1 << 2)
 #define HWCAP2_SHA2 (1 << 3)
+#endif
 
 typedef struct {
   const char *data;
