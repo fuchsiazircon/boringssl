@@ -34,6 +34,24 @@
       "parentUuid": "a03be3b4_f1effff9",
       "revId": "069349fdb5b071199f63ee3dd5c0f8ab2e61c275",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096e7229_bed00779",
+        "filename": "util/bot/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-14T23:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c50b5c7_80067580",
+      "revId": "069349fdb5b071199f63ee3dd5c0f8ab2e61c275",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
