@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7b523e_1f1c01dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:08:00Z",
+      "side": 1,
+      "message": "\"anticipation\"",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "1b0c0cba3c046cdd97881bd4538ccf4998a96c80",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa77090_1355e46d",
+        "filename": "crypto/x509/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:08:00Z",
+      "side": 1,
+      "message": "`encoded`",
+      "range": {
+        "startLine": 558,
+        "startChar": 49,
+        "endLine": 558,
+        "endChar": 55
+      },
+      "revId": "1b0c0cba3c046cdd97881bd4538ccf4998a96c80",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
