@@ -144,6 +144,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da0fe1c_23973755",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:38:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "903b902c_aa665335",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 10
+      },
+      "revId": "e73bb192278035ba8903895220dff2e7ab619e50",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9a9370_32cc3a57",
@@ -157,6 +181,30 @@
       "writtenOn": "2023-07-10T20:05:58Z",
       "side": 1,
       "message": "and with the rename |preference|\u0027s order applies make sense.",
+      "range": {
+        "startLine": 375,
+        "startChar": 26,
+        "endLine": 375,
+        "endChar": 31
+      },
+      "revId": "e73bb192278035ba8903895220dff2e7ab619e50",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb88549_7ce5e96a",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-14T18:38:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e9a9370_32cc3a57",
       "range": {
         "startLine": 375,
         "startChar": 26,
