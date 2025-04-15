@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5f9d8e_9d5d61d4",
+        "filename": "crypto/cpu_arm_linux.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T23:36:04Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "41df7362_831e828c",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 95
+      },
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73fda4ac_f56d05b8",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "73fda4ac_f56d05b8",
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed71b59_ab41019a",
+        "filename": "crypto/cpu_arm_linux_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T23:36:04Z",
+      "side": 1,
+      "message": "Looks like these weren\u0027t quite updated.",
+      "parentUuid": "6d9dfc94_1178b01f",
       "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
