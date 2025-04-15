@@ -69,6 +69,24 @@
       "parentUuid": "c84713c4_f6cb7d81",
       "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1b66be_3839703a",
+        "filename": "crypto/cpu_arm_linux.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3996249
+      },
+      "writtenOn": "2025-04-15T23:33:35Z",
+      "side": 1,
+      "message": "Added the prefix to `HWCAP_NEON`, and also the static check.",
+      "parentUuid": "8089869f_921e128b",
+      "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41df7362_831e828c",
+        "filename": "crypto/cpu_arm_linux.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3996249
+      },
+      "writtenOn": "2025-04-15T23:33:35Z",
+      "side": 1,
+      "message": "Fixed indentation issues through clang-format. Thanks.",
+      "parentUuid": "4504adef_d68ed6d0",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 95
+      },
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73fda4ac_f56d05b8",
         "filename": "crypto/cpu_arm_linux_test.cc",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2025-04-15T23:13:17Z",
       "side": 1,
       "message": "Nit: clang-format. ditto below.",
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9dfc94_1178b01f",
+        "filename": "crypto/cpu_arm_linux_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3996249
+      },
+      "writtenOn": "2025-04-15T23:33:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73fda4ac_f56d05b8",
       "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
