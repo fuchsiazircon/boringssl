@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ea9630_aa19f4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3989676
+      },
+      "writtenOn": "2025-04-15T02:32:25Z",
+      "side": 1,
+      "message": "The `Package.swift` file is the same as BUILD.bazel or CMakeLists.txt or go.mod or build.rs, and require the least amount of maintenance compared to them. \nIt is only needed by the dependency manager. \nSwift language support calling C++ functions directly and no interoperability is needed.",
+      "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5125cc31_63370117",
