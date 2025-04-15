@@ -51,6 +51,24 @@
       "parentUuid": "29ae0a27_4d144dae",
       "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8089869f_921e128b",
+        "filename": "crypto/cpu_arm_linux.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T23:13:17Z",
+      "side": 1,
+      "message": "I\u0027m a little puzzled how it\u0027s not hitting `HWCAP_NEON`, but let\u0027s maybe prefix that one too.\n\nEdit: Ah, I see. Because although the kernel calls it `HWCAP_NEON` and `HWCAP2_AES`, glibc calls it `HWCAP_ARM_NEON` and `HWCAP2_AES`. What a mess.",
+      "parentUuid": "c84713c4_f6cb7d81",
+      "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

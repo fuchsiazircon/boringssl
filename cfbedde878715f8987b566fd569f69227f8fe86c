@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4504adef_d68ed6d0",
+        "filename": "crypto/cpu_arm_linux.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T23:13:17Z",
+      "side": 1,
+      "message": "Nit: Indentation here isn\u0027t quite right. (clang-format can help.)",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 95
+      },
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fda4ac_f56d05b8",
+        "filename": "crypto/cpu_arm_linux_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T23:13:17Z",
+      "side": 1,
+      "message": "Nit: clang-format. ditto below.",
+      "revId": "cfbedde878715f8987b566fd569f69227f8fe86c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
