@@ -16,6 +16,23 @@
       "message": "(Needs David\u0027s approval to for an external contribution.)",
       "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ae0a27_4d144dae",
+        "filename": "crypto/cpu_arm_linux.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-15T21:44:13Z",
+      "side": 1,
+      "message": "Ah right, this file is actually built on all platforms just so we can run the parser without OS dependencies. Hmmf.\n\nWhat if we just prefixed all the HWCAP symbols with CRYPTO_HWCAP or whatever so they don\u0027t collide? And then if we feel extra inclined, we can add to `crypto/cpu_arm_linux.cc` something like:\n\n```\n#if defined(HWCAP2_AES)\nstatic_assert(HWCAP2_AES \u003d\u003d CRYPTO_HWCAP2_AES, \"CRYPTO_HWCAP values must match Linux\");\n#endif\n```",
+      "revId": "b69d97aa5250e4165472ad981c93ff0993a4856c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
