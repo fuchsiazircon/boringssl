@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83539b18_550abcc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T23:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d3487c_0f8cf7ec",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "667bad12_8d86d983",
@@ -295,6 +313,24 @@
       "side": 1,
       "message": "I mean externally callable outside libcrypto. (Probably requires higher-bandwidth medium, so I can braindump this issue to you in a minute.)",
       "parentUuid": "91a724e0_ac8aa311",
+      "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91f9f9b_5fd68ae5",
+        "filename": "crypto/fipsmodule/hidden_visibility.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T23:28:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42f6c180_172d38fc",
       "revId": "6aaf5fdb4312afa6aaf5a077e09da669f79c02db",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

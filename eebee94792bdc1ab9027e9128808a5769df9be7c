@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b37d8de_ef926b58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T23:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf1a967_87340614",
+      "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c6401e_4d891348",
@@ -37,6 +55,47 @@
         "endLine": 35,
         "endChar": 27
       },
+      "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aba62be_6ea9164d",
+        "filename": "crypto/fipsmodule/bcm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T23:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c6401e_4d891348",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76ae41f_46d55c0d",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T23:28:43Z",
+      "side": 1,
+      "message": "Don\u0027t delete this quite yet. Instead, set this up as a start as just an optional experimental mode for now.",
       "revId": "eebee94792bdc1ab9027e9128808a5769df9be7c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
