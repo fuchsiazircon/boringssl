@@ -26,6 +26,72 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f939596_b2ed8db5",
+        "filename": ".bcr/metadata.template.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14171
+      },
+      "writtenOn": "2025-04-16T17:58:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4272ca90_44341624",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec9aca3e_83a0d63d",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": ".bcr/metadata.template.json",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 6
+              },
+              "replacement": "    },\n    {\n      \"email\": \"dadrian@google.com\",\n      \"github\": \"dadrian\",\n      \"name\": \"David Adrian\"\n    }"
+            }
+          ]
+        }
+      ],
+      "revId": "31319178cf6f684774f7268ed36fd8377d50a404",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1648a5_773046a0",
+        "filename": ".bcr/metadata.template.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 14171
+      },
+      "writtenOn": "2025-04-16T17:58:40Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4272ca90_44341624",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "31319178cf6f684774f7268ed36fd8377d50a404",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0da29150_cb292e63",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
