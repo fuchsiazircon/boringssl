@@ -256,9 +256,8 @@ static bool add_new_session_tickets(SSL_HANDSHAKE *hs, bool *out_sent_tickets) {
   return true;
 }
 
-static bool check_signature_credential(SSL_HANDSHAKE *hs,
-                                       const SSL_CREDENTIAL *cred,
-                                       uint16_t *out_sigalg) {
+bool check_signature_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred,
+                                uint16_t *out_sigalg) {
   switch (cred->type) {
     case SSLCredentialType::kX509:
       break;
@@ -279,12 +278,18 @@ static bool check_signature_credential(SSL_HANDSHAKE *hs,
   // If we reach here then the credential requires a signature. If |cred| is a
   // delegated credential, this also checks that the peer supports delegated
   // credentials and matched |dc_cert_verify_algorithm|.
-  if (!tls1_choose_signature_algorithm(hs, cred, out_sigalg)) {
-    return false;
+  return tls1_choose_signature_algorithm(hs, cred, out_sigalg);
+}
+
+static bool check_signature_matching_credential(SSL_HANDSHAKE *hs,
+                                                const SSL_CREDENTIAL *cred,
+                                                uint16_t *out_sigalg) {
+  if (check_signature_credential(hs, cred, out_sigalg)) {
+    // Use this credential if it either matches a requested issuer,
+    // or does not require issuer matching.
+    return ssl_credential_matches_requested_issuers(hs, cred);
   }
-  // Use this credential if it either matches a requested issuer,
-  // or does not require issuer matching.
-  return ssl_credential_matches_requested_issuers(hs, cred);
+  return false;
 }
 
 static bool check_pake_credential(SSL_HANDSHAKE *hs,
@@ -355,7 +360,7 @@ static enum ssl_hs_wait_t do_select_parameters(SSL_HANDSHAKE *hs) {
       }
     } else {
       uint16_t sigalg;
-      if (check_signature_credential(hs, cred, &sigalg)) {
+      if (check_signature_matching_credential(hs, cred, &sigalg)) {
         hs->credential = UpRef(cred);
         hs->signature_algorithm = sigalg;
         break;

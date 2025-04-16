@@ -1989,6 +1989,14 @@ bool ssl_get_full_credential_list(SSL_HANDSHAKE *hs,
 bool ssl_credential_matches_requested_issuers(SSL_HANDSHAKE *hs,
                                               const SSL_CREDENTIAL *cred);
 
+// check_signature_credential returns true if it would be possible to use
+// use |cred| in a TLS handshake based on the peer's preferences and
+// the algorithms supported. It does not consider if the |cred| matches
+// an issuer requested by the peer. |out_sigalg| will be set to a matching
+// signature algorithm if true is returned.
+bool check_signature_credential(SSL_HANDSHAKE *hs, const SSL_CREDENTIAL *cred,
+				uint16_t *out_sigalg);
+
 // Handshake functions.
 
 enum ssl_hs_wait_t {
