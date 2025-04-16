@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4272ca90_44341624",
+        "filename": ".bcr/metadata.template.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T17:57:06Z",
+      "side": 1,
+      "message": "The joys of JSON\n\n```suggestion\n    },\n    {\n      \"email\": \"dadrian@google.com\",\n      \"github\": \"dadrian\",\n      \"name\": \"David Adrian\"\n    }\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 6
+      },
+      "revId": "31319178cf6f684774f7268ed36fd8377d50a404",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da29150_cb292e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T17:57:06Z",
+      "side": 1,
+      "message": "This LGTM in the narrow sense that I agree it is a change that should be landed. 😞",
+      "revId": "31319178cf6f684774f7268ed36fd8377d50a404",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
