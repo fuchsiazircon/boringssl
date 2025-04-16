@@ -16,6 +16,23 @@
       "message": "This continues to LGTM in the narrow sense that I agree it is a change that should be landed. 😞",
       "revId": "45906c835f9dca99da09ceb50a5e9810de90ebac",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a010a223_92becb3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-16T18:23:41Z",
+      "side": 1,
+      "message": "Ah shit, now I have to double-LGTM changes from Bob 😞",
+      "revId": "45906c835f9dca99da09ceb50a5e9810de90ebac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
