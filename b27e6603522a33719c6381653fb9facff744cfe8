@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d16a8d_3108395d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-16T19:18:50Z",
+      "side": 1,
+      "message": "CI failures because of https://chromium-review.googlesource.com/c/chromium/tools/build/+/6462314",
+      "revId": "b27e6603522a33719c6381653fb9facff744cfe8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
