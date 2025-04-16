@@ -518,6 +518,18 @@ func addCertificateSelectionTests() {
 			mismatch:      ecdsaP256Certificate.WithTrustAnchorID([]byte{2, 2, 2}),
 			expectedError: ":NO_MATCHING_ISSUER:",
 		},
+		{
+			name:       "Server-CheckIssuerFallback-TrustAnchorIDs-Sigalgs",
+			testType:   serverTest,
+			minVersion: VersionTLS13,
+			config: Config{
+				RequestTrustAnchors: [][]byte{{1, 1, 1}},
+				VerifySignatureAlgorithms: []signatureAlgorithm{signatureECDSAWithP256AndSHA256},
+			},
+			match:		&ecdsaP256Certificate,
+			mismatch:   	rsaChainCertificate.WithTrustAnchorID([]byte{1, 1, 1}),
+			expectedError: ":NO_COMMON_SIGNATURE_ALGORITHMS:",
+		},
 	}
 
 	for _, protocol := range []protocol{tls, dtls} {
