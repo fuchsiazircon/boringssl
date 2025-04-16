@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "314bf143_bc3dfa46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-16T17:47:32Z",
+      "side": 1,
+      "message": "Narrowly, this would need to be integrated with out file-generation processes otherwise the list of files here would quickly become stale. However, more fundamentally, I\u0027m afraid that we don\u0027t have enough Swift expertise to support this, and we don\u0027t carry things that we can\u0027t stand behind. If we took this then we would be implicitly promising some level of support to Swift users, and we don\u0027t use Swift, don\u0027t know its FFI, and don\u0027t know how that FFI differs from the C-level compatibility that we operate within.",
+      "revId": "8419e5288ceea701dc0205293dd7ef7e95e1a8ef",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5125cc31_63370117",
