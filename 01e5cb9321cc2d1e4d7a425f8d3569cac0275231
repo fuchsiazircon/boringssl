@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66005143_cd5a1b72",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-17T16:36:44Z",
+      "side": 1,
+      "message": "A nuisance: this was only added to lld very, very recently. I think it made it into LLVM 19?\nhttps://github.com/llvm/llvm-project/pull/94704\n\nIt\u0027s about time we unfreeze the NDK version, but even the latest NDK does not have a new enough LLD.\n\n(We don\u0027t actually care about statically-linked FIPS builds on Android, but we use the Android build to test the Linux aarch64 static linked build, lacking a way to test that more directly.)",
+      "revId": "01e5cb9321cc2d1e4d7a425f8d3569cac0275231",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
