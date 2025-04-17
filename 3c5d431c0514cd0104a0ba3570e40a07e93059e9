@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec278bf_fd345e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-17T18:00:39Z",
+      "side": 1,
+      "message": "FWIW, one thing I\u0027ve always wanted to do, but never got around to, was to introduce some notion of \"identity\" to session resumption. The idea was to generalize the goofy `SSL_CTX_set_retain_only_sha256_of_client_certs` feature to something that fits the needs to applications in general.\n\nThe thinking roughly goes like this:\n\nFirst, as a general principle, I think it\u0027s good for `SSL` objects to roughly return the same information about the peer in both full and resumption handshakes, and generally behave the same. This avoids issues where downstream code works in testing but breaks once you have resumptions.\n\nThat then suggests:\n1. We should retain and return the cert chain, not just the leaf\n2. We should reverify the certificate on resumption\n\nWe did (1) but (2) is still an off-by-default option that is (for now) only implemented on the client. But filling it on the server seems prudent, especially given things like https://blog.cloudflare.com/resolving-a-mutual-tls-session-resumption-vulnerability/ (The original behavior was just inherited from OpenSSL and we\u0027d been a bit shy/busy to change it.)\n\nI think doing (1) and (2) are a good risk-averse default, especially given our API as it stands. However, that adds overhead:\na. Ticket sizes, as you note, balloon to include the whole certificate\nb. The connection object must retain the certificate chain in memory, just in case the caller wishes to observe it\n\nProblem (b) is instructive I think. It has nothing to do with resumption vs full handshake and is just what does the application actually need after it\u0027s sure the certificate is valid according to it\u0027s PKI. And, well, a PKI binds application identifiers to TLS keys, so ISTM what the application actually wants in the steady state is the application identifier (\"this connection is authenticated to user ID 12345\") to do access controls or whatever else.\n\nApplication identifiers are... probably just the SANs. They might also be the subject name. Maybe they even include information about the issuer because maybe the application is super weird and treats different cert chains as having different capabilities. Maybe it even special-cases the key in some way, or wants to retain the serial number or trust store version number or whatever for revocation information and statefulness.\n\nSo, I think what we really want is an API for the application\u0027s certificate verify logic to say \"I\u0027m OK with this certificate, also here\u0027s a blob of data for the identity I have extracted from this verification. You can forget the certificate now, but forget the identity\". That, in turn, gives us an answer for (a): if the application does this we can say that implicitly opts them into to saying \"also, you can remember this across connections\". *Then* we disable (2), only store this short string in the ticket, and provide an API to resurface it back out.\n\nDunno when/if we\u0027ll end up doing it (no one\u0027s asked for it on our end, just my mental plan-of-record if I ever feel inspired or someone wants it), but if this problem space is interesting to you, perhaps that\u0027s something we could collaborate on.",
+      "range": {
+        "startLine": 22,
+        "startChar": 50,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6595f3_e0cdcdee",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-17T18:00:39Z",
+      "side": 1,
+      "message": "So, one thing to point out here. The default `max_cert_list` is 100K, but actually that\u0027s already took big for a ticket. Syntactically, tickets have a two-byte length prefixes and can only get up to 2^16. That\u0027s higher than kMaxMessageLen (2^14) but only by 4x. So we\u0027re buying a little bit of room, but not that much. 😊 If your cert chains are getting close to 2^16 (16K), you\u0027re kinda pushing it at that point.\n\nArguably that means this should be something like min(max(16K, max_cert_list), 65K). Dunno if that\u0027s overkill though. We still won\u0027t accept a huge ticket, we just might buffer up a slightly larger partial message before going \"wait, no, this is crap\". *shrug*",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1181086_55ef9b67",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-17T18:00:39Z",
+      "side": 1,
+      "message": "Minor style nits:\n* we do 80 column limits (clang-format is highly recommended)\n* we have C++ now and can use `std::max`. (We probably could have used it in line 141 too but I bet that code dates to the C days.)\n\n```suggestion\n  // Clients must accept NewSessionTicket, so allow the default size or\n  // max_cert_list, whichever is greater.\n  return std::max(kMaxMessageLen, size_t{max_cert_list});\n```",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
