@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e8fe61_51b929b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-18T20:33:14Z",
+      "side": 1,
+      "message": "Bah, we gotta get that on CI.",
+      "revId": "528966d08af9c3c2cd2aacdc33ff40386efa2a69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92e367b_366c211e",
+        "filename": "rust/bssl-sys/build.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-18T20:33:14Z",
+      "side": 1,
+      "message": "Now that it\u0027s one directory, I *think* this is sufficient.\n\n```suggestion\n    println!(\n        \"cargo:rustc-link-search\u003dnative\u003d{}\",\n        bssl_build_dir.display()\n    );\n    println!(\"cargo:rustc-link-lib\u003dstatic\u003dcrypto\");\n    println!(\"cargo:rustc-link-lib\u003dstatic\u003dssl\");\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 48
+      },
+      "revId": "528966d08af9c3c2cd2aacdc33ff40386efa2a69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
