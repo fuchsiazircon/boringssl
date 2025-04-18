@@ -39,6 +39,30 @@
       },
       "revId": "528966d08af9c3c2cd2aacdc33ff40386efa2a69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfddc55_99873554",
+        "filename": "rust/bssl-sys/build.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 15751
+      },
+      "writtenOn": "2025-04-18T21:38:31Z",
+      "side": 1,
+      "message": "good point, updated",
+      "parentUuid": "f92e367b_366c211e",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 48
+      },
+      "revId": "528966d08af9c3c2cd2aacdc33ff40386efa2a69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
