@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ad585b_2f2abee0",
+        "filename": "pki/ocsp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-18T16:10:28Z",
+      "side": 1,
+      "message": "no namespace needed?",
+      "range": {
+        "startLine": 893,
+        "startChar": 25,
+        "endLine": 893,
+        "endChar": 31
+      },
+      "revId": "4324d917a413d4591364020be53ba8520044a46f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
