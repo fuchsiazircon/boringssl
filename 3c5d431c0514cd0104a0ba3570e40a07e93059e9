@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "37163ca1_f599f600",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3991848
+      },
+      "writtenOn": "2025-04-21T22:43:20Z",
+      "side": 1,
+      "message": "That seems like a good solution to me, but no pressing need for it I can see so far. Let me know if you feel inspired and start pushing and I will give it deeper thought :) Curious what more server side folks think esp. given the Cloudflare vulnerability you mentioned.",
+      "parentUuid": "7ec278bf_fd345e1d",
+      "range": {
+        "startLine": 22,
+        "startChar": 50,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dd6595f3_e0cdcdee",
         "filename": "ssl/handshake.cc",
         "patchSetId": 1
@@ -66,6 +90,72 @@
         "endLine": 163,
         "endChar": 24
       },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae37efb_5de9df1d",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 3991848
+      },
+      "writtenOn": "2025-04-21T22:43:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b1181086_55ef9b67",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5ed39f_f7e4e9ed",
+        "filename": "ssl/handshake.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 3991848
+      },
+      "writtenOn": "2025-04-21T22:43:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b1181086_55ef9b67",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33425840_1438ca0e",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "ssl/handshake.cc",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 24
+              },
+              "replacement": "  // Clients must accept NewSessionTicket, so allow the default size or\n  // max_cert_list, whichever is greater.\n  return std::max(kMaxMessageLen, size_t{max_cert_list});"
+            }
+          ]
+        }
+      ],
       "revId": "3c5d431c0514cd0104a0ba3570e40a07e93059e9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
