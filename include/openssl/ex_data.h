@@ -110,6 +110,7 @@ typedef int CRYPTO_EX_dup(CRYPTO_EX_DATA *to, const CRYPTO_EX_DATA *from,
 // int to ensure non-NULL callers fail to compile rather than fail silently.
 typedef int CRYPTO_EX_unused;
 
+// TODO(crbug.com/412269080): Remove this type from public headers.
 struct crypto_ex_data_st {
   STACK_OF(void) *sk;
 };
