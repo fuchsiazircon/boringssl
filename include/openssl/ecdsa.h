@@ -31,10 +31,10 @@ extern "C" {
 // Signing and verifying.
 
 // ECDSA_sign signs |digest_len| bytes from |digest| with |key| and writes the
-// resulting signature to |sig|, which must have |ECDSA_size(key)| bytes of
-// space. On successful exit, |*sig_len| is set to the actual number of bytes
-// written. The |type| argument should be zero. It returns one on success and
-// zero otherwise.
+// resulting DER-encoded signature to |sig|, which must have |ECDSA_size(key)|
+// bytes of space. On successful exit, |*sig_len| is set to the actual number of
+// bytes written. The |type| argument should be zero. It returns one on success
+// and zero otherwise.
 //
 // WARNING: |digest| must be the output of some hash function on the data to be
 // signed. Passing unhashed inputs will not result in a secure signature scheme.
@@ -43,9 +43,9 @@ OPENSSL_EXPORT int ECDSA_sign(int type, const uint8_t *digest,
                               unsigned int *sig_len, const EC_KEY *key);
 
 // ECDSA_verify verifies that |sig_len| bytes from |sig| constitute a valid
-// signature by |key| of |digest|. (The |type| argument should be zero.) It
-// returns one on success or zero if the signature is invalid or an error
-// occurred.
+// DER-encoded signature by |key| of |digest|. (The |type| argument should be
+// zero.) It returns one on success or zero if the signature is invalid or an
+// error occurred.
 //
 // WARNING: |digest| must be the output of some hash function on the data to be
 // verified. Passing unhashed inputs will not result in a secure signature
@@ -54,8 +54,8 @@ OPENSSL_EXPORT int ECDSA_verify(int type, const uint8_t *digest,
                                 size_t digest_len, const uint8_t *sig,
                                 size_t sig_len, const EC_KEY *key);
 
-// ECDSA_size returns the maximum size of an ECDSA signature using |key|. It
-// returns zero if |key| is NULL or if it doesn't have a group set.
+// ECDSA_size returns the maximum size of a DER-encoded ECDSA signature using
+// |key|. It returns zero if |key| is NULL or if it doesn't have a group set.
 OPENSSL_EXPORT size_t ECDSA_size(const EC_KEY *key);
 
 
@@ -137,6 +137,35 @@ OPENSSL_EXPORT int ECDSA_SIG_to_bytes(uint8_t **out_bytes, size_t *out_len,
 // zero on overflow.
 OPENSSL_EXPORT size_t ECDSA_SIG_max_len(size_t order_len);
 
+
+// IEEE P1363 functions.
+
+// ECDSA_sign_fixed signs |digest_len| bytes from |digest| with |key| and writes
+// the resulting P1363-encoded signature to |sig|, which must have
+// |ECDSA_size_fixed(key)| bytes of space. On successful exit, exactly
+// |ECDSA_size_fixed(key)| bytes will have been written to |sig|. It returns one
+// on success and zero otherwise.
+//
+// WARNING: |digest| must be the output of some hash function on the data to be
+// signed. Passing unhashed inputs will not result in a secure signature scheme.
+OPENSSL_EXPORT int ECDSA_sign_fixed(const uint8_t *digest, size_t digest_len,
+                                    uint8_t *sig, size_t sig_len,
+                                    const EC_KEY *key);
+
+// ECDSA_verify_fixed verifies that |sig_len| bytes from |sig| constitute a
+// valid P1363-encoded signature by |key| of |digest|. It returns one on success
+// or zero if the signature is invalid or an error occurred.
+//
+// WARNING: |digest| must be the output of some hash function on the data to be
+// verified. Passing unhashed inputs will not result in a secure signature
+// scheme.
+OPENSSL_EXPORT int ECDSA_verify_fixed(const uint8_t *digest, size_t digest_len,
+                                      const uint8_t *sig, size_t sig_len,
+                                      const EC_KEY *key);
+
+// ECDSA_size_fixed returns the size of a P1363-encoded ECDSA signature using
+// |key|. It returns zero if |key| is NULL or if it doesn't have a group set.
+OPENSSL_EXPORT size_t ECDSA_size_fixed(const EC_KEY *key);
 
 // Testing-only functions.
 

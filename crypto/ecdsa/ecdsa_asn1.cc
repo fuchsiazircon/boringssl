@@ -349,3 +349,30 @@ int i2d_ECDSA_SIG(const ECDSA_SIG *sig, uint8_t **outp) {
   }
   return CBB_finish_i2d(&cbb, outp);
 }
+
+int ECDSA_sign_fixed(const uint8_t *digest, size_t digest_len, uint8_t *sig,
+                     size_t sig_len, const EC_KEY *eckey) {
+  size_t unused_out_sig_len;
+  return ecdsa_sign_fixed(digest, digest_len, sig, &unused_out_sig_len, sig_len,
+                          eckey);
+}
+
+int ECDSA_verify_fixed(const uint8_t *digest, size_t digest_len,
+                       const uint8_t *sig, size_t sig_len,
+                       const EC_KEY *eckey) {
+  return ecdsa_verify_fixed(digest, digest_len, sig, sig_len, eckey);
+}
+
+size_t ECDSA_size_fixed(const EC_KEY *key) {
+  if (key == NULL) {
+    return 0;
+  }
+
+  const EC_GROUP *group = EC_KEY_get0_group(key);
+  if (group == NULL) {
+    return 0;
+  }
+
+  size_t group_order_size = BN_num_bytes(EC_GROUP_get0_order(group));
+  return 2 * group_order_size;
+}
