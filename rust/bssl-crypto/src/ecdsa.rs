@@ -74,16 +74,43 @@ impl<C: ec::Curve> PublicKey<C> {
         self.point.to_der_subject_public_key_info()
     }
 
-    /// Verify `signature` as a valid signature of a digest of `signed_msg`
-    /// with this public key. SHA-256 will be used to produce the digest if the
-    /// curve of this public key is P-256. SHA-384 will be used to produce the
-    /// digest if the curve of this public key is P-384.
+    /// Verify `signature` as a valid DER-encoded signature of a digest of
+    /// `signed_msg` with this public key. SHA-256 will be used to produce the
+    /// digest if the curve of this public key is P-256. SHA-384 will be used to
+    /// produce the digest if the curve of this public key is P-384.
     pub fn verify(&self, signed_msg: &[u8], signature: &[u8]) -> Result<(), InvalidSignatureError> {
         let digest = C::hash(signed_msg);
         let result = self.point.with_point_as_ec_key(|ec_key| unsafe {
             // Safety: `ec_key` is valid per `with_point_as_ec_key`.
             bssl_sys::ECDSA_verify(
                 /*type=*/ 0,
+                digest.as_slice().as_ffi_ptr(),
+                digest.len(),
+                signature.as_ffi_ptr(),
+                signature.len(),
+                ec_key,
+            )
+        });
+        if result == 1 {
+            Ok(())
+        } else {
+            Err(InvalidSignatureError)
+        }
+    }
+
+    /// Verify `signature` as a valid P1363-encoded signature of a digest of
+    /// `signed_msg` with this public key. SHA-256 will be used to produce the
+    /// digest if the curve of this public key is P-256. SHA-384 will be used to
+    /// produce the digest if the curve of this public key is P-384.
+    pub fn verify_fixed(
+        &self,
+        signed_msg: &[u8],
+        signature: &[u8],
+    ) -> Result<(), InvalidSignatureError> {
+        let digest = C::hash(signed_msg);
+        let result = self.point.with_point_as_ec_key(|ec_key| unsafe {
+            // Safety: `ec_key` is valid per `with_point_as_ec_key`.
+            bssl_sys::ECDSA_verify_fixed(
                 digest.as_slice().as_ffi_ptr(),
                 digest.len(),
                 signature.as_ffi_ptr(),
@@ -177,10 +204,10 @@ impl<C: ec::Curve> PrivateKey<C> {
         }
     }
 
-    /// Sign a digest of `to_be_signed` using this key and return the signature.
-    /// SHA-256 will be used to produce the digest if the curve of this public
-    /// key is P-256. SHA-384 will be used to produce the digest if the curve
-    /// of this public key is P-384.
+    /// Sign a digest of `to_be_signed` using this key and return the
+    /// PEM-encoded signature. SHA-256 will be used to produce the digest if the
+    /// curve of this public key is P-256. SHA-384 will be used to produce the
+    /// digest if the curve of this public key is P-384.
     pub fn sign(&self, to_be_signed: &[u8]) -> Vec<u8> {
         // Safety: `self.key` is valid by construction.
         let max_size = unsafe { bssl_sys::ECDSA_size(self.key.as_ffi_ptr()) };
@@ -214,6 +241,40 @@ impl<C: ec::Curve> PrivateKey<C> {
             })
         }
     }
+
+    /// Sign a digest of `to_be_signed` using this key and return the
+    /// P1363-encoded signature. SHA-256 will be used to produce the digest if
+    /// the curve of this public key is P-256. SHA-384 will be used to produce
+    /// the digest if the curve of this public key is P-384.
+    pub fn sign_fixed(&self, to_be_signed: &[u8]) -> Vec<u8> {
+        // Safety: `self.key` is valid by construction.
+        let size = unsafe { bssl_sys::ECDSA_size_fixed(self.key.as_ffi_ptr()) };
+        // No curve can be empty.
+        assert_ne!(size, 0);
+
+        let digest = C::hash(to_be_signed);
+
+        unsafe {
+            with_output_vec(size, |out_buf| {
+                // Safety: `out_buf` points to at least `size` bytes, as
+                // required.
+                let result = {
+                    bssl_sys::ECDSA_sign_fixed(
+                        digest.as_slice().as_ffi_ptr(),
+                        digest.len(),
+                        out_buf,
+                        size,
+                        self.key.as_ffi_ptr(),
+                    )
+                };
+                // Signing should never fail unless we're out of memory,
+                // which this crate doesn't handle.
+                assert_eq!(result, 1);
+                // Safety: `size` bytes have been written.
+                size
+            })
+        }
+    }
 }
 
 #[cfg(test)]
@@ -225,15 +286,23 @@ mod test {
         let signed_message = b"hello world";
         let key = PrivateKey::<C>::generate();
         let mut sig = key.sign(signed_message);
+        let mut sig_fixed = key.sign_fixed(signed_message);
 
         let public_key = PublicKey::<C>::from_der_subject_public_key_info(
             key.to_der_subject_public_key_info().as_ref(),
         )
         .unwrap();
         assert!(public_key.verify(signed_message, sig.as_slice()).is_ok());
+        assert!(public_key
+            .verify_fixed(signed_message, sig_fixed.as_slice())
+            .is_ok());
 
         sig[10] ^= 1;
         assert!(public_key.verify(signed_message, sig.as_slice()).is_err());
+        sig_fixed[10] ^= 1;
+        assert!(public_key
+            .verify_fixed(signed_message, sig_fixed.as_slice())
+            .is_err());
     }
 
     #[test]
