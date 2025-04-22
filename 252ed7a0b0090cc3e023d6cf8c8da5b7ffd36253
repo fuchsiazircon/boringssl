@@ -124,6 +124,24 @@
       "parentUuid": "ad1c5384_b1155074",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf5d174_29123700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-22T21:22:33Z",
+      "side": 1,
+      "message": "I think stubbing `getenv() -\u003e NULL` in the baremetal firmware environment is totally reasonable, so if the `sscanf()` to `strtoull()` patch is accepted, then we don\u0027t have any immediate need for this `ANDROID_BAREMETAL` patch. (I don\u0027t want to speak for Pierre, though.)",
+      "parentUuid": "8368cdde_d8f8a363",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
