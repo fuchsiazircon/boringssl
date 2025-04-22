@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94502bbb_db7cca92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T20:35:41Z",
+      "side": 1,
+      "message": "While we did call this `fixed` internally, we should put more thought into an external name.\n\nWe want to pick the name that quickly communicates to users. We do put a bunch of weight on existing practice if this is commonly called \"fixed\" elsewhere, but I don\u0027t overwise like that.\n\n\"concatenated\" works. I don\u0027t know that anyone knows \"p1363\", but that\u0027s at least unambiguous.",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88aeb23_b3542608",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T20:35:41Z",
+      "side": 1,
+      "message": "(nit: two blank lines before a new section.)",
+      "fixSuggestions": [
+        {
+          "fixId": "c057d1ea_142bc298",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/ecdsa.h",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
