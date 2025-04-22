@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b6f23e_00d6c172",
+        "filename": "ssl/test/packeted_bio.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T19:11:16Z",
+      "side": 1,
+      "message": "In the other instance of a free function in this CL, the data pointer and `init` flag are cleared. Should probably be consistent one way or the other?",
+      "fixSuggestions": [
+        {
+          "fixId": "6e4bf8eb_d1339212",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/test/packeted_bio.cc",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "  BIO_set_data(bio, nullptr);\n  BIO_set_init(bio, 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a4d6982907263fcdb52f7b1d08de1f3afd259d63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
