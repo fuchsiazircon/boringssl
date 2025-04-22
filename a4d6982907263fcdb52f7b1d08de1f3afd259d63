@@ -34,6 +34,24 @@
       ],
       "revId": "a4d6982907263fcdb52f7b1d08de1f3afd259d63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6d0ead_6dd498b9",
+        "filename": "ssl/test/packeted_bio.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-22T21:23:50Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s a good question. So `BIO_set_data(bio, nullptr)` means there isn\u0027t a dangling pointer lying around. `BIO_set_init(bio, 0)` means that `BIO_read` and `BIO_write` will fail and never call the callback. (But not `BIO_ctrl`.)\n\nThey\u0027re kind of verbose so I think, ideally, it would not be necessary to do that. It... shouldn\u0027t be necessary because the `BIO` is about to be destroyed anyway. (And I\u0027m pretty sure not every `BIO` does all this clean up.)\n\nI wanted to go write in API docs that we don\u0027t need to do this, but it\u0027s not 100% true that nothing will ever touch the `BIO` again. We pass the owning object into ex_data! We do write this:\n\n\u003e The callback is passed the to-be-destroyed object (i.e. the SSL*) in parent. As parent will shortly be destroyed, callers must not perform operations that would increment its reference count, pass ownership, or assume the object outlives the function call. The arguments argl and argp contain opaque values that were given to CRYPTO_get_ex_new_index_ex.\n\nhttps://commondatastorage.googleapis.com/chromium-boringssl-docs/ex_data.h.html#Callback-types\n\nBut better would be to just not pass this silly thing in anyway. And then we can unreservedly write that you never have to update the fields in the free function and everything will be simple.\n\nSo I think maybe the thing to do is to add the calls for now (meh) and then I\u0027ll file a bug that we should change the `void *ptr` `CRYPTO_EX_DATA *ad` parameters to always be null and TGP the change.",
+      "parentUuid": "d9b6f23e_00d6c172",
+      "revId": "a4d6982907263fcdb52f7b1d08de1f3afd259d63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
