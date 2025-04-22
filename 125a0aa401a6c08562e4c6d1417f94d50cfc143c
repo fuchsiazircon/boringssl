@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d631c8ad_20eb0324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-22T20:51:48Z",
+      "side": 1,
+      "message": "I think I did \"fixed\" to mean \"fixed-width\", but yeah, it\u0027s a weird name and I didn\u0027t put any thought into it.\n\nLooks like Brian used \"fixed\", so I guess that\u0027s one data point. Might even have gotten that from him, not sure.\nhttps://docs.rs/ring/latest/ring/signature/index.html#ecdsa__fixed-details-fixed-length-pkcs11-style-ecdsa-signatures\n\nI see PKCS#11 doesn\u0027t give it a name and defines it:\nhttps://docs.oasis-open.org/pkcs11/pkcs11-curr/v2.40/cs01/pkcs11-curr-v2.40-cs01.html#_Toc399398879\n\nWycheproof calls it p1363:\nhttps://github.com/C2SP/wycheproof/blob/master/testvectors/ecdsa_secp256r1_sha256_p1363_test.json\n\nThe Windows CNG API also uses this format but I\u0027ve not found any documentation that describes it, much less gives it a name.\n\n(If I had a time machine, I would have just made this the format and gotten rid of the horrible ASN.1 one. But the horrible ASN.1 is more common than this one so... what a mess.)\n\nI\u0027m not sure what I would vote for the actual name. Either way, we probably should elaborate in our header file comments a bit more. Perhaps:\n\n\u003e Signing and verifying.\n\u003e\n\u003e ECDSA does not have a single, common signature format across all applications. These functions implement the more common, ASN.1-based format. In it, signatures are a DER-encoded ECDSA-Sig-Value structure. Note that this format is variable-length. Callers must be prepared to receive signatures that are slightly shorter than the maximum for the ECDSA curve.\n\nAnd\n\n\u003e IEEE P1363 signatures. (Or Fixed-width signatures if we prefer that.)\n\u003e\n\u003e ECDSA does not have a single, common signature format across all applications. These functions implement the less common, fixed-width format, defined in IEEE P1363. It is also used in PKCS#11 and DNSSEC. In it, signatures are a concatenation of r and s components, each zero-padded up to the width of the group order. This format is fixed-width, so a given ECDSA curve\u0027s signatures will always have the same size.",
+      "parentUuid": "94502bbb_db7cca92",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f031df_70fbd1d4",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-22T20:51:48Z",
+      "side": 1,
+      "message": "Nit: DER-encoded is like saying \"protobuf-encoded\". The actual structure is an ECDSA-Sig-Value. (See docs for `ECDSA_SIG_parse`.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a88aeb23_b3542608",
         "filename": "include/openssl/ecdsa.h",
         "patchSetId": 2
