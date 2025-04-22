@@ -80,6 +80,24 @@
       "message": "This check isn\u0027t quite right. If the input is just \"\" then `end \u003d\u003d start` after `strtoull` and so `*end` is zero, but actually the parse failed.",
       "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf78bf1_04b8490e",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3992540
+      },
+      "writtenOn": "2025-04-22T20:34:21Z",
+      "side": 1,
+      "message": "Hmm, good point. I tweaked the check slightly, although I guess we could just skip calling `strtoull()` for empty strings entirely (not sure which would be simpler).",
+      "parentUuid": "69d1f7d3_f89b0d34",
+      "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
