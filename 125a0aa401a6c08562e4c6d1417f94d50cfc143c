@@ -107,6 +107,76 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2774b29a_9f099de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Thanks for all the feedback!",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12719a5_04dc3399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Thanks for the name and comment recommendations! Renamed to `_p1363` and comments updated (except the unresolved comment about \"DER-encoded\" below).",
+      "parentUuid": "a64b0b6c_8c315b99",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e355d5d_87212b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Thanks for the pointers -- some tests would make me a lot more comfortable too. 😊 I\u0027ll start working on that. Do you think it\u0027d be easier to adapt the existing tests or to wire this up to the EVP layer?\n\nAlternatively, I could use random keys and test against the ASN.1 implementation, but I expect that\u0027d result in less comprehensive tests, especially for the verification case.\n\n\nWhat about testing the Rust bindings? Are those covered by presubmit tests, or should I do some manual verification? (I have a project that uses `rust_bingen` to generate the bssl-sys bindings, so I could patch in this change and run the tests manually without much difficulty.)",
+      "parentUuid": "f9d1ee7a_b1ecda98",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb9d9ed_877ae3e1",
+        "filename": "crypto/ecdsa/ecdsa_asn1.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Should these functions be defined in a new `ecdsa_p1363.cc` file?",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f031df_70fbd1d4",
@@ -120,6 +190,54 @@
       "writtenOn": "2025-04-22T20:51:48Z",
       "side": 1,
       "message": "Nit: DER-encoded is like saying \"protobuf-encoded\". The actual structure is an ECDSA-Sig-Value. (See docs for `ECDSA_SIG_parse`.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2439f915_56758609",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Is \"ASN.1-based\" more accurate? I think the section comment you suggested above does a great job of describing what the format actually is, but having something pithy in the function comments would help a reader spot the differences between ECDSA_sign and ECDSA_sign_p1363 without checking the section comment.\n\nOr should this be \"...writes the resulting DER-encoded ECDSA-Sig-Value structure to |sig|\"?",
+      "parentUuid": "b1f031df_70fbd1d4",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e574d5c7_95d88cf6",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Is \"ASN.1-based\" more accurate? I think the section comment you suggested above does a great job of describing what the format actually is, but having something pithy in the function comments would help a reader spot the differences between ECDSA_sign and ECDSA_sign_p1363 without checking the section comment.\n\nOr should this be \"...writes the resulting DER-encoded ECDSA-Sig-Value structure to |sig|\"? (It\u0027s unfortunate that this version doesn\u0027t actually contain the word \"signature\" anywhere, though.)\n\nAnd is \"P1363-encoded\" below good enough, or should it be \"P1363-based\" or \"IEEE P1363-(encoded|based)\" or ???",
+      "parentUuid": "b1f031df_70fbd1d4",
       "range": {
         "startLine": 34,
         "startChar": 13,
@@ -161,6 +279,42 @@
           ]
         }
       ],
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb1611c_062ece14",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "a88aeb23_b3542608",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5b0f4d_22baa9fc",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-22T22:28:01Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "a88aeb23_b3542608",
       "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
