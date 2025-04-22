@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df59e40_5e29b9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T20:27:15Z",
+      "side": 1,
+      "message": "I still fear that you\u0027re implicitly assuming that BoringSSL will work with an unspecified subset of libc, and will be sad in the future when we inevitable step outside of that. However, this change replaces sscanf with a less powerful function and looks net-positive.",
+      "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54b8b96e_6c813aca",
@@ -20,6 +37,47 @@
         "endLine": 101,
         "endChar": 54
       },
+      "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2f6924_916cc7aa",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T20:27:15Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "54b8b96e_6c813aca",
+      "range": {
+        "startLine": 101,
+        "startChar": 39,
+        "endLine": 101,
+        "endChar": 54
+      },
+      "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d1f7d3_f89b0d34",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T20:27:15Z",
+      "side": 1,
+      "message": "This check isn\u0027t quite right. If the input is just \"\" then `end \u003d\u003d start` after `strtoull` and so `*end` is zero, but actually the parse failed.",
       "revId": "1c50d2b4f3af2db68f4ab03d39553c29ec843fe6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
