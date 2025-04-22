@@ -106,6 +106,24 @@
       "parentUuid": "85c6b7e4_5b03495a",
       "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8368cdde_d8f8a363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-22T21:18:39Z",
+      "side": 1,
+      "message": "(Sorry about the delay. P\u0026D layoffs were not friendly to us.)\n\nPutting calls behind `!ANDROID_BAREMETAL` is perhaps marginally preferable because at least it\u0027s only reasonable to set a single \"target\" when building, as opposed to 2^n possible combinations of `NO_FOO`.\n\nThere\u0027s another change to drop `sscanf` which I\u0027ll let David take a look at, but which I think is good.\n\nWith that, is it reasonable to define `getenv` to return nullptr in your context, or do you still want this change?\n\nAre there other places that you need to tweak likewise?",
+      "parentUuid": "ad1c5384_b1155074",
+      "revId": "252ed7a0b0090cc3e023d6cf8c8da5b7ffd36253",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
