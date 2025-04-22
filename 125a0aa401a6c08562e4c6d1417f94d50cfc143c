@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f8d5da5_6cf63f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-22T20:55:47Z",
+      "side": 1,
+      "message": "WebCrypto also uses this format, but doesn\u0027t give it a name:\nhttps://w3c.github.io/webcrypto/#ecdsa-operations-sign\n\nI think probably our choices are to call it `p1363` or something vague like `fixed` or `raw`, and either way we go out of our way to be precise about what we mean.",
+      "parentUuid": "d631c8ad_20eb0324",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f031df_70fbd1d4",
         "filename": "include/openssl/ecdsa.h",
         "patchSetId": 2
