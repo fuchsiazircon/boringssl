@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db98c054_8a7c49fa",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-23T18:28:45Z",
+      "side": 1,
+      "message": "Hmm, this should probably also set an error code in that case too. `EC_R_BUFFER_TOO_SMALL` makes sense if `sig_len \u003c ECDSA_size_p1363`, but I don\u0027t see another EC error that makes sense.\n\nI wonder if this function should instead accept too-large buffers and have an `out_sig_len` parameter like `ECDSA_sign`. In one perspective, it\u0027s unnecessary since the size can be known ahead of time, but on the other hand, it\u0027d make it possible for a caller to avoid an extra call to `ECDSA_size_p1363` by passing in a too-large buffer and using the `out_sig_len`. It\u0027d also be more consistent with the other ECDSA methods.\n\nOne bit of precedent that I\u0027m aware of is `EVP_Digest`, which has an output size parameter even though the digest size can be determined ahead of time using `EVP_MD_size`. I haven\u0027t thought of examples that work the other way yet.",
+      "parentUuid": "dd50ccfb_074a510a",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b08722d_c19dcff1",
         "filename": "crypto/ecdsa/ecdsa_p1363.cc",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-23T18:00:10Z",
       "side": 1,
       "message": "`group`",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1074d4ba_1679ef44",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-23T18:28:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean here. This line is copied from `ECDSA_sign`; is there a better way to compute this?\n\nhttps://boringssl.googlesource.com/boringssl/+/ea482ed0e7431fd65ed2bb9954c5ce47a6b3fb8f/crypto/ecdsa/ecdsa_asn1.cc#150",
+      "parentUuid": "7b08722d_c19dcff1",
       "range": {
         "startLine": 50,
         "startChar": 41,
