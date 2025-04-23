@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1bae072_d6837a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-23T01:33:55Z",
+      "side": 1,
+      "message": "The Wycheproof tests weren\u0027t too bad, so I went with those. Let me know if you\u0027d prefer something different. Thanks!\n\nLeaving this open in case there are manual steps for verifying the Rust changes.",
+      "parentUuid": "5e355d5d_87212b7f",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abb9d9ed_877ae3e1",
         "filename": "crypto/ecdsa/ecdsa_asn1.cc",
         "patchSetId": 2
@@ -173,6 +191,24 @@
       "writtenOn": "2025-04-22T22:28:01Z",
       "side": 1,
       "message": "Should these functions be defined in a new `ecdsa_p1363.cc` file?",
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df464db_356d3247",
+        "filename": "crypto/ecdsa/ecdsa_asn1.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-23T01:33:55Z",
+      "side": 1,
+      "message": "I moved them, but please let me know if I should keep them in `ecdsa_asn1.cc`.",
+      "parentUuid": "abb9d9ed_877ae3e1",
       "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
