@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f37e620_5273679e",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-23T18:52:50Z",
+      "side": 1,
+      "message": "`ecdsa_sign_fixed` internally checks that the buffer doesn\u0027t overflow: https://boringssl.googlesource.com/boringssl/+/ea482ed0e7431fd65ed2bb9954c5ce47a6b3fb8f/crypto/fipsmodule/ecdsa/ecdsa.cc.inc#131. But I\u0027ll add a test to cover that case.\n\nI\u0027m less sure what to do about the buffer being too large. I\u0027m also less dropping the `sig_len` parameter because I\u0027d much rather that misuse result in an error than undefined behavior, though it is consistent with a number of other methods so I could accept it. `ECDSA_sign` doesn\u0027t specify a maximum buffer length, so matching that signature is my least favorite option: it requires the caller to know the right size *and* conceals the fact that the result has fixed length.\n\nMy slight preference would be to have `uint8 *sig`, `unsigned int *sig_len`, and `size_t max_sig_len` parameters like `EVP_Digest` and `ecdsa_sign_fixed`. (Minor questions: `EVP_Digest` uses `md_out_size` not `md_out_len`, is there a preference? And it seems like the convention is to use `size_t` for input sizes and `unsigned int` for output sizes; is that the right pattern to follow in new code? And some interfaces use `unsigned int *sig_len` in the declaration but `unsigned int *out_sig_len` in the implementation; should I match that too?)\n\nLet me know which option you prefer!",
+      "parentUuid": "eb4deb2e_e2983e32",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b08722d_c19dcff1",
         "filename": "crypto/ecdsa/ecdsa_p1363.cc",
         "patchSetId": 6
