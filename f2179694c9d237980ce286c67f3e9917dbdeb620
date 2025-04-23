@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb4deb2e_e2983e32",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-23T18:41:29Z",
+      "side": 1,
+      "message": "We, sadly, have several different patterns in the code base here!\n\nIf a length is passed in, we must never write too much into a buffer. That\u0027s a firm rule.\n\nI think we could reasonably match the ECDSA_sign signature here, and thus pass a length back out. I think we could possibly drop the `sig_len` parameter and make it clear that you had better know the right length before calling, although I\u0027m slightly less keen on that. I also think that the current signature is ok, as long as we don\u0027t violate the firm rule above.",
+      "parentUuid": "db98c054_8a7c49fa",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b08722d_c19dcff1",
         "filename": "crypto/ecdsa/ecdsa_p1363.cc",
         "patchSetId": 6
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I\u0027m not sure what you mean here. This line is copied from `ECDSA_sign`; is there a better way to compute this?\n\nhttps://boringssl.googlesource.com/boringssl/+/ea482ed0e7431fd65ed2bb9954c5ce47a6b3fb8f/crypto/ecdsa/ecdsa_asn1.cc#150",
       "parentUuid": "7b08722d_c19dcff1",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056c24f4_e23f7150",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-23T18:41:29Z",
+      "side": 1,
+      "message": "Sorry, brain fart. Please ignore.",
+      "parentUuid": "1074d4ba_1679ef44",
       "range": {
         "startLine": 50,
         "startChar": 41,
