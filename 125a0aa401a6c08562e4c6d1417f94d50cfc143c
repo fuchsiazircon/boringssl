@@ -302,6 +302,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ce90af_c4d2c744",
+        "filename": "include/openssl/ecdsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-23T18:00:10Z",
+      "side": 1,
+      "message": "ASN.1-based is true, but less precise. (But I think the wording below is fine.)\n\nASN.1 is the abstract structure and DER is a specific encoding of ASN.1. (Similarly protobuf is an abstract structure and textproto is a specific encoding.)\n\nASN.1 also has (at least) BER, PER, and XER. They should approximately never be used.",
+      "parentUuid": "e574d5c7_95d88cf6",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "125a0aa401a6c08562e4c6d1417f94d50cfc143c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88aeb23_b3542608",

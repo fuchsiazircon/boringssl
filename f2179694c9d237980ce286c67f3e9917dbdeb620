@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd50ccfb_074a510a",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-23T18:00:10Z",
+      "side": 1,
+      "message": "This should check that `sig_len \u003d\u003d ECDSA_size_p1363` and return zero if not.",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b08722d_c19dcff1",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-23T18:00:10Z",
+      "side": 1,
+      "message": "`group`",
+      "range": {
+        "startLine": 50,
+        "startChar": 41,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
