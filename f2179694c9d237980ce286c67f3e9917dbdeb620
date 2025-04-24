@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d5412e9_3c344fe8",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-24T17:42:20Z",
+      "side": 1,
+      "message": "We want to use `size_t` for lengths, but OpenSSL traditionally used many different types. With C APIs, changing an `unsigned` to `size_t` is transparent but `unsigned*` to `size_t*` is not. Thus you will find some inconsistency.\n\nWe tend to try and mark outparams in new functions with an `out_` prefix. We mightn\u0027t be fully consistent though.\n\nNew functions should use `size_t` for lengths everywhere.\n\nSo `uint8_t *sig`, `size_t *out_sig_len`, and `size_t max_sig_len` SGTM.",
+      "parentUuid": "6f37e620_5273679e",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b08722d_c19dcff1",
         "filename": "crypto/ecdsa/ecdsa_p1363.cc",
         "patchSetId": 6
