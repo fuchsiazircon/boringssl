@@ -90,6 +90,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d382ff_3d6ecfea",
+        "filename": "crypto/ecdsa/ecdsa_p1363.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3950930
+      },
+      "writtenOn": "2025-04-24T19:02:21Z",
+      "side": 1,
+      "message": "That all makes sense -- thanks for the guidance!\n\nInterface updated, and I added tests for too-small and too-large buffers.",
+      "parentUuid": "5d5412e9_3c344fe8",
+      "revId": "f2179694c9d237980ce286c67f3e9917dbdeb620",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b08722d_c19dcff1",
