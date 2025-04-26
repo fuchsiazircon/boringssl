@@ -122,6 +122,23 @@
       "parentUuid": "9d3cbf4f_71415f21",
       "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae6a664_61a49a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4029424
+      },
+      "writtenOn": "2025-04-26T07:33:55Z",
+      "side": 1,
+      "message": "https://boringssl.googlesource.com/boringssl",
+      "revId": "fcef13a49852397a0d39c00be8d7bc2ba1ab6fb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
