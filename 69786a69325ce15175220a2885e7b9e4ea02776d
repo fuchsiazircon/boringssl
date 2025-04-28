@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb77a5a0_0d50bb48",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-04-28T21:59:13Z",
+      "side": 1,
+      "message": "https://boringssl-review.googlesource.com/c/boringssl/+/78867 was a bit simpler. Rebase and drop this once that lands.",
+      "revId": "69786a69325ce15175220a2885e7b9e4ea02776d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
