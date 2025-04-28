@@ -16,6 +16,24 @@
       "message": "Hmm. Tricky thing is that some projects forward-declare OpenSSL types. They... really should stop (and then we could name all of them `bssl_foo_st` and avoid worrying about a class of symbol issues in C++), but it seems to be rampant. I didn\u0027t check whether this particular one is common though.",
       "revId": "61a82622c72e8747062f93a486db2c16b9b4a927",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d24cd8fb_bb71f713",
+        "filename": "include/openssl/base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-28T22:23:50Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right. This appears to be an OpenSSL typo, not one of ours. Perhaps I should just comment that.",
+      "parentUuid": "22487430_275a7832",
+      "revId": "61a82622c72e8747062f93a486db2c16b9b4a927",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
