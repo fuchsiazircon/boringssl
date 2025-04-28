@@ -15,7 +15,7 @@
 #ifndef OPENSSL_HEADER_HMAC_H
 #define OPENSSL_HEADER_HMAC_H
 
-#include <openssl/base.h>   // IWYU pragma: export
+#include <openssl/base.h>  // IWYU pragma: export
 
 #include <openssl/digest.h>
 
@@ -122,9 +122,9 @@ OPENSSL_EXPORT int HMAC_CTX_copy(HMAC_CTX *dest, const HMAC_CTX *src);
 
 struct hmac_ctx_st {
   const EVP_MD *md;
-  EVP_MD_CTX md_ctx;
-  EVP_MD_CTX i_ctx;
-  EVP_MD_CTX o_ctx;
+  struct evp_md_inline_ctx_st md_ctx;
+  struct evp_md_inline_ctx_st i_ctx;
+  struct evp_md_inline_ctx_st o_ctx;
 } /* HMAC_CTX */;
 
 

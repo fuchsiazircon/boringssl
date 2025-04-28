@@ -184,6 +184,17 @@ int EVP_DigestInit_ex(EVP_MD_CTX *ctx, const EVP_MD *type, ENGINE *engine) {
   return 1;
 }
 
+void EVP_DigestInit_inline(struct evp_md_inline_ctx_st *ctx,
+                           const EVP_MD *type) {
+  if (type->ctx_size > sizeof(ctx->md_data)) {
+    abort();
+  }
+  ctx->md_ctx.digest = type;
+  ctx->md_ctx.md_data = &ctx->md_data;
+
+  EVP_DigestInit_ex(&ctx->md_ctx, type, nullptr);
+}
+
 int EVP_DigestInit(EVP_MD_CTX *ctx, const EVP_MD *type) {
   EVP_MD_CTX_init(ctx);
   return EVP_DigestInit_ex(ctx, type, NULL);
