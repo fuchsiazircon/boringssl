@@ -22,7 +22,7 @@ extern "C" {
 #endif
 
 
-struct env_md_st {
+struct evp_md_st {
   // type contains a NID identifing the digest function. (For example,
   // NID_md5.)
   int type;
@@ -55,11 +55,11 @@ struct env_md_st {
 struct evp_md_pctx_ops {
   // free is called when an |EVP_MD_CTX| is being freed and the |pctx| also
   // needs to be freed.
-  void (*free) (EVP_PKEY_CTX *pctx);
+  void (*free)(EVP_PKEY_CTX *pctx);
 
   // dup is called when an |EVP_MD_CTX| is copied and so the |pctx| also needs
   // to be copied.
-  EVP_PKEY_CTX* (*dup) (EVP_PKEY_CTX *pctx);
+  EVP_PKEY_CTX *(*dup)(EVP_PKEY_CTX *pctx);
 };
 
 
