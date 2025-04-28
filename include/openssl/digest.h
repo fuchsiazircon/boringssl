@@ -124,6 +124,10 @@ OPENSSL_EXPORT int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *data,
 // bytes.
 #define EVP_MAX_MD_BLOCK_SIZE 128  // SHA-512 is the longest so far.
 
+// EVP_MAX_MD_DATA_SIZE is the largest internal state used by a digest, in
+// bytes.
+#define EVP_MAX_MD_DATA_SIZE 216  // SHA512_CTX is the largest so far.
+
 // EVP_DigestFinal_ex finishes the digest in |ctx| and writes the output to
 // |md_out|. |EVP_MD_CTX_size| bytes are written, which is at most
 // |EVP_MAX_MD_SIZE|. If |out_size| is not NULL then |*out_size| is set to the
@@ -300,6 +304,13 @@ struct evp_md_ctx_st {
   // manipulate |pctx|.
   const struct evp_md_pctx_ops *pctx_ops;
 } /* EVP_MD_CTX */;
+
+// A version of `EVP_MD_CTX` which keeps the digest data inline, rather than
+// heap allocated.
+struct evp_md_inline_ctx_st {
+  struct evp_md_ctx_st md_ctx;
+  uint8_t md_data[EVP_MAX_MD_DATA_SIZE];
+};
 
 
 #if defined(__cplusplus)

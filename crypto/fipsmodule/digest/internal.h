@@ -62,6 +62,12 @@ struct evp_md_pctx_ops {
   EVP_PKEY_CTX *(*dup)(EVP_PKEY_CTX *pctx);
 };
 
+// EVP_DigestInit_inline initializes `ctx`, which contains an `EVP_MD_CTX`
+// using `type`. Unlike a `EVP_DigestInit_ex`, this does not perform any
+// allocations.
+void EVP_DigestInit_inline(struct evp_md_inline_ctx_st *ctx,
+                           const EVP_MD *type);
+
 
 #if defined(__cplusplus)
 }  // extern C
