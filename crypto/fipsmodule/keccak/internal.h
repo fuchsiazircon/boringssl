@@ -37,6 +37,7 @@ enum boringssl_keccak_phase_t {
 struct BORINGSSL_keccak_st {
   enum boringssl_keccak_config_t config;
   enum boringssl_keccak_phase_t phase;
+  size_t required_out_len;
   uint64_t state[25];
   size_t rate_bytes;
   size_t absorb_offset;
