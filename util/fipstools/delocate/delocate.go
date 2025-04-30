@@ -25,6 +25,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -627,8 +628,8 @@ func (d *delocation) processAarch64Instruction(statement, instruction *node32) (
 						}
 						return statement, nil
 					} else if parts.pegRule == ruleLow12BitsSymbolRef {
-						if instructionName != "ldr" {
-							panic("Symbol reference outside of ldr instruction")
+						if !slices.Contains([]string{"ldr", "ldrh", "ldrb", "ldrsw", "ldrsh", "ldrsb"}, instructionName) {
+							panic("Symbol reference outside of load instruction")
 						}
 
 						// Suppress the offset; adrp loaded the full address. This assumes the
