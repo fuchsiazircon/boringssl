@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d09822_8e220557",
+        "filename": "util/fipstools/delocate/delocate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-04-30T19:05:08Z",
+      "side": 1,
+      "message": "nit: this is a switch statement in disguise.",
+      "fixSuggestions": [
+        {
+          "fixId": "a21c7739_89cbcc43",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/fipstools/delocate/delocate.go",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "util/fipstools/delocate/delocate.go",
+              "range": {
+                "startLine": 631,
+                "startChar": 0,
+                "endLine": 632,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t\tswitch instructionName {\n\t\t\t\t\t\tcase \"ldr\", \"ldrh\", \"ldrb\", \"ldrsw\", \"ldrsh\", \"ldrsb\":\n\t\t\t\t\t\tdefault:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "409cd2782bd6f8ceb8c52eb01b187cd3a71c3476",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
