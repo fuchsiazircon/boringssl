@@ -129,7 +129,7 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha384) {
   out->ctx_size = sizeof(SHA512_CTX);
 }
 
-static_assert(sizeof(SHA512_CTX) <= EVP_MAX_MD_DATA_SIZE);
+static_assert(sizeof(SHA512_CTX) == EVP_MAX_MD_DATA_SIZE);
 
 static void sha512_init(EVP_MD_CTX *ctx) {
   BCM_sha512_init(reinterpret_cast<SHA512_CTX *>(ctx->md_data));
