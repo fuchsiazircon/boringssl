@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3299cfe_7a5dbb13",
+        "filename": "crypto/fipsmodule/digest/md32_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-01T18:09:14Z",
+      "side": 1,
+      "message": "Not for this CL, but this seems silly.",
+      "fixSuggestions": [
+        {
+          "fixId": "8fc38a53_ce48cf79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/fipsmodule/digest/md32_common.h",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "      // TODO(davidben): This seems silly. Remove it.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d024ee21711308087a008175af06bdead75be48d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
