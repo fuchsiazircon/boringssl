@@ -34,6 +34,24 @@
       ],
       "revId": "d024ee21711308087a008175af06bdead75be48d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf482a2_39ed4760",
+        "filename": "crypto/fipsmodule/digest/md32_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-01T19:18:51Z",
+      "side": 1,
+      "message": "It is kinda silly, but at one point there were people who tried to serialize `SHA_CTX`s, so probably prudent. :-/",
+      "parentUuid": "b3299cfe_7a5dbb13",
+      "revId": "d024ee21711308087a008175af06bdead75be48d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
