@@ -124,7 +124,7 @@ OPENSSL_EXPORT int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *data,
 // bytes.
 #define EVP_MAX_MD_BLOCK_SIZE 128  // SHA-512 is the longest so far.
 
-#define EVP_MAX_MD_DATA_SIZE 216  // SHA-512 and BLAKE2B are joint-largest.
+#define EVP_MAX_MD_DATA_SIZE 208  // SHA-512 and BLAKE2B are joint-largest.
 
 // EVP_DigestFinal_ex finishes the digest in |ctx| and writes the output to
 // |md_out|. |EVP_MD_CTX_size| bytes are written, which is at most
