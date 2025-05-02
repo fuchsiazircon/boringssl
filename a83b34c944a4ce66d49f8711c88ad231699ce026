@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d88cbca_2ce204ef",
+        "filename": "crypto/evp/evp_ctx.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-02T16:38:46Z",
+      "side": 1,
+      "message": "If `init` fails here, `ret` will be destructed but the destructor calls `cleanup`, which may not expected to be called if `init` failed.",
+      "fixSuggestions": [
+        {
+          "fixId": "3c9d663a_fb94fdc3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/evp/evp_ctx.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    ret-\u003e~EVP_PKEY_CTX();\n"
+            },
+            {
+              "path": "crypto/evp/evp_ctx.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    ret-\u003e~EVP_PKEY_CTX();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a83b34c944a4ce66d49f8711c88ad231699ce026",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
