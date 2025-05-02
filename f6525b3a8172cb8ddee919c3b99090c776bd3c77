@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3379f9f2_3ced5cd8",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9673,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-02T16:48:55Z",
+      "side": 1,
+      "message": "`kChainTestKeyPEM` is `BEGIN PRIVATE KEY` (i.e. PKCS#8). I guess `RSAPrivateKey_file` accepts that despite the name?",
+      "revId": "f6525b3a8172cb8ddee919c3b99090c776bd3c77",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
