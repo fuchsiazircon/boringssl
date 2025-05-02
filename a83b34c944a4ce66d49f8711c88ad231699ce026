@@ -44,6 +44,24 @@
       ],
       "revId": "a83b34c944a4ce66d49f8711c88ad231699ce026",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dea6a20_ea84dd20",
+        "filename": "crypto/evp/evp_ctx.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-02T18:31:23Z",
+      "side": 1,
+      "message": "Oh fun. I think there\u0027s probably two options here:\n\n1. Set `ret-\u003epmeth \u003d nullptr` so that we don\u0027t call `cleanup`\n2. Declare that `cleanup` must work even if `init` failed.\n\nI checked our `cleanup` implementations and also tested it and actually we are totally fine with this. So (1) is probably tidiest. But I see that `EVP_PKEY_CTX_dup` does (2), so I\u0027ve just made this do (2) as well for consistency for now.\n\nTBH, since OpenSSL had the good sense not to add an API that changes the type of an `EVP_PKEY_CTX` after the fact, we could probably make this moot by having these be real C++ subclasses of a real C++ base class with virtual methods, but I\u0027ll ponder that later. 😊",
+      "parentUuid": "9d88cbca_2ce204ef",
+      "revId": "a83b34c944a4ce66d49f8711c88ad231699ce026",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
