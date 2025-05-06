@@ -22,24 +22,60 @@
 #include "../fipsmodule/bcm_interface.h"
 #include "../fipsmodule/keccak/internal.h"
 
-void XWING_generate_key(
-    uint8_t out_encoded_public_key[XWING_PUBLIC_KEY_BYTES],
-    uint8_t out_encoded_private_key[XWING_PRIVATE_KEY_BYTES]) {
-  RAND_bytes(out_encoded_private_key, XWING_PRIVATE_KEY_BYTES);
-  XWING_public_from_private(out_encoded_public_key, out_encoded_private_key);
+struct private_key {
+  MLKEM768_private_key mlkem_private_key;
+  uint8_t x25519_private_key[32];
+  uint8_t seed[XWING_PRIVATE_KEY_BYTES];
+};
+
+static struct private_key *private_key_from_external(
+    const struct XWING_private_key *external) {
+  static_assert(sizeof(struct XWING_private_key) == sizeof(struct private_key),
+                "XWING private key size is incorrect");
+  static_assert(
+      alignof(struct XWING_private_key) == alignof(struct private_key),
+      "XWING private key alignment is incorrect");
+  return (struct private_key *)external;
 }
 
-void XWING_public_from_private(
-    uint8_t out_encoded_public_key[XWING_PUBLIC_KEY_BYTES],
-    const uint8_t encoded_private_key[XWING_PRIVATE_KEY_BYTES]) {
-  uint8_t expanded[96];
-  BORINGSSL_keccak(expanded, 96, encoded_private_key, 32, boringssl_shake256);
+static void xwing_expand_private_key(struct private_key *out_private_key) {
+  struct BORINGSSL_keccak_st context;
+  BORINGSSL_keccak_init(&context, boringssl_shake256);
+  BORINGSSL_keccak_absorb(&context, out_private_key->seed,
+                          XWING_PRIVATE_KEY_BYTES);
 
   // ML-KEM-768
-  MLKEM768_private_key mlkem_private_key;
-  MLKEM768_private_key_from_seed(&mlkem_private_key, expanded, 64);
+  uint8_t mlkem_seed[64];
+  BORINGSSL_keccak_squeeze(&context, mlkem_seed, 64);
+  MLKEM768_private_key_from_seed(&out_private_key->mlkem_private_key,
+                                 mlkem_seed, 64);
+
+  // X25519
+  BORINGSSL_keccak_squeeze(&context, out_private_key->x25519_private_key, 32);
+}
+
+static int xwing_parse_private_key(struct private_key *out_private_key,
+                                   CBS *in) {
+  if (!CBS_copy_bytes(in, out_private_key->seed, XWING_PRIVATE_KEY_BYTES)) {
+    return 0;
+  }
+
+  xwing_expand_private_key(out_private_key);
+  return 1;
+}
+
+static int xwing_marshal_private_key(CBB *out,
+                                     const struct private_key *private_key) {
+  return CBB_add_bytes(out, private_key->seed, XWING_PRIVATE_KEY_BYTES);
+}
+
+static void xwing_public_from_private(
+    uint8_t out_encoded_public_key[XWING_PUBLIC_KEY_BYTES],
+    const struct private_key *private_key) {
+  // ML-KEM-768
   MLKEM768_public_key mlkem_public_key;
-  MLKEM768_public_from_private(&mlkem_public_key, &mlkem_private_key);
+  MLKEM768_public_from_private(&mlkem_public_key,
+                               &private_key->mlkem_private_key);
 
   CBB cbb;
   CBB_init_fixed(&cbb, out_encoded_public_key, MLKEM768_PUBLIC_KEY_BYTES);
@@ -49,10 +85,10 @@ void XWING_public_from_private(
 
   // X25519
   X25519_public_from_private(out_encoded_public_key + MLKEM768_PUBLIC_KEY_BYTES,
-                             expanded + 64);
+                             private_key->x25519_private_key);
 }
 
-static void XWING_combiner(
+static void xwing_combiner(
     uint8_t out_shared_secret[XWING_SHARED_SECRET_BYTES],
     const uint8_t mlkem_shared_secret[MLKEM_SHARED_SECRET_BYTES],
     const uint8_t x25519_shared_secret[32], const uint8_t x25519_ciphertext[32],
@@ -71,6 +107,68 @@ static void XWING_combiner(
 
   BORINGSSL_keccak_squeeze(&context, out_shared_secret,
                            XWING_SHARED_SECRET_BYTES);
+}
+
+static int xwing_decap(uint8_t out_shared_secret[XWING_SHARED_SECRET_BYTES],
+                       const uint8_t ciphertext[XWING_CIPHERTEXT_BYTES],
+                       const struct private_key *private_key) {
+  // ML-KEM-768
+  const uint8_t *mlkem_ciphertext = ciphertext;
+  uint8_t mlkem_shared_secret[MLKEM_SHARED_SECRET_BYTES];
+  MLKEM768_decap(mlkem_shared_secret, mlkem_ciphertext,
+                 MLKEM768_CIPHERTEXT_BYTES, &private_key->mlkem_private_key);
+
+  // X25519
+  const uint8_t *x25519_ciphertext = ciphertext + MLKEM768_CIPHERTEXT_BYTES;
+
+  uint8_t x25519_public_key[32];
+  X25519_public_from_private(x25519_public_key,
+                             private_key->x25519_private_key);
+
+  uint8_t x25519_shared_secret[32];
+  if (!X25519(x25519_shared_secret, private_key->x25519_private_key,
+              x25519_ciphertext)) {
+    return 0;
+  }
+
+  // Combine the shared secrets
+  xwing_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
+                 x25519_ciphertext, x25519_public_key);
+  return 1;
+}
+
+// Public API.
+
+int XWING_parse_private_key(struct XWING_private_key *out_private_key,
+                            CBS *in) {
+  if (!xwing_parse_private_key(private_key_from_external(out_private_key),
+                               in) ||
+      CBS_len(in) != 0) {
+    return 0;
+  }
+  return 1;
+}
+
+int XWING_marshal_private_key(CBB *out,
+                              const struct XWING_private_key *private_key) {
+  return xwing_marshal_private_key(out, private_key_from_external(private_key));
+}
+
+void XWING_generate_key(uint8_t out_encoded_public_key[XWING_PUBLIC_KEY_BYTES],
+                        struct XWING_private_key *out_private_key) {
+  struct private_key *private_key = private_key_from_external(out_private_key);
+  RAND_bytes(private_key->seed, XWING_PRIVATE_KEY_BYTES);
+
+  xwing_expand_private_key(private_key);
+
+  XWING_public_from_private(out_encoded_public_key, out_private_key);
+}
+
+void XWING_public_from_private(
+    uint8_t out_encoded_public_key[XWING_PUBLIC_KEY_BYTES],
+    const struct XWING_private_key *private_key) {
+  xwing_public_from_private(out_encoded_public_key,
+                            private_key_from_external(private_key));
 }
 
 int XWING_encap(uint8_t out_ciphertext[XWING_CIPHERTEXT_BYTES],
@@ -103,7 +201,7 @@ int XWING_encap(uint8_t out_ciphertext[XWING_CIPHERTEXT_BYTES],
   MLKEM768_encap(mlkem_ciphertext, mlkem_shared_secret, &mlkem_public_key);
 
   // Combine the shared secrets
-  XWING_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
+  xwing_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
                  x25519_ciphertext, x25519_public_key);
   return 1;
 }
@@ -141,41 +239,14 @@ int XWING_encap_external_entropy(
                                       &mlkem_public_key, eseed);
 
   // Combine the shared secrets
-  XWING_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
+  xwing_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
                  x25519_ciphertext, x25519_public_key);
   return 1;
 }
 
 int XWING_decap(uint8_t out_shared_secret[XWING_SHARED_SECRET_BYTES],
                 const uint8_t ciphertext[XWING_CIPHERTEXT_BYTES],
-                const uint8_t encoded_private_key[XWING_PRIVATE_KEY_BYTES]) {
-  uint8_t expanded_seed[96];
-  BORINGSSL_keccak(expanded_seed, 96, encoded_private_key, 32,
-                   boringssl_shake256);
-
-  // ML-KEM-768
-  MLKEM768_private_key mlkem_private_key;
-  MLKEM768_private_key_from_seed(&mlkem_private_key, expanded_seed, 64);
-
-  const uint8_t *mlkem_ciphertext = ciphertext;
-  uint8_t mlkem_shared_secret[MLKEM_SHARED_SECRET_BYTES];
-  MLKEM768_decap(mlkem_shared_secret, mlkem_ciphertext,
-                 MLKEM768_CIPHERTEXT_BYTES, &mlkem_private_key);
-
-  // X25519
-  const uint8_t *x25519_ciphertext = ciphertext + MLKEM768_CIPHERTEXT_BYTES;
-  const uint8_t *x25519_private_key = expanded_seed + 64;
-
-  uint8_t x25519_public_key[32];
-  X25519_public_from_private(x25519_public_key, x25519_private_key);
-
-  uint8_t x25519_shared_secret[32];
-  if (!X25519(x25519_shared_secret, x25519_private_key, x25519_ciphertext)) {
-    return 0;
-  }
-
-  // Combine the shared secrets
-  XWING_combiner(out_shared_secret, mlkem_shared_secret, x25519_shared_secret,
-                 x25519_ciphertext, x25519_public_key);
-  return 1;
+                const struct XWING_private_key *private_key) {
+  return xwing_decap(out_shared_secret, ciphertext,
+                     private_key_from_external(private_key));
 }
