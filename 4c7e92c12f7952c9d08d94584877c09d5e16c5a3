@@ -16,6 +16,24 @@
       "message": "Am expecting this to break the CQ for 32-bit Arm. https://boringssl-review.googlesource.com/c/boringssl/+/79148 needs to have landed for a few hours first.",
       "revId": "4c7e92c12f7952c9d08d94584877c09d5e16c5a3",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efe0c20_54d29e5a",
+        "filename": "util/bot/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-07T02:57:46Z",
+      "side": 1,
+      "message": "Though the failure I actually got was not expected...",
+      "parentUuid": "050bd7b4_9d455317",
+      "revId": "4c7e92c12f7952c9d08d94584877c09d5e16c5a3",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
