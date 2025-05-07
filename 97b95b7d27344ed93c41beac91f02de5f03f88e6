@@ -1,0 +1,217 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27882d49_a0a608cf",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "This is 14KB of stack data, which may be too much. I would consider heap allocating one or both.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f6befc_b0e5a6c1",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "s/MLKEM768/XWING/",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb25a31d_afe093f9",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "CBB_add_space, rather than writing into `out_encoded_public_key` directly. Then abort if CBB_len !\u003d XWING_PUBLIC_KEY_BYTES before returning.",
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527965ad_799566d6",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "s/XWING/xwing/ (because it\u0027s not an exported function)",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb49fe9_af537b91",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "Could this function just generate the entropy with RAND_bytes and then call `XWING_encap_external_entropy`?",
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29820ed1_25a34c22",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "s/MLKEM768/XWING/",
+      "range": {
+        "startLine": 94,
+        "startChar": 37,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb3fbb6_36df4604",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "s/MLKEM768/XWING/",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 131,
+        "endChar": 45
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e28975f_6305a61f",
+        "filename": "include/openssl/xwing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "... \"the\" ...",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "23686531_587e8814",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/xwing.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// XWING_CIPHERTEXT_BYTES is the number of bytes in the X-Wing ciphertext.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55150bab_9de7a800",
+        "filename": "include/openssl/xwing.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-07T17:30:15Z",
+      "side": 1,
+      "message": "`out_encoded_private_key`.",
+      "range": {
+        "startLine": 46,
+        "startChar": 60,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
