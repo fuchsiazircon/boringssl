@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9ffc5bc0_50aff959",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-08T19:38:51Z",
+      "side": 1,
+      "message": "maybe, your call: `const size_t` to communicate that it won\u0027t change.",
+      "revId": "9d4c578fca2a93f8530676173f4bc395d2331390",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f7ea08e1_c603745d",
         "filename": "ssl/test/runner/delegated_credential_tests.go",
         "patchSetId": 1
