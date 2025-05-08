@@ -769,7 +769,8 @@ boringssl_crypto_test_sources := \
   crypto/trust_token/trust_token_test.cc \
   crypto/x509/tab_test.cc \
   crypto/x509/x509_test.cc \
-  crypto/x509/x509_time_test.cc
+  crypto/x509/x509_time_test.cc \
+  third_party/fiat/bedrock_platform_test.cc
 
 boringssl_crypto_test_data := \
   crypto/blake2/blake2b256_tests.txt \

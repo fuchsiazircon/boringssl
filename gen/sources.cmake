@@ -805,6 +805,7 @@ set(
   crypto/x509/tab_test.cc
   crypto/x509/x509_test.cc
   crypto/x509/x509_time_test.cc
+  third_party/fiat/bedrock_platform_test.cc
 )
 
 set(
