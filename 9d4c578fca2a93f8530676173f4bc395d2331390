@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d2c4de58_6049d325",
+        "filename": "ssl/test/runner/delegated_credential_tests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-08T18:19:47Z",
+      "side": 1,
+      "message": "I think we already largely cover this by saying the preference order is up to the server. Don\u0027t think we need to be more opinionated than that. If you have DCs and multiple chains, you can decide which ones are better. DCs are already a size vs signing speed tradeoff. (The usual DC deployment story is that your non-DC credential needs an RPC back to some signing oracle.)",
+      "parentUuid": "f7ea08e1_c603745d",
+      "revId": "9d4c578fca2a93f8530676173f4bc395d2331390",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a8067a7_b27aeaae",
         "filename": "ssl/test/runner/handshake_messages.go",
         "patchSetId": 1
