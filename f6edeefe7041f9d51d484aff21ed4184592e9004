@@ -16,6 +16,29 @@
       "message": "Yeah, this would have been useful to me.",
       "revId": "f6edeefe7041f9d51d484aff21ed4184592e9004",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74a4b72_7431ebbe",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-08T19:33:29Z",
+      "side": 1,
+      "message": "\"an error\" might be a little bit vague. \"The process will abort if\"...?",
+      "range": {
+        "startLine": 600,
+        "startChar": 69,
+        "endLine": 600,
+        "endChar": 77
+      },
+      "revId": "f6edeefe7041f9d51d484aff21ed4184592e9004",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
