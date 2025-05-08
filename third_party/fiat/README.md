@@ -21,3 +21,10 @@ files have been checked for functional correctness using the CryptOpt
 translation validator that is included in the Fiat-Cryptography repository.
 Correct unwinding and manual assembler-directive changes related to object-file
 conventions are validated using unit tests.
+
+# Bedrock
+
+Routines for which assembly-level optimization is not necessary are written in
+[Bedrock2](https://github.com/mit-plv/bedrock2) and tranlated to C. The file
+`bedrock_unverified_platform.c.inc` provides the platform functionality code
+thus translated expects.
