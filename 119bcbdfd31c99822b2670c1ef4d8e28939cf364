@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5c16d4_5b0ecaa7",
+        "filename": "API-CONVENTIONS.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-08T19:32:05Z",
+      "side": 1,
+      "message": "(nit: could do with rewrapping at 80 cols.)",
+      "revId": "119bcbdfd31c99822b2670c1ef4d8e28939cf364",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
