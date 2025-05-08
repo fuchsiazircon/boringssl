@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ea08e1_c603745d",
+        "filename": "ssl/test/runner/delegated_credential_tests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 14171
+      },
+      "writtenOn": "2025-05-08T16:54:14Z",
+      "side": 1,
+      "message": "Kind of a nit to ponder, I think\n\nDo we need a test in here for the non-delegated case as well where the client supports both the delegated and the non-delegated sigalg, and the server has a delegated and non-delegated credential off the same chain? (and possibly other combinations?)\n\nPresumably this would mean the server would pick according to it\u0027s preference order. and this might be a corner case worth calling out in the draft that if we were using delegated credentials they might be preferred over the regular chain even though they were bigger. (Or do we just leave the preference order as an exercise to the reader). \n\nMore or less, should we say anything in the draft about how opinionated we should be if we have received both the trust anchors and delegated credentials extension or do we let implementations decide?",
+      "revId": "9d4c578fca2a93f8530676173f4bc395d2331390",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8067a7_b27aeaae",
+        "filename": "ssl/test/runner/handshake_messages.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 14171
+      },
+      "writtenOn": "2025-05-08T16:54:14Z",
+      "side": 1,
+      "message": "Heh.. this was the test I was waiting to write  😊",
+      "revId": "9d4c578fca2a93f8530676173f4bc395d2331390",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
