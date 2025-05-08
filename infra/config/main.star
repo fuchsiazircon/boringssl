@@ -190,6 +190,25 @@ def cq_builder(
         includable_only = not cq_enabled,
     )
 
+def clang_tidy_boringssl_tryjob():
+    """Adds a tryjob that runs clang tidy on new patchset upload."""
+    luci.cq_tryjob_verifier(
+        cq_group = "main-cq",
+        builder = "chromium:try/tricium-clang-tidy",
+        owner_whitelist = "project-boringssl-tryjob-access",
+        experiment_percentage = 100,
+        disable_reuse = True,
+        mode_allowlist = [cq.MODE_NEW_PATCHSET_RUN],
+        location_filters = [
+            cq.location_filter(path_regexp = r".+\.h"),
+            cq.location_filter(path_regexp = r".+\.c"),
+            cq.location_filter(path_regexp = r".+\.cc"),
+            cq.location_filter(path_regexp = r".+\.cpp"),
+        ],
+    )
+
+clang_tidy_boringssl_tryjob()
+
 def both_builders(
         name,
         host,
