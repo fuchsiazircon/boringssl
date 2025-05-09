@@ -39,6 +39,30 @@
       },
       "revId": "f6edeefe7041f9d51d484aff21ed4184592e9004",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a6bb92_01f9a17b",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-09T03:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74a4b72_7431ebbe",
+      "range": {
+        "startLine": 600,
+        "startChar": 69,
+        "endLine": 600,
+        "endChar": 77
+      },
+      "revId": "f6edeefe7041f9d51d484aff21ed4184592e9004",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
