@@ -16,6 +16,57 @@
       "message": "https://developers.cloudflare.com/support/disruptive-maintenance/",
       "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82070b8a_54bd053e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:41:37Z",
+      "side": 1,
+      "message": "Mildly sad to add to this list but meh, whatever. MSVC\u0027s warnings are pretty aggressive.",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d71e48f_38671394",
+        "filename": "third_party/fiat/bedrock_polyfill_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:41:37Z",
+      "side": 1,
+      "message": "Is it intended that we don\u0027t have a value barrier here yet?\n\nEdit: Ah, I see there\u0027s a second file with these functions. Am I right that this is the synthesized reference implementation, while the other is the file we\u0027d actually be aiming to use?\n\nDon\u0027t suppose we could have some notes somewhere to clarify this? E.g. maybe some notes in the README to clarify the convention, and perhaps a comment in the unverified files to explain the setup?",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da269d78_49feefec",
+        "filename": "third_party/fiat/bedrock_polyfill_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:41:37Z",
+      "side": 1,
+      "message": "Is it intended that this doesn\u0027t call our constant-time declassification things yet?\n\nEdit: See above.",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
