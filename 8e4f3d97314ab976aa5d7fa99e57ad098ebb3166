@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5c4123_12e67a41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "Mind saying a little bit about how this change relates to your overall plans here?",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d49c09de_0b0abc4f",
@@ -65,6 +82,97 @@
       "writtenOn": "2025-05-13T01:41:37Z",
       "side": 1,
       "message": "Is it intended that this doesn\u0027t call our constant-time declassification things yet?\n\nEdit: See above.",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f22274_e3efe7b3",
+        "filename": "third_party/fiat/bedrock_unverified_bareminimum.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "What\u0027s the relationship between this file and `bedrock_unverified_platform.c.inc`?",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06575026_e05c5cc5",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "```suggestion\n// These are preprocessor macros so that they don\u0027t affect debug line numbers.\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a912638a_02c582fd",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "Hmm. Elsewhere we\u0027ve just been using `memcpy` and assumed the compiler is good enough at optimizing. Have you been finding it hasn\u0027t?",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232141af_3c1d1a38",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "This file is all handwritten, right? Does it make sense to clang-format it all? I guess absent another convention to work with, BoringSSL\u0027s existing one seems as fine as anyway.",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936041d2_9a12e899",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T01:52:10Z",
+      "side": 1,
+      "message": "What\u0027s the perf difference here? (Wondering if we should also put together Arm versions. I can test something on my Macbook if you don\u0027t have an Arm chip readily available.)\n\nEdit: Hahaha. Well this change seems to be faster than the old fiat on my Mac, though I didn\u0027t check if it got un-constant-timed or anything.",
       "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
