@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "32aef9e6_69c57510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T17:20:51Z",
+      "side": 1,
+      "message": "This impacts more than just the default PKCS#8 encryption, but also PKCS#12 creation, in both the encryption portion and the MAC portion. We also like to include an \"Update-Note\" to flag any potentially risky changes. Perhaps:\n\n\u003e Currently, PKCS#8 and PKCS#12 encryption use a salt length of 8 bytes (64 bits) when no salt length is specified. Increase this default to 16 bytes (128 bits), as recommended by NIST SP 800-132.\n\u003e\n\u003e Update-Note: PKCS8_encrypt and PKCS8_marshal_encrypted_private_key will now, if no salt length is specified, default to a salt length of 16 bytes. PKCS12_create will use a salt length of 16 bytes for both encryption and the MAC.",
+      "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "369ebc74_e224ac29",
@@ -66,6 +83,40 @@
       "writtenOn": "2025-05-10T17:27:15Z",
       "side": 1,
       "message": "Adding Adam.",
+      "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b545088_7297a87f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T17:20:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f44e621_761acff3",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T17:20:51Z",
+      "side": 1,
+      "message": "See notes in https://crbug.com/416889523#comment3 but tl;dr I think this is fine.",
       "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
