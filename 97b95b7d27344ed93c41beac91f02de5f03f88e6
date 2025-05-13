@@ -212,6 +212,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7253a0_72a16612",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-05-13T11:07:43Z",
+      "side": 1,
+      "message": "Adam\u0027s suggestion is fine and preferred as it helps test vector coverage. Adding a clarification: https://github.com/dconnolly/draft-connolly-cfrg-xwing-kem/pull/32\n\nThere is one minor thing: for some RNGs such as NIST\u0027s DRBG for their KATs we have random(64) ≠ concat(random(32),random(32)), but I don\u0027t see how that would bite here.",
+      "parentUuid": "b9486291_af296bda",
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29820ed1_25a34c22",
