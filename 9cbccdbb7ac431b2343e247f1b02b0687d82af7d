@@ -119,6 +119,24 @@
       "message": "See notes in https://crbug.com/416889523#comment3 but tl;dr I think this is fine.",
       "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "735ca80a_32c62458",
+        "filename": "crypto/pkcs8/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-13T17:28:58Z",
+      "side": 1,
+      "message": "Related change: https://boringssl-review.googlesource.com/c/boringssl/+/79287",
+      "parentUuid": "6f44e621_761acff3",
+      "revId": "9cbccdbb7ac431b2343e247f1b02b0687d82af7d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
