@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2569df3_08a95034",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:15Z",
+      "side": 1,
+      "message": "sizeof(inout_private_key-\u003eseed)",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a86a8ec_7e63c658",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:15Z",
+      "side": 1,
+      "message": "sizeof(out_private_key-\u003eseed)",
+      "range": {
+        "startLine": 60,
+        "startChar": 49,
+        "endLine": 60,
+        "endChar": 72
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73bfa61_e7cccb19",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:15Z",
+      "side": 1,
+      "message": "sizeof(private_key-\u003eseed)",
+      "range": {
+        "startLine": 70,
+        "startChar": 47,
+        "endLine": 70,
+        "endChar": 70
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e20fba_ee77020a",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:15Z",
+      "side": 1,
+      "message": "sizeof(private_key-\u003eseed)",
+      "range": {
+        "startLine": 152,
+        "startChar": 32,
+        "endLine": 152,
+        "endChar": 55
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
