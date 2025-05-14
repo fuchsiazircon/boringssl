@@ -16,6 +16,23 @@
       "message": "I agree with the proposed update-note, it is the correct assement of impact and change.",
       "revId": "7c4d53729203672f1daeeb08443da4669c5ebcb9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1659b01_c4af18a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T16:46:16Z",
+      "side": 1,
+      "message": "Stamping for external contributor.",
+      "revId": "7c4d53729203672f1daeeb08443da4669c5ebcb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
