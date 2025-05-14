@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18d0ca9_d6255bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4056340
+      },
+      "writtenOn": "2025-05-14T12:41:23Z",
+      "side": 1,
+      "message": "I agree with the proposed update-note, it is the correct assement of impact and change.",
+      "revId": "7c4d53729203672f1daeeb08443da4669c5ebcb9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
