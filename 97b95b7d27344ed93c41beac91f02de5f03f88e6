@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e826a2a3_e4157618",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:08Z",
+      "side": 1,
+      "message": "Yes, that certainly helps a bunch. You don\u0027t need to merge them, but we\u0027ll try and land them together.",
+      "parentUuid": "bff06ddb_7c992525",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2f6befc_b0e5a6c1",
@@ -267,6 +291,30 @@
       "side": 1,
       "message": "Given that the encoded public key is a concatenation of the ML-KEM-768 and X25519 public keys, why should parsing of the ML-KEM-768 public key have access to the X25519 bytes? Or did you mean combining `CBS_init` with `CBS_get_bytes` etc. to split the input buffer?",
       "parentUuid": "29820ed1_25a34c22",
+      "range": {
+        "startLine": 94,
+        "startChar": 37,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "97b95b7d27344ed93c41beac91f02de5f03f88e6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a430d8d0_53d05297",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-14T17:48:08Z",
+      "side": 1,
+      "message": "I mean that this limit is a safety limit: the buffer is XWING_PUBLIC_KEY_BYTES-bytes long. If that were ever less than MLKEM768_PUBILC_KEY_BYTES, that would be a screw up, but it should cause errors, not invalid memory accesses.\n\n(Now applies in `XWING_encap_external_entropy` rather than here.)",
+      "parentUuid": "a2af27ed_315c256d",
       "range": {
         "startLine": 94,
         "startChar": 37,
