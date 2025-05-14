@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b1c6e5_ae2d5469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4056340
+      },
+      "writtenOn": "2025-05-14T12:34:15Z",
+      "side": 1,
+      "message": "Yes yes yes \"const uint8_t salt[8]\" is so much better, because in reality this is what it has to be here. And also, static analysis will be able to pick this up better.\n\nAlso, removing a duplicate define is also very useful, as it was confusing to understand how the two constants are defined separately and used separately with a different underlying meaning.",
+      "revId": "89973806bc2ef652189e157f2736a7d32229c404",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
