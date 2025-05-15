@@ -22,6 +22,30 @@
       },
       "revId": "5f61df0422d6fb096d57b129657c5055c45be750",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4133c20_8501caec",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-15T14:48:45Z",
+      "side": 1,
+      "message": "Done, and also applied this `sizeof` pattern in other places where it made sense.",
+      "parentUuid": "fa593044_9ffc644d",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "5f61df0422d6fb096d57b129657c5055c45be750",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
