@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e8bb40_909208ab",
+        "filename": "crypto/fipsmodule/bn/asm/bn-586.pl",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-15T23:13:02Z",
+      "side": 1,
+      "message": "Yes. I\u0027ve updated the docs to say we do that. It\u0027s fine because this addition will never overflow in the one place we use it.\n\nProbably a more generally useful function would return the carry but... meh.",
+      "parentUuid": "21848d10_b749547c",
+      "revId": "3554435fae4ccdb79dcf3b4174b6f21dc4ced6de",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a847f7b1_dfcceb80",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-15T21:39:31Z",
       "side": 1,
       "message": "Does this need to be `\u0026r`? Unsure, but it\u0027s written before %3 is read.",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "3554435fae4ccdb79dcf3b4174b6f21dc4ced6de",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1824ab16_751c5235",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-gcc.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-15T23:13:02Z",
+      "side": 1,
+      "message": "What a mess. Made this moot by just removing `%3` and using a `$0` literal in the asm string. See also https://boringssl-review.googlesource.com/c/boringssl/+/79387",
+      "parentUuid": "a847f7b1_dfcceb80",
       "range": {
         "startLine": 116,
         "startChar": 16,
