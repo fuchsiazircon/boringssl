@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d4485b_139977cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16951
+      },
+      "writtenOn": "2025-05-15T22:47:46Z",
+      "side": 1,
+      "message": "I think you will also need to include boringssl [here](https://source.chromium.org/chromium/chromium/src/+/main:infra/config/subprojects/chromium/try.star;l\u003d46;drc\u003d9cf2c6ac7b7a57592099dbfedbeb99db8be8d68e) so that to allow boringssl project to trigger the clang tidy builder defined in chromium project.",
+      "revId": "d705cb064ae0c698f4f3714515ed64676993cce5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6215deb0_50e6628f",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16951
+      },
+      "writtenOn": "2025-05-15T22:47:46Z",
+      "side": 1,
+      "message": "Can you execute this script to regenerate the config?",
+      "revId": "d705cb064ae0c698f4f3714515ed64676993cce5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5315c1c6_f4fe9691",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 16951
+      },
+      "writtenOn": "2025-05-15T22:47:46Z",
+      "side": 1,
+      "message": "I would just call luci.cq_tryjob_verifier instead of defining a function for it.",
+      "fixSuggestions": [
+        {
+          "fixId": "f98da5fb_d8966569",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/config/main.star",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 211,
+                "endChar": 0
+              },
+              "replacement": "luci.cq_tryjob_verifier(\n    cq_group \u003d \"main-cq\",\n    builder \u003d \"chromium:try/tricium-clang-tidy\",\n    owner_whitelist \u003d \"project-boringssl-tryjob-access\",\n    experiment_percentage \u003d 100,\n    disable_reuse \u003d True,\n    mode_allowlist \u003d [cq.MODE_NEW_PATCHSET_RUN],\n    location_filters \u003d [\n        cq.location_filter(path_regexp \u003d r\".+\\.h\"),\n        cq.location_filter(path_regexp \u003d r\".+\\.c\"),\n        cq.location_filter(path_regexp \u003d r\".+\\.cc\"),\n        cq.location_filter(path_regexp \u003d r\".+\\.cpp\"),\n    ],\n)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d705cb064ae0c698f4f3714515ed64676993cce5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
