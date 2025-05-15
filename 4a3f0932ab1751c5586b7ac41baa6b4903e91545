@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed31334_8c693fea",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-15T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2569df3_08a95034",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a86a8ec_7e63c658",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T17:48:15Z",
       "side": 1,
       "message": "sizeof(out_private_key-\u003eseed)",
+      "range": {
+        "startLine": 60,
+        "startChar": 49,
+        "endLine": 60,
+        "endChar": 72
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834c829a_c44fa4d2",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-15T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a86a8ec_7e63c658",
       "range": {
         "startLine": 60,
         "startChar": 49,
@@ -70,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd77879_1cfbca53",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-15T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73bfa61_e7cccb19",
+      "range": {
+        "startLine": 70,
+        "startChar": 47,
+        "endLine": 70,
+        "endChar": 70
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e20fba_ee77020a",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-05-14T17:48:15Z",
       "side": 1,
       "message": "sizeof(private_key-\u003eseed)",
+      "range": {
+        "startLine": 152,
+        "startChar": 32,
+        "endLine": 152,
+        "endChar": 55
+      },
+      "revId": "4a3f0932ab1751c5586b7ac41baa6b4903e91545",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a79a5b_5f061ff5",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-15T14:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e20fba_ee77020a",
       "range": {
         "startLine": 152,
         "startChar": 32,
