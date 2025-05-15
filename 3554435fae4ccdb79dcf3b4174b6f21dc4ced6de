@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21848d10_b749547c",
+        "filename": "crypto/fipsmodule/bn/asm/bn-586.pl",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-15T21:39:31Z",
+      "side": 1,
+      "message": "I assume that it\u0027s ok that the final carry is dropped.",
+      "revId": "3554435fae4ccdb79dcf3b4174b6f21dc4ced6de",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a847f7b1_dfcceb80",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-gcc.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-15T21:39:31Z",
+      "side": 1,
+      "message": "Does this need to be `\u0026r`? Unsure, but it\u0027s written before %3 is read.",
+      "range": {
+        "startLine": 116,
+        "startChar": 16,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "3554435fae4ccdb79dcf3b4174b6f21dc4ced6de",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8534d470_11183f8e",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-gcc.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-15T21:39:31Z",
+      "side": 1,
+      "message": "again, I assume dropping `carry` at the end is fine because of bounds.",
+      "revId": "3554435fae4ccdb79dcf3b4174b6f21dc4ced6de",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
