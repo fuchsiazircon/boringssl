@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cd8aef_5848bcd8",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-16T14:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20889c14_ae53ae77",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "05147ad8b8295a52cfa10e7f1eaa4409cf4ba17e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2ca570_e952f0ce",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-15T18:27:23Z",
       "side": 1,
       "message": "The return value should be checked. Also, it\u0027s not a terrible idea to assume that callers of this function might omit a return value check. Thus failure cases could be a `goto err` where `err:` does `RAND_bytes(out_shared_secret, XWING_SHARED_SECRET_BYTES)`.",
+      "revId": "05147ad8b8295a52cfa10e7f1eaa4409cf4ba17e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387998f8_91c5b9b9",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-16T14:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2ca570_e952f0ce",
       "revId": "05147ad8b8295a52cfa10e7f1eaa4409cf4ba17e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
