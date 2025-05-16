@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e2ec7_77dad483",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-gcc.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-16T03:12:09Z",
+      "side": 1,
+      "message": "Isn\u0027t this also written before all inputs are read? (And below.)",
+      "range": {
+        "startLine": 267,
+        "startChar": 30,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "896e361cc8f9b06b1f3adfa6741e7ccd17760365",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
