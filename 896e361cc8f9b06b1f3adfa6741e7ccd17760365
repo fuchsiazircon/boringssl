@@ -22,6 +22,30 @@
       },
       "revId": "896e361cc8f9b06b1f3adfa6741e7ccd17760365",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb457a38_a7aa9f38",
+        "filename": "crypto/fipsmodule/bn/asm/x86_64-gcc.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-16T18:03:48Z",
+      "side": 1,
+      "message": "It\u0027s written before `%2` is read, but `%2` is an \"output operand\" with an in/out \"constraint modifier\". GCC\u0027s documentation only says you need earlyclobber if you clobber before reading an \"input operand\". (The syntax is `__asm__(AssemblerTemplate : OutputOperands : InputOperands : Clobbers)`.)\n\nIt\u0027s somewhat splitting hairs with their terminology, but I suspect that is actually the intended interpretation. The compiler cannot alias `%1` and `%2` because it\u0027s never allowed to alias two outputs. It can only alias inputs with each other and inputs with outputs.\n\nSo I believe, with `%5` removed, only `%0` needs earlyclobber to protect `%4`.",
+      "parentUuid": "d01e2ec7_77dad483",
+      "range": {
+        "startLine": 267,
+        "startChar": 30,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "896e361cc8f9b06b1f3adfa6741e7ccd17760365",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
