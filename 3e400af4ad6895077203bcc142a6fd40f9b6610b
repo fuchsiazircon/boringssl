@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e76f9e_cdb65e29",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-19T19:01:07Z",
+      "side": 1,
+      "message": "Good point. Gosh it\u0027s a terrible function. Done.",
+      "parentUuid": "d4d7d2b9_8caf71ea",
+      "revId": "3e400af4ad6895077203bcc142a6fd40f9b6610b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5bf6169_f76c7b6f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-19T15:59:42Z",
       "side": 1,
       "message": "Probably prudent to check for `fork` failing.\n\nAlternatively, we could just pull `handle_cpu_env` into a header file, probably renamed for name collisions, and unit test that function.",
+      "revId": "3e400af4ad6895077203bcc142a6fd40f9b6610b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0facfd99_41f02f40",
+        "filename": "crypto/crypto_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-19T19:01:07Z",
+      "side": 1,
+      "message": "Added ASSERT for fork(). I\u0027ve kept it as-is because it\u0027s a broader test as-is, and hopefully captures what `rr` needs in its entirety.",
+      "parentUuid": "a5bf6169_f76c7b6f",
       "revId": "3e400af4ad6895077203bcc142a6fd40f9b6610b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
