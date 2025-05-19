@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d7d2b9_8caf71ea",
+        "filename": "crypto/cpu_intel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-19T15:59:42Z",
+      "side": 1,
+      "message": "Existing issues (no opinions on whether we do it in this CL or separately), but `strtoull` might also overflow. Error-handling for that one is atrocious. I think you need to set `errno \u003d 0` (in case a previous function failed) before calling it, and then check if `errno \u003d\u003d ERANGE` afterwards.\n\nhttps://en.cppreference.com/w/cpp/string/byte/strtoul\n\nProbably should also `static_assert(sizeof(unsigned long long) \u003d\u003d sizeof(uint64_t));` because we really want a `uint64_t` here.\n\n(Or we decide `strtoull` is too hard to use and write our own function to peel a hex/decimal integer off a `CBS` or `Span`. In that case, we could probably split by colon in the caller and then this function doesn\u0027t need to know about that.)",
+      "revId": "3e400af4ad6895077203bcc142a6fd40f9b6610b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bf6169_f76c7b6f",
+        "filename": "crypto/crypto_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-19T15:59:42Z",
+      "side": 1,
+      "message": "Probably prudent to check for `fork` failing.\n\nAlternatively, we could just pull `handle_cpu_env` into a header file, probably renamed for name collisions, and unit test that function.",
+      "revId": "3e400af4ad6895077203bcc142a6fd40f9b6610b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
