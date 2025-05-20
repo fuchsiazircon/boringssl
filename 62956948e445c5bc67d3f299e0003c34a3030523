@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd02f20e_a4395112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-20T21:31:20Z",
+      "side": 1,
+      "message": "Fascinating. This change seems to have caused some random internal test of ours to fail. I\u0027m still trying to figure out what\u0027s going on, so I\u0027m not sure yet if there\u0027s some actual compatibility issue with 8-byte salts, or if the test is just doing something ridiculous.",
+      "revId": "62956948e445c5bc67d3f299e0003c34a3030523",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
