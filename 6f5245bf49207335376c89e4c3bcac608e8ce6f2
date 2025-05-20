@@ -34,6 +34,24 @@
       ],
       "revId": "6f5245bf49207335376c89e4c3bcac608e8ce6f2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2d5f19_2146ff92",
+        "filename": "crypto/crypto_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-20T20:41:15Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2bcaefa7_2df2c477",
+      "revId": "6f5245bf49207335376c89e4c3bcac608e8ce6f2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
