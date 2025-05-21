@@ -34,6 +34,23 @@
       "parentUuid": "fd02f20e_a4395112",
       "revId": "62956948e445c5bc67d3f299e0003c34a3030523",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bbe2b9_efe22bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4056340
+      },
+      "writtenOn": "2025-05-21T01:25:32Z",
+      "side": 1,
+      "message": "In ruby OpenSSL, there are codepaths that assume that generated salt will be 8 bytes and assert on that. And they do test to generate a key and verify it is the one that got generated. In such cases does passing in explicit salt length of 8 fix it? Or does updating expectations fix it? Is the API used for decryption, instead of encryption? Similarly try to use static code analysis in case salt is used to encode info and usage key types as old RFCs suggested one can do.\n\nAlso I am happy to help out, and happy to sign NDA in addition to CLAs I have signed for all of your projects, or have a contract through my own limited company for a token $1. I mean there is a tonne of my code running everywhere at Google as I have maintained too many things over the years, and I am good at cryptic old code and patching it.",
+      "revId": "62956948e445c5bc67d3f299e0003c34a3030523",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
