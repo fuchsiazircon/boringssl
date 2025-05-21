@@ -86,6 +86,24 @@
       "message": "Cc kees",
       "revId": "62956948e445c5bc67d3f299e0003c34a3030523",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfcdc569_4cf0b6da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-21T13:27:01Z",
+      "side": 1,
+      "message": "Hehe, thanks for the offer! It\u0027s alright, as far as I can tell, this project isn\u0027t even using PKCS#8 or PKCS#12 encryption at all and something truly baffling is going on. (The way they\u0027re building things is... truly cursed.) I\u0027m still not sure what, but I suspect this is just nonsense and not any indication of compatibility concerns with 16-byte salts. 😊",
+      "parentUuid": "2c829e6d_8232ddda",
+      "revId": "62956948e445c5bc67d3f299e0003c34a3030523",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
