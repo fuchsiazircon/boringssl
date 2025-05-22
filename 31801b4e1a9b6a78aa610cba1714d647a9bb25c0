@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0751c04e_2985e49a",
+        "filename": "crypto/xwing/xwing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-22T17:31:36Z",
+      "side": 1,
+      "message": "One of these days, I want to add `bssl::Span\u003cT, N\u003e` with all the static-length methods on it. It\u0027s a bit tedious to implement it all, but we work with fixed-width things very often.",
+      "revId": "31801b4e1a9b6a78aa610cba1714d647a9bb25c0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
