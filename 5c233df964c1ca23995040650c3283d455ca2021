@@ -86,6 +86,24 @@
       "parentUuid": "bfc3f157_101701c6",
       "revId": "5c233df964c1ca23995040650c3283d455ca2021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28685aee_9a68d651",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-22T18:24:54Z",
+      "side": 1,
+      "message": "I mean that if I have a 100GB file to sign, then I can do so incrementally with this change. When it comes to verifying that signature though, there\u0027s no MLDSA65_verify_message_representative here. Is that fundamental, or just not done?",
+      "parentUuid": "cb5231b8_76842da8",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
