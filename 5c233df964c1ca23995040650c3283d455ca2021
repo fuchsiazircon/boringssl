@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb5d4ec9_734fa393",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 15796
+      },
+      "writtenOn": "2025-05-22T18:21:39Z",
+      "side": 1,
+      "message": "The idea is that you run one part of the API locally and the other part of the API on a remote server. In the end, this is the same as the API we currently have for prehashed ECDSA/RSA, just that it is a bit less obvious there: The sign_init/update/finalize functions are the SHA2 init/update/finalize functions, and sign_message_representative is sign_digest.\n\nIn the end, sign_init/update/finalize only compute a SHAKE256 hash in a specific format, which depends on the public key: SHAKE256(SHAKE256(pk, 64) || len(ctx) || ctx || message, 64), and the sign_message_representative is the actual ML-DSA code, save for line 6.\n\nI\u0027ve drafted a paper on why that is secure, that I desperately need to find the time to finish pushing through the publication process.",
+      "parentUuid": "74feb499_885de2b0",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfc3f157_101701c6",
         "filename": "include/openssl/mldsa.h",
         "patchSetId": 11
@@ -48,6 +66,24 @@
       "writtenOn": "2025-05-22T16:30:45Z",
       "side": 1,
       "message": "Is incremental verification a todo, or unwise for some reason?",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5231b8_76842da8",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 15796
+      },
+      "writtenOn": "2025-05-22T18:21:39Z",
+      "side": 1,
+      "message": "Not sure I understand what you mean by incremental verification, you can sign the same message representative multiple times (resulting in either the same signature when in deterministic mode, or random signatures when in non-deterministic mode) and you can clone the hash state, add more stuff, finalize and sign those if you wish, both are perfectly secure, since really ML-DSA only operates on the mu value to begin with for all its security guarantees, and mu is always fully deterministic.",
+      "parentUuid": "bfc3f157_101701c6",
       "revId": "5c233df964c1ca23995040650c3283d455ca2021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
