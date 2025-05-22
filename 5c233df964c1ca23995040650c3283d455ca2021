@@ -104,6 +104,24 @@
       "parentUuid": "cb5231b8_76842da8",
       "revId": "5c233df964c1ca23995040650c3283d455ca2021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ae5872_fe2c07c3",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 15796
+      },
+      "writtenOn": "2025-05-22T18:27:20Z",
+      "side": 1,
+      "message": "Ah. That\u0027s just not done.\n\nPeople keep asking about prehashing for oracles, but I think it might be worthwhile to have the same API for verifying, potentially with the compute message representative and verify functions merged, since there is no reason to do them remotely, as you already need the public key to compute mu.",
+      "parentUuid": "28685aee_9a68d651",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
