@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65224dd_2f1c9b7e",
+        "filename": "crypto/fipsmodule/keccak/internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-22T16:30:45Z",
+      "side": 1,
+      "message": "`: int32_t` on this enum and the following since the code now requires this.",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74feb499_885de2b0",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-22T16:30:45Z",
+      "side": 1,
+      "message": "What\u0027s the utility in having the interface expose the representative and making them pass it back into `sign_message_representative`?",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc3f157_101701c6",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-22T16:30:45Z",
+      "side": 1,
+      "message": "Is incremental verification a todo, or unwise for some reason?",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
