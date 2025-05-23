@@ -140,6 +140,24 @@
       "parentUuid": "28685aee_9a68d651",
       "revId": "5c233df964c1ca23995040650c3283d455ca2021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156c5aa3_c108eb96",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-05-23T16:44:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it needs to be done in this CL. However, I think we\u0027ll want it eventually, and thus functions added in this CL should be written with it in mind. I.e. computing a message rep isn\u0027t signing-specific and the naming of the functions should reflect that.",
+      "parentUuid": "70ae5872_fe2c07c3",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
