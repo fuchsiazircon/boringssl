@@ -44,6 +44,17 @@ struct env_md_st {
   // final completes the hash and writes |md_size| bytes of digest to |out|.
   void (*final)(EVP_MD_CTX *ctx, uint8_t *out);
 
+  // to_block_state copies the block-aligned internal state to |out|. It returns
+  // one on success and zero if there is partial block data remaining. |out|
+  // must have at least |EVP_MAX_MD_BLOCK_STATE_LEN| bytes of space.
+  int (*to_block_state)(const EVP_MD_CTX *ctx, uint8_t *out);
+
+  // from_block_state restores the internal state from |block_state|, which was
+  // previously saved with |to_block_state|. |blocks_processed| indicates the
+  // number of complete blocks that were processed to reach this state.
+  void (*from_block_state)(EVP_MD_CTX *ctx, const uint8_t *block_state,
+                           uint64_t blocks_processed);
+
   // block_size contains the hash's native block size.
   unsigned block_size;
 
@@ -63,6 +74,24 @@ struct evp_md_pctx_ops {
   // to be copied.
   EVP_PKEY_CTX *(*dup)(EVP_PKEY_CTX *pctx);
 };
+
+// EVP_MAX_MD_BLOCK_STATE_LEN is the largest digest block state size supported,
+// in bytes. This is the size needed to store a hash function's internal state
+// when it has processed an whole number of blocks.
+#define EVP_MAX_MD_BLOCK_STATE_LEN 64
+
+// EVP_MD_CTX_to_block_state saves the block-aligned state of |ctx| to |out|.
+// This function will fail if |ctx| has any partial block data remaining.
+// It returns one on success and zero on failure.
+int EVP_MD_CTX_to_block_state(const EVP_MD_CTX *ctx,
+                              uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]);
+
+// EVP_MD_CTX_from_block_state restores |ctx| from a block state previously
+// saved with |EVP_MD_CTX_to_block_state|. |blocks_processed| is
+// the number of complete blocks that were processed to reach this state.
+void EVP_MD_CTX_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed);
 
 
 #if defined(__cplusplus)

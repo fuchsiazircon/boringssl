@@ -222,10 +222,31 @@ static void blake2b256_final(EVP_MD_CTX *ctx, uint8_t *md) {
   BLAKE2B256_Final(md, reinterpret_cast<BLAKE2B_CTX *>(ctx->md_data));
 }
 
+static int blake2b256_to_block_state(const EVP_MD_CTX *ctx,
+                                     uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  // Not supported because BLAKE2 can't process a block without knowing whether
+  // it's the final block. But also this is useless for BLAKE2 because you
+  // don't need HMAC with any of the SHA-3 submissions.
+  return 0;
+}
+
+static void blake2b256_from_block_state(EVP_MD_CTX *ctx,
+                                        const uint8_t *block_state,
+                                        uint64_t blocks_processed) {
+  abort();
+}
+
 static const EVP_MD evp_md_blake2b256 = {
-    NID_undef,       BLAKE2B256_DIGEST_LENGTH, 0,
-    blake2b256_init, blake2b256_update,        blake2b256_final,
-    BLAKE2B_CBLOCK,  sizeof(BLAKE2B_CTX),
+    NID_undef,                    // type
+    BLAKE2B256_DIGEST_LENGTH,     // md_size
+    0,                            // flags
+    blake2b256_init,              // init
+    blake2b256_update,            // update
+    blake2b256_final,             // final
+    blake2b256_to_block_state,    // to_block_state
+    blake2b256_from_block_state,  // from_block_state
+    BLAKE2B_CBLOCK,               // block_size
+    sizeof(BLAKE2B_CTX),          // ctx_size
 };
 
 const EVP_MD *EVP_blake2b256(void) { return &evp_md_blake2b256; }
@@ -246,15 +267,40 @@ static void md4_final(EVP_MD_CTX *ctx, uint8_t *out) {
   BSSL_CHECK(MD4_Final(out, reinterpret_cast<MD4_CTX *>(ctx->md_data)));
 }
 
+static int md4_to_block_state(const EVP_MD_CTX *ctx,
+                              uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const MD4_CTX *md4_ctx = reinterpret_cast<const MD4_CTX *>(ctx->md_data);
+  if (md4_ctx->num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(md4_ctx->h) <= EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, md4_ctx->h, sizeof(md4_ctx->h));
+  return 1;
+}
+
+static void md4_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  MD4_CTX *md4_ctx = reinterpret_cast<MD4_CTX *>(ctx->md_data);
+
+  OPENSSL_memcpy(md4_ctx->h, block_state, sizeof(md4_ctx->h));
+  md4_ctx->Nl = (uint32_t)(blocks_processed << 9);
+  md4_ctx->Nh = (uint32_t)(blocks_processed >> 23);
+  md4_ctx->num = 0;
+}
+
 static const EVP_MD evp_md_md4 = {
-    NID_md4,            //
-    MD4_DIGEST_LENGTH,  //
-    0,
-    md4_init,
-    md4_update,
-    md4_final,
-    64,
-    sizeof(MD4_CTX),
+    NID_md4,               // type
+    MD4_DIGEST_LENGTH,     // md_size
+    0,                     // flags
+    md4_init,              // init
+    md4_update,            // update
+    md4_final,             // final
+    md4_to_block_state,    // to_block_state
+    md4_from_block_state,  // from_block_state
+    64,                    // block_size
+    sizeof(MD4_CTX),       // ctx_size
 };
 
 const EVP_MD *EVP_md4(void) { return &evp_md_md4; }
@@ -275,9 +321,40 @@ static void md5_final(EVP_MD_CTX *ctx, uint8_t *out) {
   BSSL_CHECK(MD5_Final(out, reinterpret_cast<MD5_CTX *>(ctx->md_data)));
 }
 
+static int md5_to_block_state(const EVP_MD_CTX *ctx,
+                              uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const MD5_CTX *md5_ctx = reinterpret_cast<const MD5_CTX *>(ctx->md_data);
+  if (md5_ctx->num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(md5_ctx->h) <= EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, md5_ctx->h, sizeof(md5_ctx->h));
+  return 1;
+}
+
+static void md5_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  MD5_CTX *md5_ctx = reinterpret_cast<MD5_CTX *>(ctx->md_data);
+  OPENSSL_memcpy(md5_ctx->h, block_state, sizeof(md5_ctx->h));
+
+  md5_ctx->Nl = (uint32_t)(blocks_processed << 9);
+  md5_ctx->Nh = (uint32_t)(blocks_processed >> 23);
+  md5_ctx->num = 0;
+}
+
 static const EVP_MD evp_md_md5 = {
-    NID_md5,    MD5_DIGEST_LENGTH, 0,  md5_init,
-    md5_update, md5_final,         64, sizeof(MD5_CTX),
+    NID_md5,               // type
+    MD5_DIGEST_LENGTH,     // md_size
+    0,                     // flags
+    md5_init,              // init
+    md5_update,            // update
+    md5_final,             // final
+    md5_to_block_state,    // to_block_state
+    md5_from_block_state,  // from_block_state
+    64,                    // block_size
+    sizeof(MD5_CTX),       // ctx_size
 };
 
 const EVP_MD *EVP_md5(void) { return &evp_md_md5; }
@@ -308,15 +385,50 @@ static void md5_sha1_final(EVP_MD_CTX *md_ctx, uint8_t *out) {
              SHA1_Final(out + MD5_DIGEST_LENGTH, &ctx->sha1));
 }
 
+static int md5_sha1_to_block_state(const EVP_MD_CTX *md_ctx,
+                                   uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const MD5_SHA1_CTX *ctx =
+      reinterpret_cast<const MD5_SHA1_CTX *>(md_ctx->md_data);
+  if (ctx->md5.num != 0 || ctx->sha1.num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(ctx->md5.h) + sizeof(ctx->sha1.h) <
+                EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, ctx->md5.h, sizeof(ctx->md5.h));
+  OPENSSL_memcpy(out + sizeof(ctx->md5.h), ctx->sha1.h, sizeof(ctx->sha1.h));
+  return 1;
+}
+
+static void md5_sha1_from_block_state(
+    EVP_MD_CTX *md_ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  MD5_SHA1_CTX *ctx = reinterpret_cast<MD5_SHA1_CTX *>(md_ctx->md_data);
+  OPENSSL_memcpy(ctx->md5.h, block_state, sizeof(ctx->md5.h));
+  OPENSSL_memcpy(ctx->sha1.h, block_state + sizeof(ctx->md5.h),
+                 sizeof(ctx->sha1.h));
+
+  uint32_t bits_low = (uint32_t)(blocks_processed << 9);
+  uint32_t bits_high = (uint32_t)(blocks_processed >> 23);
+  ctx->md5.Nl = bits_low;
+  ctx->md5.Nh = bits_high;
+  ctx->sha1.Nl = bits_low;
+  ctx->sha1.Nh = bits_high;
+  ctx->md5.num = 0;
+  ctx->sha1.num = 0;
+}
+
 const EVP_MD evp_md_md5_sha1 = {
-    NID_md5_sha1,
-    MD5_DIGEST_LENGTH + SHA_DIGEST_LENGTH,
-    0,
-    md5_sha1_init,
-    md5_sha1_update,
-    md5_sha1_final,
-    64,
-    sizeof(MD5_SHA1_CTX),
+    NID_md5_sha1,                           // type
+    MD5_DIGEST_LENGTH + SHA_DIGEST_LENGTH,  // md_size
+    0,                                      // flags
+    md5_sha1_init,                          // init
+    md5_sha1_update,                        // update
+    md5_sha1_final,                         // final
+    md5_sha1_to_block_state,                // to_block_state
+    md5_sha1_from_block_state,              // from_block_state
+    64,                                     // block_size
+    sizeof(MD5_SHA1_CTX),                   // ctx_size
 };
 
 const EVP_MD *EVP_md5_sha1(void) { return &evp_md_md5_sha1; }

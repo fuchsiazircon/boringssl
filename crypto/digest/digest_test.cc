@@ -336,4 +336,38 @@ TEST(DigestTest, TransformBlocks) {
   EXPECT_TRUE(0 == OPENSSL_memcmp(ctx1.h, ctx2.h, sizeof(ctx1.h)));
 }
 
+TEST(DigestTest, BlockState) {
+  uint8_t input[512];
+  for (size_t i = 0; i < sizeof(input); i++) {
+    input[i] = static_cast<uint8_t>(i);
+  }
+
+  for (const MD &md :
+       {md4, md5, sha1, sha224, sha256, sha384, sha512, sha512_256, md5_sha1}) {
+    SCOPED_TRACE(md.name);
+
+    bssl::ScopedEVP_MD_CTX ctx;
+    ASSERT_TRUE(EVP_DigestInit_ex(ctx.get(), md.func(), nullptr));
+    ASSERT_TRUE(EVP_DigestUpdate(ctx.get(), input, sizeof(input)));
+    auto expected = std::make_unique<uint8_t[]>(EVP_MD_size(md.func()));
+    unsigned expected_len;
+    ASSERT_TRUE(EVP_DigestFinal_ex(ctx.get(), expected.get(), &expected_len));
+
+    const size_t block_size = EVP_MD_block_size(md.func());
+    ASSERT_TRUE(EVP_DigestInit_ex(ctx.get(), md.func(), nullptr));
+    ASSERT_TRUE(EVP_DigestUpdate(ctx.get(), input, block_size));
+    uint8_t state[EVP_MAX_MD_BLOCK_STATE_LEN];
+    ASSERT_TRUE(EVP_MD_CTX_to_block_state(ctx.get(), state));
+    ASSERT_TRUE(EVP_DigestInit_ex(ctx.get(), md.func(), nullptr));
+    EVP_MD_CTX_from_block_state(ctx.get(), state, 1);
+    ASSERT_TRUE(EVP_DigestUpdate(ctx.get(), input + block_size,
+                                 sizeof(input) - block_size));
+    auto computed = std::make_unique<uint8_t[]>(EVP_MD_size(md.func()));
+    unsigned computed_len;
+    ASSERT_TRUE(EVP_DigestFinal_ex(ctx.get(), computed.get(), &computed_len));
+    EXPECT_EQ(Bytes(expected.get(), expected_len),
+              Bytes(computed.get(), computed_len));
+  }
+}
+
 }  // namespace
