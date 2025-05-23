@@ -292,6 +292,12 @@ struct evp_md_pctx_ops;
 // only uses this via the `EVP_MD_CTX` type.
 #define EVP_MAX_MD_DATA_SIZE 208
 
+// EVP_MAX_MD_BLOCK_STATE_LEN is the largest digest block state size supported,
+// in bytes. This is the size needed to store a hash function's internal state
+// when it has processed an whole number of blocks. Consuming code should never
+// use this.
+#define EVP_MAX_MD_BLOCK_STATE_LEN 64
+
 // env_md_ctx_st is typoed ("evp" -> "env"), but the typo comes from OpenSSL
 // and some consumers forward-declare these structures so we're leaving it
 // alone.
