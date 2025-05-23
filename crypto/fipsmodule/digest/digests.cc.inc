@@ -24,12 +24,6 @@
 #include "../delocate.h"
 #include "internal.h"
 
-#if defined(NDEBUG)
-#define CHECK(x) (void)(x)
-#else
-#define CHECK(x) assert(x)
-#endif
-
 
 static void sha1_init(EVP_MD_CTX *ctx) {
   BCM_sha1_init(reinterpret_cast<SHA_CTX *>(ctx->md_data));
@@ -43,6 +37,29 @@ static void sha1_final(EVP_MD_CTX *ctx, uint8_t *md) {
   BCM_sha1_final(md, reinterpret_cast<SHA_CTX *>(ctx->md_data));
 }
 
+static int sha1_to_block_state(const EVP_MD_CTX *ctx,
+                               uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const SHA_CTX *sha_ctx = reinterpret_cast<const SHA_CTX *>(ctx->md_data);
+  if (sha_ctx->num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(sha_ctx->h) <= EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, sha_ctx->h, sizeof(sha_ctx->h));
+  return 1;
+}
+
+static void sha1_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  SHA_CTX *sha_ctx = reinterpret_cast<SHA_CTX *>(ctx->md_data);
+  OPENSSL_memcpy(sha_ctx->h, block_state, sizeof(sha_ctx->h));
+
+  sha_ctx->Nl = (uint32_t)(blocks_processed << 9);
+  sha_ctx->Nh = (uint32_t)(blocks_processed >> 23);
+  sha_ctx->num = 0;
+}
+
 DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha1) {
   out->type = NID_sha1;
   out->md_size = BCM_SHA_DIGEST_LENGTH;
@@ -50,6 +67,8 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha1) {
   out->init = sha1_init;
   out->update = sha1_update;
   out->final = sha1_final;
+  out->to_block_state = sha1_to_block_state;
+  out->from_block_state = sha1_from_block_state;
   out->block_size = 64;
   out->ctx_size = sizeof(SHA_CTX);
 }
@@ -69,19 +88,6 @@ static void sha224_final(EVP_MD_CTX *ctx, uint8_t *md) {
   BCM_sha224_final(md, reinterpret_cast<SHA256_CTX *>(ctx->md_data));
 }
 
-DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha224) {
-  out->type = NID_sha224;
-  out->md_size = BCM_SHA224_DIGEST_LENGTH;
-  out->flags = 0;
-  out->init = sha224_init;
-  out->update = sha224_update;
-  out->final = sha224_final;
-  out->block_size = 64;
-  out->ctx_size = sizeof(SHA256_CTX);
-}
-
-static_assert(sizeof(SHA256_CTX) <= EVP_MAX_MD_DATA_SIZE);
-
 static void sha256_init(EVP_MD_CTX *ctx) {
   BCM_sha256_init(reinterpret_cast<SHA256_CTX *>(ctx->md_data));
 }
@@ -94,6 +100,46 @@ static void sha256_final(EVP_MD_CTX *ctx, uint8_t *md) {
   BCM_sha256_final(md, reinterpret_cast<SHA256_CTX *>(ctx->md_data));
 }
 
+static int sha256_to_block_state(const EVP_MD_CTX *ctx,
+                                 uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const SHA256_CTX *sha_ctx =
+      reinterpret_cast<const SHA256_CTX *>(ctx->md_data);
+  if (sha_ctx->num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(sha_ctx->h) <= EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, sha_ctx->h, sizeof(sha_ctx->h));
+  return 1;
+}
+
+static void sha256_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  SHA256_CTX *sha_ctx = reinterpret_cast<SHA256_CTX *>(ctx->md_data);
+  OPENSSL_memcpy(sha_ctx->h, block_state, sizeof(sha_ctx->h));
+
+  sha_ctx->Nl = (uint32_t)(blocks_processed << 9);
+  sha_ctx->Nh = (uint32_t)(blocks_processed >> 23);
+  sha_ctx->num = 0;
+}
+
+DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha224) {
+  out->type = NID_sha224;
+  out->md_size = BCM_SHA224_DIGEST_LENGTH;
+  out->flags = 0;
+  out->init = sha224_init;
+  out->update = sha224_update;
+  out->final = sha224_final;
+  out->to_block_state =
+      sha256_to_block_state;  // SHA-224 uses same structure as SHA-256
+  out->from_block_state = sha256_from_block_state;
+  out->block_size = 64;
+  out->ctx_size = sizeof(SHA256_CTX);
+}
+
+static_assert(sizeof(SHA256_CTX) <= EVP_MAX_MD_DATA_SIZE);
+
 DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha256) {
   out->type = NID_sha256;
   out->md_size = BCM_SHA256_DIGEST_LENGTH;
@@ -101,10 +147,48 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha256) {
   out->init = sha256_init;
   out->update = sha256_update;
   out->final = sha256_final;
+  out->to_block_state = sha256_to_block_state;
+  out->from_block_state = sha256_from_block_state;
   out->block_size = 64;
   out->ctx_size = sizeof(SHA256_CTX);
 }
 
+
+static void sha512_init(EVP_MD_CTX *ctx) {
+  BCM_sha512_init(reinterpret_cast<SHA512_CTX *>(ctx->md_data));
+}
+
+static void sha512_update(EVP_MD_CTX *ctx, const void *data, size_t count) {
+  BCM_sha512_update(reinterpret_cast<SHA512_CTX *>(ctx->md_data), data, count);
+}
+
+static void sha512_final(EVP_MD_CTX *ctx, uint8_t *md) {
+  BCM_sha512_final(md, reinterpret_cast<SHA512_CTX *>(ctx->md_data));
+}
+
+static int sha512_to_block_state(const EVP_MD_CTX *ctx,
+                                 uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  const SHA512_CTX *sha_ctx =
+      reinterpret_cast<const SHA512_CTX *>(ctx->md_data);
+  if (sha_ctx->num != 0) {
+    return 0;  // Partial block data present
+  }
+
+  static_assert(sizeof(sha_ctx->h) <= EVP_MAX_MD_BLOCK_STATE_LEN);
+  OPENSSL_memcpy(out, sha_ctx->h, sizeof(sha_ctx->h));
+  return 1;
+}
+
+static void sha512_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  SHA512_CTX *sha_ctx = reinterpret_cast<SHA512_CTX *>(ctx->md_data);
+  OPENSSL_memcpy(sha_ctx->h, block_state, sizeof(sha_ctx->h));
+
+  sha_ctx->bytes_so_far_low = blocks_processed << 7;
+  sha_ctx->bytes_so_far_high = (uint32_t)(blocks_processed >> 57);
+  sha_ctx->num = 0;
+}
 
 static void sha384_init(EVP_MD_CTX *ctx) {
   BCM_sha384_init(reinterpret_cast<SHA512_CTX *>(ctx->md_data));
@@ -125,23 +209,14 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha384) {
   out->init = sha384_init;
   out->update = sha384_update;
   out->final = sha384_final;
+  out->to_block_state =
+      sha512_to_block_state;  // SHA-384 uses same structure as SHA-512
+  out->from_block_state = sha512_from_block_state;
   out->block_size = 128;
   out->ctx_size = sizeof(SHA512_CTX);
 }
 
 static_assert(sizeof(SHA512_CTX) <= EVP_MAX_MD_DATA_SIZE);
-
-static void sha512_init(EVP_MD_CTX *ctx) {
-  BCM_sha512_init(reinterpret_cast<SHA512_CTX *>(ctx->md_data));
-}
-
-static void sha512_update(EVP_MD_CTX *ctx, const void *data, size_t count) {
-  BCM_sha512_update(reinterpret_cast<SHA512_CTX *>(ctx->md_data), data, count);
-}
-
-static void sha512_final(EVP_MD_CTX *ctx, uint8_t *md) {
-  BCM_sha512_final(md, reinterpret_cast<SHA512_CTX *>(ctx->md_data));
-}
 
 DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha512) {
   out->type = NID_sha512;
@@ -150,6 +225,8 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha512) {
   out->init = sha512_init;
   out->update = sha512_update;
   out->final = sha512_final;
+  out->to_block_state = sha512_to_block_state;
+  out->from_block_state = sha512_from_block_state;
   out->block_size = 128;
   out->ctx_size = sizeof(SHA512_CTX);
 }
@@ -175,8 +252,9 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha512_256) {
   out->init = sha512_256_init;
   out->update = sha512_256_update;
   out->final = sha512_256_final;
+  out->to_block_state =
+      sha512_to_block_state;  // SHA-512-256 uses same structure as SHA-512
+  out->from_block_state = sha512_from_block_state;
   out->block_size = 128;
   out->ctx_size = sizeof(SHA512_CTX);
 }
-
-#undef CHECK

@@ -50,8 +50,6 @@ uint8_t *HMAC(const EVP_MD *evp_md, const void *key, size_t key_len,
 
 void HMAC_CTX_init(HMAC_CTX *ctx) {
   ctx->md = NULL;
-  EVP_MD_CTX_init(&ctx->i_ctx);
-  EVP_MD_CTX_init(&ctx->o_ctx);
   EVP_MD_CTX_init(&ctx->md_ctx);
 }
 
@@ -65,15 +63,11 @@ HMAC_CTX *HMAC_CTX_new(void) {
 }
 
 void HMAC_CTX_cleanup(HMAC_CTX *ctx) {
-  EVP_MD_CTX_cleanup(&ctx->i_ctx);
-  EVP_MD_CTX_cleanup(&ctx->o_ctx);
   EVP_MD_CTX_cleanup(&ctx->md_ctx);
   OPENSSL_cleanse(ctx, sizeof(HMAC_CTX));
 }
 
 void HMAC_CTX_cleanse(HMAC_CTX *ctx) {
-  EVP_MD_CTX_cleanse(&ctx->i_ctx);
-  EVP_MD_CTX_cleanse(&ctx->o_ctx);
   EVP_MD_CTX_cleanse(&ctx->md_ctx);
   OPENSSL_cleanse(ctx, sizeof(HMAC_CTX));
 }
@@ -126,26 +120,40 @@ int HMAC_Init_ex(HMAC_CTX *ctx, const void *key, size_t key_len,
     // Keys are then padded with zeros.
     OPENSSL_memset(key_block + key_block_len, 0, block_size - key_block_len);
 
+    EVP_MD_CTX temp_ctx;
+    EVP_MD_CTX_init(&temp_ctx);
+
+    // Compute inner hash state after processing ipad XOR key
     for (size_t i = 0; i < block_size; i++) {
       pad[i] = 0x36 ^ key_block[i];
     }
-    if (!EVP_DigestInit_ex(&ctx->i_ctx, md, impl) ||
-        !EVP_DigestUpdate(&ctx->i_ctx, pad, block_size)) {
+    if (!EVP_DigestInit_ex(&temp_ctx, md, impl) ||
+        !EVP_DigestUpdate(&temp_ctx, pad, block_size) ||
+        !EVP_MD_CTX_to_block_state(&temp_ctx, ctx->i_block_state)) {
+      EVP_MD_CTX_cleanup(&temp_ctx);
       goto out;
     }
 
+    // Compute outer hash state after processing opad XOR key
     for (size_t i = 0; i < block_size; i++) {
       pad[i] = 0x5c ^ key_block[i];
     }
-    if (!EVP_DigestInit_ex(&ctx->o_ctx, md, impl) ||
-        !EVP_DigestUpdate(&ctx->o_ctx, pad, block_size)) {
+    if (!EVP_DigestInit_ex(&temp_ctx, md, impl) ||
+        !EVP_DigestUpdate(&temp_ctx, pad, block_size) ||
+        !EVP_MD_CTX_to_block_state(&temp_ctx, ctx->o_block_state)) {
+      EVP_MD_CTX_cleanup(&temp_ctx);
       goto out;
     }
 
+    EVP_MD_CTX_cleanup(&temp_ctx);
     ctx->md = md;
   }
 
-  ret = EVP_MD_CTX_copy_ex(&ctx->md_ctx, &ctx->i_ctx);
+  if (!EVP_DigestInit_ex(&ctx->md_ctx, md, impl)) {
+    goto out;
+  }
+  EVP_MD_CTX_from_block_state(&ctx->md_ctx, ctx->i_block_state, 1);
+  ret = 1;
 
 out:
   FIPS_service_indicator_unlock_state();
@@ -162,11 +170,16 @@ int HMAC_Final(HMAC_CTX *ctx, uint8_t *out, unsigned int *out_len) {
   uint8_t buf[EVP_MAX_MD_SIZE];
 
   FIPS_service_indicator_lock_state();
-  // TODO(davidben): The only thing that can officially fail here is
-  // |EVP_MD_CTX_copy_ex|, but even that should be impossible in this case.
+
+  // TODO(davidben): these functions likely cannot actually fail.
   if (!EVP_DigestFinal_ex(&ctx->md_ctx, buf, &i) ||
-      !EVP_MD_CTX_copy_ex(&ctx->md_ctx, &ctx->o_ctx) ||
-      !EVP_DigestUpdate(&ctx->md_ctx, buf, i) ||
+      !EVP_DigestInit_ex(&ctx->md_ctx, ctx->md, nullptr)) {
+    *out_len = 0;
+    goto out;
+  }
+
+  EVP_MD_CTX_from_block_state(&ctx->md_ctx, ctx->o_block_state, 1);
+  if (!EVP_DigestUpdate(&ctx->md_ctx, buf, i) ||
       !EVP_DigestFinal_ex(&ctx->md_ctx, out, out_len)) {
     *out_len = 0;
     goto out;
@@ -187,13 +200,15 @@ size_t HMAC_size(const HMAC_CTX *ctx) { return EVP_MD_size(ctx->md); }
 const EVP_MD *HMAC_CTX_get_md(const HMAC_CTX *ctx) { return ctx->md; }
 
 int HMAC_CTX_copy_ex(HMAC_CTX *dest, const HMAC_CTX *src) {
-  if (!EVP_MD_CTX_copy_ex(&dest->i_ctx, &src->i_ctx) ||
-      !EVP_MD_CTX_copy_ex(&dest->o_ctx, &src->o_ctx) ||
-      !EVP_MD_CTX_copy_ex(&dest->md_ctx, &src->md_ctx)) {
+  if (!EVP_MD_CTX_copy_ex(&dest->md_ctx, &src->md_ctx)) {
     return 0;
   }
 
   dest->md = src->md;
+  OPENSSL_memcpy(dest->i_block_state, src->i_block_state,
+                 sizeof(dest->i_block_state));
+  OPENSSL_memcpy(dest->o_block_state, src->o_block_state,
+                 sizeof(dest->o_block_state));
   return 1;
 }
 

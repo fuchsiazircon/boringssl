@@ -126,6 +126,12 @@ OPENSSL_EXPORT int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *data,
 
 #define EVP_MAX_MD_DATA_SIZE 208  // SHA-512 and BLAKE2B are joint-largest.
 
+// EVP_MAX_MD_BLOCK_STATE_LEN is the largest digest block state size supported,
+// in bytes. This is the size needed to store a hash function's internal state
+// when it has processed an exact number of complete blocks (no partial data).
+#define EVP_MAX_MD_BLOCK_STATE_LEN \
+  64  // SHA-512 family needs 64 bytes hash state.
+
 // EVP_DigestFinal_ex finishes the digest in |ctx| and writes the output to
 // |md_out|. |EVP_MD_CTX_size| bytes are written, which is at most
 // |EVP_MAX_MD_SIZE|. If |out_size| is not NULL then |*out_size| is set to the
@@ -148,6 +154,30 @@ OPENSSL_EXPORT int EVP_DigestFinal(EVP_MD_CTX *ctx, uint8_t *md_out,
 OPENSSL_EXPORT int EVP_Digest(const void *data, size_t len, uint8_t *md_out,
                               unsigned int *md_out_size, const EVP_MD *type,
                               ENGINE *impl);
+
+
+// Block state operations.
+//
+// These functions allow saving and restoring digest contexts that have
+// processed an exact number of complete blocks, without any partial block
+// data. This is useful for optimizations like HMAC where intermediate states
+// are known to be at block boundaries.
+
+// EVP_MD_CTX_to_block_state saves the block-aligned state of |ctx| to |out|.
+// This function will fail if |ctx| has any partial block data remaining.
+// |out| must have at least |EVP_MAX_MD_BLOCK_STATE_LEN| bytes of space.
+// It returns one on success and zero on failure.
+OPENSSL_EXPORT int EVP_MD_CTX_to_block_state(
+    const EVP_MD_CTX *ctx, uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]);
+
+// EVP_MD_CTX_from_block_state restores |ctx| from a block state previously
+// saved with |EVP_MD_CTX_to_block_state|. |md| must be the same digest
+// function that was used when the state was saved. |blocks_processed| should
+// be the number of complete blocks that were processed to reach this state.
+// It returns one on success and zero on failure.
+OPENSSL_EXPORT void EVP_MD_CTX_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed);
 
 
 // Digest function accessors.
