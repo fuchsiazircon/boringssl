@@ -126,6 +126,11 @@ OPENSSL_EXPORT int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *data,
 
 #define EVP_MAX_MD_DATA_SIZE 208  // SHA-512 and BLAKE2B are joint-largest.
 
+// EVP_MAX_MD_BLOCK_STATE_LEN is the largest digest block state size supported,
+// in bytes. This is the size needed to store a hash function's internal state
+// when it has processed an whole number of blocks.
+#define EVP_MAX_MD_BLOCK_STATE_LEN 64
+
 // EVP_DigestFinal_ex finishes the digest in |ctx| and writes the output to
 // |md_out|. |EVP_MD_CTX_size| bytes are written, which is at most
 // |EVP_MAX_MD_SIZE|. If |out_size| is not NULL then |*out_size| is set to the

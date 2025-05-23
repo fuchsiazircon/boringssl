@@ -216,4 +216,15 @@ int EVP_MD_CTX_type(const EVP_MD_CTX *ctx) {
   return EVP_MD_type(EVP_MD_CTX_get0_md(ctx));
 }
 
+int EVP_MD_CTX_to_block_state(const EVP_MD_CTX *ctx,
+                              uint8_t out[EVP_MAX_MD_BLOCK_STATE_LEN]) {
+  return ctx->digest->to_block_state(ctx, out);
+}
+
+void EVP_MD_CTX_from_block_state(
+    EVP_MD_CTX *ctx, const uint8_t block_state[EVP_MAX_MD_BLOCK_STATE_LEN],
+    uint64_t blocks_processed) {
+  ctx->digest->from_block_state(ctx, block_state, blocks_processed);
+}
+
 int EVP_add_digest(const EVP_MD *digest) { return 1; }
