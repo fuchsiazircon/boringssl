@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad9d505_93bcfc8f",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-27T19:18:07Z",
+      "side": 1,
+      "message": "Hmm. What\u0027s the reason for this change?",
+      "revId": "bc33e432a9747f6b9f520c06119a88da923a13be",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5158e4_f8ecfc8b",
+        "filename": "include/openssl/digest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-27T19:18:07Z",
+      "side": 1,
+      "message": "Probably worth documenting and/or moving this to the bottom under private constants. Otherwise people might think this means something funny.",
+      "revId": "bc33e432a9747f6b9f520c06119a88da923a13be",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
