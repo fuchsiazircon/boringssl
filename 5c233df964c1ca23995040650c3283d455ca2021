@@ -71,6 +71,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33611f3_6eedef4f",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-27T10:15:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb5d4ec9_734fa393",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc3f157_101701c6",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "I don\u0027t think it needs to be done in this CL. However, I think we\u0027ll want it eventually, and thus functions added in this CL should be written with it in mind. I.e. computing a message rep isn\u0027t signing-specific and the naming of the functions should reflect that.",
       "parentUuid": "70ae5872_fe2c07c3",
+      "revId": "5c233df964c1ca23995040650c3283d455ca2021",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5297e691_9485c752",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 17331
+      },
+      "writtenOn": "2025-05-27T10:15:05Z",
+      "side": 1,
+      "message": "Renamed the functions to `prehash_init`, `prehash_update` and `prehash_finalize` for genericity.",
+      "parentUuid": "156c5aa3_c108eb96",
       "revId": "5c233df964c1ca23995040650c3283d455ca2021",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
