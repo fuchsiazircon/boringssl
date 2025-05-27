@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63976dd6_3a122b30",
+        "filename": "crypto/fipsmodule/sha/sha512.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-27T19:27:33Z",
+      "side": 1,
+      "message": "```suggestion\n  const uint64_t Nh \u003d (uint64_t{sha-\u003ebytes_so_far_high} \u003c\u003c 3) |\n```\nhttps://google.github.io/styleguide/cppguide.html#Casting",
+      "revId": "a7172687c4e39e2b97e70e120378f47dd0c78950",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c511d9_7e5f3961",
+        "filename": "include/openssl/bcm_public.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-27T19:27:33Z",
+      "side": 1,
+      "message": "Optional: In principle, `num` in all of these is redundant with `bytes_so_far_low`. Although we\u0027re paying for `md_len`, so unless we want to misalign `p`, it doesn\u0027t actually save us anything to shave that off.\n\nIn principle, we wouldn\u0027t need `md_len`, except for these TODOs:\n\nhttps://boringssl.googlesource.com/boringssl/+/refs/heads/main/crypto/fipsmodule/sha/sha256.cc.inc#106\nhttps://boringssl.googlesource.com/boringssl/+/refs/heads/main/crypto/fipsmodule/sha/sha512.cc.inc#176\n\nIf we cleared that out, we could remove `md_len`.",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "a7172687c4e39e2b97e70e120378f47dd0c78950",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd90bd7b_f65d11e5",
+        "filename": "include/openssl/blake2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-27T19:27:33Z",
+      "side": 1,
+      "message": "Optional: Same comment as in SHA-512, except that we don\u0027t have an `md_len` in the way. `block_used` with `t_low` is a little less obvious and `blake2b_transform` probably needs to be sliiightly tweaked.",
+      "revId": "a7172687c4e39e2b97e70e120378f47dd0c78950",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
