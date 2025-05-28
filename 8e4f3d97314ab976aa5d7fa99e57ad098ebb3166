@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dbcdf525_8d19b958",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb5c4123_12e67a41",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d49c09de_0b0abc4f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -52,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d376c6c0_aa7415ae",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Undoing this change. (I gave up trying to generate pretty C from bebedrock.)",
+      "parentUuid": "82070b8a_54bd053e",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d71e48f_38671394",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-13T01:41:37Z",
       "side": 1,
       "message": "Is it intended that we don\u0027t have a value barrier here yet?\n\nEdit: Ah, I see there\u0027s a second file with these functions. Am I right that this is the synthesized reference implementation, while the other is the file we\u0027d actually be aiming to use?\n\nDon\u0027t suppose we could have some notes somewhere to clarify this? E.g. maybe some notes in the README to clarify the convention, and perhaps a comment in the unverified files to explain the setup?",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3b9c00_c7de0bb7",
+        "filename": "third_party/fiat/bedrock_polyfill_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d71e48f_38671394",
       "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -86,6 +140,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1e81ea_bc18b2bc",
+        "filename": "third_party/fiat/bedrock_polyfill_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da269d78_49feefec",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f22274_e3efe7b3",
@@ -103,6 +175,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "249600b5_c1ad4e2b",
+        "filename": "third_party/fiat/bedrock_unverified_bareminimum.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f22274_e3efe7b3",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06575026_e05c5cc5",
@@ -116,6 +206,30 @@
       "writtenOn": "2025-05-13T01:52:10Z",
       "side": 1,
       "message": "```suggestion\n// These are preprocessor macros so that they don\u0027t affect debug line numbers.\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb005662_743dfdcc",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06575026_e05c5cc5",
       "range": {
         "startLine": 27,
         "startChar": 13,
@@ -145,6 +259,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad5c0eee_5d356cd8",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "It\u0027s for appeasing debuggers. I added more comments. We could also omit this logic, but in case you may ever need to stop a debugger in bedrock2-derived code, I\u0027d suggest to keep it.",
+      "parentUuid": "a912638a_02c582fd",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "232141af_3c1d1a38",
         "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
         "patchSetId": 12
@@ -162,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c3eeb5_96b2378e",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "I\u0027d not clang-format for auditing against non-clang-formated files. Up to you.",
+      "parentUuid": "232141af_3c1d1a38",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "936041d2_9a12e899",
         "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
         "patchSetId": 12
@@ -173,6 +323,24 @@
       "writtenOn": "2025-05-13T01:52:10Z",
       "side": 1,
       "message": "What\u0027s the perf difference here? (Wondering if we should also put together Arm versions. I can test something on my Macbook if you don\u0027t have an Arm chip readily available.)\n\nEdit: Hahaha. Well this change seems to be faster than the old fiat on my Mac, though I didn\u0027t check if it got un-constant-timed or anything.",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add350d8_5bae37fd",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-05-28T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936041d2_9a12e899",
       "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
