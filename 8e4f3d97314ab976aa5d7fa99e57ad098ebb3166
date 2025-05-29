@@ -277,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56a7f4b1_2e23359c",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-29T19:04:07Z",
+      "side": 1,
+      "message": "Hmm. We haven\u0027t done that anywhere else in the library. Usually I just use `next` in the debugger if I don\u0027t want to step into the function. I dunno, I think my preference would be to just keep them as functions and avoid needing to think about it very hard.\n\nBut I also come from C++ land where lots of things are random stdlib function calls. We could tag the br_loads as `__attribute__((always_inline))` on GCC, but I think the debugger will be smart and still tell you about the function call.",
+      "parentUuid": "ad5c0eee_5d356cd8",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "232141af_3c1d1a38",
         "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
         "patchSetId": 12
@@ -306,6 +324,24 @@
       "side": 1,
       "message": "I\u0027d not clang-format for auditing against non-clang-formated files. Up to you.",
       "parentUuid": "232141af_3c1d1a38",
+      "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194c5f00_973557bd",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-29T19:04:07Z",
+      "side": 1,
+      "message": "I think my preference would be that hand-written files meet expectations for hand-written files w.r.t. readability and whatnot, as they\u0027ll be fully maintained by hand. Doesn\u0027t have to be our clang-format style necessarily, but it seems a reasonable enough default.\n\nEdit: Oh, I see. By auditing, you mean that we would diff the two. Hmm. Is the idea then that we would keep updating things as the diff evolves? I guess that works, but TBH these functions are also straightforward enough that it seems we could just take ownership of them fully by hand too? An intermediate point is annoying because it means we can\u0027t, e.g., use tooling to format the file and pick up the parts we do want to make readable, etc.",
+      "parentUuid": "56c3eeb5_96b2378e",
       "revId": "8e4f3d97314ab976aa5d7fa99e57ad098ebb3166",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

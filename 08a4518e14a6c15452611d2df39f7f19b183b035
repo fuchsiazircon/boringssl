@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bc889b_3de377df",
+        "filename": "third_party/fiat/bedrock_unverified_platform.c.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-05-29T19:04:07Z",
+      "side": 1,
+      "message": "This is in the \"maintained by hand\" half of the divide, and I... very much cannot tell what this code is doing. I figured it eventually, but why not just:\n\n```\n  br_word_t y \u003d (br_word_t)((br_signed_t)x \u003e\u003e (sizeof(br_word_t) * 8 - 1));\n```\n\nWe could even define a BR_WORD_BITS if we want, and then write:\n\n```\n  br_word_t y \u003d (br_word_t)((br_signed_t)x \u003e\u003e (BR_WORD_BITS - 1));\n```",
+      "revId": "08a4518e14a6c15452611d2df39f7f19b183b035",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
