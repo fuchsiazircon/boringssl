@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ea858f_c81a88b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-02T19:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f202e8c_21463a04",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "3f0cd713517e0f08ff8b07f9913f3cfbc09d0b69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce56901_721332fa",
@@ -61,6 +85,24 @@
       "writtenOn": "2025-06-02T19:20:43Z",
       "side": 1,
       "message": "Is this TODO resolved?",
+      "revId": "3f0cd713517e0f08ff8b07f9913f3cfbc09d0b69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f813930a_43d6fe5a",
+        "filename": "include/openssl/ex_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-02T19:33:59Z",
+      "side": 1,
+      "message": "Oops, rewritten. Past me actually rewrote this comment but then I confused myself in a rebase and reverted it.",
+      "parentUuid": "4ce56901_721332fa",
       "revId": "3f0cd713517e0f08ff8b07f9913f3cfbc09d0b69",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
