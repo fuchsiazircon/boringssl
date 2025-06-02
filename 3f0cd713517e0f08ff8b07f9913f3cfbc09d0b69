@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817ab2ff_88a28dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-02T19:20:43Z",
+      "side": 1,
+      "message": "(I don\u0027t understand this bit.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "3f0cd713517e0f08ff8b07f9913f3cfbc09d0b69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce56901_721332fa",
+        "filename": "include/openssl/ex_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-02T19:20:43Z",
+      "side": 1,
+      "message": "Is this TODO resolved?",
+      "revId": "3f0cd713517e0f08ff8b07f9913f3cfbc09d0b69",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
