@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dc39b0_5caaaeb1",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-04T21:52:05Z",
+      "side": 1,
+      "message": "HMAC_CTX gets too large for this to fit in an AEAD_CTX otherwise.",
+      "parentUuid": "7ad9d505_93bcfc8f",
+      "revId": "bc33e432a9747f6b9f520c06119a88da923a13be",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5158e4_f8ecfc8b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-27T19:18:07Z",
       "side": 1,
       "message": "Probably worth documenting and/or moving this to the bottom under private constants. Otherwise people might think this means something funny.",
+      "revId": "bc33e432a9747f6b9f520c06119a88da923a13be",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd929f87_7df21379",
+        "filename": "include/openssl/digest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-04T21:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5158e4_f8ecfc8b",
       "revId": "bc33e432a9747f6b9f520c06119a88da923a13be",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
