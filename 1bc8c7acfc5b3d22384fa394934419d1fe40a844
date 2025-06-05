@@ -123,6 +123,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd68588e_62bcc546",
+        "filename": "third_party/fiat/bedrock_unverified_bareminimum.c.inc",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-05T22:18:50Z",
+      "side": 1,
+      "message": "I added a dead include for unverified_bareminimum in bedrock_platform_test, in anticipation of future use of it by polyfill_platform.",
+      "parentUuid": "b3f12722_01c7c5af",
+      "revId": "1bc8c7acfc5b3d22384fa394934419d1fe40a844",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc9034c_387579c4",
