@@ -158,6 +158,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8677acc5_92a79837",
+        "filename": "third_party/fiat/bedrock_unverified_bareminimum.c.inc",
+        "patchSetId": 24
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-05T22:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112dccee_270ed808",
+      "revId": "1bc8c7acfc5b3d22384fa394934419d1fe40a844",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d232c8_3e07146d",
@@ -533,6 +551,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "f5835555_c08aad72",
+      "revId": "1bc8c7acfc5b3d22384fa394934419d1fe40a844",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5800efd1_738cf82b",
+        "filename": "third_party/fiat/p256_64_msvc.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-05T22:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360af4a3_b6d3ab31",
       "revId": "1bc8c7acfc5b3d22384fa394934419d1fe40a844",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
