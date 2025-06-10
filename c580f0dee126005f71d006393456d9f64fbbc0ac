@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f78068e_86731236",
+        "filename": "infra/config/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-10T22:02:52Z",
+      "side": 1,
+      "message": "OOC, how does the tricium builder know how BoringSSL is built? Does it assume GN? (I ask because BoringSSL\u0027s build is... not GN, so it\u0027s possible we\u0027d need some funnier integration somewhere. Though I also have no idea how this works, so I am be totally off base here.)",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
