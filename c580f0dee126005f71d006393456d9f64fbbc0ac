@@ -16,6 +16,24 @@
       "message": "OOC, how does the tricium builder know how BoringSSL is built? Does it assume GN? (I ask because BoringSSL\u0027s build is... not GN, so it\u0027s possible we\u0027d need some funnier integration somewhere. Though I also have no idea how this works, so I am be totally off base here.)",
       "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d8c1d6_d9b63481",
+        "filename": "infra/config/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3445408
+      },
+      "writtenOn": "2025-06-10T22:39:07Z",
+      "side": 1,
+      "message": "Yeah this wouldn\u0027t work super well out-of-the-box. Basic summary of how this works for chromium is:\n- a new ps is uploaded to a chromium/src CL\n- that triggers a run of [this builder](https://ci.chromium.org/ui/p/chromium/builders/try/tricium-clang-tidy) running [this recipe](https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipes/tricium_clang_tidy_orchestrator.py)\n- that builder iterates on [this list](https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipes/tricium_clang_tidy_orchestrator.py;drc\u003d60511418f390c19114367181e299772ba8ed84a9;l\u003d29) and triggers a child builder for each of them that runs [this recipe](https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipes/tricium_clang_tidy_wrapper.py)\n  - eg [linux-clang-tidy-rel](https://ci.chromium.org/ui/p/chromium/builders/try/linux-clang-tidy-rel) is such a child builder\n- the child builder recipe is powered mostly by [this script](https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/tricium_clang_tidy/resources/tricium_clang_tidy_script.py), which has some chromium-isms in it (like GN args)\n\nSo if we wanted similar functionality for boringssl, you\u0027d probably want to create your own clang-tidy builders + potentially your own clang-tidy recipe (or just have the current recipe be able to support both projects).",
+      "parentUuid": "2f78068e_86731236",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
