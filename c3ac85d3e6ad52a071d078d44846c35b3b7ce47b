@@ -16,6 +16,24 @@
       "message": "What\u0027s the benefit of this?\n\nIt\u0027s something that we would have to keep up to date, and I\u0027m not very good at that! One can assume that BoringSSL is always in-process with one of more validations at any given time and the specific FIPS branches generally aren\u0027t useful: either you care about validations, in which case the pre-validated branches are uninteresting (and you don\u0027t have a security policy to go with them either), or you\u0027re following the recent FedRAMP guidance and you shouldn\u0027t be running specific FIPS revisions at all.",
       "revId": "c3ac85d3e6ad52a071d078d44846c35b3b7ce47b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f76aaf_e0b8a0f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4056340
+      },
+      "writtenOn": "2025-06-13T22:31:13Z",
+      "side": 1,
+      "message": "Cause it is painful to find all of these links and they help to proof that every 6 months or so, submissions are being branched and submitted.\n\nFor certain Fedramp guidance it helps to see this track record.\n\nThe relevant FIPS guidance is being interpreted differently by different auditors as it does call out using CAVP validated versions, over unvalidated ones.\n\nIn such cases references to the CAVP validated versions is useful.",
+      "parentUuid": "e1122c26_0c555519",
+      "revId": "c3ac85d3e6ad52a071d078d44846c35b3b7ce47b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
