@@ -24,13 +24,16 @@
 
 #include <gtest/gtest.h>
 
+#include <openssl/asn1.h>
 #include <openssl/bytestring.h>
 #include <openssl/crypto.h>
 #include <openssl/dh.h>
 #include <openssl/digest.h>
 #include <openssl/err.h>
+#include <openssl/obj.h>
 #include <openssl/pkcs8.h>
 #include <openssl/rsa.h>
+#include <openssl/x509.h>
 
 #include "../internal.h"
 #include "../test/test_util.h"
