@@ -172,6 +172,35 @@ const EVP_PKEY_ALG *EVP_pkey_ed25519(void);
 // request |EVP_pkey_dsa|, we could change that.
 const EVP_PKEY_ALG *EVP_pkey_dsa(void);
 
+// EVP_pkey_rsa_pss_sha256 implements RSA-PSS keys, encoded as id-RSASSA-PSS
+// (RFC 4055, Section 3.1). The |EVP_PKEY_id| value is |EVP_PKEY_RSA_PSS|. This
+// |EVP_PKEY_ALG| only accepts RSA-PSS keys whose parameters specify:
+//
+//  - A hashAlgorithm of SHA-256
+//  - A maskGenAlgorithm of MGF1 with SHA-256
+//  - A minimum saltLength of 32
+//  - A trailerField of one (the default, so it must be omitted)
+//
+// Keys of this type will only be usable with RSA-PSS with matching signature
+// parameters.
+//
+// WARNING: Using this algorithm type is not recommented. The id-RSASSA-PSS key
+// type is not widely implemented and heavily parameterized. The more common
+// id-rsaEncryption encoding, |EVP_pkey_rsa|, is much more common and also
+// usable with RSA-PSS.
+//
+// WARNING: Any |EVP_PKEY|s produced by this algorithm will return a non-NULL
+// |RSA| object through |EVP_PKEY_get1_RSA| and |EVP_PKEY_get0_RSA|. This is
+// dangerous as existing code may assume a non-NULL return implies the more
+// common id-rsaEncryption key. Additionally, the operations on the underlying
+// |RSA| object will not capture the RSA-PSS constraints, so callers risk
+// misusing the key by calling these functions.
+//
+// WARNING: BoringSSL does not currently implement |RSA_get0_pss_params| with
+// these keys. Callers that require this functionality should contact the
+// BoringSSL team.
+const EVP_PKEY_ALG *EVP_pkey_rsa_pss_sha256(void);
+
 
 // Getting and setting concrete key types.
 //
@@ -187,6 +216,19 @@ const EVP_PKEY_ALG *EVP_pkey_dsa(void);
 // non-mutating for thread-safety purposes, but mutating functions on the
 // returned lower-level objects are considered to also mutate the |EVP_PKEY| and
 // may not be called concurrently with other operations on the |EVP_PKEY|.
+//
+// WARNING: The RSA functions behave slightly non-uniformly. |EVP_PKEY_set1_RSA|
+// and |EVP_PKEY_assign_RSA| construct an |EVP_PKEY_RSA| key, while the
+// |EVP_PKEY_get0_RSA| and |EVP_PKEY_get1_RSA| will return the underlying |RSA|
+// object for both |EVP_PKEY_RSA| and |EVP_PKEY_RSA_PSS|.
+//
+// This means callers may assume that a successful |EVP_PKEY_get0_RSA| or
+// |EVP_PKEY_get1_RSA| implies the public key is of type |EVP_PKEY_RSA|. To
+// check the type of a key, use |EVP_PKEY_id|. In particular, a key of type
+// |EVP_PKEY_RSA_PSS| may only be used with PSS, but |RSA_*| functions will not
+// enforce this.
+//
+// This dangerous behavior matches OpenSSL.
 
 OPENSSL_EXPORT int EVP_PKEY_set1_RSA(EVP_PKEY *pkey, RSA *key);
 OPENSSL_EXPORT int EVP_PKEY_assign_RSA(EVP_PKEY *pkey, RSA *key);
