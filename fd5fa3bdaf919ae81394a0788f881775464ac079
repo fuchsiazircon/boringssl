@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f67052_557dccbc",
+        "filename": "crypto/fipsmodule/rsa/padding.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-17T03:17:45Z",
+      "side": 1,
+      "message": "(old literals are still here. Maybe fine? Your call.)",
+      "revId": "fd5fa3bdaf919ae81394a0788f881775464ac079",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
