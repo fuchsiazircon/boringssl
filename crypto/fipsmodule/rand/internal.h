@@ -43,8 +43,9 @@ struct ctr_drbg_state_st {
 // entropy in |entropy| and, optionally, a personalization string up to
 // |CTR_DRBG_ENTROPY_LEN| bytes in length. It returns one on success and zero
 // on error.
-OPENSSL_EXPORT int CTR_DRBG_init(CTR_DRBG_STATE *drbg,
-                                 const uint8_t entropy[CTR_DRBG_ENTROPY_LEN],
+OPENSSL_EXPORT int CTR_DRBG_init(CTR_DRBG_STATE *drbg, const uint8_t *entropy,
+                                 size_t entropy_len,
+                                 const uint8_t nonce[CTR_DRBG_NONCE_LEN],
                                  const uint8_t *personalization,
                                  size_t personalization_len);
 
