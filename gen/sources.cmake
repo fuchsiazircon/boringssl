@@ -619,6 +619,9 @@ set(
 set(
   CRYPTO_INTERNAL_HEADERS
 
+   third_party/fiat/p256_field_32.br.c.inc
+   third_party/fiat/p256_field_64.br.c.inc
+   third_party/fiat/p256_point.br.c.inc
   crypto/asn1/internal.h
   crypto/bcm_support.h
   crypto/bio/internal.h
@@ -688,7 +691,7 @@ set(
   third_party/fiat/p256_32.h
   third_party/fiat/p256_64.h
   third_party/fiat/p256_64_msvc.h
-  third_party/fiat/p256_bedrock.c.inc
+  third_party/fiat/p256_field.c.inc
 )
 
 set(
