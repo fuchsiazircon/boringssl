@@ -593,6 +593,9 @@ boringssl_crypto_headers := \
   include/openssl/xwing.h
 
 boringssl_crypto_internal_headers := \
+   third_party/fiat/p256_field_32.br.c.inc \
+   third_party/fiat/p256_field_64.br.c.inc \
+   third_party/fiat/p256_point.br.c.inc \
   crypto/asn1/internal.h \
   crypto/bcm_support.h \
   crypto/bio/internal.h \
@@ -662,7 +665,7 @@ boringssl_crypto_internal_headers := \
   third_party/fiat/p256_32.h \
   third_party/fiat/p256_64.h \
   third_party/fiat/p256_64_msvc.h \
-  third_party/fiat/p256_bedrock.c.inc
+  third_party/fiat/p256_field.c.inc
 
 boringssl_crypto_sources_asm := \
   crypto/curve25519/asm/x25519-asm-arm.S \
