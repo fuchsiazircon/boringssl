@@ -16,6 +16,24 @@
       "message": "\u003e Some software from eg IBM, Citrix or AWS will then omit the server_name extension from following requests to the same server, because it knows that the server doesn\u0027t need it.\n\nThat is some silly behaviour. What if the server updated? What if not all the servers behind an IP are configured exactly the same.",
       "revId": "7b88c1fb85461827c58cef771467d97f571e84ac",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f566670c_70c38419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-20T17:07:03Z",
+      "side": 1,
+      "message": "It is truly amazing. That\u0027s the first I\u0027ve ever heard of anyone caring about this pointless feature.",
+      "parentUuid": "247e6682_e53c666e",
+      "revId": "7b88c1fb85461827c58cef771467d97f571e84ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
