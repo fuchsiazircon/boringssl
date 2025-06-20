@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51707351_563f4ec1",
+        "filename": "crypto/fipsmodule/FIPS.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-20T17:00:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to render as a table in gitiles. :-(\nhttps://boringssl.googlesource.com/boringssl/+/refs/changes/07/79707/2/crypto/fipsmodule/FIPS.md#:~:text\u003dThe%20following%20validations%20are%20active%3A\n\nSearching around, I think Markdown tables require a delimiter row to count?\n\n```suggestion\n| Version | Status | CAVP |\n|---------|--------|------|\n```",
+      "revId": "9f2ed3f68928648d31ce7e1f1c1202cc6324bcba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
