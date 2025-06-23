@@ -355,9 +355,9 @@ if(FIPS)
   endif()
 endif()
 
-if(OPENSSL_SMALL)
+#if(OPENSSL_SMALL)
   add_definitions(-DOPENSSL_SMALL)
-endif()
+#endif()
 
 if(CONSTANT_TIME_VALIDATION)
   add_definitions(-DBORINGSSL_CONSTANT_TIME_VALIDATION)
