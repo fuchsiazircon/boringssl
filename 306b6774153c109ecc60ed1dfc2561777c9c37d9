@@ -16,6 +16,24 @@
       "message": "This is the success path, right? What ownership is being taken?",
       "revId": "306b6774153c109ecc60ed1dfc2561777c9c37d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9beafce_3337c706",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-24T21:12:58Z",
+      "side": 1,
+      "message": "`Reset` takes ownership of the underlying buffer in `label`. It\u0027s horrible. Rephrased the comment so it\u0027s hopeuflly clearer.",
+      "parentUuid": "a79c2912_2e19c602",
+      "revId": "306b6774153c109ecc60ed1dfc2561777c9c37d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
