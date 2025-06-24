@@ -129,7 +129,7 @@ static void init_malloc_failure(void) {
       atexit(malloc_exit_handler);
     }
   }
-  break_on_malloc_fail = getenv("MALLOC_BREAK_ON_FAIL") != NULL;
+  break_on_malloc_fail = getenv("MALLOC_BREAK_ON_FAIL_SKETCHY_TEST_STR") != NULL;
 }
 
 // should_fail_allocation returns one if the current allocation should fail and
@@ -208,6 +208,7 @@ void *OPENSSL_malloc(size_t size) {
   }
 
   *(size_t *)ptr = size;
+  memset(ptr, '0', 1);
 
   __asan_poison_memory_region(ptr, OPENSSL_MALLOC_PREFIX);
   return ((uint8_t *)ptr) + OPENSSL_MALLOC_PREFIX;
