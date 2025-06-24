@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79c2912_2e19c602",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-24T18:00:25Z",
+      "side": 1,
+      "message": "This is the success path, right? What ownership is being taken?",
+      "revId": "306b6774153c109ecc60ed1dfc2561777c9c37d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
