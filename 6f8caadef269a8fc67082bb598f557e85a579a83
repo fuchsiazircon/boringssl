@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ad2005_91f6f7ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Mind tossing in some benchmarks? I usually stick them in the commit message.",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd722e1f_263a7854",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Super nitpicky nitpick.\n\n```suggestion\n  uint8_t out[3*32], in[3*32];\n```",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce85346f_a2a92470",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Huh, this is no longer being used. Does this mean we\u0027re now losing the Jacobian + affine optimization? Do we no longer care about that optimization? (If we don\u0027t, possibly ought to just remove the parameter. Though it... seems like an optimization that would be useful?)",
+      "range": {
+        "startLine": 184,
+        "startChar": 68,
+        "endLine": 184,
+        "endChar": 73
+      },
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a679b37_c27b2d04",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Nit: clang-format\n```suggestion\n  p256_point_add_vartime_if_doubling((br_word_t)out, (br_word_t)in1,\n                                     (br_word_t)in2);\n```",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7031d194_45414b19",
+        "filename": "third_party/fiat/p256_32.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Hmm, what\u0027s this for? Just preparation for it\u0027s used later?",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b254e0d_aff9cc86",
+        "filename": "third_party/fiat/p256_field.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m guessing this paragraph is talking about a later version of the work? There doesn\u0027t seem to be any runtime dispatch or assembly here in the first place.",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8347f8_e65e0fba",
+        "filename": "third_party/fiat/p256_field.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "There",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5667dcf1_c396b2d5",
+        "filename": "third_party/fiat/p256_field_32.br.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-26T16:00:18Z",
+      "side": 1,
+      "message": "Is the lack of a `p256_coord_add` in this file intentional? (Just trying to understand the status of things / intended directino.)",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
