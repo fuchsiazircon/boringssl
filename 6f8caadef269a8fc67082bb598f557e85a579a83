@@ -118,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8580d81e_e0d12f34",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-30T20:32:57Z",
+      "side": 1,
+      "message": "Fair enough. 4% loss makes me sad but we have a path to recover it.",
+      "parentUuid": "914dc745_4b0d17d3",
+      "range": {
+        "startLine": 184,
+        "startChar": 68,
+        "endLine": 184,
+        "endChar": 73
+      },
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a679b37_c27b2d04",
