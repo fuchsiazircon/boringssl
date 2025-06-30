@@ -265,6 +265,8 @@
             "crypto/evp/p_ec_asn1.cc",
             "crypto/evp/p_ed25519.cc",
             "crypto/evp/p_ed25519_asn1.cc",
+            "crypto/evp/p_mldsa.cc",
+            "crypto/evp/p_mldsa_asn1.cc",
             "crypto/evp/p_hkdf.cc",
             "crypto/evp/p_rsa.cc",
             "crypto/evp/p_rsa_asn1.cc",

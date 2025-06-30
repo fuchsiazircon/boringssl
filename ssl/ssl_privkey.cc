@@ -34,7 +34,7 @@ BSSL_NAMESPACE_BEGIN
 
 bool ssl_is_key_type_supported(int key_type) {
   return key_type == EVP_PKEY_RSA || key_type == EVP_PKEY_EC ||
-         key_type == EVP_PKEY_ED25519;
+         key_type == EVP_PKEY_ED25519 || key_type == EVP_PKEY_MLDSA65;
 }
 
 typedef struct {
@@ -97,6 +97,9 @@ static const SSL_SIGNATURE_ALGORITHM kSignatureAlgorithms[] = {
 
     {SSL_SIGN_ED25519, EVP_PKEY_ED25519, NID_undef, nullptr,
      /*is_rsa_pss=*/false, /*tls12_ok=*/true, /*tls13_ok=*/true,
+     /*client_only=*/false},
+    {SSL_SIGN_MLDSA65, EVP_PKEY_MLDSA65, NID_undef, nullptr,
+     /*is_rsa_pss=*/false, /*tls12_ok=*/false, /*tls13_ok=*/true,
      /*client_only=*/false},
 };
 
@@ -466,6 +469,7 @@ static const SignatureAlgorithmName kSignatureAlgorithmNames[] = {
     {SSL_SIGN_RSA_PSS_RSAE_SHA384, "rsa_pss_rsae_sha384"},
     {SSL_SIGN_RSA_PSS_RSAE_SHA512, "rsa_pss_rsae_sha512"},
     {SSL_SIGN_ED25519, "ed25519"},
+    {SSL_SIGN_MLDSA65, "mldsa65"},
 };
 
 const char *SSL_get_signature_algorithm_name(uint16_t sigalg,
@@ -629,6 +633,7 @@ static constexpr struct {
     {EVP_PKEY_EC, NID_sha384, SSL_SIGN_ECDSA_SECP384R1_SHA384},
     {EVP_PKEY_EC, NID_sha512, SSL_SIGN_ECDSA_SECP521R1_SHA512},
     {EVP_PKEY_ED25519, NID_undef, SSL_SIGN_ED25519},
+    {EVP_PKEY_MLDSA65, NID_undef, SSL_SIGN_MLDSA65},
 };
 
 static bool parse_sigalg_pairs(Array<uint16_t> *out, const int *values,

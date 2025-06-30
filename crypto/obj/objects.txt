@@ -1359,3 +1359,7 @@ secg-scheme 14 3 : dhSinglePass-cofactorDH-sha512kdf-scheme
  : AuthANY : auth-any
 
  : HKDF : hkdf
+
+2 16 840 1 101 3 4 3 17 : MLDSA44
+2 16 840 1 101 3 4 3 18 : MLDSA65
+2 16 840 1 101 3 4 3 19 : MLDSA87

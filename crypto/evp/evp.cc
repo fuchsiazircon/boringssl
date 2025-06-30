@@ -171,6 +171,8 @@ static const EVP_PKEY_ASN1_METHOD *evp_pkey_asn1_find(int nid) {
       return &ed25519_asn1_meth;
     case EVP_PKEY_X25519:
       return &x25519_asn1_meth;
+    case EVP_PKEY_MLDSA65:
+      return &mldsa65_asn1_meth;
     default:
       return NULL;
   }
@@ -242,6 +244,9 @@ EVP_PKEY *EVP_PKEY_new_raw_private_key(int type, ENGINE *unused,
     case EVP_PKEY_ED25519:
       method = &ed25519_asn1_meth;
       break;
+    case EVP_PKEY_MLDSA65:
+      method = &mldsa65_asn1_meth;
+      break;
     default:
       OPENSSL_PUT_ERROR(EVP, EVP_R_UNSUPPORTED_ALGORITHM);
       return nullptr;
@@ -271,6 +276,9 @@ EVP_PKEY *EVP_PKEY_new_raw_public_key(int type, ENGINE *unused,
       break;
     case EVP_PKEY_ED25519:
       method = &ed25519_asn1_meth;
+      break;
+    case EVP_PKEY_MLDSA65:
+      method = &mldsa65_asn1_meth;
       break;
     default:
       OPENSSL_PUT_ERROR(EVP, EVP_R_UNSUPPORTED_ALGORITHM);

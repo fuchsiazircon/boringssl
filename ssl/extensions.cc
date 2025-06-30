@@ -315,6 +315,10 @@ static const uint16_t kSignSignatureAlgorithms[] = {
     // If the peer supports nothing else, sign with SHA-1.
     SSL_SIGN_ECDSA_SHA1,
     SSL_SIGN_RSA_PKCS1_SHA1,
+
+    // There is no cryptographically relevant quantum computer to do an
+    // active attack, so we're not preferring ML-DSA yet.
+    SSL_SIGN_MLDSA65,
 };
 
 static Span<const uint16_t> tls12_get_verify_sigalgs(const SSL_HANDSHAKE *hs) {
