@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2475ac8_9645b7c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-06-30T17:18:03Z",
+      "side": 1,
+      "message": "(We\u0027re are positively disposed to landing this. It\u0027s just waiting for some review bandwidth, likely from me.)",
+      "revId": "5d5af6bf49b9ed59ccd073007ef0cec8f28a1267",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
