@@ -17,7 +17,7 @@
 #ifndef OPENSSL_HEADER_NID_H
 #define OPENSSL_HEADER_NID_H
 
-#include <openssl/base.h>   // IWYU pragma: export
+#include <openssl/base.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -4215,6 +4215,18 @@ extern "C" {
 
 #define SN_X25519MLKEM768 "X25519MLKEM768"
 #define NID_X25519MLKEM768 965
+
+#define SN_MLDSA44 "MLDSA44"
+#define NID_MLDSA44 966
+#define OBJ_MLDSA44 2L, 16L, 840L, 1L, 101L, 3L, 4L, 3L, 17L
+
+#define SN_MLDSA65 "MLDSA65"
+#define NID_MLDSA65 967
+#define OBJ_MLDSA65 2L, 16L, 840L, 1L, 101L, 3L, 4L, 3L, 18L
+
+#define SN_MLDSA87 "MLDSA87"
+#define NID_MLDSA87 968
+#define OBJ_MLDSA87 2L, 16L, 840L, 1L, 101L, 3L, 4L, 3L, 19L
 
 
 #if defined(__cplusplus)
