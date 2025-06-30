@@ -34,6 +34,24 @@
       "parentUuid": "af64492a_13486403",
       "revId": "8b97fde2f4df9c8dec59df888bf51fc9f7e394f0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508385e6_564f3f80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-06-30T20:28:30Z",
+      "side": 1,
+      "message": "(Think you may need to hit \"publish changes\" or something.)",
+      "parentUuid": "387e30ab_5d9b4c1b",
+      "revId": "8b97fde2f4df9c8dec59df888bf51fc9f7e394f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
