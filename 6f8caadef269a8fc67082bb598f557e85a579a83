@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b48a81_baadf1ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ad2005_91f6f7ae",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd722e1f_263a7854",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-26T16:00:18Z",
       "side": 1,
       "message": "Super nitpicky nitpick.\n\n```suggestion\n  uint8_t out[3*32], in[3*32];\n```",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b1d574_1b7782e8",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd722e1f_263a7854",
       "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "914dc745_4b0d17d3",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "I tried putting this optimization back, and the version I have proofs for doesn\u0027t have the exact same interface as here (which would be nice to refactor outside currently verified code to adapt to). Without this optimization, perf is -4% on *signing* only and an improvement an other operations, so let\u0027s land this change anyway?",
+      "parentUuid": "ce85346f_a2a92470",
+      "range": {
+        "startLine": 184,
+        "startChar": 68,
+        "endLine": 184,
+        "endChar": 73
+      },
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a679b37_c27b2d04",
         "filename": "crypto/fipsmodule/ec/p256.cc.inc",
         "patchSetId": 13
@@ -71,6 +131,24 @@
       "writtenOn": "2025-06-26T16:00:18Z",
       "side": 1,
       "message": "Nit: clang-format\n```suggestion\n  p256_point_add_vartime_if_doubling((br_word_t)out, (br_word_t)in1,\n                                     (br_word_t)in2);\n```",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab652c4_f1905b01",
+        "filename": "crypto/fipsmodule/ec/p256.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a679b37_c27b2d04",
       "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -92,6 +170,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df41fab6_3a9e8f0e",
+        "filename": "third_party/fiat/p256_32.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7031d194_45414b19",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b254e0d_aff9cc86",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-06-26T16:00:18Z",
       "side": 1,
       "message": "Hmm, I\u0027m guessing this paragraph is talking about a later version of the work? There doesn\u0027t seem to be any runtime dispatch or assembly here in the first place.",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494d6416_35e6afae",
+        "filename": "third_party/fiat/p256_field.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "I removed the comment; unclear whether it\u0027ll come back now that I have moved p256_coord_halve to the point-operations file.",
+      "parentUuid": "9b254e0d_aff9cc86",
       "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -132,6 +246,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc833ea7_8755a6cd",
+        "filename": "third_party/fiat/p256_field.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8347f8_e65e0fba",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5667dcf1_c396b2d5",
@@ -145,6 +283,24 @@
       "writtenOn": "2025-06-26T16:00:18Z",
       "side": 1,
       "message": "Is the lack of a `p256_coord_add` in this file intentional? (Just trying to understand the status of things / intended directino.)",
+      "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba260b05_486b7fe0",
+        "filename": "third_party/fiat/p256_field_32.br.c.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-06-30T12:37:07Z",
+      "side": 1,
+      "message": "It\u0027s intentional and for dumb, shallow, and hopefully temporary reasons relating to 32-bit/64-bit switching in bedrock2 being in flux. The 64-bit add/sub are needed for performance; the 32-bit ones are on the roadmap but not the task for today as there\u0027s a good chance they\u0027d change anyway.",
+      "parentUuid": "5667dcf1_c396b2d5",
       "revId": "6f8caadef269a8fc67082bb598f557e85a579a83",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
