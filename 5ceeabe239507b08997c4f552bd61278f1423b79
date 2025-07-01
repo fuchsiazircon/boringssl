@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ffd68_e5408884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T20:40:05Z",
+      "side": 1,
+      "message": "Sorry for the noise: I\u0027m new to Gerrit and didn\u0027t expect an additional commit to create a separate entry.",
+      "revId": "5ceeabe239507b08997c4f552bd61278f1423b79",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
