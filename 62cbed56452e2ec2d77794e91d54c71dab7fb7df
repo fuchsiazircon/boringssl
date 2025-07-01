@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e2a505_2daacd06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T12:37:56Z",
+      "side": 1,
+      "message": "This hooks up ML-DSA-65 into EVP and TLS following draft-ietf-lamps-dilithium-certificates-12 (which is in AUTH48) for PKIX integration, and draft-ietf-tls-mldsa-00 (adopted) for TLS integration.\n\nIt uses seeds as raw private keys, and only supports parsing seed from PKCS8 private keys.\n\nIf you\u0027ll take something like this, I\u0027ll also fashion the corresponding patches for 87 and 44.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01165fd6_dfa6ad46",
+        "filename": "crypto/evp/evp_extra_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T12:37:56Z",
+      "side": 1,
+      "message": "From draft-ietf-lamps-dilithium-certificates-12 which is in AUTH48. I tested the example private keys (both seed-only and \"both\") and certificate included there. I didn\u0027t include them as tests (yet), as they\u0027re a bit big.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfd3ad5_0549bb30",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T12:37:56Z",
+      "side": 1,
+      "message": "Ideally in the future an MLDSA65_private_key object retains the seed and caches the public key, but it doesn\u0027t at the moment.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd13c28b_39420e82",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T12:37:56Z",
+      "side": 1,
+      "message": "You might want to leave this out.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
