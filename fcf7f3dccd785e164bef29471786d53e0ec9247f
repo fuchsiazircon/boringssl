@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc5c0d3_28d6d846",
+        "filename": "crypto/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-01T04:11:54Z",
+      "side": 1,
+      "message": "`__ARM_FEATURE_AES` is set by the compiler, I believe. If the compiler considers the feature to be enabled then it\u0027s free to emit these instructions at will. I.e. just disabling them in BoringSSL assembly code isn\u0027t sufficient.\n\nThus binaries compiled in an environment where `__AES_FEATURE_AES` cannot be run on devices without the needed hardware and you should compile without that flag instead.",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
