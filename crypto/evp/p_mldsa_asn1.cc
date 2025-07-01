@@ -8,6 +8,8 @@
 #include "../internal.h"
 #include "internal.h"
 
+#include "../fipsmodule/bcm_interface.h"
+
 
 static void mldsa65_free(EVP_PKEY *pkey) {
   OPENSSL_free(pkey->pkey);
@@ -174,27 +176,55 @@ static int mldsa65_priv_decode(EVP_PKEY *out, CBS *params, CBS *key) {
   }
   
   CBS seed;
-
   if (CBS_peek_asn1_tag(key, CBS_ASN1_CONTEXT_SPECIFIC | 0)) {
-    // Seed only encoding.
+    // Seed-only encoding.
     if (!CBS_get_asn1(key, &seed, CBS_ASN1_CONTEXT_SPECIFIC | 0) ||
         CBS_len(key) != 0) {
       OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
       return 0;
     }
-  } else {
-    // Either "both" or expanded-only encoding. We support reading seed from
-    // the "both" encoding.
-    CBS seq;
-    if (!CBS_get_asn1(key, &seq, CBS_ASN1_SEQUENCE) ||
-        CBS_len(key) != 0 ||
-        !CBS_get_asn1(&seq, &seed, CBS_ASN1_OCTETSTRING)) {
-      OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
-      return 0;
-    }
+
+    return mldsa65_set_priv_raw(out, CBS_data(&seed), CBS_len(&seed));
   }
 
-  return mldsa65_set_priv_raw(out, CBS_data(&seed), CBS_len(&seed));
+  // Either "both" or expanded-only encoding. We support reading seed from
+  // the "both" encoding.
+  CBS seq, expanded;
+  if (!CBS_get_asn1(key, &seq, CBS_ASN1_SEQUENCE) ||
+      CBS_len(key) != 0 ||
+      !CBS_get_asn1(&seq, &seed, CBS_ASN1_OCTETSTRING) ||
+      !CBS_get_asn1(&seq, &expanded, CBS_ASN1_OCTETSTRING) ||
+      CBS_len(&seq) != 0) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
+    return 0;
+  }
+
+  if (!mldsa65_set_priv_raw(out, CBS_data(&seed), CBS_len(&seed))) {
+    return 0;
+  }
+
+  const MLDSA65_KEY *pkey = reinterpret_cast<const MLDSA65_KEY *>(out->pkey);
+
+  // Finally we check whether the provided expanded private key matches
+  // the expanded private key from the seed.
+  bssl::ScopedCBB cbb;
+  uint8_t *expanded2;
+  size_t expanded2_len;
+  if (!CBB_init(cbb.get(), BCM_MLDSA65_PRIVATE_KEY_BYTES) ||
+      BCM_mldsa65_marshal_private_key(cbb.get(), reinterpret_cast<
+              const BCM_mldsa65_private_key*>(&pkey->priv))
+                  != bcm_status::approved ||
+      !CBB_finish(cbb.get(), &expanded2, &expanded2_len)) {
+    return 0;
+  }
+
+  if (CBS_len(&expanded) != expanded2_len ||
+      OPENSSL_memcmp(CBS_data(&expanded), expanded2, expanded2_len) != 0) {
+    OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);
+    return 0;
+  }
+
+  return 1;
 }
 
 static int mldsa65_priv_encode(CBB *out, const EVP_PKEY *pkey) {
