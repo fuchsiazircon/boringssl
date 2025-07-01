@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b76fbbd_6e661c77",
+        "filename": "crypto/evp/p_mldsa.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-01T12:41:13Z",
+      "side": 1,
+      "message": "This does not add support for incremental signing/verifying, although ML-DSA supports it.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd13c28b_39420e82",
         "filename": "ssl/extensions.cc",
         "patchSetId": 1
