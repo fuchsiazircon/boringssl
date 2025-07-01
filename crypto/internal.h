@@ -54,6 +54,16 @@
 #include "intrin.h"
 #endif
 
+#if defined(OPENSSL_AARCH64) && defined(__ARM_FEATURE_AES)
+// There is a case that aarch64 embedded board doesn't support Cryptographic Extension
+// such as pmull, aes, sha1 and sha2 even though |__ARM_FEATURE_AES| is enabled.
+// To avoid illegal instruction in such a case, execute runtime check with getauxval(AT_HWCAP)
+// to detect hardware features in /proc/cpuinfo.
+// See https://developer.arm.com/documentation/101028/0010/Feature-test-macros
+#include <asm/hwcap.h>
+#include <sys/auxv.h>
+#endif
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -1366,7 +1376,12 @@ inline int CRYPTO_is_NEON_capable(void) {
 
 inline int CRYPTO_is_ARMv8_AES_capable(void) {
 #if defined(OPENSSL_STATIC_ARMCAP_AES) || defined(__ARM_FEATURE_AES)
-  return 1;
+  const unsigned long hwcaps = getauxval(AT_HWCAP);
+  if (hwcaps & HWCAP_AES) {
+    return 1;
+  } else {
+    return 0;
+  }
 #else
   return (OPENSSL_get_armcap() & ARMV8_AES) != 0;
 #endif
@@ -1374,7 +1389,12 @@ inline int CRYPTO_is_ARMv8_AES_capable(void) {
 
 inline int CRYPTO_is_ARMv8_PMULL_capable(void) {
 #if defined(OPENSSL_STATIC_ARMCAP_PMULL) || defined(__ARM_FEATURE_AES)
-  return 1;
+  const unsigned long hwcaps = getauxval(AT_HWCAP);
+  if (hwcaps & HWCAP_PMULL) {
+    return 1;
+  } else {
+    return 0;
+  }
 #else
   return (OPENSSL_get_armcap() & ARMV8_PMULL) != 0;
 #endif
@@ -1384,7 +1404,12 @@ inline int CRYPTO_is_ARMv8_SHA1_capable(void) {
   // SHA-1 and SHA-2 (only) share |__ARM_FEATURE_SHA2| but otherwise
   // are dealt with independently.
 #if defined(OPENSSL_STATIC_ARMCAP_SHA1) || defined(__ARM_FEATURE_SHA2)
-  return 1;
+  const unsigned long hwcaps = getauxval(AT_HWCAP);
+  if (hwcaps & HWCAP_SHA2) {
+    return 1;
+  } else {
+    return 0;
+  }
 #else
   return (OPENSSL_get_armcap() & ARMV8_SHA1) != 0;
 #endif
@@ -1394,7 +1419,12 @@ inline int CRYPTO_is_ARMv8_SHA256_capable(void) {
   // SHA-1 and SHA-2 (only) share |__ARM_FEATURE_SHA2| but otherwise
   // are dealt with independently.
 #if defined(OPENSSL_STATIC_ARMCAP_SHA256) || defined(__ARM_FEATURE_SHA2)
-  return 1;
+  const unsigned long hwcaps = getauxval(AT_HWCAP);
+  if (hwcaps & HWCAP_SHA2) {
+    return 1;
+  } else {
+    return 0;
+  }
 #else
   return (OPENSSL_get_armcap() & ARMV8_SHA256) != 0;
 #endif
@@ -1403,7 +1433,12 @@ inline int CRYPTO_is_ARMv8_SHA256_capable(void) {
 inline int CRYPTO_is_ARMv8_SHA512_capable(void) {
   // There is no |OPENSSL_STATIC_ARMCAP_SHA512|.
 #if defined(__ARM_FEATURE_SHA512)
-  return 1;
+  const unsigned long hwcaps = getauxval(AT_HWCAP);
+  if (hwcaps & HWCAP_SHA512) {
+    return 1;
+  } else {
+    return 0;
+  }
 #else
   return (OPENSSL_get_armcap() & ARMV8_SHA512) != 0;
 #endif
