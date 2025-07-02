@@ -71,6 +71,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "057b1baa_e05e9f1c",
+        "filename": "crypto/evp/p_mldsa_asn1.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 15886
+      },
+      "writtenOn": "2025-07-02T10:07:12Z",
+      "side": 1,
+      "message": "We can add an MLDSA65_cmp to safe the allocation and copies, but I\u0027ll leave it to you to say whether that\u0027s worthwhile. We can also add a shortcut by comparing seeds if they\u0027re set, but that\u0027d be a quite uncommon codepath anyway.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72769c3_0cf9d8e0",
+        "filename": "crypto/evp/p_mldsa_asn1.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 15886
+      },
+      "writtenOn": "2025-07-02T10:07:12Z",
+      "side": 1,
+      "message": "We always encode as seed-only, even if we ingested the \"both\" format.",
+      "revId": "62cbed56452e2ec2d77794e91d54c71dab7fb7df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd13c28b_39420e82",
         "filename": "ssl/extensions.cc",
         "patchSetId": 1
