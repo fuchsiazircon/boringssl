@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b9a8e8_2c6e94f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-02T21:16:21Z",
+      "side": 1,
+      "message": "(Needs `bn_test.cc` tweaked .)",
+      "revId": "7f7aa4bdbd72d400fe4e85c8a66e74318adf1cb0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
