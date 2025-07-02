@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e9d015_d71aebf3",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-02T23:48:08Z",
+      "side": 1,
+      "message": "Should these be `\u003c 64`?",
+      "revId": "8387b6d15fdf994eb571d676591a67e5df236a9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c584bc_42d39749",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-02T23:48:08Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "revId": "8387b6d15fdf994eb571d676591a67e5df236a9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
