@@ -43,3 +43,4 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *buf, size_t len) {
   ERR_clear_error();
   return 0;
 }
+// trigger the bot on this file

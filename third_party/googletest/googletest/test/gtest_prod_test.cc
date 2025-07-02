@@ -54,3 +54,4 @@ TEST_F(PrivateCodeFixtureTest, CanAccessPrivateMembers) {
   a.set_x(2);
   EXPECT_EQ(2, a.x_);
 }
+// trigger the bot on this file

@@ -539,3 +539,4 @@ TEST(StrictMockTest, IsNaggy_IsNice_IsStrict) {
 
 }  // namespace gmock_nice_strict_test
 }  // namespace testing
+// trigger the bot on this file

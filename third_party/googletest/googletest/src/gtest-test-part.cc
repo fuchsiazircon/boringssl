@@ -104,3 +104,4 @@ void HasNewFatalFailureHelper::ReportTestPartResult(
 }  // namespace internal
 
 }  // namespace testing
+// trigger the bot on this file

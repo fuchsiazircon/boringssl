@@ -26,3 +26,4 @@ extern const uint8_t BORINGSSL_bcm_text_hash[32] = {
     0x6b, 0x6f, 0xde, 0x52, 0xcd, 0xe2, 0xcd, 0xff, 0x31, 0x80,
 };
 #endif  // FIPS && SHARED_LIBRARY
+// trigger the bot on this file

@@ -123,3 +123,4 @@ class PreCalculatedPrimeTable : public PrimeTable {
 };
 
 #endif  // GOOGLETEST_SAMPLES_PRIME_TABLES_H_
+// trigger the bot on this file

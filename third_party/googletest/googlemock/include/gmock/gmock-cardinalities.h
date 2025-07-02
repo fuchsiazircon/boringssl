@@ -157,3 +157,4 @@ inline Cardinality MakeCardinality(const CardinalityInterface* c) {
 GTEST_DISABLE_MSC_WARNINGS_POP_()  //  4251
 
 #endif  // GOOGLEMOCK_INCLUDE_GMOCK_GMOCK_CARDINALITIES_H_
+// trigger the bot on this file

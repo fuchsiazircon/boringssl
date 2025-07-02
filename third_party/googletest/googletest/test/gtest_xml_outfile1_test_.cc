@@ -41,3 +41,4 @@ class PropertyOne : public testing::Test {
 TEST_F(PropertyOne, TestSomeProperties) {
   RecordProperty("TestSomeProperty", 1);
 }
+// trigger the bot on this file

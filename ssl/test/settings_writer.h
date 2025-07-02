@@ -45,3 +45,4 @@ struct SettingsWriter {
 };
 
 #endif  // HEADER_SETTINGS_WRITER
+// trigger the bot on this file

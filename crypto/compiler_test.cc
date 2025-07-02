@@ -244,3 +244,4 @@ TEST(CompilerTest, NoStrictAliasing) {
   EXPECT_EQ(Bytes(aliased), Bytes(zeros));
 }
 }  // namespace
+// trigger the bot on this file

@@ -105,3 +105,4 @@ TEST(MyString, Set) {
   EXPECT_STREQ(nullptr, s.c_string());
 }
 }  // namespace
+// trigger the bot on this file

@@ -48,3 +48,4 @@ bool GenerateEd25519Key(const std::vector<std::string> &args) {
   return WriteToFile(args_map["-out-public"], public_key) &&
          WriteToFile(args_map["-out-private"], private_key);
 }
+// trigger the bot on this file

@@ -104,3 +104,4 @@ void FileTestGTest(const char *path, std::function<void(FileTest *)> run_test) {
     }
   }
 }
+// trigger the bot on this file

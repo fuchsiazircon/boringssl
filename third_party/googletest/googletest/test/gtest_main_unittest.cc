@@ -40,3 +40,4 @@ TEST(GTestMainTest, ShouldSucceed) {}
 
 // We are using the main() function defined in gtest_main.cc, so we
 // don't define it here.
+// trigger the bot on this file

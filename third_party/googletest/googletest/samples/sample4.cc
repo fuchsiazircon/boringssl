@@ -48,3 +48,4 @@ int Counter::Decrement() {
 
 // Prints the current counter value to STDOUT.
 void Counter::Print() const { printf("%d", counter_); }
+// trigger the bot on this file

@@ -52,3 +52,4 @@ int main(int argc, char **argv) {
   // The above EXPECT_EQ() should cause RUN_ALL_TESTS() to return non-zero.
   return RUN_ALL_TESTS() ? 0 : 1;
 }
+// trigger the bot on this file

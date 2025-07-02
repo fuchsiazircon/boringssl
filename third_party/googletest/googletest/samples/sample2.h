@@ -77,3 +77,4 @@ class MyString {
 };
 
 #endif  // GOOGLETEST_SAMPLES_SAMPLE2_H_
+// trigger the bot on this file

@@ -790,3 +790,4 @@ InSequence::~InSequence() {
 #if defined(_MSC_VER) && (_MSC_VER == 1900)
 GTEST_DISABLE_MSC_WARNINGS_POP_()  // 4800
 #endif
+// trigger the bot on this file

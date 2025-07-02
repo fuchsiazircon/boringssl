@@ -95,3 +95,4 @@ TEST(BufTest, Append) {
 
   EXPECT_EQ("hello world" + str, std::string(buf->data, buf->length));
 }
+// trigger the bot on this file

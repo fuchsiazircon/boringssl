@@ -51,3 +51,4 @@ class OPENSSL_EXPORT TrustStoreCollection : public TrustStore {
 BSSL_NAMESPACE_END
 
 #endif  // BSSL_PKI_TRUST_STORE_COLLECTION_H_
+// trigger the bot on this file

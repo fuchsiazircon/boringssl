@@ -190,3 +190,4 @@ class GTEST_API_ HasNewFatalFailureHelper
 GTEST_DISABLE_MSC_WARNINGS_POP_()  //  4251
 
 #endif  // GOOGLETEST_INCLUDE_GTEST_GTEST_TEST_PART_H_
+// trigger the bot on this file

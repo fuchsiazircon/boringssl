@@ -242,3 +242,4 @@ GTEST_API_ AssertionResult AssertionFailure(const Message& msg);
 GTEST_DISABLE_MSC_WARNINGS_POP_()  // 4251
 
 #endif  // GOOGLETEST_INCLUDE_GTEST_GTEST_ASSERTION_RESULT_H_
+// trigger the bot on this file

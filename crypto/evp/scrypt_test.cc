@@ -100,3 +100,4 @@ TEST(ScryptTest, InvalidParameters) {
   EXPECT_TRUE(EVP_PBE_scrypt(nullptr, 0, nullptr, 0, 32768 /* N */, 1 /* r */,
                              1 /* p */, 0 /* max_mem */, key, sizeof(key)));
 }
+// trigger the bot on this file

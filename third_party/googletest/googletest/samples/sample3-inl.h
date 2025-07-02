@@ -169,3 +169,4 @@ class Queue {
 };
 
 #endif  // GOOGLETEST_SAMPLES_SAMPLE3_INL_H_
+// trigger the bot on this file

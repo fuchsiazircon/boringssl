@@ -28,3 +28,4 @@ void CRYPTO_set_fuzzer_mode(int enabled) {
   CRYPTO_atomic_store_u32(&fuzzer_mode_enabled, !!enabled);
 }
 #endif  // FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION
+// trigger the bot on this file

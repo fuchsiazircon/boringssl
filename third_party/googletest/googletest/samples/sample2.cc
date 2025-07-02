@@ -52,3 +52,4 @@ void MyString::Set(const char* a_c_string) {
   delete[] c_string_;
   c_string_ = temp;
 }
+// trigger the bot on this file

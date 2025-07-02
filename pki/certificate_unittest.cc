@@ -74,3 +74,4 @@ TEST(CertificateTest, SerialNumber) {
   EXPECT_EQ(bssl::string_util::HexEncode(cert->GetSerialNumber()),
             "0118F044A8F31892");
 }
+// trigger the bot on this file

@@ -275,3 +275,4 @@ class GTEST_INTERNAL_EMPTY_BASE_CLASS StrictMock
 }  // namespace testing
 
 #endif  // GOOGLEMOCK_INCLUDE_GMOCK_GMOCK_NICE_STRICT_H_
+// trigger the bot on this file

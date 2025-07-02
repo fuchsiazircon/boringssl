@@ -142,3 +142,4 @@ int MLKEM1024_parse_public_key(struct MLKEM1024_public_key *out_public_key,
   return bcm_success(BCM_mlkem1024_parse_public_key(
       reinterpret_cast<BCM_mlkem1024_public_key *>(out_public_key), in));
 }
+// trigger the bot on this file

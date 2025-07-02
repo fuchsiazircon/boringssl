@@ -182,3 +182,4 @@ TEST(MessageTest, DoesNotTakeUpMuchStackSpace) {
 }
 
 }  // namespace
+// trigger the bot on this file

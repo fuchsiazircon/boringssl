@@ -13,3 +13,4 @@ void SomeFunction() {
 }
 
 }  // namespace bar_namespace
+// trigger the bot on this file

@@ -52,3 +52,4 @@ TEST(NoFatalFailureTest, AssertNoFatalFailure) {
 }
 
 }  // namespace
+// trigger the bot on this file

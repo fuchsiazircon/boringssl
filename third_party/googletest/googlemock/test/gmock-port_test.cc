@@ -40,3 +40,4 @@
 // 'undefined symbol' linker errors in gmock_main:
 
 TEST(DummyTest, Dummy) {}
+// trigger the bot on this file

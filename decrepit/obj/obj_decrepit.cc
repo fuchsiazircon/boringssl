@@ -73,3 +73,4 @@ void OBJ_NAME_do_all(int type, void (*callback)(const OBJ_NAME *, void *arg),
                      void *arg) {
   OBJ_NAME_do_all_sorted(type, callback, arg);
 }
+// trigger the bot on this file

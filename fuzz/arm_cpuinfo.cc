@@ -20,3 +20,4 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *buf, size_t len) {
   crypto_get_arm_hwcap2_from_cpuinfo(&sp);
   return 0;
 }
+// trigger the bot on this file

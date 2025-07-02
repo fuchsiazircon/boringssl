@@ -42,3 +42,4 @@ TEST(HelpFlagTest, ShouldNotBeRun) {
 #ifdef GTEST_HAS_DEATH_TEST
 TEST(DeathTest, UsedByPythonScriptToDetectSupportForDeathTestsInThisBinary) {}
 #endif
+// trigger the bot on this file

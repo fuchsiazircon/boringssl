@@ -200,3 +200,4 @@ TEST(ObjTest, TestObj2Txt) {
   ASSERT_TRUE(obj);
   ASSERT_EQ(-1, OBJ_obj2txt(NULL, 0, obj.get(), 0));
 }
+// trigger the bot on this file

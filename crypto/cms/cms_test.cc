@@ -162,3 +162,4 @@ TEST(CMSTest, KernelModuleSigning) {
   EXPECT_TRUE(ErrorEquals(ERR_get_error(), ERR_LIB_CMS,
                           CMS_R_CERTIFICATE_HAS_NO_KEYID));
 }
+// trigger the bot on this file

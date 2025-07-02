@@ -51,3 +51,4 @@ class Counter {
 };
 
 #endif  // GOOGLETEST_SAMPLES_SAMPLE4_H_
+// trigger the bot on this file

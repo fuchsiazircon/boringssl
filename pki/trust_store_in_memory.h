@@ -109,3 +109,4 @@ class OPENSSL_EXPORT TrustStoreInMemory : public TrustStore {
 BSSL_NAMESPACE_END
 
 #endif  // BSSL_PKI_TRUST_STORE_IN_MEMORY_H_
+// trigger the bot on this file

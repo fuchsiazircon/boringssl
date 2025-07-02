@@ -177,3 +177,4 @@ TEST(FlagTest, IsAccessibleInCode) {
       GMOCK_FLAG_GET(catch_leaked_mocks) && GMOCK_FLAG_GET(verbose).empty();
   (void)dummy;  // Avoids the "unused local variable" warning.
 }
+// trigger the bot on this file

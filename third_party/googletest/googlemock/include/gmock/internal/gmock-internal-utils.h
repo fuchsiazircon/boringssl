@@ -482,3 +482,4 @@ GTEST_DISABLE_MSC_WARNINGS_POP_()  // 4100 4805
 }  // namespace testing
 
 #endif  // GOOGLEMOCK_INCLUDE_GMOCK_INTERNAL_GMOCK_INTERNAL_UTILS_H_
+// trigger the bot on this file

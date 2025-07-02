@@ -75,3 +75,4 @@ TEST_F(PropertyTwo, TestInt64ConvertibleProperties) {
   std::atomic<int> atomic_int_prop(10);
   RecordProperty("TestAtomicIntProperty", atomic_int_prop);
 }
+// trigger the bot on this file
