@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2ccccb_339fb71a",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-03T09:40:15Z",
+      "side": 1,
+      "message": "Yes, fixed.",
+      "parentUuid": "87e9d015_d71aebf3",
+      "revId": "8387b6d15fdf994eb571d676591a67e5df236a9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c584bc_42d39749",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-02T23:48:08Z",
       "side": 1,
       "message": "trailing whitespace",
+      "revId": "8387b6d15fdf994eb571d676591a67e5df236a9b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d977691_b0538a43",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-03T09:40:15Z",
+      "side": 1,
+      "message": "Fixed (and in two other places).",
+      "parentUuid": "f3c584bc_42d39749",
       "revId": "8387b6d15fdf994eb571d676591a67e5df236a9b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
