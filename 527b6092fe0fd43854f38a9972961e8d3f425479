@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a6f6fe_0dc2b3d8",
+        "filename": "rust/bssl-crypto/src/rsa.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-07T17:29:38Z",
+      "side": 1,
+      "message": "(nit: if viable, mention what the binary blob is in more detail and give some instructions for how to generate it. Same below.)",
+      "revId": "527b6092fe0fd43854f38a9972961e8d3f425479",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
