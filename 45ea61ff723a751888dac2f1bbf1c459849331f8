@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a665a861_fd324de3",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-08T18:31:25Z",
+      "side": 1,
+      "message": "Oh, I just have a keystroke to run clang-format on a region. (But also I\u0027d put the result of clang-format in the suggestion to save some time. ;-) )",
+      "parentUuid": "614b1add_a46858ef",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1046,
+        "endChar": 41
+      },
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57388a1f_b24d22cf",
         "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
         "patchSetId": 4
