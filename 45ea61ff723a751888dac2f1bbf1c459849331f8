@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55932013_38fe5611",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "You\u0027re right. Fixed. (Didn\u0027t make a difference for the answer but is confusing.)",
+      "parentUuid": "ae5852c9_b980d257",
+      "range": {
+        "startLine": 1035,
+        "startChar": 9,
+        "endLine": 1035,
+        "endChar": 16
+      },
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee013f1e_d3f37c2c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-08T17:20:49Z",
       "side": 1,
       "message": "Style nits:\n- clang-format wants to format this slightly differently\n- We can just declare the variables in the loop\n- `int32_t{x}` per https://google.github.io/styleguide/cppguide.html#Casting\n\n```suggestion\n  static_assert(kDegree % 4 \u003d\u003d 0, \"kDegree must be a multiple of 4\");\n  for (int i \u003d 0; i \u003c kDegree / 4; i++) {\n    uint32_t a \u003d int32_t{in[9 * i]} | ((int32_t{in[9 * i + 1]}) \u003c\u003c 8) |\n                 ((int32_t{in[9 * i + 2]} \u0026 0x3) \u003c\u003c 16);\n    uint32_t b \u003d ((int32_t{in[9 * i + 2]}) \u003e\u003e 2) |\n                 ((int32_t{in[9 * i + 3]}) \u003c\u003c 6) |\n                 ((int32_t{in[9 * i + 4]} \u0026 0xf) \u003c\u003c 14);\n    uint32_t c \u003d ((int32_t{in[9 * i + 4]}) \u003e\u003e 4) |\n                 ((int32_t{in[9 * i + 5]}) \u003c\u003c 4) |\n                 ((int32_t{in[9 * i + 6]} \u0026 0x3f) \u003c\u003c 12);\n    uint32_t d \u003d ((int32_t{in[9 * i + 6]}) \u003e\u003e 6) |\n                 ((int32_t{in[9 * i + 7]}) \u003c\u003c 2) |\n                 ((int32_t{in[9 * i + 8]}) \u003c\u003c 10);\n```",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1046,
+        "endChar": 41
+      },
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614b1add_a46858ef",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "Done. Will run clang-format in separate commit.",
+      "parentUuid": "ee013f1e_d3f37c2c",
       "range": {
         "startLine": 1031,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1d81fe_9ad51ee0",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57388a1f_b24d22cf",
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba434eed_f719a9c4",
@@ -94,6 +160,24 @@
       "writtenOn": "2025-07-08T17:20:49Z",
       "side": 1,
       "message": "Nit: Two blank lines between sections (our doc generator separates them out that way)",
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a422fd_11cd46db",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba434eed_f719a9c4",
       "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -115,6 +199,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "285b1079_36328ef8",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e379cd8a_03c96eb7",
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc39b1cc_0502fb10",
@@ -128,6 +230,24 @@
       "writtenOn": "2025-07-08T17:20:49Z",
       "side": 1,
       "message": "Nit: May as well sort these I guess? Ditto below.",
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6373530_511363e9",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc39b1cc_0502fb10",
       "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
