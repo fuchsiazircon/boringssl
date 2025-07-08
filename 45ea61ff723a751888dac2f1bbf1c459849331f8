@@ -136,6 +136,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fd6e42_255a2eef",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:32:15Z",
+      "side": 1,
+      "message": "Ran clang-format.",
+      "parentUuid": "614b1add_a46858ef",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1046,
+        "endChar": 41
+      },
+      "revId": "45ea61ff723a751888dac2f1bbf1c459849331f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57388a1f_b24d22cf",
