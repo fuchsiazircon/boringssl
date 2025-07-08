@@ -16,6 +16,24 @@
       "message": "Review note: taken from https://github.com/C2SP/wycheproof/pull/146 but removed privateSeed entries.",
       "revId": "c79b94ff983a10bd75f21756104ef687966de16e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9679ab0_0bccf9ea",
+        "filename": "third_party/wycheproof_testvectors/mldsa_44_standard_sign_test.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4062669
+      },
+      "writtenOn": "2025-07-08T18:32:40Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "3a5520a5_331e872c",
+      "revId": "c79b94ff983a10bd75f21756104ef687966de16e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
