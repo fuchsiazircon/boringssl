@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cb9322_59ec73ce",
+        "filename": "include/openssl/hpke.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 15886
+      },
+      "writtenOn": "2025-07-08T10:16:18Z",
+      "side": 1,
+      "message": "It\u0027s been registered for a while. We\u0027ll update the I-D to reflect that. https://www.iana.org/assignments/hpke/hpke.xhtml",
+      "revId": "1021db17ad5c8dc715780746702ae0095467f201",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
