@@ -39,6 +39,48 @@
       },
       "revId": "3e36d3f1451b385556073b620022bdcb2ac0b14d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02960e8e_d4e41e8f",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-09T15:52:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ead3714a_0fe5f369",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffd4a616_f8f802e7",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/fipsmodule/bn/internal.h",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "// DSA keys, which scale cubically.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3e36d3f1451b385556073b620022bdcb2ac0b14d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
