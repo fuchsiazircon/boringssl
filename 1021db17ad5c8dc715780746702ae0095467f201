@@ -16,6 +16,24 @@
       "message": "It\u0027s been registered for a while. We\u0027ll update the I-D to reflect that. https://www.iana.org/assignments/hpke/hpke.xhtml",
       "revId": "1021db17ad5c8dc715780746702ae0095467f201",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7686e44f_4f015bba",
+        "filename": "include/openssl/hpke.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 17161
+      },
+      "writtenOn": "2025-07-10T12:45:17Z",
+      "side": 1,
+      "message": "Nice, thanks for letting me know!",
+      "parentUuid": "88cb9322_59ec73ce",
+      "revId": "1021db17ad5c8dc715780746702ae0095467f201",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
