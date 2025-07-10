@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056a22f3_5345f747",
+        "filename": "crypto/hpke/hpke_test_vectors.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 12727,
+      "author": {
+        "id": 17161
+      },
+      "writtenOn": "2025-07-10T13:07:57Z",
+      "side": 1,
+      "message": "There are no official test vectors for X-Wing HPKE (yet).",
+      "range": {
+        "startLine": 12637,
+        "startChar": 0,
+        "endLine": 12727,
+        "endChar": 81
+      },
+      "revId": "f0e21373bce6be5ef36186724e5c5f9ade9ec74c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
