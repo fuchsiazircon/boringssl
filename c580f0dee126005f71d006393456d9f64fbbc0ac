@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa36fe72_3462be6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12491
+      },
+      "writtenOn": "2025-07-14T22:24:14Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on CV or configs, so handing off to @ddoman@google.com",
+      "parentUuid": "06c964bf_59354704",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f78068e_86731236",
