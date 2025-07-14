@@ -34,6 +34,24 @@
       "parentUuid": "2f78068e_86731236",
       "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac76253e_e7f168e9",
+        "filename": "infra/config/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 4013842
+      },
+      "writtenOn": "2025-07-14T19:58:37Z",
+      "side": 1,
+      "message": "Oh, answered in an email, sorry, but: this was fixed in https://chromium-review.googlesource.com/c/chromium/tools/build/+/6698114\n\ntl;dr there\u0027s already functionality in the builder to say \"hey, please patch in this CL into this third_party directory, build it in Big Chrome, then report back any results to the third_party directory\" (this is how Dawn does it)\n\nSo there shouldn\u0027t be a problem with turning on the builder now.  I\u0027ve done a couple test runs with the new recipe and it posts comments to test CLs a-ok~",
+      "parentUuid": "11d8c1d6_d9b63481",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
