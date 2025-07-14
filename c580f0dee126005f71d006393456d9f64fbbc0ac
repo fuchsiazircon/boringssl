@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e3371a8_cc4323ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3650624
+      },
+      "writtenOn": "2025-07-14T22:50:40Z",
+      "side": 1,
+      "message": "1. Can you add a bug link?\n2. Please make sure to deploy https://crrev.com/c/6633715 first before submitting this CL.\n3. I don\u0027t have a permission to vote the CQ label in this repo, but LGTM.",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f78068e_86731236",
         "filename": "infra/config/main.star",
         "patchSetId": 3
