@@ -34,6 +34,24 @@
       "parentUuid": "df440e20_0f38ad20",
       "revId": "74217bb7f9fcfe61890bcba20360b8ab352e0359",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c5782b_37faece3",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-15T21:05:48Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize Chromium does that. *shrug*",
+      "parentUuid": "522241d2_11a83961",
+      "revId": "74217bb7f9fcfe61890bcba20360b8ab352e0359",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
