@@ -70,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aef165e_80e3618f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4013842
+      },
+      "writtenOn": "2025-07-15T19:41:55Z",
+      "side": 1,
+      "message": "1. added bug link to the commit message!\n2. thanks; deployed it\n3. I\u0027ll get someone with permission to vote. thank you!",
+      "parentUuid": "0e3371a8_cc4323ff",
+      "revId": "c580f0dee126005f71d006393456d9f64fbbc0ac",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f78068e_86731236",
