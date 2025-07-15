@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33dcb9c0_c31a57dc",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 4233929
+      },
+      "writtenOn": "2025-07-15T21:37:00Z",
+      "side": 1,
+      "message": "FYI there\u0027s validation error for this change: https://config.luci.app/config_set/projects/boringssl\n\nTo fix it, please follow go/luci/cv/new-patchset-run#acls",
+      "fixSuggestions": [
+        {
+          "fixId": "c88f1413_fd179cf2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "infra/config/main.star",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "        acl.entry(\n            roles \u003d acl.CQ_NEW_PATCHSET_RUNNER,\n            groups \u003d \"project-boringssl-tryjob-access\",\n        ),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
