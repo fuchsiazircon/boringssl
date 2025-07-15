@@ -34,6 +34,24 @@
       ],
       "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f45f173_e90862ec",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3650624
+      },
+      "writtenOn": "2025-07-15T21:41:20Z",
+      "side": 1,
+      "message": "thanks for the check, Chan.\n\n@flowerhack@google.com\nPerhaps, it\u0027d still be good to test a CL with a dry-run even if a manual submission is necessary.",
+      "parentUuid": "33dcb9c0_c31a57dc",
+      "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
