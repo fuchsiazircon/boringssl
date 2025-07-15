@@ -33,6 +33,24 @@
       "message": "Huh, I don\u0027t seem to see the \"Submit\" button, just \"CQ Dry Run\".  Do I need someone else to hit the button for me?  (I\u0027ve submitted CLs to Chromium before but don\u0027t know if permissions for BoringSSL are different.)",
       "revId": "4873a68c79a590ca033cd68c8b4172ffcbf3f4e4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3177f232_4c54ea23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-15T21:06:50Z",
+      "side": 1,
+      "message": "Ah, possibly. Infra ACLs are persistently confusing to me. They seem to keep asking teams to do it individually when it would probably be easier to just have a single preference. Meh. I\u0027ll go ahead and submit.",
+      "parentUuid": "17120155_06f40d30",
+      "revId": "4873a68c79a590ca033cd68c8b4172ffcbf3f4e4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
