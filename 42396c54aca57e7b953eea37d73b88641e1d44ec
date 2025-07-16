@@ -52,6 +52,24 @@
       "parentUuid": "33dcb9c0_c31a57dc",
       "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0669394_efcded85",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3650624
+      },
+      "writtenOn": "2025-07-16T00:59:01Z",
+      "side": 1,
+      "message": "@flowerhack@google.com\n\nplease add the AI suggested fix at https://boringssl.googlesource.com/boringssl/+/refs/heads/main/infra/config/main.star#54\n\nreference: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/infra/config/main.star;l\u003d78-82",
+      "parentUuid": "2f45f173_e90862ec",
+      "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
