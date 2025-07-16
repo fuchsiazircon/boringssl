@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae2e9e4_9cc43a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-16T14:40:11Z",
+      "side": 1,
+      "message": "Hi Adam! Would you mind hitting submit again? I think your CQ+2 got removed because I had a commit message edit in-flight when you voted.",
+      "revId": "6ded6f201bef538d94242bd12fa0a314a3912597",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
