@@ -70,6 +70,24 @@
       "parentUuid": "2f45f173_e90862ec",
       "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd39b746_b06b3f25",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3650624
+      },
+      "writtenOn": "2025-07-16T01:07:56Z",
+      "side": 1,
+      "message": "Upon checking the Gerrit ACL configs, I can see that mdb/boringssl-committers can trigger CQ+2. Once you create a new CL with the patch, trigger CQ+1 to check if it passes the test, and then send a review request to a member of the group (and me)  so that they can trigger CQ+2 on behalf of you.",
+      "parentUuid": "e0669394_efcded85",
+      "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
