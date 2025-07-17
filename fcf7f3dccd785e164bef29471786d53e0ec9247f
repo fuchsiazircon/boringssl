@@ -46,6 +46,30 @@
       },
       "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b0b7a8_c34039b9",
+        "filename": "crypto/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-17T08:50:11Z",
+      "side": 1,
+      "message": "\u003e It is better to follow strict rule ideally, but there is a case that AES supported (secure) and AES non supported (non-secure) version of production boards which does not provide each SDK (only for secure edition) exist in practical use-case.\n\nThe SDK must be valid for the hardware that will run the code. If you have an SDK that assumes the AES feature (and perhaps others) then you can\u0027t run the resulting binaries on hardware that doesn\u0027t support those features. This change in BoringSSL _is not sufficient_ to work around that.\n\nYou can flip the assumption in the SDK however: don\u0027t have it assume the features but rather depend on run-time detection of them when they exist. As long as there aren\u0027t other mismatches, that\u0027ll work.",
+      "parentUuid": "04256c49_8f8bc6bf",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
