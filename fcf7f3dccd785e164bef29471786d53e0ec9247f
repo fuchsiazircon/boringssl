@@ -22,6 +22,30 @@
       },
       "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04256c49_8f8bc6bf",
+        "filename": "crypto/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4202039
+      },
+      "writtenOn": "2025-07-17T08:38:28Z",
+      "side": 1,
+      "message": "Hi,\n\nIt is better to follow strict rule ideally, but there is a case that AES supported (secure) and AES non supported (non-secure) version of production boards which does not provide each SDK (only for secure edition) exist in practical use-case.\n\nChanging flag must pay extra cost when boringssl was bundled in chromium and need to rebuild chromium itself.\nSo I hope that built for secure board binary can fallback to non-secure mode when AES feature is not available.\n(For Yocto-based systems, there is a useful case)",
+      "parentUuid": "fbc5c0d3_28d6d846",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
