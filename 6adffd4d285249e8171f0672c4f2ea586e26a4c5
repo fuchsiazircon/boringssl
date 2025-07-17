@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d777623b_afde19cd",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-17T10:52:40Z",
+      "side": 1,
+      "message": "This is very nitpickly:\n\nThere are three reasons in this function why we care about `priv_key_len`:\n\n1. We need to parse the private key, so it can\u0027t be too short.\n2. We don\u0027t want to be sloppy, so should reject any trailing data.\n3. We don\u0027t want to overflow `key-\u003eprivate_key`.\n\n(1) is handled by `XWING_parse_private_key`.\n\n(2) would usually be done with:\n\n```\nif (!XWING_parse_private_key(\u0026private_key, \u0026cbs) ||\n    CBS_len(\u0026cbs) !\u003d 0) {\n    ...\n```\n\nAnd then (3) would generally be done next to where it\u0027s needed with:\n\n```\nif (priv_key_len \u003e\u003d sizeof(key-\u003eprivate_key)) {\n  OPENSSL_PUT_ERROR(...);\n  return 0;\n}\nOPENSSL_memcpy(key-\u003eprivate_key, priv_key, priv_key_len);\n```\n\nYou would validly say that this doesn\u0027t make any difference! But the `CBS_len(...) !\u003d 0` pattern is our norm for parsing that\u0027s intended to consume the input and so there\u0027s slightly less thinking required when that\u0027s reused. The check at the end reduces the distance between check \u0026 requirement, and removes the assumption that XWING_PRIVATE_KEY_LEN \u003c\u003d sizeof(key-\u003eprivate_key)",
+      "revId": "6adffd4d285249e8171f0672c4f2ea586e26a4c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ecdf70_f1d6474c",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-17T10:52:40Z",
+      "side": 1,
+      "message": "We would generally merge these conditions. I.e.\n\n```\nif (peer_public_key_len !\u003d XWING_PUBLIC_KEY_LEN ||\n    seed_len !\u003d XWING_SEED_LEN) {\n  OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);\n  return 0;\n}\n```",
+      "revId": "6adffd4d285249e8171f0672c4f2ea586e26a4c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b64965_9707f67e",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-17T10:52:40Z",
+      "side": 1,
+      "message": "Does XWing not use dhkem_extract_and_expand?",
+      "revId": "6adffd4d285249e8171f0672c4f2ea586e26a4c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
