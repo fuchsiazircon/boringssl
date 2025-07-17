@@ -46,6 +46,27 @@ static_assert(MLDSA44_PRIVATE_KEY_BYTES == BCM_MLDSA44_PRIVATE_KEY_BYTES);
 static_assert(MLDSA44_PUBLIC_KEY_BYTES == BCM_MLDSA44_PUBLIC_KEY_BYTES);
 static_assert(MLDSA44_SIGNATURE_BYTES == BCM_MLDSA44_SIGNATURE_BYTES);
 
+
+#define MLDSA_IMPL_MAKE_ALLOC_AND_FREE(N)                                                   \
+  MLDSA##N##_private_key * MLDSA##N##_alloc_private_key(void){                              \
+    return reinterpret_cast<MLDSA##N##_private_key *>(BCM_mldsa##N##_alloc_private_key());  \
+  }                                                                                         \
+                                                                                            \
+  MLDSA##N##_public_key * MLDSA##N##_alloc_public_key(void){                                \
+    return reinterpret_cast<MLDSA##N##_public_key *>(BCM_mldsa##N##_alloc_public_key());    \
+  }                                                                                         \
+                                                                                            \
+  void MLDSA##N##_free_private_key(MLDSA##N##_private_key * ptr){                           \
+    BCM_mldsa##N##_free_private_key(reinterpret_cast<BCM_mldsa##N##_private_key *>(ptr));   \
+  }                                                                                         \
+                                                                                            \
+  void MLDSA##N##_free_public_key(MLDSA##N##_public_key * ptr){                             \
+    BCM_mldsa##N##_free_public_key(reinterpret_cast<BCM_mldsa##N##_public_key *>(ptr));     \
+  }                                                                                         \
+
+
+MLDSA_IMPL_MAKE_ALLOC_AND_FREE(65)
+
 int MLDSA65_generate_key(
     uint8_t out_encoded_public_key[MLDSA65_PUBLIC_KEY_BYTES],
     uint8_t out_seed[MLDSA_SEED_BYTES],
@@ -141,6 +162,8 @@ int MLDSA65_parse_public_key(struct MLDSA65_public_key *public_key, CBS *in) {
       reinterpret_cast<BCM_mldsa65_public_key *>(public_key), in));
 }
 
+MLDSA_IMPL_MAKE_ALLOC_AND_FREE(87)
+
 int MLDSA87_generate_key(
     uint8_t out_encoded_public_key[MLDSA87_PUBLIC_KEY_BYTES],
     uint8_t out_seed[MLDSA_SEED_BYTES],
@@ -235,6 +258,8 @@ int MLDSA87_parse_public_key(struct MLDSA87_public_key *public_key, CBS *in) {
   return bcm_success(BCM_mldsa87_parse_public_key(
       reinterpret_cast<BCM_mldsa87_public_key *>(public_key), in));
 }
+
+MLDSA_IMPL_MAKE_ALLOC_AND_FREE(44)
 
 int MLDSA44_generate_key(
     uint8_t out_encoded_public_key[MLDSA44_PUBLIC_KEY_BYTES],

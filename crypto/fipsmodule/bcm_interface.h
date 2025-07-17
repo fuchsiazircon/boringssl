@@ -250,6 +250,15 @@ bcm_infallible BCM_sha512_256_final(uint8_t out[BCM_SHA512_256_DIGEST_LENGTH],
 // Where not commented, these functions have the same signature as the
 // corresponding public function.
 
+#define MLDSA_BCM_INTF_MAKE_ALLOC_AND_FREE(N)                                               \
+  OPENSSL_EXPORT BCM_mldsa##N##_private_key * BCM_mldsa##N##_alloc_private_key(void);       \
+                                                                                            \
+  OPENSSL_EXPORT BCM_mldsa##N##_public_key * BCM_mldsa##N##_alloc_public_key(void);         \
+                                                                                            \
+  OPENSSL_EXPORT void BCM_mldsa##N##_free_private_key(BCM_mldsa##N##_private_key * ptr);    \
+                                                                                            \
+  OPENSSL_EXPORT void BCM_mldsa##N##_free_public_key(BCM_mldsa##N##_public_key * ptr);      \
+
 // BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES is the number of bytes of uniformly
 // random entropy necessary to generate a signature in randomized mode.
 #define BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES 32
@@ -292,6 +301,8 @@ struct BCM_mldsa65_prehash {
     uint64_t alignment;
   } opaque;
 };
+
+MLDSA_BCM_INTF_MAKE_ALLOC_AND_FREE(65)
 
 OPENSSL_EXPORT bcm_status BCM_mldsa65_generate_key(
     uint8_t out_encoded_public_key[BCM_MLDSA65_PUBLIC_KEY_BYTES],
@@ -428,6 +439,8 @@ struct BCM_mldsa87_prehash {
   } opaque;
 };
 
+MLDSA_BCM_INTF_MAKE_ALLOC_AND_FREE(87)
+
 OPENSSL_EXPORT bcm_status BCM_mldsa87_generate_key(
     uint8_t out_encoded_public_key[BCM_MLDSA87_PUBLIC_KEY_BYTES],
     uint8_t out_seed[BCM_MLDSA_SEED_BYTES],
@@ -561,6 +574,8 @@ struct BCM_mldsa44_prehash {
     uint64_t alignment;
   } opaque;
 };
+
+MLDSA_BCM_INTF_MAKE_ALLOC_AND_FREE(44)
 
 OPENSSL_EXPORT bcm_status BCM_mldsa44_generate_key(
     uint8_t out_encoded_public_key[BCM_MLDSA44_PUBLIC_KEY_BYTES],

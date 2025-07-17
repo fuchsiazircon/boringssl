@@ -34,6 +34,15 @@ extern "C" {
 // MLDSA_MU_BYTES is the number of bytes in an ML-DSA mu value.
 #define MLDSA_MU_BYTES 64
 
+#define MLDSA_INTF_MAKE_ALLOC_AND_FREE(N)                                           \
+  OPENSSL_EXPORT MLDSA##N##_private_key * MLDSA##N##_alloc_private_key(void);       \
+                                                                                    \
+  OPENSSL_EXPORT MLDSA##N##_public_key * MLDSA##N##_alloc_public_key(void);         \
+                                                                                    \
+  OPENSSL_EXPORT void MLDSA##N##_free_private_key(MLDSA##N##_private_key * ptr);    \
+                                                                                    \
+  OPENSSL_EXPORT void MLDSA##N##_free_public_key(MLDSA##N##_public_key * ptr);      \
+
 
 // ML-DSA-65.
 
@@ -76,6 +85,8 @@ struct MLDSA65_prehash {
 // MLDSA65_SIGNATURE_BYTES is the number of bytes in an encoded ML-DSA-65
 // signature.
 #define MLDSA65_SIGNATURE_BYTES 3309
+
+MLDSA_INTF_MAKE_ALLOC_AND_FREE(65)
 
 // MLDSA65_generate_key generates a random public/private key pair, writes the
 // encoded public key to |out_encoded_public_key|, writes the seed to
@@ -220,6 +231,8 @@ struct MLDSA87_prehash {
 // signature.
 #define MLDSA87_SIGNATURE_BYTES 4627
 
+MLDSA_INTF_MAKE_ALLOC_AND_FREE(87)
+
 // MLDSA87_generate_key generates a random public/private key pair, writes the
 // encoded public key to |out_encoded_public_key|, writes the seed to
 // |out_seed|, and sets |out_private_key| to the private key. Returns 1 on
@@ -360,6 +373,8 @@ struct MLDSA44_prehash {
 // signature.
 #define MLDSA44_SIGNATURE_BYTES 2420
 
+MLDSA_INTF_MAKE_ALLOC_AND_FREE(44)
+
 // MLDSA44_generate_key generates a random public/private key pair, writes the
 // encoded public key to |out_encoded_public_key|, writes the seed to
 // |out_seed|, and sets |out_private_key| to the private key. Returns 1 on
@@ -460,6 +475,22 @@ OPENSSL_EXPORT int MLDSA44_parse_public_key(
 
 #if defined(__cplusplus)
 }  // extern C
+
+extern "C++" {
+
+BSSL_NAMESPACE_BEGIN
+
+BORINGSSL_MAKE_DELETER(MLDSA44_private_key, MLDSA44_free_private_key)
+BORINGSSL_MAKE_DELETER(MLDSA44_public_key,  MLDSA44_free_public_key)
+BORINGSSL_MAKE_DELETER(MLDSA65_private_key, MLDSA65_free_private_key)
+BORINGSSL_MAKE_DELETER(MLDSA65_public_key,  MLDSA65_free_public_key)
+BORINGSSL_MAKE_DELETER(MLDSA87_private_key, MLDSA87_free_private_key)
+BORINGSSL_MAKE_DELETER(MLDSA87_public_key,  MLDSA87_free_public_key)
+
+BSSL_NAMESPACE_END
+
+}  // extern C++
+
 #endif
 
 #endif  // OPENSSL_HEADER_MLDSA_H_

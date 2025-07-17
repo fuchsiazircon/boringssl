@@ -1567,6 +1567,29 @@ int mldsa_parse_signature(struct signature<K, L> *sign, CBS *in) {
   return 1;
 }
 
+template <int K>
+struct public_key<K> *public_key_alloc(void) {
+  return reinterpret_cast<struct public_key<K> *>(
+      OPENSSL_malloc(sizeof(struct public_key<K>)));
+}
+
+template <int K, int L>
+struct private_key<K, L> *private_key_alloc(void) {
+  return reinterpret_cast<struct private_key<K, L> *>(
+      OPENSSL_malloc(sizeof(struct private_key<K, L>)));
+}
+
+template <int K>
+void public_key_free(struct public_key<K> * ptr) {
+  OPENSSL_free(ptr);
+}
+
+template <int K, int L>
+void private_key_free(struct private_key<K, L> * ptr) {
+  OPENSSL_free(ptr);
+}
+
+
 template <typename T>
 struct DeleterFree {
   void operator()(T *ptr) { OPENSSL_free(ptr); }
@@ -2076,6 +2099,23 @@ struct prehash_context *prehash_context_from_external_44(
   return reinterpret_cast<prehash_context *>(external);
 }
 
+#define MLDSA_FIPS_MAKE_ALLOC_AND_FREE(K,L)                                                       \
+  BCM_mldsa##K##L##_private_key * BCM_mldsa##K##L##_alloc_private_key(void){                      \
+    return reinterpret_cast<BCM_mldsa##K##L##_private_key *>(mldsa::private_key_alloc<K, L>());   \
+  }                                                                                               \
+                                                                                                  \
+  BCM_mldsa##K##L##_public_key * BCM_mldsa##K##L##_alloc_public_key(void){                        \
+    return reinterpret_cast<BCM_mldsa##K##L##_public_key *>(mldsa::public_key_alloc<K>());        \
+  }                                                                                               \
+                                                                                                  \
+  void BCM_mldsa##K##L##_free_private_key(BCM_mldsa##K##L##_private_key * ptr){                   \
+    mldsa::private_key_free<K,L>(reinterpret_cast<struct mldsa::private_key<K,L> *>(ptr));        \
+  }                                                                                               \
+                                                                                                  \
+  void BCM_mldsa##K##L##_free_public_key(BCM_mldsa##K##L##_public_key * ptr){                     \
+    mldsa::public_key_free<K>(reinterpret_cast<struct mldsa::public_key<K>*>(ptr));               \
+  }                                                                                               \
+
 namespace fips {
 
 #include "fips_known_values.inc"
@@ -2241,6 +2281,7 @@ void ensure_verify_self_test(void) {}
 
 
 // ML-DSA-65 specific wrappers.
+MLDSA_FIPS_MAKE_ALLOC_AND_FREE(6,5)
 
 bcm_status BCM_mldsa65_parse_public_key(
     struct BCM_mldsa65_public_key *public_key, CBS *in) {
@@ -2447,6 +2488,8 @@ bcm_status BCM_mldsa65_marshal_public_key(
 
 // ML-DSA-87 specific wrappers.
 
+MLDSA_FIPS_MAKE_ALLOC_AND_FREE(8,7)
+
 bcm_status BCM_mldsa87_parse_public_key(
     struct BCM_mldsa87_public_key *public_key, CBS *in) {
   return bcm_as_approved_status(mldsa_parse_public_key(
@@ -2649,6 +2692,7 @@ bcm_status BCM_mldsa87_marshal_public_key(
 
 
 // ML-DSA-44 specific wrappers.
+MLDSA_FIPS_MAKE_ALLOC_AND_FREE(4,4)
 
 bcm_status BCM_mldsa44_parse_public_key(
     struct BCM_mldsa44_public_key *public_key, CBS *in) {
