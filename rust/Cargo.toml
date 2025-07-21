@@ -1,0 +1,3 @@
+[workspace]
+members = ["bssl-sys", "bssl-crypto"]
+resolver = "3"
