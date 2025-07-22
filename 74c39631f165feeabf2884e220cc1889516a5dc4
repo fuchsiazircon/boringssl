@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508953c2_aef5eb81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-22T21:03:30Z",
+      "side": 1,
+      "message": "Sending this for review, but this needs to wait for crrev.com/c/6774006 to land first.",
+      "revId": "74c39631f165feeabf2884e220cc1889516a5dc4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
