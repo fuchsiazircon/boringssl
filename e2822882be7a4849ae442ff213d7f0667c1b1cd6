@@ -16,6 +16,23 @@
       "message": "Trusty is building with Rust 1.84 which doesn\u0027t know this lint so it generates new warnings (which were treated as errors so builds started failing when Android rolled to a newer bssl). Android isn\u0027t on Rust 1.88 either so it should also warn that the lint is unknown. Hoping gating the lint is acceptable, I\u0027m not sure what the policy is w.r.t. using feature flags on this project. Details on b/433191242.",
       "revId": "e2822882be7a4849ae442ff213d7f0667c1b1cd6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a913f29b_339d558f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-24T22:54:56Z",
+      "side": 1,
+      "message": "(Build bots look busted right now. +2, but will avoid submitting right now because it\u0027ll presumably fail.)",
+      "revId": "e2822882be7a4849ae442ff213d7f0667c1b1cd6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
