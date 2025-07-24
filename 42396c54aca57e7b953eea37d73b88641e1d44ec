@@ -88,6 +88,24 @@
       "parentUuid": "e0669394_efcded85",
       "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d57493_b3b71f9d",
+        "filename": "infra/config/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-24T18:51:18Z",
+      "side": 1,
+      "message": "Thanks for the diagnosis! Will be addressed in https://boringssl-review.googlesource.com/c/boringssl/+/80607.",
+      "parentUuid": "dd39b746_b06b3f25",
+      "revId": "42396c54aca57e7b953eea37d73b88641e1d44ec",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
