@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2632e752_279878df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-25T12:33:33Z",
+      "side": 1,
+      "message": "Thank you!\n\nI can\u0027t vote CR+2 but this LGTM.",
+      "revId": "52c36ae2602ac15dc505f0bf6e2eb6c17a055656",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
