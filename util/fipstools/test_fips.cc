@@ -153,15 +153,48 @@ static int run_test() {
   uint8_t nonce[EVP_AEAD_MAX_NONCE_LENGTH];
   OPENSSL_memset(nonce, 0, sizeof(nonce));
   bssl::ScopedEVP_AEAD_CTX aead_ctx;
+
+  /* AES-CCM */
+  if (!EVP_AEAD_CTX_init(aead_ctx.get(), EVP_aead_aes_128_ccm_bluetooth(),
+                         kAESKey, sizeof(kAESKey), 0, NULL)) {
+    printf("EVP_AEAD_CTX_init failed\n");
+    return 0;
+  }
+  printf("About to AES-CCM seal ");
+  hexdump(kPlaintext, sizeof(kPlaintext));
+  if (!EVP_AEAD_CTX_seal(aead_ctx.get(), output, &out_len, sizeof(output),
+                         nonce,
+                         EVP_AEAD_nonce_length(EVP_aead_aes_128_ccm_bluetooth()),
+                         kPlaintext, sizeof(kPlaintext), NULL, 0)) {
+    printf("AES-CCM encrypt failed\n");
+    return 0;
+  }
+  printf("  got ");
+  hexdump(output, out_len);
+
+  /* AES-CCM Decryption */
+  printf("About to AES-CCM open ");
+  hexdump(output, out_len);
+  if (!EVP_AEAD_CTX_open(aead_ctx.get(), output, &out_len, sizeof(output),
+                         nonce,
+                         EVP_AEAD_nonce_length(EVP_aead_aes_128_ccm_bluetooth()),
+                         output, out_len, NULL, 0)) {
+    printf("AES-GCM decrypt failed\n");
+    return 0;
+  }
+  printf("  got ");
+  hexdump(output, out_len);
+
+
+  /* AES-GCM Encryption */
+  EVP_AEAD_CTX_cleanup(aead_ctx.get());
   if (!EVP_AEAD_CTX_init(aead_ctx.get(), EVP_aead_aes_128_gcm(), kAESKey,
                          sizeof(kAESKey), 0, NULL)) {
     printf("EVP_AEAD_CTX_init failed\n");
     return 0;
   }
-
-  /* AES-GCM Encryption */
   printf("About to AES-GCM seal ");
-  hexdump(output, sizeof(kPlaintext));
+  hexdump(kPlaintext, sizeof(kPlaintext));
   if (!EVP_AEAD_CTX_seal(aead_ctx.get(), output, &out_len, sizeof(output),
                          nonce, EVP_AEAD_nonce_length(EVP_aead_aes_128_gcm()),
                          kPlaintext, sizeof(kPlaintext), NULL, 0)) {
@@ -182,6 +215,8 @@ static int run_test() {
   }
   printf("  got ");
   hexdump(output, out_len);
+
+  EVP_AEAD_CTX_cleanup(aead_ctx.get());
 
   /* SHA-1 */
   printf("About to SHA-1 hash ");
