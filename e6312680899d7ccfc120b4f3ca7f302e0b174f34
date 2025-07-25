@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3005fc_463854a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-25T01:57:11Z",
+      "side": 1,
+      "message": "Please halp, I broke CQ but don\u0027t have the bits to fix it. Sorry!",
+      "revId": "e6312680899d7ccfc120b4f3ca7f302e0b174f34",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
