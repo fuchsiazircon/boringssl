@@ -33,6 +33,24 @@
       "message": "(Build bots look busted right now. +2, but will avoid submitting right now because it\u0027ll presumably fail.)",
       "revId": "e2822882be7a4849ae442ff213d7f0667c1b1cd6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a55dc0d_5ceec0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-07-25T01:29:01Z",
+      "side": 1,
+      "message": "Oops, I\u0027m sorry about that! I will revert https://boringssl-review.googlesource.com/c/boringssl/+/80647 to unblock CQ.",
+      "parentUuid": "a913f29b_339d558f",
+      "revId": "e2822882be7a4849ae442ff213d7f0667c1b1cd6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
