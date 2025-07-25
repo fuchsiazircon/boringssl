@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65662fa4_3b2b1436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-25T08:29:38Z",
+      "side": 1,
+      "message": "This broke the Chromium roll:\nhttps://ci.chromium.org/ui/p/chromium/builders/try/linux-chromeos-compile-dbg/2280707/overview",
+      "revId": "a873ab7906bc5b1431821864df8036068aab972d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
