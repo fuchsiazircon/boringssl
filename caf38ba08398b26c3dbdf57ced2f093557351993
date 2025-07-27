@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff39f573_613524e7",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-07-27T10:08:28Z",
+      "side": 1,
+      "message": "We don\u0027t hide public APIs in macros like this. It needs to be possible from reading the header files to see what the APIs are and what the caller\u0027s obligations are.\n\nThough also having APIs like this is not good as it leaves the key in an uninitialized state. Even worse because our other APIs will just drop into language-level undefined behavior (i.e. security bug) if you do this.\n\nOf course, if the caller allocates such an object, it does the same thing, but it\u0027s at least more obvious that they\u0027re responsible for initializing the object.\n\nTBH, allowing the caller to allocate these objects was probably a mistake, since they\u0027re too big to be stack-allocated anyway. Also this `opaque` construction is... questionably valid C++. (Though it\u0027s possible to make it work.) Had we made them allocated from the beginning, we would have gone with a model where functions like generate/parse private key return newly-allocated public and private key objects so the invalid state simply doesn\u0027t exist.\n\nIt\u0027ll be a bit of work to redo that now, so I think we\u0027re better off designing the integration we actually want via EVP and then we can migrate folks onto that.",
+      "revId": "caf38ba08398b26c3dbdf57ced2f093557351993",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
