@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50dfb7b8_8e902620",
+        "filename": "util/fipstools/test_fips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-28T16:30:19Z",
+      "side": 1,
+      "message": "Ah, indeed. Thank you.",
+      "parentUuid": "72c40dbe_c8d08190",
+      "range": {
+        "startLine": 164,
+        "startChar": 10,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "780c333cd67727cbde20158b2c0f14b8499fc888",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5af0d4_7e8bf491",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-28T10:43:37Z",
       "side": 1,
       "message": "Existing but should this also be kPlaintext?",
+      "revId": "780c333cd67727cbde20158b2c0f14b8499fc888",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b35b8e3_60500a74",
+        "filename": "util/fipstools/test_fips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-28T16:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5af0d4_7e8bf491",
       "revId": "780c333cd67727cbde20158b2c0f14b8499fc888",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
