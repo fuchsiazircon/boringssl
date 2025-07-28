@@ -16,6 +16,23 @@
       "message": "+nharper for a +2 since this unblocks ACVP testing.",
       "revId": "0269041462c46dbbbaf544e46bb21a4a9e91818a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc268514_26fb2feb",
+        "filename": "util/fipstools/test_fips.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-07-28T17:16:54Z",
+      "side": 1,
+      "message": "Instead of calling EVP_AEAD_CTX_cleanup and reusing the aead_ctx, why not put AES-CCM in one block and AES-GCM in another, declaring an aead_ctx in each (and letting the compiler clean them up when they go out of scope at the end of their respective blocks)?",
+      "revId": "0269041462c46dbbbaf544e46bb21a4a9e91818a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
