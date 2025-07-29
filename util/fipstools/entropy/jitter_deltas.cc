@@ -1,0 +1,58 @@
+#include <vector>
+
+#include <stdio.h>
+
+#include "../../../crypto/fipsmodule/entropy/internal.h"
+
+#if defined(OPENSSL_LINUX) || defined(OPENSSL_MACOS)
+#include <unistd.h>
+#endif
+
+using namespace bssl;
+
+static bool parse_size_t(const char *str, size_t *out) {
+  if (*str == '\0') {
+    return false;
+  }
+
+  char *endptr;
+  errno = 0;
+  unsigned long long val = strtoull(str, &endptr, 10);
+  if (errno == ERANGE || *endptr != '\0' || val > SIZE_MAX) {
+    return false;
+  }
+  *out = (size_t)val;
+  return true;
+}
+
+static int usage(const char *binname) {
+  fprintf(stderr, "Usage: %s [number of samples] > samples\n", binname);
+  return 1;
+}
+
+int main(int argc, char **argv) {
+#if defined(OPENSSL_LINUX) || defined(OPENSSL_MACOS)
+  size_t num_samples;
+  if (argc > 2 || isatty(STDOUT_FILENO)) {
+    return usage(argv[0]);
+  } else if (argc == 2) {
+    if (!parse_size_t(argv[1], &num_samples) || num_samples == 0) {
+      return usage(argv[0]);
+    }
+  } else {
+    num_samples = 1024;
+  }
+
+  std::vector<uint64_t> samples;
+  samples.resize(num_samples);
+  if (!entropy::GetSamples(samples.data(), num_samples)) {
+    fprintf(stderr, "Sampling failed");
+    return 2;
+  }
+  write(STDOUT_FILENO, samples.data(),
+        num_samples * sizeof(decltype(samples[0])));
+#else
+  fprintf(stderr, "No jitter entropy support in this build.\n");
+  return 1;
+#endif
+}
