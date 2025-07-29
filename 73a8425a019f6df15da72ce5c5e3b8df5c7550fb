@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77583eb6_d0afc1a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-07-29T18:30:26Z",
+      "side": 1,
+      "message": "David is away, and I don\u0027t know anything about builders, so I\u0027ll just +2 whatever builder changes you send me! I\u0027m afraid that I can\u0027t provide a useful review, but I can try to not block you.",
+      "revId": "73a8425a019f6df15da72ce5c5e3b8df5c7550fb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
