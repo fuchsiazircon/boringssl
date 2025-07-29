@@ -64,6 +64,7 @@ type mlkemEncapDecapTestGroup struct {
 
 type mlkemEncapDecapTest struct {
 	ID uint64 `json:"tcId"`
+	DK string `json:"dk,omitempty"`
 	EK string `json:"ek,omitempty"`
 	M  string `json:"m,omitempty"`
 	C  string `json:"c,omitempty"`
@@ -200,13 +201,29 @@ func (m *mlkem) processEncapDecap(vectorSet []byte, t Transactable) (any, error)
 
 		case "decapsulation":
 			cmdName := group.ParameterSet + "/decap"
-			dk, err := hex.DecodeString(group.DK)
+			groupDK, err := hex.DecodeString(group.DK)
 			if err != nil {
 				return nil, fmt.Errorf("failed to decode dk in group %d: %s",
 					group.ID, err)
 			}
 
 			for _, test := range group.Tests {
+				var dk []byte
+				if len(test.DK) > 0 {
+					if len(groupDK) > 0 {
+						return nil, fmt.Errorf("group has both group-level and test-level private keys: %d", group.ID)
+					}
+					if dk, err = hex.DecodeString(test.DK); err != nil {
+						return nil, fmt.Errorf("failed to decode dk in test case %d/%d: %s",
+							group.ID, test.ID, err)
+					}
+				} else {
+					dk = groupDK
+				}
+				if len(dk) == 0 {
+					return nil, fmt.Errorf("group has neither group-level nor test-level private key: %d", group.ID)
+				}
+
 				c, err := hex.DecodeString(test.C)
 				if err != nil {
 					return nil, fmt.Errorf("failed to decode c in test case %d/%d: %s",
