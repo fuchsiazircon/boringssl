@@ -70,6 +70,30 @@
       },
       "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcffb549_897c29b0",
+        "filename": "crypto/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4202039
+      },
+      "writtenOn": "2025-07-31T04:52:32Z",
+      "side": 1,
+      "message": "I\u0027ll try to update a reasonable patch.",
+      "parentUuid": "50b0b7a8_c34039b9",
+      "range": {
+        "startLine": 57,
+        "startChar": 40,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "fcf7f3dccd785e164bef29471786d53e0ec9247f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
