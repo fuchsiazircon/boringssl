@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8367c02e_071604ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3396576
+      },
+      "writtenOn": "2025-08-03T10:18:19Z",
+      "side": 1,
+      "message": "This is a minimal integration to showcase how this would look like. The main CL is 77027. Unless you think it makes sense to do this first, we probably don\u0027t want to actually merge this.",
+      "revId": "496a3d425a6ba01c5a5b41552d1a7ee6b12a8a99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
