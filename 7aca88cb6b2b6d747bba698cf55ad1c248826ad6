@@ -294,6 +294,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7ec8016_ddd43866",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Ah cool. Is there a bug link we can follow for that? It would be useful to have a comment somewhere on the first `const_cast` with something like:\n\n```\n// Karamel is not const-correct. See \u003cLINK HERE\u003e.\n```",
+      "parentUuid": "b466f8fa_a22e7521",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d36672c_68115d5a",
         "filename": "crypto/mlkem/libcrux_mlkem.cc",
         "patchSetId": 7
@@ -999,6 +1023,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9670c98c_142ba82a",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "854eab03_fc464019",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aa0d26b_0d72736f",
@@ -1036,6 +1084,30 @@
       "side": 1,
       "message": "BoringSSL never interacts with these slices but calls the APIs with fixed sized values. Thus, we shouldn\u0027t have any issues where BoringSSL calls this with a NULL pointer.\n\nWe prove panic freedom in Rust. This, combined with the fact that we only call into the libcrux code with fixed sized values, I don\u0027t see how we could produce a NULL + 0. That being said, if the compiler is fine with it, I don\u0027t think that the code relies on the fact that ptr !\u003d NULL. This comment is written with the C flaw in mind.\n\nSince this header is used for both C and C++, guarding against some NULL + 0 issues on older C compilers. But we will update the comment here too.",
       "parentUuid": "9aa0d26b_0d72736f",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d33354_51ef096f",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "\u003e Since this header is used for both C and C++\n\nHappily, we\u0027re C++-only now, so we don\u0027t need to worry about C anymore. 😊\n\n\u003e That being said, if the compiler is fine with it, I don\u0027t think that the code relies on the fact that ptr !\u003d NULL.\n\nHuh, interesting. Because Rust is *not* fine with `ptr \u003d\u003d NULL`. Does the libcrux extraction process correct for the Rust issue?",
+      "parentUuid": "a8d90e5d_190dae65",
       "range": {
         "startLine": 47,
         "startChar": 3,

@@ -1,0 +1,437 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f6842d_e27b671f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Didn\u0027t get through all of it and focused mostly on the handwritten stuff, but there\u0027s quite a bit to get through here.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f66025_5a737121",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "We don\u0027t allow `std::make_unique` in libcrypto just yet. For better or worse, we still expect to avoid a C++ runtime dependency, allocate with `OPENSSL_malloc`, and handle malloc errors. I hope we can lose some of thse constraints eventually, but one of `OPENSSL_malloc`\u0027s responsibilities is zeroing heap data on free, so this will need something special regardless.\n\nThe functions in `mem_internal.h` might be helpful here. There\u0027s some nonsense around `kAllowUniquePtr` but if you wrap the struct, that should probably take care of it.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4da1b7_77492920",
+        "filename": "third_party/libcrux/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "NB: This doesn\u0027t do anything without the Chromium build also adding a line like this one. Will try to remember, but remind me if I forget.\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/boringssl/BUILD.gn;drc\u003dc4531a4a2f348724000a814cfa40ef0bbf0831c7;l\u003d145",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e2d699_843fa682",
+        "filename": "third_party/libcrux/code_gen.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Hmm, is the double-listing a typo?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad23a73_41650cb5",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "(I assume `NULL + start` is only when `start` is zero.)",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2039bf6_56f0b8d7",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "I think this header will now only be consumed by C++ in BoringSSL, so we probably no longer need this comment. In C, NULL + 0 is still a problem in compilers within the range that we care about (ugh, GCC), but happily moot now.",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3f404d_bcdd801d",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "arithmetic",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437d3457_0a01558d",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "We\u0027re C++-only now, so probably can remove this macro, unless it\u0027s needed in the generated code? (I don\u0027t see it in the generated code.)\n\nAny reason this is KRML while the other stuff is EURYDICE? What\u0027s the relationship between them?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6159670b_51f2322f",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "I *wish* we had designated initializers (two more years https://github.com/google/oss-policies-info/blob/main/foundational-cxx-support-matrix.md) but, while we don\u0027t, we usually use the convention in https://abseil.io/tips/94 and write a `/*field_or_param_name\u003d*/` comment.\n\nGiven that this code (for now) still needs to work in C++17, I\u0027m not sure there\u0027s any benefit in conditionally using designated initializers when available. Perhaps we punt this macro and instead just write `/*fst\u003d*/` instead of `EURYDICE_CFIELD(.fst \u003d)`.\n\nThen in 2027, we can go back and replace `/*fst\u003d*/` with an undecorated `.fst \u003d `. \n\nIf you like, we can even add:\n\n```\n// TODO(crbug.com/404286922): Use designated initializers instead of /*name\u003d*/\n// comments when switching to C++20.\n```\n\nOr is the macro part of the requirements of embedding Euridice?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298c20de_011ce9a0",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Is there a reason both are defined? I only see the second one used.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d85f4a_d544180c",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Is there documentation somewhere for what the embedder is expected to supply when incorporating Euridice? There is... quite a lot of this, and it\u0027s all meant to be unverified and reviewed by hand, right?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67de8e04_62cecba2",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "I assume the caller (i.e. generated code) will check bounds here?\n\n(See also need for documentation.)",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2612cb_f59785ea",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "What\u0027s the deal with these parameters? Ditto below.",
+      "range": {
+        "startLine": 107,
+        "startChar": 41,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa46a920_88fe98cd",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "A bit easier to read:\n\n```suggestion\n  /* x is already at an array type, no need for cast */ \\\n  EURYDICE_SLICE(x, 0, end)\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 75
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6632dc8_6596ca36",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "```suggestion\n// Same as above, variant for when start and end are statically known.\n```",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22aed56_e677f4c5",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "memcpy",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56df7ae_89c7614d",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "I have no idea what\u0027s going on here. Link to documentation for the embedder-supplied intrinsic?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 1
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b365a2_d6693689",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Since this is unverified code, is there documentation anywhere on the allowed range of values of `x1`? As written, this is UB for `x1 \u003e\u003d 64` (guessing intended) but also `x1 \u003d\u003d 0` (guessing not intended).\n\nIf you want to allow `0 \u003c\u003d x1 \u003c 64`, we have `CRYPTO_rotl_u64`. I was unable to convince MSVC to recognize the defined pattern, so that wrapper takes care of calling the MSVC intrinsic as needed.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb1d6a7_91cb5dcc",
+        "filename": "third_party/libcrux/intrinsics/libcrux_intrinsics_avx2.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "I am assuming these are OK by strict aliasing per https://stackoverflow.com/questions/52112605/is-reinterpret-casting-between-hardware-simd-vector-pointer-and-the-correspond",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c20bfc9_abc6c4d9",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Nit: Strictly speaking, identifiers that begin with `__` are reserved in the language. While this is honestly a pretty stupid rule, it\u0027s also very easy to avoid it in header guards, so we may as well.\n\nhttps://en.cppreference.com/w/c/language/identifier.html#:~:text\u003dAll%20identifiers%20that%20begin%20with%20an%20underscore%20followed%20by%20a%20capital%20letter%20or%20by%20another%20underscore\n\nDitto for the other handwritten files.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8237cd0_516ca8dc",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Style nit:\n\n```suggestion\n#elif !defined(KRML_HOST_EPRINTF) \u0026\u0026 defined(_MSC_VER)\n```",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcbaddc_2b4bf821",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Worth noting that if you all depend on `noinline`, it... doesn\u0027t reliably do what it claims to do:\nhttps://github.com/llvm/llvm-project/issues/105578\nhttps://github.com/llvm/llvm-project/issues/98458\n\nWe generally use a value barrier pattern when we need to stop the compiler messing with some values. What\u0027s the place in libcrux that cares about this?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefa980c_fa090ad8",
+        "filename": "third_party/libcrux/libcrux_mlkem768_portable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-06T22:00:21Z",
+      "side": 1,
+      "message": "Nit: Similar comment as in `target.h` re double-underscore identifiers technically being reserved. How much trouble would it be to make the generator emit something that the C standard permits? perhaps `libcrux_mlkem768_portable_H_`?\n\nDitto for the generated files.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
