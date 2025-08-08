@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64d033f_8d98badd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Thanks for the comments.\nI did a pass and addressed some of them. For a couple others we need to get some changes in upstream.",
+      "revId": "82bb409fe1490da7fca4b3b3543d5e2388fae93c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a4684b_329ba174",
+        "filename": "crypto/fipsmodule/mlkem/mlkem.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "I went for a manual approach for now since using `mem_internal.h` with the extra `BORINGSSL_MAKE_DELETER` seemed more code than necessary. But let me know if you prefer doing this differently.",
+      "parentUuid": "c5f66025_5a737121",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e4da1b7_77492920",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "Hmm, is the double-listing a typo?",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e594194_2f48a1d1",
+        "filename": "third_party/libcrux/code_gen.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "hugh, looks like an auto-generation artefact. I\u0027m looking into it.",
+      "parentUuid": "a7e2d699_843fa682",
       "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -189,6 +225,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbaa785c_84fc84a6",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "This was probably renamed at some point and both are kept for backwards compatibility. I\u0027m dropping the old one.",
+      "parentUuid": "298c20de_011ce9a0",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71d85f4a_d544180c",
@@ -208,6 +262,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5531707_897c9cdd",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "The embedder should never have to interact with this glue file. This is only internal to the generated code.\nThis is written once and used for all code generated with Eurydice. There are two different types of things in here. Language features such as slices, which we can\u0027t translate to anything equivalent in C. Hence the `Eurydice_slice` to mirror Rust slices. Most of the glue file is handling these slices. While there are a bunch of functions, I\u0027d hope that they are simple enough that we can convince ourselves that they do what they should do.\nAnd then there\u0027s the parts where the Rust code uses functions from the core library (the Rust code is `no_std`). And we need to map these functions to C functions. That\u0027s 6 functions in here right now after this round of cleanup.",
+      "parentUuid": "71d85f4a_d544180c",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67de8e04_62cecba2",
         "filename": "third_party/libcrux/eurydice_glue.h",
         "patchSetId": 11
@@ -219,6 +291,24 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "I assume the caller (i.e. generated code) will check bounds here?\n\n(See also need for documentation.)",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb43a88e_9408d685",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Yes. I added a generic comment on top.",
+      "parentUuid": "67de8e04_62cecba2",
       "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -248,6 +338,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b164efc7_7f604694",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "We have more information that is printed right now, than is actually used.\nThis one isn\u0027t actually used anymore in the code and I dropped it. But if you look at another example, we have a call such as `Eurydice_slice_subslice_to(inputs[i0], consumed, uint8_t, size_t, Eurydice_derefed_slice)` where we have additional type information that is unused right now.",
+      "parentUuid": "bb2612cb_f59785ea",
+      "range": {
+        "startLine": 107,
+        "startChar": 41,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa46a920_88fe98cd",
         "filename": "third_party/libcrux/eurydice_glue.h",
         "patchSetId": 11
@@ -259,6 +373,30 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "A bit easier to read:\n\n```suggestion\n  /* x is already at an array type, no need for cast */ \\\n  EURYDICE_SLICE(x, 0, end)\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 75
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f74ede5_bd94b726",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa46a920_88fe98cd",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -309,6 +447,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17435457_8a1bf9f9",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f22aed56_e677f4c5",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56df7ae_89c7614d",
@@ -334,6 +496,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "078c27cc_112ded2d",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Yeah, this is not great. There\u0027s documentation in karamel for this. https://github.com/FStarLang/karamel/blob/master/lib/Inlining.ml#L435\nI added some more documentation here. This is copying a slice into a fixed sized array.",
+      "parentUuid": "c56df7ae_89c7614d",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 1
+      },
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6b365a2_d6693689",
         "filename": "third_party/libcrux/eurydice_glue.h",
         "patchSetId": 11
@@ -345,6 +531,24 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "Since this is unverified code, is there documentation anywhere on the allowed range of values of `x1`? As written, this is UB for `x1 \u003e\u003d 64` (guessing intended) but also `x1 \u003d\u003d 0` (guessing not intended).\n\nIf you want to allow `0 \u003c\u003d x1 \u003c 64`, we have `CRYPTO_rotl_u64`. I was unable to convince MSVC to recognize the defined pattern, so that wrapper takes care of calling the MSVC intrinsic as needed.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ab8a8b_d6e7742b",
+        "filename": "third_party/libcrux/eurydice_glue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Good catch! I changed this to call `CRYPTO_rotl_u64`. This is never called with `0` here. But I\u0027ll also get this fixed upstream.",
+      "parentUuid": "e6b365a2_d6693689",
       "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -385,6 +589,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60ce57fa_0ce1d4a6",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Good point. We should also change this in the generated code.",
+      "parentUuid": "1c20bfc9_abc6c4d9",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8237cd0_516ca8dc",
         "filename": "third_party/libcrux/karamel/target.h",
         "patchSetId": 11
@@ -396,6 +618,24 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "Style nit:\n\n```suggestion\n#elif !defined(KRML_HOST_EPRINTF) \u0026\u0026 defined(_MSC_VER)\n```",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dba13ca_da1afd53",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8237cd0_516ca8dc",
       "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -419,6 +659,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d031840c_694e109c",
+        "filename": "third_party/libcrux/karamel/target.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "yeah, this is just to mark the functions of interest really.\nWe have all the functions that we should care about in `libcrux_ct_ops.h`. We could add value barriers there, or replace them with functions from BoringSSL. Happy to hear how you\u0027d like this to be solved.",
+      "parentUuid": "2fcbaddc_2b4bf821",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cefa980c_fa090ad8",
         "filename": "third_party/libcrux/libcrux_mlkem768_portable.h",
         "patchSetId": 11
@@ -430,6 +688,24 @@
       "writtenOn": "2025-08-06T22:00:21Z",
       "side": 1,
       "message": "Nit: Similar comment as in `target.h` re double-underscore identifiers technically being reserved. How much trouble would it be to make the generator emit something that the C standard permits? perhaps `libcrux_mlkem768_portable_H_`?\n\nDitto for the generated files.",
+      "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe0d340_d0ea419f",
+        "filename": "third_party/libcrux/libcrux_mlkem768_portable.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be too hard. We\u0027re looking into it.",
+      "parentUuid": "cefa980c_fa090ad8",
       "revId": "2fb90a349f39289a33b6d0f714460f59bea3a3d9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

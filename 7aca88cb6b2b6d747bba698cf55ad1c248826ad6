@@ -318,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "914042ec_21bc1af1",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "I don\u0027t see an issue. Let me figure out where that should go. I\u0027ll update here.",
+      "parentUuid": "b7ec8016_ddd43866",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d36672c_68115d5a",
         "filename": "crypto/mlkem/libcrux_mlkem.cc",
         "patchSetId": 7
@@ -675,6 +699,24 @@
       "side": 1,
       "message": "Not in time for your CL -- it has been a wishlist item for a while, pending nontrivial infrastructure work.",
       "parentUuid": "4d550c19_39b357b6",
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fbe2ed_6567f323",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-08T08:57:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53581554_454f5255",
       "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
