@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3776d7_82a661e4",
+        "filename": "API-CONVENTIONS.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-08T20:52:33Z",
+      "side": 1,
+      "message": "Moved the comment up to `SSL_set_ex_data` which is probably clearer anyway for where the lifetime contract is.",
+      "parentUuid": "31f5258a_2609d8a0",
+      "range": {
+        "startLine": 407,
+        "startChar": 17,
+        "endLine": 407,
+        "endChar": 32
+      },
+      "revId": "d69dff45ec063ffbc16741e9974cd82d5d3edc5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aee55d93_fad771c9",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-08T19:37:40Z",
       "side": 1,
       "message": "pedantic nit: The use of \"wrappers\" here is a bit confusing because in the introductory text above, you called this `MySSLConnection` a wrapper (\"some owning object that wraps the `SSL`\"), but the use of \"wrappers\" here seems to refer to the static methods whose pointers get registered as callbacks. This might be clearer if you explicitly established first what the wrappers you\u0027re referring to are (the static methods), and what they wrap (instance methods on the MySSLConnection... itself another wrapper?).",
+      "range": {
+        "startLine": 428,
+        "startChar": 22,
+        "endLine": 428,
+        "endChar": 34
+      },
+      "revId": "d69dff45ec063ffbc16741e9974cd82d5d3edc5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697cca82_84663def",
+        "filename": "API-CONVENTIONS.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-08T20:52:33Z",
+      "side": 1,
+      "message": "Hmm. How\u0027s this version?",
+      "parentUuid": "aee55d93_fad771c9",
       "range": {
         "startLine": 428,
         "startChar": 22,
