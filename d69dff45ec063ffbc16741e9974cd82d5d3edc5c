@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1c28df_af8efa56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-08T19:37:40Z",
+      "side": 1,
+      "message": "Thanks for adding this! Just some nits about phrasing.",
+      "revId": "d69dff45ec063ffbc16741e9974cd82d5d3edc5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f5258a_2609d8a0",
+        "filename": "API-CONVENTIONS.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-08T19:37:40Z",
+      "side": 1,
+      "message": "nit: I misparsed this at first as meaning a \"free function\" (in the sense of not being a class method). This is referring to the `free_func` argument, right? Maybe just name it explicitly? And/or label it in the function call to make it clearer:\n\n```\n      int idx \u003d SSL_get_ex_new_index(0, nullptr, nullptr, /*free_func\u003d*/nullptr);\n```",
+      "range": {
+        "startLine": 407,
+        "startChar": 17,
+        "endLine": 407,
+        "endChar": 32
+      },
+      "revId": "d69dff45ec063ffbc16741e9974cd82d5d3edc5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee55d93_fad771c9",
+        "filename": "API-CONVENTIONS.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-08T19:37:40Z",
+      "side": 1,
+      "message": "pedantic nit: The use of \"wrappers\" here is a bit confusing because in the introductory text above, you called this `MySSLConnection` a wrapper (\"some owning object that wraps the `SSL`\"), but the use of \"wrappers\" here seems to refer to the static methods whose pointers get registered as callbacks. This might be clearer if you explicitly established first what the wrappers you\u0027re referring to are (the static methods), and what they wrap (instance methods on the MySSLConnection... itself another wrapper?).",
+      "range": {
+        "startLine": 428,
+        "startChar": 22,
+        "endLine": 428,
+        "endChar": 34
+      },
+      "revId": "d69dff45ec063ffbc16741e9974cd82d5d3edc5c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
