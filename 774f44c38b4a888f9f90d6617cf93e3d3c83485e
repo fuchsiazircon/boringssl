@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdddcd1_75254abf",
+        "filename": "crypto/obj/objects.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T18:03:30Z",
+      "side": 1,
+      "message": "(We\u0027ll probably eventually add an OID and have this be for ML-KEM-1024 in general, but we can do that later.)",
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f25eefc_884902ba",
+        "filename": "ssl/ssl_key_share.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T18:03:30Z",
+      "side": 1,
+      "message": "Since MLKEM1024_decap already takes an arbitrary-length input and checks the size for you, I think this can just be:\n\n```suggestion\n    if (!MLKEM1024_decap(secret.data(), ciphertext.data(),\n                         ciphertext.size(), \u0026private_key_)) {\n      *out_alert \u003d SSL_AD_ILLEGAL_PARAMETER;\n```",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d51841_71ec4371",
+        "filename": "ssl/test/fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T18:03:30Z",
+      "side": 1,
+      "message": "Not that it *really* matters but since we vaguely put this in preference order...\n\n```suggestion\n    static const uint16_t kGroups[] \u003d {SSL_GROUP_X25519_MLKEM768,\n                                       SSL_GROUP_X25519_KYBER768_DRAFT00,\n                                       SSL_GROUP_MLKEM1024,\n```",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 73
+      },
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71999f5_2f8cc018",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T18:03:30Z",
+      "side": 1,
+      "message": "Nit: Also not really important as it\u0027s for tests, but lets keep our preferred PQ option first.\n\n```suggestion\nvar defaultCurvePreferences \u003d []CurveID{CurveX25519MLKEM768, CurveX25519Kyber768, CurveMLKEM1024, CurveX25519, CurveP256, CurveP384, CurveP521}\n```",
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
