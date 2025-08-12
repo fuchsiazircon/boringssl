@@ -1,0 +1,535 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6e8b83_c8f6af1b",
+        "filename": "crypto/fipsmodule/entropy/internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "```\nBSSL_NAMESPACE_BEGIN\nnamespace entropy {\n```\n\nand at the bottom:\n\n```\n}  // entropy\nBSSL_NAMESPACE_END\n```\n\nOtherwise it won\u0027t participate in symbol prefixing, once that exists more strongly.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1870683f_c4e79b62",
+        "filename": "crypto/fipsmodule/entropy/internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Nit: I guess before we\u0027ve done the Go-style thing with \"GetSeed ...\". I don\u0027t have strong feelings either way if we want to switch.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f335e6f_4062cc6c",
+        "filename": "crypto/fipsmodule/entropy/internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "```suggestion\n// Fetch `n` raw delta time samples.\n```",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e28aace_e76ae96c",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Ditto re `BSSL_NAMESPACE_BEGIN` and `BSSL_NAMESPACE_END` at the end.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5607662_f087cb52",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Nit: In other files, we tend to write `__asm__`. Seems GCC prefers it in some pedantic build modes. Ditto below.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8712224_39524ba4",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "`\u003cx86intrin.h\u003e` has `_rdtsc()` which we could use instead.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca18257_feb71f35",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "This was a bit harder for me to find, but it\u0027s apparently `__arm_rsr64(\"cntvct_el0\");` from `\u003carm_acle.h\u003e`.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5856b10_2c7d54aa",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Style nit: `Next()`, I think",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb5268b_82ea0ff9",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "I suppose also `array_ \u003d\u003d nullptr` since malloc can fail. :-/",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552dbea2_92f3fe8b",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "(We have a scoper for this, but I guess we don\u0027t want to depend on that.)",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2196bc_16161100",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Optional: I suspect we can actually use `std::optional` now, but we can also choose not to cross that bridge with this particular file. 😊 Ditto throughout.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19625ece_53d78e0a",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "`unsigned` if we want to match the type of `num_samples_`?",
+      "range": {
+        "startLine": 104,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81eb7edb_edd38dca",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "What\u0027s the reason for discarding the bottom 6 bits? Something goofy about LCGs?",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50127ee6_a22a7ee2",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "I was slightly confused what was going on at first. Maybe add a comment like \"// Perform some memory accesses and report the time it took.\"",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677e4ded_5eb928be",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "(This likewise can be a `std::optional` if we choose to cross that bridge.)",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a79371_3fbb058a",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "I\u0027m actually surprised we need all of this. If all the combinators just took `T` by value and `std::move` them, would that be enough to the default CTAD behavior to figure it out? (I do not know much about this one.)",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da09ff66_d12a593f",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "SP 800-90B without the r1?",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 32
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030d9353_d74414bf",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "90B?",
+      "range": {
+        "startLine": 184,
+        "startChar": 72,
+        "endLine": 184,
+        "endChar": 77
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8170a39_a1222bbd",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Did you mean to cast the result to `float` when the function returns `unsigned`? Also slightly confused since the function returns `unsigned` but we\u0027re casting through `long long`.\n\nNB: Floating point is also terrible and `static_cast\u003clong long\u003e(val)` is actually UB if it\u0027s outside `long long`\u0027s range. Do we know that can\u0027t happen?\nhttps://stackoverflow.com/a/78078132\nhttps://godbolt.org/z/Ybq6qon8a\nhttps://groups.google.com/a/chromium.org/g/chromium-dev/c/2c7HGlprD1E/m/TVFIL7L2AgAJ\n\nEdit: ...oh, this is only used to compute `Ceil(-kAlphaLog2 / kH)`. Fine. :-P Though we could also just set the value to 25 and then had `assert(kThreshold \u003d\u003d std::ceil(-kAlphaLog2 / kH))`, with the comment that it\u0027s not `constexpr`...",
+      "range": {
+        "startLine": 195,
+        "startChar": 23,
+        "endLine": 195,
+        "endChar": 28
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c7cf6f_ee607cf7",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Do we care that the starting point is sliiiiightly off because `last_sample_` is initialized to 0 instead of some random first sample?",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0c2ecd_f7fda696",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "I saw the SP-800-90B footnote and now I see why this is written that way. Amazing.",
+      "range": {
+        "startLine": 257,
+        "startChar": 28,
+        "endLine": 257,
+        "endChar": 33
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dd9926_e4b1f455",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "90B?",
+      "range": {
+        "startLine": 298,
+        "startChar": 21,
+        "endLine": 298,
+        "endChar": 26
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75225ed7_4e0b053c",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "90B?",
+      "range": {
+        "startLine": 304,
+        "startChar": 55,
+        "endLine": 304,
+        "endChar": 60
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e199bdc_c68cf56b",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "I do have to wonder how much it is worth transcribing all this when we could also just put the value in and say \"put this in a spreadsheet as NIST asks\". 😊 Meh.\n\n(I didn\u0027t look at it too carefully since it all runs at compile time.)",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42392590_84a5c77b",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "This is... HMAC with the zero key, running over 1024 samples, where each sample is a full block worth of byte samples? I\u0027m guessing this is to match some NIST requirement? Worth a comment? (I haven\u0027t read all of 90B.)",
+      "range": {
+        "startLine": 393,
+        "startChar": 18,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fc5535_0aaeab1b",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Guessing we\u0027re trying to avoid a `bssl::Span` dep? Otherwise this could be a span.",
+      "range": {
+        "startLine": 440,
+        "startChar": 16,
+        "endLine": 440,
+        "endChar": 39
+      },
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a499906_166e7ccf",
+        "filename": "crypto/fipsmodule/entropy/sha512.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-12T22:53:30Z",
+      "side": 1,
+      "message": "Ditto re `BSSL_NAMESPACE_BEGIN` and `BSSL_NAMESPACE_END` at the end.",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
