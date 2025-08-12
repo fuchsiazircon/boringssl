@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03572df0_ec5c2a87",
+        "filename": "ssl/ssl_key_share.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-12T18:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f25eefc_884902ba",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 0
+      },
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59d51841_71ec4371",
@@ -64,6 +88,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5260c6e_e705d48c",
+        "filename": "ssl/test/fuzzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-12T18:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d51841_71ec4371",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 73
+      },
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e71999f5_2f8cc018",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-08-12T18:03:30Z",
       "side": 1,
       "message": "Nit: Also not really important as it\u0027s for tests, but lets keep our preferred PQ option first.\n\n```suggestion\nvar defaultCurvePreferences \u003d []CurveID{CurveX25519MLKEM768, CurveX25519Kyber768, CurveMLKEM1024, CurveX25519, CurveP256, CurveP384, CurveP521}\n```",
+      "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2687771c_2bb11e13",
+        "filename": "ssl/test/runner/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-12T18:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e71999f5_2f8cc018",
       "revId": "774f44c38b4a888f9f90d6617cf93e3d3c83485e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
