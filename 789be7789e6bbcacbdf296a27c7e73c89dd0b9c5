@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1aec1ce_97842398",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d054e758_2df591e5",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e5e342_8ec1bd45",
@@ -64,6 +88,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9335c3b_5ad514f5",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e5e342_8ec1bd45",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c6e1762_edc8a4ca",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "It is a bit confusing to have both `kOutLen` and `out_len`. :-/\n\n(We could go ahead and spanify this function I guess, but then we still have `kOutLen` and `out.size()`.)",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff18ed15_0d4c8e72",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Renamed to `kAESOutLen` (and `kAESKeyLen` to match).",
+      "parentUuid": "5c6e1762_edc8a4ca",
       "range": {
         "startLine": 64,
         "startChar": 22,
@@ -133,6 +205,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad48043_a7a96b15",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "They might as well be `constexpr` anyway. Done.",
+      "parentUuid": "9fcc66c2_3a9864f3",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c729f2e1_345d0117",
@@ -146,6 +242,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "BCM_aes_set_encrypt_key\n\nProbably worth a BSSL_CHECK on the result to be prudent since this function is technically fallible, but only if the key size is bad, which is impossible.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6a8da2_cc4fde51",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c729f2e1_345d0117",
       "range": {
         "startLine": 103,
         "startChar": 2,
@@ -173,6 +293,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35afcea4_fe987874",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "edb9bff2_6ba39ee3",
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a91ad3c_406f7f61",
@@ -186,6 +324,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "Ditto re BCM_aes_set_encrypt_key and BSSL_CHECK",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c32b9e2_90925c4e",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a91ad3c_406f7f61",
       "range": {
         "startLine": 130,
         "startChar": 2,
@@ -219,6 +381,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24e0ad4_655d03e6",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6665e2e4_ae403090",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 15
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344d038a_d998519d",
@@ -232,6 +418,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "We can now just `#include \u003calgorithm\u003e` and write:\n\n```suggestion\n    size_t to_copy \u003d std::max(kOutLen, out_len - temp_len);\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 5
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d516d2b_781e5c29",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done. (But with `min`. I\u0027m glad I\u0027m not the only one who messes that up every time I want to force an upper bound.)",
+      "parentUuid": "344d038a_d998519d",
       "range": {
         "startLine": 138,
         "startChar": 0,
@@ -259,6 +469,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0daa31_85162a86",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539c5950_3de06c98",
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7795e1f3_0d47bc34",
@@ -272,6 +500,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "```suggestion\nstatic void RunTestVector(FileTest *t, bool df) {\n```",
+      "range": {
+        "startLine": 143,
+        "startChar": 39,
+        "endLine": 143,
+        "endChar": 45
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb8364e_54cb8bc5",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7795e1f3_0d47bc34",
       "range": {
         "startLine": 143,
         "startChar": 39,
@@ -305,6 +557,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0df4f3_f284d309",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c9947a_d346eeb1",
+      "range": {
+        "startLine": 171,
+        "startChar": 42,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8f5a08a_00bf4adc",
@@ -318,6 +594,30 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "```suggestion\n  std::vector\u003cuint8_t\u003e out(expected.size());\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a127bc_1ef3492e",
+        "filename": "crypto/fipsmodule/rand/ctrdrbg_test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8f5a08a_00bf4adc",
       "range": {
         "startLine": 177,
         "startChar": 0,
@@ -351,6 +651,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "806f27ab_a28abc5c",
+        "filename": "include/openssl/ctrdrbg.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Basically correct.\n\nA nonce must be at least security_strength / 2 bits, so 16 bytes is always sufficient, but it can be any length in general.\n\nI don\u0027t want to support the full generality of CTR-DRBG-DF because who needs 2**35 bits of entropy input? But you\u0027re right that these comments should stop referencing the table in a couple of places where it doesn\u0027t make sense. Done.",
+      "parentUuid": "61296b31_d741fb53",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc5fdbd3_a7787ff1",
@@ -364,6 +688,24 @@
       "writtenOn": "2025-08-11T18:02:30Z",
       "side": 1,
       "message": "There are a couple of external callers of this API. Maybe `CTR_DRBG_reseed_ex`?",
+      "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b4bac_543eb3a0",
+        "filename": "include/openssl/ctrdrbg.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-12T16:55:35Z",
+      "side": 1,
+      "message": "Hmm, not a fan of `_ex`, but also I guess that I\u0027m not doing the roll. So done for now but if I\u0027ve a chance I\u0027ll try and atomically switch all the google3 callers around afterwards.",
+      "parentUuid": "cc5fdbd3_a7787ff1",
       "revId": "789be7789e6bbcacbdf296a27c7e73c89dd0b9c5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
