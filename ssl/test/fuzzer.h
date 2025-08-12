@@ -449,10 +449,13 @@ class TLSFuzzer {
       return false;
     }
 
-    static const uint16_t kGroups[] = {
-        SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519_KYBER768_DRAFT00,
-        SSL_GROUP_X25519,          SSL_GROUP_SECP256R1,
-        SSL_GROUP_SECP384R1,       SSL_GROUP_SECP521R1};
+    static const uint16_t kGroups[] = {SSL_GROUP_MLKEM1024,
+                                       SSL_GROUP_X25519_MLKEM768,
+                                       SSL_GROUP_X25519_KYBER768_DRAFT00,
+                                       SSL_GROUP_X25519,
+                                       SSL_GROUP_SECP256R1,
+                                       SSL_GROUP_SECP384R1,
+                                       SSL_GROUP_SECP521R1};
     if (!SSL_CTX_set1_group_ids(ctx_.get(), kGroups,
                                 OPENSSL_ARRAY_SIZE(kGroups))) {
       return false;
