@@ -17,6 +17,7 @@
 
 #include <stddef.h>
 
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -88,6 +89,26 @@ class OPENSSL_EXPORT PEMTokenizer {
   // The raw (Base64-decoded) data of the last successfully decoded block.
   std::string data_;
 };
+
+// Represents a single PEM token. Headers are not stored or supported.
+struct PEMToken {
+  std::string type;
+  std::string data;
+};
+
+// Decodes |data| into a sequence of PEM tokens. Only tokens whose type appears
+// in |allowed_types| are included in the resulting vector. The resulting vector
+// may be empty if either there are no valid PEM tokens in the input, or there
+// are valid tokens but none of them match any of the allowed types.
+OPENSSL_EXPORT std::vector<PEMToken> PEMDecode(
+    std::string_view data, bssl::Span<const std::string_view> allowed_types);
+
+// Decodes |data| into a single PEM token, which must be of the specified
+// |allowed_type|, and returns that token's base64-decoded body. Returns nullopt
+// if there is not exactly one token of the allowed type in the input for any
+// reason.
+OPENSSL_EXPORT std::optional<std::string> PEMDecodeSingle(
+    std::string_view data, std::string_view allowed_type);
 
 // Encodes |data| in the encapsulated message format described in RFC 1421,
 // with |type| as the PEM block type (eg: CERTIFICATE).
