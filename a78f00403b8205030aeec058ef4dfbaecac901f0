@@ -16,6 +16,139 @@
       "message": "chlily: please have a look? :) this is prep for a suggestion davidben@ made here: https://chromium-review.googlesource.com/c/chromium/src/+/6822194/comment/9783fc04_ec60ff5c/",
       "revId": "a78f00403b8205030aeec058ef4dfbaecac901f0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b8f9b3_79247c92",
+        "filename": "pki/pem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-13T17:37:27Z",
+      "side": 1,
+      "message": "nit: `\u0026` should go next to the name, not the type",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d28009bb_0236f7d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pki/pem.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto \u0026type : allowed_block_types)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a78f00403b8205030aeec058ef4dfbaecac901f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee11ee3f_98b15bdd",
+        "filename": "pki/pem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-13T17:37:27Z",
+      "side": 1,
+      "message": "nit: use braces",
+      "range": {
+        "startLine": 42,
+        "startChar": 44,
+        "endLine": 42,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83eac442_10b9bc7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pki/pem.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto\u0026 type : allowed_block_types) {\n"
+            },
+            {
+              "path": "pki/pem.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a78f00403b8205030aeec058ef4dfbaecac901f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0a26c5_1fc570e2",
+        "filename": "pki/pem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-13T17:37:27Z",
+      "side": 1,
+      "message": "nit: Is this needed in this CL?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ee0f2a8c_ed856782",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pki/pem.h",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a78f00403b8205030aeec058ef4dfbaecac901f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
