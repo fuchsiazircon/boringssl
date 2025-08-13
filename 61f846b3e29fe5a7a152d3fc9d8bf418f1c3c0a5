@@ -110,6 +110,54 @@
       },
       "revId": "61f846b3e29fe5a7a152d3fc9d8bf418f1c3c0a5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7db0179_4e615cd3",
+        "filename": "pki/pem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4142394
+      },
+      "writtenOn": "2025-08-13T21:57:31Z",
+      "side": 1,
+      "message": "I don\u0027t really like it either, but I named it by analogy with `PEMTokenizer` - a `PEMTokenizer` splits a message into tokens, and each token is a block delimited by the `-----BEGIN-----` / `-----END-----` things. The stuff in between is just called \"text\" in RFC 1421 which is also a crappy name. Woman shrugging emoji.",
+      "parentUuid": "ad55a57a_f0682b8c",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "61f846b3e29fe5a7a152d3fc9d8bf418f1c3c0a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d42d3c_317a2e75",
+        "filename": "pki/pem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4142394
+      },
+      "writtenOn": "2025-08-13T21:57:31Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cbf8f376_4ea9e18c",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "61f846b3e29fe5a7a152d3fc9d8bf418f1c3c0a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
