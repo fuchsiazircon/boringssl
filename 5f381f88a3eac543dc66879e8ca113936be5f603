@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0856f297_e6df00ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-13T17:56:11Z",
+      "side": 1,
+      "message": "I assume this is the case based on existing code, but didn\u0027t see this mentioned anywhere explicitly, so adding it.",
+      "revId": "5f381f88a3eac543dc66879e8ca113936be5f603",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
