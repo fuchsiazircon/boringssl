@@ -593,6 +593,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "007c5dba_df6b382c",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:41:13Z",
+      "side": 1,
+      "message": "Huh. I tried removing it all and it seemed perfectly happy.",
+      "parentUuid": "43137e0b_28863d51",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da09ff66_d12a593f",
         "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
         "patchSetId": 13
@@ -781,6 +799,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "1a7ba7c6_0bed8ce6",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4760ec9c_25e1d0c1",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:41:13Z",
+      "side": 1,
+      "message": "Ah yes, I agree.",
+      "parentUuid": "6e127300_41892cf3",
       "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

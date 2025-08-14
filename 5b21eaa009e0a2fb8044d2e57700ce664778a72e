@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f426c9a4_c3df8731",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 15
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:41:13Z",
+      "side": 1,
+      "message": "Missed this the first time around: Should this be `count \u003e\u003d kThreshold` given the NIST formulation?\n\nI suppose, before, we used `\u003e` but without adding 1 to the threshold, so I think the two issues canceled out, but now I think we\u0027re off by one? Unless I\u0027m confused again.",
+      "revId": "5b21eaa009e0a2fb8044d2e57700ce664778a72e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
