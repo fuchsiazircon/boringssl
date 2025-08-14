@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f061bd92_7d5b602f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-14T17:22:28Z",
+      "side": 1,
+      "message": "Thanks for the quick review! I\u0027ll land this later, after fixing some callers.",
+      "revId": "2c69f4ad8c8b1df31dff62ee88d884efd787ce4b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
