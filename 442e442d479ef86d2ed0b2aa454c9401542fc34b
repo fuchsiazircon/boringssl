@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21583dbe_e5086f22",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "Nit: copyright header",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7524b3d1_8c52a699",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "I expect the CQ will complain about unused symbols in non-Linux/macOS builds.",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccb0d70_eb6c0056",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "Think we need `#include \u003cerrno.h\u003e` for this.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8cc3e8_f73bae59",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "```suggestion\n  *out \u003d static_cast\u003csize_t\u003e(val);\n```",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df91ee54_17c7f9fe",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "```suggestion\n  std::vector\u003cuint64_t\u003e samples(num_samples);\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb65851_17cd57d5",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "Not that it matters, but slightly more locally obvious that the bounds are right.\n\n```suggestion\n  if (!entropy::GetSamples(samples.data(), samples.size())) {\n```",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db91592_9f4df86e",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T22:46:01Z",
+      "side": 1,
+      "message": "I don\u0027t think the `decltype` is needed, unless I\u0027m very confused.\n\n```suggestion\n  write(STDOUT_FILENO, samples.data(), samples.size() * sizeof(samples[0]));\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
