@@ -94,10 +94,6 @@ struct evp_pkey_asn1_method_st {
 struct evp_pkey_st {
   CRYPTO_refcount_t references;
 
-  // type contains one of the EVP_PKEY_* values or NID_undef and determines
-  // the type of |pkey|.
-  int type;
-
   // pkey contains a pointer to a structure dependent on |type|.
   void *pkey;
 
