@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee5bb99_01946512",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T17:19:55Z",
+      "side": 1,
+      "message": "True of all our crypto/ec curves, actually. Not true of X25519 but that\u0027s not connected to our general ECDH implementation.\n\n```suggestion\nThis change will allow callers to assume that ECDH is infallible\ngiven a valid peer public key.\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "5659067f4da86d5c390e2618a2935c2bf6e16a84",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049cb28c_909b76d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T17:19:55Z",
+      "side": 1,
+      "message": "Since this is a breaking change, we like to leave a little Update-Note. Something like:\n\n\u003e Update-Note: EC_KEY_set_public_key will now return an error if\n\u003e configuring the point at infinity as a public key. This does not impact\n\u003e parsing, which already rejected such a point, and the resulting key\n\u003e would have failed all operations already.\n\nhttps://boringssl.googlesource.com/boringssl/+/HEAD/BREAKING-CHANGES.md#breakage-risk",
+      "revId": "5659067f4da86d5c390e2618a2935c2bf6e16a84",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9982cf9f_e1d795dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-14T17:19:55Z",
+      "side": 1,
+      "message": "May as well have the robot auto-close it for us.\n\n```suggestion\nFixed: 438493754\n```",
+      "revId": "5659067f4da86d5c390e2618a2935c2bf6e16a84",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
