@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fc66e5_9fcafceb",
+        "filename": "crypto/kyber/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-18T15:28:25Z",
+      "side": 1,
+      "message": "Worth keeping the comment with a link to the specification?\n\n```suggestion\n\n// Kyber is the pre-standard version of ML-KEM. This was once exported as public\n// API, but is now internal and only used by libssl. It will be removed entirely\n// in the future.\n\n// This implements the round-3 specification of Kyber, defined at\n// https://pq-crystals.org/kyber/data/kyber-specification-round3-20210804.pdf\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "533df931cbebb63bdf71dd81d2ccb1a47ed04c63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
