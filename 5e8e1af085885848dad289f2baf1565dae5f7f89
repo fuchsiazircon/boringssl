@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b3912e_dbc938d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-18T18:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "975b7d40_b4f73c37",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "5e8e1af085885848dad289f2baf1565dae5f7f89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e0cb75c_f216894f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-18T16:51:43Z",
       "side": 1,
       "message": "nit: update this?\n```suggestion\n  // pkey contains a pointer to a structure dependent on the key type.\n```",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "5e8e1af085885848dad289f2baf1565dae5f7f89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580391d9_82f8acec",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-18T18:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0cb75c_f216894f",
       "range": {
         "startLine": 97,
         "startChar": 57,
