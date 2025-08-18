@@ -22,6 +22,30 @@
       },
       "revId": "533df931cbebb63bdf71dd81d2ccb1a47ed04c63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9363555a_887db137",
+        "filename": "crypto/kyber/internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-18T16:06:48Z",
+      "side": 1,
+      "message": "Ah thanks! Applied but with the newlines shifted around.",
+      "parentUuid": "f0fc66e5_9fcafceb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "533df931cbebb63bdf71dd81d2ccb1a47ed04c63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
