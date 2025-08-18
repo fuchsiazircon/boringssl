@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975b7d40_b4f73c37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-18T16:51:43Z",
+      "side": 1,
+      "message": "nit: should this say `pkey_id`?\n```suggestion\npkey-\u003etype and pkey-\u003eameth-\u003epkey_id are always synchronized with each\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "5e8e1af085885848dad289f2baf1565dae5f7f89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0cb75c_f216894f",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-18T16:51:43Z",
+      "side": 1,
+      "message": "nit: update this?\n```suggestion\n  // pkey contains a pointer to a structure dependent on the key type.\n```",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "5e8e1af085885848dad289f2baf1565dae5f7f89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

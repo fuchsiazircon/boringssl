@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e9e146_d45684fa",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-18T16:51:43Z",
+      "side": 0,
+      "message": "nit: This comment seems kinda useful, should we keep it and move it to the other field?",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "adb18d9f5184345b9f10b0c31f8f69cff42156a6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
