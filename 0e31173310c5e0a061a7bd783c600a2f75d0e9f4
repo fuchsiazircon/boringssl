@@ -57,6 +57,30 @@
       ],
       "revId": "0e31173310c5e0a061a7bd783c600a2f75d0e9f4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f0af86_5b217ba0",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-19T17:55:12Z",
+      "side": 1,
+      "message": "Ah hmm, I think the docs are wrong. It\u0027s a thin wrapper over `BIO_ctrl` and people\u0027s custom `BIO`s are kind of all over the place. One thing I\u0027d like to do is normalize the return values of all our `BIO` bits down so it\u0027s less of a mess. (Resolving for now because this is just how we write it throughout but yeesh what a mess.)\n\nRelated: https://crbug.com/boringssl/42290372",
+      "parentUuid": "19da1d0f_64d554ec",
+      "range": {
+        "startLine": 1058,
+        "startChar": 8,
+        "endLine": 1058,
+        "endChar": 39
+      },
+      "revId": "0e31173310c5e0a061a7bd783c600a2f75d0e9f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
