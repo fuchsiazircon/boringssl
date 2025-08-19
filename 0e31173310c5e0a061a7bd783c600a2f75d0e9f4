@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954dc732_4b6d700a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-19T14:59:38Z",
+      "side": 1,
+      "message": "Just a nit/confusion about return values.",
+      "revId": "0e31173310c5e0a061a7bd783c600a2f75d0e9f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19da1d0f_64d554ec",
+        "filename": "ssl/d1_both.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-19T14:59:38Z",
+      "side": 1,
+      "message": "nit: Does this ever return a negative number? The header file says \"It returns one on success and zero otherwise.\" Should this just check for !\u003d 1?",
+      "range": {
+        "startLine": 1058,
+        "startChar": 8,
+        "endLine": 1058,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79f3f2e3_f6064ce1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ssl/d1_both.cc",
+              "range": {
+                "startLine": 1058,
+                "startChar": 0,
+                "endLine": 1059,
+                "endChar": 0
+              },
+              "replacement": "    if (BIO_flush(ssl-\u003ewbio.get()) !\u003d 1) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0e31173310c5e0a061a7bd783c600a2f75d0e9f4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
