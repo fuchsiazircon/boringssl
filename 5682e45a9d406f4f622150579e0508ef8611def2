@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a54327a_24bd4b28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-21T17:42:16Z",
+      "side": 1,
+      "message": "typo: whole\n\n```suggestion\nwhole number of bytes until *after* we\u0027ve recognized the OID. This is\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "5682e45a9d406f4f622150579e0508ef8611def2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
