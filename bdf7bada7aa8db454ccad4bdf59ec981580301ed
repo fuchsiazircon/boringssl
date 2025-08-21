@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949c575a_d76948d9",
+        "filename": "crypto/evp/evp_extra_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-21T21:22:16Z",
+      "side": 1,
+      "message": "nit: put these in a loop\n```suggestion\n  for (int type : {EVP_PKEY_RSA, EVP_PKEY_EC, EVP_PKEY_DH, EVP_PKEY_DSA}) {\n    EXPECT_FALSE(EVP_PKEY_set_type(pkey.get(), type));\n    EXPECT_EQ(EVP_PKEY_id(pkey.get()), EVP_PKEY_NONE);\n  }\n```",
+      "range": {
+        "startLine": 1254,
+        "startChar": 2,
+        "endLine": 1264,
+        "endChar": 52
+      },
+      "revId": "bdf7bada7aa8db454ccad4bdf59ec981580301ed",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
