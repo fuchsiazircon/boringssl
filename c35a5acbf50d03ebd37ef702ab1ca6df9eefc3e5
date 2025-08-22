@@ -627,6 +627,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080c02d0_abd39363",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T18:06:31Z",
+      "side": 1,
+      "message": "Aha. I don\u0027t know why I\u0027m not reproducing (maybe I was testing GCC on Linux?) but okay that explains it. So it is actually technically allowed, but there is a Clang warning that tries to codify rules like https://google.github.io/styleguide/cppguide.html#CTAD\n\nOkay then.",
+      "parentUuid": "5161d09c_07024e09",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da09ff66_d12a593f",
