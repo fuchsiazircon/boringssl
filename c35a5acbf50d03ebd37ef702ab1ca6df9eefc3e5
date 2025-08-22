@@ -611,6 +611,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5161d09c_07024e09",
+        "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:42:39Z",
+      "side": 1,
+      "message": "I don\u0027t _think_ I\u0027m going nuts: on macOS:\n\n\n```\n$ ninja -C build jitter_deltas\nninja: Entering directory `build\u0027\n[1/3] Building CXX object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o\nFAILED: CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o\n/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ -DBORINGSSL_IMPLEMENTATION -I/Users/agl/boringssl/include -Wctad-maybe-unsupported -fno-strict-aliasing -Werror -Wformat\u003d2 -Wsign-compare -Wwrite-strings -Wvla -Wshadow -Wtype-limits -Wmissing-field-initializers -ggdb -Wall -fvisibility\u003dhidden -fno-common -Wnewline-eof -Wextra-semi -fcolor-diagnostics -Wstring-concatenation -Wframe-larger-than\u003d25344 -Wimplicit-fallthrough -Wmissing-declarations -Wnon-virtual-dtor -Wmissing-prototypes -O3 -DNDEBUG -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -fno-exceptions -fno-rtti -std\u003dgnu++17 -MD -MT CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o -MF CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o.d -o CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o -c /Users/agl/boringssl/crypto/fipsmodule/bcm.cc\nIn file included from /Users/agl/boringssl/crypto/fipsmodule/bcm.cc:93:\n/Users/agl/boringssl/crypto/fipsmodule/entropy/jitter.cc.inc:435:26: error: \u0027DeltaSampler\u0027 may not intend to support class template argument deduction [-Werror,-Wctad-maybe-unsupported]\n  435 |       MaskSampler(kMask, DeltaSampler(MemoryAccessSampler(\n      |                          ^\n/Users/agl/boringssl/crypto/fipsmodule/entropy/jitter.cc.inc:122:7: note: add a deduction guide to suppress this warning\n  122 | class DeltaSampler {\n      |       ^\n/Users/agl/boringssl/crypto/fipsmodule/entropy/jitter.cc.inc:442:7: error: \u0027DeltaSampler\u0027 may not intend to support class template argument deduction [-Werror,-Wctad-maybe-unsupported]\n  442 |       DeltaSampler(MemoryAccessSampler(kMemorySize, kMemoryAccessesPerSample)));\n      |       ^\n/Users/agl/boringssl/crypto/fipsmodule/entropy/jitter.cc.inc:122:7: note: add a deduction guide to suppress this warning\n  122 | class DeltaSampler {\n      |       ^\n2 errors generated.\nninja: build stopped: subcommand failed.\n```\n\n```\n$ /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ --version\nApple clang version 16.0.0 (clang-1600.0.26.6)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n```\n\nI\u0027ll try updating Xcode although, even if an Xcode update fixes it, we would probably still want to support older ones.\n\n*Later*: after updating:\n\n```\n/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++ --version\nApple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n```\n\nBut the same error.",
+      "parentUuid": "007c5dba_df6b382c",
+      "revId": "c35a5acbf50d03ebd37ef702ab1ca6df9eefc3e5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da09ff66_d12a593f",
         "filename": "crypto/fipsmodule/entropy/jitter.cc.inc",
         "patchSetId": 13
