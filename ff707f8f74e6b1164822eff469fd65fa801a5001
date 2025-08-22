@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc31b66_576770e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Nit: Oh, I think we don\u0027t need the `b:` prefix these days, even if it\u0027s not part of the Chromium tracker? Not positive.",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5c4255_4f9bf4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ah nice. Yeah, the silly key_shares array predated InplaceVector. 😊",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870c9a7e_a419018c",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "I mean, this works, but this is probably more straightforward:\n\n```\nbssl::UniquePtr\u003cSSLKeyShare\u003e key_share \u003d SSLKeyShare::Create(group_id);\nif (key_share \u003d\u003d nullptr ||\n    !CBB_add .....\n    !key_share-\u003eGenerate(...) ||\n    !hs-\u003ekey_shares.TryPushBack(std::move(key_share))) {\n  return false;\n}\n```\n\nThis has the side effect that `hs-\u003ekey_shares` never contains `nullptr` entries (see below).",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8aa242_91c2c75c",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "If you make the change above (or even if you don\u0027t), I think this case is now impossible and we can just check `.empty()`.\n\nAlthough, TBH, given that you\u0027ve now changed the rest of this function to correctly fail on empty, we can probably just delete this or just replace this with:\n\n```\n// If we did not offer key shares, the extension should have been rejected\n// as unsolicited.\nassert(!hs-\u003ekey_shares.empty());\n```\n\nThe context here is that sometimes (the PAKE thing) we do TLS 1.3 and don\u0027t offer key shares at all, and an earlier version of the PAKE patch crashed here, because the old version of this function did not tolerate `key_shares[0]` being nullptr.",
+      "range": {
+        "startLine": 2290,
+        "startChar": 28,
+        "endLine": 2290,
+        "endChar": 60
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7e673c_b9644d1b",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ditto re never putting nullptr in the vector",
+      "range": {
+        "startLine": 2311,
+        "startChar": 28,
+        "endLine": 2311,
+        "endChar": 41
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e0a153_09b8682d",
+        "filename": "ssl/handoff.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ditto re `TryPushBack`",
+      "range": {
+        "startLine": 759,
+        "startChar": 33,
+        "endLine": 759,
+        "endChar": 75
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e909e3a_b29f3229",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ditto re `TryPushBack`",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56b4ffe_bdc29806",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ditto re never putting nullptr in the vector.",
+      "range": {
+        "startLine": 312,
+        "startChar": 30,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f17abdc_f2737cde",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:55:32Z",
+      "side": 1,
+      "message": "Ditto re never pulling nullptr in the vector",
+      "range": {
+        "startLine": 434,
+        "startChar": 29,
+        "endLine": 434,
+        "endChar": 62
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
