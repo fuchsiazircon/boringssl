@@ -132,6 +132,22 @@ func addTLS13HandshakeTests() {
 	})
 
 	testCases = append(testCases, testCase{
+		testType: clientTest,
+		name:     "CustomKeyShares-TLS13",
+			config: Config{
+				MinVersion: VersionTLS13,
+				Bugs: ProtocolBugs{
+					ExpectedKeyShares: []CurveID{CurveP256},
+				},
+			},
+			flags: []string{
+				"-curves", strconv.Itoa(int(CurveX25519)),
+				"-curves", strconv.Itoa(int(CurveP256)),
+				"-key-shares", strconv.Itoa(int(CurveP256)),
+			},
+	})
+
+	testCases = append(testCases, testCase{
 		testType: serverTest,
 		name:     "SkipEarlyData-TLS13",
 		config: Config{
