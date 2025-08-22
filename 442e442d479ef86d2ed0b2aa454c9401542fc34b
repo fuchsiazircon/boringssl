@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f00096_a42ef917",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21583dbe_e5086f22",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7524b3d1_8c52a699",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-14T22:46:01Z",
       "side": 1,
       "message": "I expect the CQ will complain about unused symbols in non-Linux/macOS builds.",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40059173_adccfae7",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7524b3d1_8c52a699",
       "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcc29ae_758ad742",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bccb0d70_eb6c0056",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc8cc3e8_f73bae59",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-08-14T22:46:01Z",
       "side": 1,
       "message": "```suggestion\n  *out \u003d static_cast\u003csize_t\u003e(val);\n```",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f930bd_4c0220a8",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8cc3e8_f73bae59",
       "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -98,6 +176,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7aa145f_216111a4",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df91ee54_17c7f9fe",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb65851_17cd57d5",
@@ -115,6 +217,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1262eea_572f6c44",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb65851_17cd57d5",
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db91592_9f4df86e",
@@ -128,6 +248,30 @@
       "writtenOn": "2025-08-14T22:46:01Z",
       "side": 1,
       "message": "I don\u0027t think the `decltype` is needed, unless I\u0027m very confused.\n\n```suggestion\n  write(STDOUT_FILENO, samples.data(), samples.size() * sizeof(samples[0]));\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "442e442d479ef86d2ed0b2aa454c9401542fc34b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95166528_4b5b791d",
+        "filename": "util/fipstools/entropy/jitter_deltas.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-22T17:52:01Z",
+      "side": 1,
+      "message": "Erm, yea. Brain fart there.",
+      "parentUuid": "1db91592_9f4df86e",
       "range": {
         "startLine": 52,
         "startChar": 0,
