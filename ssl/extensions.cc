@@ -2197,6 +2197,20 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
     return true;
   }
 
+  Span<const uint16_t> selected_key_shares;
+
+  // Evaluate pre-selected groups from the caller.
+  bool explicit_selections = false;
+  if (override_group_id != 0) {
+    // TODO(chlily): This should perhaps check that `override_group_id` is in
+    // the supported groups.
+    selected_key_shares = Span(&override_group_id, 1u);
+    explicit_selections = true;
+  } else if (ssl->config->client_key_share_selections.has_value()) {
+    selected_key_shares = *(ssl->config->client_key_share_selections);
+    explicit_selections = true;
+  }
+
   bssl::ScopedCBB cbb;
   if (!CBB_init(cbb.get(), 64)) {
     return false;
@@ -2211,45 +2225,38 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
     }
   }
 
-  uint16_t group_id = override_group_id;
-  uint16_t second_group_id = 0;
-  if (override_group_id == 0) {
+  uint16_t default_key_shares[2];
+  if (!explicit_selections) {
     // Predict the most preferred group.
     Span<const uint16_t> groups = hs->config->supported_group_list;
     if (groups.empty()) {
       OPENSSL_PUT_ERROR(SSL, SSL_R_NO_GROUPS_SPECIFIED);
       return false;
     }
-
-    group_id = groups[0];
+    default_key_shares[0] = groups[0];
 
     // We'll try to include one post-quantum and one classical initial key
     // share.
-    for (size_t i = 1; i < groups.size() && second_group_id == 0; i++) {
-      if (is_post_quantum_group(group_id) != is_post_quantum_group(groups[i])) {
-        second_group_id = groups[i];
-        assert(second_group_id != group_id);
+    bool has_second_group = false;
+    for (size_t i = 1; i < groups.size(); i++) {
+      if (is_post_quantum_group(default_key_shares[0]) !=
+          is_post_quantum_group(groups[i])) {
+        default_key_shares[1] = groups[i];
+        assert(default_key_shares[1] != default_key_shares[0]);
+        has_second_group = true;
+        break;
       }
     }
+    selected_key_shares = Span(default_key_shares, has_second_group ? 2u : 1u);
   }
 
   CBB key_exchange;
-  {
+  for (const uint16_t group_id : selected_key_shares) {
     UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
-    if (key_share == nullptr || !CBB_add_u16(cbb.get(), group_id) ||
-        !CBB_add_u16_length_prefixed(cbb.get(), &key_exchange) ||
-        !key_share->Generate(&key_exchange) ||
-        !hs->key_shares.TryPushBack(std::move(key_share))) {
-      return false;
-    }
-  }
-
-  if (second_group_id != 0) {
-    // TODO(chlily): Fix temporary code duplication.
-    UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(second_group_id);
-    if (key_share == nullptr || !CBB_add_u16(cbb.get(), second_group_id) ||
-        !CBB_add_u16_length_prefixed(cbb.get(), &key_exchange) ||
-        !key_share->Generate(&key_exchange) ||
+    if (key_share == nullptr ||                                    //
+        !CBB_add_u16(cbb.get(), group_id) ||                       //
+        !CBB_add_u16_length_prefixed(cbb.get(), &key_exchange) ||  //
+        !key_share->Generate(&key_exchange) ||                     //
         !hs->key_shares.TryPushBack(std::move(key_share))) {
       return false;
     }
