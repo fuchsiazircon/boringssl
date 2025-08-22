@@ -756,6 +756,9 @@ bool SSL_apply_handback(SSL *ssl, Span<const uint8_t> handback) {
         !CBS_get_asn1(&key_share, &private_key, CBS_ASN1_OCTETSTRING)) {
       return false;
     }
+    if (hs->key_shares.empty() && !hs->key_shares.TryResizeForOverwrite(1u)) {
+      return false;
+    }
     hs->key_shares[0] = SSLKeyShare::Create(group_id);
     if (!hs->key_shares[0] ||
         !hs->key_shares[0]->DeserializePrivateKey(&private_key)) {
