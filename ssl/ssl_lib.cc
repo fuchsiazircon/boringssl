@@ -531,6 +531,8 @@ SSL *SSL_new(SSL_CTX *ctx) {
   ssl->config->compliance_policy = ctx->compliance_policy;
 
   if (!ssl->config->supported_group_list.CopyFrom(ctx->supported_group_list) ||
+      !ssl->config->client_key_share_hint.CopyFrom(
+          ctx->client_key_share_hint) ||
       !ssl->config->alpn_client_proto_list.CopyFrom(
           ctx->alpn_client_proto_list) ||
       !ssl->config->verify_sigalgs.CopyFrom(ctx->verify_sigalgs)) {
@@ -2041,6 +2043,21 @@ int SSL_reset_client_key_shares(SSL *ssl) {
   }
   ssl->config->client_key_share_selections.reset();
   return 1;
+}
+
+int SSL_CTX_set_client_key_share_hint(SSL_CTX *ctx, const uint16_t *group_ids,
+                                      size_t num_group_ids) {
+  auto span = Span(group_ids, num_group_ids);
+  return ctx->client_key_share_hint.CopyFrom(span);
+}
+
+int SSL_set_client_key_share_hint(SSL *ssl, const uint16_t *group_ids,
+                                  size_t num_group_ids) {
+  if (!ssl->config) {
+    return 0;
+  }
+  auto span = Span(group_ids, num_group_ids);
+  return ssl->config->client_key_share_hint.CopyFrom(span);
 }
 
 int SSL_CTX_set_tmp_dh(SSL_CTX *ctx, const DH *dh) { return 1; }

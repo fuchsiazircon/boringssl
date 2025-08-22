@@ -886,6 +886,221 @@ TEST(SSLTest, ClientKeySharesResetAfterChangingGroups) {
   EXPECT_FALSE(ssl->config->client_key_share_selections.has_value());
 }
 
+struct ClientKeyShareHintTest {
+  const char *description;
+  std::vector<uint16_t> supported_groups;
+  std::vector<uint16_t> hinted_groups;
+  std::vector<uint16_t> expected_key_shares;
+};
+
+static const ClientKeyShareHintTest kClientKeyShareHintTests[] = {
+    {
+        "Hint one group, classical",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+    },
+    {
+        "Hint one group, post-quantum",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_MLKEM1024,
+            SSL_GROUP_X25519,
+        },
+    },
+    {
+        "Hint two groups, both classical",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+    },
+    {
+        "Hint two groups, both post-quantum",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+        },
+    },
+    {
+        "Hint two groups, one classical, one post-quantum",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+    },
+    {
+        "Hint order doesn't matter, supported groups order does",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_MLKEM1024,
+            SSL_GROUP_SECP384R1,
+        },
+        {
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+    },
+    {
+        "Hint unsupported group",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP521R1,
+        },
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+        },
+    },
+    {
+        "Hint more than two groups",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_MLKEM1024,
+        },
+    },
+    {
+        "Empty hint",
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_SECP384R1,
+            SSL_GROUP_MLKEM1024,
+        },
+        {},
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+        },
+    },
+};
+
+TEST(SSLTest, ClientKeyShareHint) {
+  for (const auto &t : kClientKeyShareHintTests) {
+    SCOPED_TRACE(t.description);
+    bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
+    ASSERT_TRUE(ctx);
+    ASSERT_TRUE(SSL_CTX_set1_group_ids(ctx.get(), t.supported_groups.data(),
+                                       t.supported_groups.size()));
+    ASSERT_TRUE(SSL_CTX_set_client_key_share_hint(
+        ctx.get(), t.hinted_groups.data(), t.hinted_groups.size()));
+
+    bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
+    ASSERT_TRUE(ssl);
+    ASSERT_TRUE(SSL_connect(ssl.get()));
+
+    std::vector<uint16_t> key_shares;
+    for (const auto &key_share : ssl->s3->hs->key_shares) {
+      key_shares.push_back(key_share->GroupID());
+    }
+    EXPECT_THAT(key_shares, ElementsAreArray(t.expected_key_shares));
+  }
+}
+
+// Test that the hint is ignored when the caller has explicitly set the key
+// shares.
+TEST(SSLTest, ClientKeyShareHintOverride) {
+  bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(ctx);
+  bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
+  ASSERT_TRUE(ssl);
+
+  const uint16_t kGroups[] = {SSL_GROUP_SECP256R1, SSL_GROUP_X25519};
+  ASSERT_TRUE(
+      SSL_set1_group_ids(ssl.get(), kGroups, OPENSSL_ARRAY_SIZE(kGroups)));
+  const uint16_t kHint[] = {SSL_GROUP_X25519};
+  ASSERT_TRUE(SSL_set_client_key_share_hint(ssl.get(), kHint,
+                                            OPENSSL_ARRAY_SIZE(kHint)));
+  const uint16_t kKeyShares[] = {SSL_GROUP_SECP256R1};
+  ASSERT_TRUE(SSL_set_client_key_shares(ssl.get(), kKeyShares,
+                                        OPENSSL_ARRAY_SIZE(kKeyShares)));
+  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
+  EXPECT_THAT(ssl->config->client_key_share_selections.value(),
+              ElementsAre(SSL_GROUP_SECP256R1));
+
+  ASSERT_TRUE(SSL_connect(ssl.get()));
+  ASSERT_EQ(ssl->s3->hs->key_shares.size(), 1u);
+  EXPECT_EQ(SSL_GROUP_SECP256R1, ssl->s3->hs->key_shares[0]->GroupID());
+}
+
 // kOpenSSLSession is a serialized SSL_SESSION.
 static const char kOpenSSLSession[] =
     "MIIFqgIBAQICAwMEAsAvBCAG5Q1ndq4Yfmbeo1zwLkNRKmCXGdNgWvGT3cskV0yQ"

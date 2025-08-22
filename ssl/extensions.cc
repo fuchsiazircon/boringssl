@@ -2227,12 +2227,25 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
 
   uint16_t default_key_shares[2];
   if (!explicit_selections) {
-    // Predict the most preferred group.
-    Span<const uint16_t> groups = hs->config->supported_group_list;
+    // Predict the most preferred group, pulling any hinted groups to the front
+    // of the list.
+    Array<uint16_t> groups;
+    if (!groups.CopyFrom(hs->config->supported_group_list)) {
+      return false;
+    }
     if (groups.empty()) {
       OPENSSL_PUT_ERROR(SSL, SSL_R_NO_GROUPS_SPECIFIED);
       return false;
     }
+    if (Span<const uint16_t> hinted_groups = ssl->config->client_key_share_hint;
+        !hinted_groups.empty()) {
+      std::stable_partition(
+          groups.begin(), groups.end(), [hinted_groups](uint16_t group_id) {
+            return std::find(hinted_groups.begin(), hinted_groups.end(),
+                             group_id) != hinted_groups.end();
+          });
+    }
+
     default_key_shares[0] = groups[0];
 
     // We'll try to include one post-quantum and one classical initial key
