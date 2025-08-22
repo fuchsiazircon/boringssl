@@ -45,6 +45,7 @@
 #include "../crypto/internal.h"
 #include "../crypto/test/file_util.h"
 #include "../crypto/test/test_util.h"
+#include "gmock/gmock.h"
 #include "internal.h"
 
 #if defined(OPENSSL_WINDOWS)
@@ -719,6 +720,171 @@ TEST(SSLTest, DefaultCurves) {
     ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), nullptr, 0));
     EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
   }
+}
+
+struct ClientKeyShareTest {
+  const char *description;
+  std::vector<uint16_t> supported_groups;
+  std::vector<uint16_t> key_shares;
+  bool expected_success;
+};
+
+static const ClientKeyShareTest kClientKeyShareTests[] = {
+    {
+        "Default groups, empty key shares",
+        {},
+        {},
+        true,
+    },
+    {
+        "Empty key shares with custom supported groups",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        {},
+        true,
+    },
+    {
+        "One key share matching default groups",
+        {},
+        {
+            SSL_GROUP_X25519,
+        },
+        true,
+    },
+    {
+        "One key share matching custom supported groups",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        {
+            SSL_GROUP_X25519,
+        },
+        true,
+    },
+    {
+        "Key share not in supported groups",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+        },
+        {
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        false,
+    },
+    {
+        "Multiple key shares, in correct order",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        true,
+    },
+    {
+        "Multiple key shares, out of order",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        {
+            SSL_GROUP_X25519_MLKEM768,
+            SSL_GROUP_X25519,
+        },
+        false,
+    },
+    {
+        "More than two key shares",
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_SECP256R1,
+            SSL_GROUP_X25519_MLKEM768,
+        },
+        true,
+    },
+    {
+        "Key shares contain duplicates",
+        {},
+        {
+            SSL_GROUP_X25519,
+            SSL_GROUP_X25519,
+        },
+        false,
+    },
+};
+
+TEST(SSLTest, SetClientKeyShares) {
+  for (const ClientKeyShareTest &t : kClientKeyShareTests) {
+    SCOPED_TRACE(t.description);
+    bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
+    ASSERT_TRUE(ctx);
+    bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
+    ASSERT_TRUE(ssl);
+    ASSERT_FALSE(ssl->config->client_key_share_selections.has_value());
+
+    ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), t.supported_groups.data(),
+                                   t.supported_groups.size()));
+    EXPECT_EQ(SSL_set_client_key_shares(ssl.get(), t.key_shares.data(),
+                                        t.key_shares.size()),
+              t.expected_success);
+    if (t.expected_success) {
+      ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
+      EXPECT_THAT(ssl->config->client_key_share_selections.value(),
+                  ElementsAreArray(t.key_shares));
+    }
+    EXPECT_TRUE(SSL_reset_client_key_shares(ssl.get()));
+    EXPECT_FALSE(ssl->config->client_key_share_selections.has_value());
+  }
+}
+
+// Test the behavior that modifying the SSL's supported groups results in
+// clearing the previously set client key shares, iff the supported groups
+// become incompatible with the key shares.
+TEST(SSLTest, ClientKeySharesResetAfterChangingGroups) {
+  bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(ctx);
+  bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
+  ASSERT_TRUE(ssl);
+  ASSERT_FALSE(ssl->config->client_key_share_selections.has_value());
+
+  // An initial groups list and key shares that are compatible.
+  const uint16_t kGroups1[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519};
+  const uint16_t kKeyShares[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519};
+  ASSERT_TRUE(
+      SSL_set1_group_ids(ssl.get(), kGroups1, OPENSSL_ARRAY_SIZE(kGroups1)));
+  ASSERT_TRUE(SSL_set_client_key_shares(ssl.get(), kKeyShares,
+                                        OPENSSL_ARRAY_SIZE(kKeyShares)));
+  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
+  EXPECT_EQ(ssl->config->client_key_share_selections->size(), 2u);
+
+  // A new groups list that is still compatible with the previously set key
+  // shares.
+  const uint16_t kGroups2[] = {SSL_GROUP_MLKEM1024, SSL_GROUP_X25519_MLKEM768,
+                               SSL_GROUP_X25519};
+  ASSERT_TRUE(
+      SSL_set1_group_ids(ssl.get(), kGroups2, OPENSSL_ARRAY_SIZE(kGroups2)));
+  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
+  EXPECT_EQ(ssl->config->client_key_share_selections->size(), 2u);
+
+  // A new groups list that is no longer compatible with the previously set key
+  // shares.
+  const uint16_t kGroups3[] = {SSL_GROUP_MLKEM1024, SSL_GROUP_X25519};
+  ASSERT_TRUE(
+      SSL_set1_group_ids(ssl.get(), kGroups3, OPENSSL_ARRAY_SIZE(kGroups3)));
+  EXPECT_FALSE(ssl->config->client_key_share_selections.has_value());
 }
 
 // kOpenSSLSession is a serialized SSL_SESSION.

@@ -327,6 +327,7 @@ const Flag<TestConfig> *FindFlag(const char *name) {
         IntVectorFlag("-expect-peer-verify-pref",
                       &TestConfig::expect_peer_verify_prefs),
         IntVectorFlag("-curves", &TestConfig::curves),
+        IntVectorFlag("-key-shares", &TestConfig::key_shares),
         StringFlag("-trust-cert", &TestConfig::trust_cert),
         StringFlag("-expect-server-name", &TestConfig::expect_server_name),
         BoolFlag("-enable-ech-grease", &TestConfig::enable_ech_grease),
@@ -2481,6 +2482,11 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
   }
   if (!curves.empty() &&
       !SSL_set1_group_ids(ssl.get(), curves.data(), curves.size())) {
+    return nullptr;
+  }
+  if (!key_shares.empty() &&
+      !SSL_set_client_key_shares(ssl.get(), key_shares.data(),
+                                 key_shares.size())) {
     return nullptr;
   }
   if (initial_timeout_duration_ms > 0) {
