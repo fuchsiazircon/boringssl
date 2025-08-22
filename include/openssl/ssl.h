@@ -2604,6 +2604,52 @@ OPENSSL_EXPORT int SSL_set1_groups_list(SSL *ssl, const char *groups);
 // recently completed handshake, or |NID_undef| if not applicable.
 OPENSSL_EXPORT int SSL_get_negotiated_group(const SSL *ssl);
 
+// Client key shares.
+//
+// The key_share extension in TLS 1.3 (RFC 8446 section 4.2.8) may be sent in
+// ClientHello to provide key exchange parameters for a subset of the groups
+// offered in the client's supported_groups extension, in hopes of saving a
+// round trip by having proactively started a key exchange for the
+// ultimately-negotiated group.
+//
+// These functions allow the caller to configure what is sent in the client
+// key_share extension, in one of two modes: the first specifies the exact key
+// shares to be sent, while the second provides a hint as to which groups should
+// preferentially produce a key share. Specifying groups not selected by the
+// server via the first mode will result in a sub-optimal handshake, so this
+// configuration mode is provided only on a per-connection basis for judicious
+// use when the caller has a strong signal that the peer supports the requested
+// key shares. In contrast, the second mode may be useful when the caller has a
+// general belief that peer servers are likely to support certain groups, but
+// does not have enough confidence to specify the key shares exactly for a given
+// connection.
+//
+// TODO(chlily): Add the functions for the second mode described above.
+//
+// If not otherwise configured, the default client key share selection logic
+// outputs key shares for up to two supported groups, at most one of which is
+// post-quantum.
+
+// SSL_set_client_key_shares, when called by a client before the handshake,
+// configures |ssl| to send a key_share extension containing exactly the groups
+// given by |group_ids|, in the order given. Each member of |group_ids| should
+// be one of the |SSL_GROUP_*| constants, and they must be unique. If non-empty,
+// the sequence of |group_ids| must be a (not necessarily contiguous)
+// subsequence of the groups supported by |ssl|, which may have been configured
+// explicitly on |ssl| or its context, or populated by default. Setting the
+// supported groups on |ssl| after setting client key shares will result in the
+// key share selections being reset if this constraint no longer holds. Setting
+// an empty sequence of |group_ids| is valid, and results in an empty client
+// key_share, signifying a request for group selection from the server (via
+// HelloRetryRequest). It returns one on success and zero on failure.
+OPENSSL_EXPORT int SSL_set_client_key_shares(SSL *ssl,
+                                             const uint16_t *group_ids,
+                                             size_t num_group_ids);
+
+// SSL_reset_client_key_shares resets |ssl| to use the default key share
+// selection logic, clearing any key share selections configured via
+// |SSL_set_client_key_shares|. It returns one on success and zero on failure.
+OPENSSL_EXPORT int SSL_reset_client_key_shares(SSL *ssl);
 
 // Certificate verification.
 //
@@ -6475,6 +6521,7 @@ BSSL_NAMESPACE_END
 #define SSL_R_UNSUPPORTED_CREDENTIAL_LIST 327
 #define SSL_R_INVALID_TRUST_ANCHOR_LIST 328
 #define SSL_R_INVALID_CERTIFICATE_PROPERTY_LIST 329
+#define SSL_R_DUPLICATE_GROUP 330
 #define SSL_R_SSLV3_ALERT_CLOSE_NOTIFY 1000
 #define SSL_R_SSLV3_ALERT_UNEXPECTED_MESSAGE 1010
 #define SSL_R_SSLV3_ALERT_BAD_RECORD_MAC 1020
