@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1584e705_29daa793",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:20:23Z",
+      "side": 1,
+      "message": "Done. (Yup I had an earlier version that did instantiate it for multiple types, and neglected to simplify this.)",
+      "parentUuid": "3b1b137e_029503ad",
+      "revId": "64116a0af574f62c6bae05c0c5405d0e50873670",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37468e88_5a9fae50",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-22T17:43:35Z",
       "side": 1,
       "message": "OPENSSL_PUT_ERROR(SSL, SSL_R_...something)\n\nNot sure what the something. Could just make a new one perhaps? At a glance, I didn\u0027t see an obvious matching one.",
+      "revId": "64116a0af574f62c6bae05c0c5405d0e50873670",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a650a511_4879712c",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37468e88_5a9fae50",
       "revId": "64116a0af574f62c6bae05c0c5405d0e50873670",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
