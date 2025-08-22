@@ -688,14 +688,10 @@ TEST(SSLTest, DefaultCurves) {
     EXPECT_THAT(ssl->config->supported_group_list,
                 Not(ElementsAreArray(kDefaults)));
 
-    const uint16_t kEmptyGroupIds[] = {};
-    // Setting the empty list restores the defaults.
-    ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), kEmptyGroupIds,
-                                   OPENSSL_ARRAY_SIZE(kEmptyGroupIds)));
+    // Setting an empty list restores the defaults.
+    ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), nullptr, 0));
     EXPECT_THAT(ssl->config->supported_group_list, ElementsAreArray(kDefaults));
-
-    ASSERT_TRUE(SSL_CTX_set1_group_ids(ctx.get(), kEmptyGroupIds,
-                                       OPENSSL_ARRAY_SIZE(kEmptyGroupIds)));
+    ASSERT_TRUE(SSL_CTX_set1_group_ids(ctx.get(), nullptr, 0));
     EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
   }
 
@@ -717,14 +713,10 @@ TEST(SSLTest, DefaultCurves) {
     EXPECT_THAT(ssl->config->supported_group_list,
                 Not(ElementsAreArray(kDefaults)));
 
-    const int kEmptyNids[] = {};
-    // Setting the empty list restores the defaults.
-    ASSERT_TRUE(
-        SSL_set1_groups(ssl.get(), kEmptyNids, OPENSSL_ARRAY_SIZE(kEmptyNids)));
+    // Setting an empty list restores the defaults.
+    ASSERT_TRUE(SSL_set1_groups(ssl.get(), nullptr, 0));
     EXPECT_THAT(ssl->config->supported_group_list, ElementsAreArray(kDefaults));
-
-    ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), kEmptyNids,
-                                    OPENSSL_ARRAY_SIZE(kEmptyNids)));
+    ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), nullptr, 0));
     EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
   }
 }
