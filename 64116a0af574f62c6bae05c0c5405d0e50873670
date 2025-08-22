@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1b137e_029503ad",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:43:35Z",
+      "side": 1,
+      "message": "Super nitpicky nitpick: Let\u0027s make this take `Span\u003cconst T\u003e list` or perhaps just `Span\u003cconst uint16_t\u003e list` because I\u0027m pretty sure it\u0027s instantiated only for one type. Doesn\u0027t suuuuuper matter but then template doesn\u0027t get separately instantiated for `Array\u003cuint16_t\u003e` and `Span\u003cconst uint16_t\u003e` and, if the compiler opts not to inline it, it only has to emit one copy.",
+      "revId": "64116a0af574f62c6bae05c0c5405d0e50873670",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37468e88_5a9fae50",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:43:35Z",
+      "side": 1,
+      "message": "OPENSSL_PUT_ERROR(SSL, SSL_R_...something)\n\nNot sure what the something. Could just make a new one perhaps? At a glance, I didn\u0027t see an obvious matching one.",
+      "revId": "64116a0af574f62c6bae05c0c5405d0e50873670",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
