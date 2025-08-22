@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba5da69_77198256",
+        "filename": "ssl/handoff.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-22T17:46:52Z",
+      "side": 0,
+      "message": "Ah the pre-STL days...\n\nIn two years we can even write `std::ranges`, maybe.",
+      "revId": "5677e31b328eae9f999e1d82fa6e4c49d4d70001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
