@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d766988b_4a34af14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Err yeah, I think it\u0027s not necessary since it all goes to the same bug tracker, however Gerrit (at least for Chromium) will automatically linkify the bug number to the correct domain name depending on whether b: is added. It seems the boringssl Gerrit doesn\u0027t know how to linkify the b: numbers anyway, so it\u0027s moot.",
+      "parentUuid": "5bc31b66_576770e6",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b5c4255_4f9bf4e4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -52,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "508c1b28_b7742055",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870c9a7e_a419018c",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b8aa242_91c2c75c",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-08-22T17:55:32Z",
       "side": 1,
       "message": "If you make the change above (or even if you don\u0027t), I think this case is now impossible and we can just check `.empty()`.\n\nAlthough, TBH, given that you\u0027ve now changed the rest of this function to correctly fail on empty, we can probably just delete this or just replace this with:\n\n```\n// If we did not offer key shares, the extension should have been rejected\n// as unsolicited.\nassert(!hs-\u003ekey_shares.empty());\n```\n\nThe context here is that sometimes (the PAKE thing) we do TLS 1.3 and don\u0027t offer key shares at all, and an earlier version of the PAKE patch crashed here, because the old version of this function did not tolerate `key_shares[0]` being nullptr.",
+      "range": {
+        "startLine": 2290,
+        "startChar": 28,
+        "endLine": 2290,
+        "endChar": 60
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbb8681_2c7da3e1",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done. Turned into an assert.",
+      "parentUuid": "3b8aa242_91c2c75c",
       "range": {
         "startLine": 2290,
         "startChar": 28,
@@ -98,6 +158,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2a813e_740eef53",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac7e673c_b9644d1b",
+      "range": {
+        "startLine": 2311,
+        "startChar": 28,
+        "endLine": 2311,
+        "endChar": 41
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40e0a153_09b8682d",
@@ -111,6 +195,30 @@
       "writtenOn": "2025-08-22T17:55:32Z",
       "side": 1,
       "message": "Ditto re `TryPushBack`",
+      "range": {
+        "startLine": 759,
+        "startChar": 33,
+        "endLine": 759,
+        "endChar": 75
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac123d_687db4de",
+        "filename": "ssl/handoff.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e0a153_09b8682d",
       "range": {
         "startLine": 759,
         "startChar": 33,
@@ -138,6 +246,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c6d190_5141f869",
+        "filename": "ssl/handshake_server.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e909e3a_b29f3229",
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f56b4ffe_bdc29806",
@@ -161,6 +287,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454b4655_fdb7be7a",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56b4ffe_bdc29806",
+      "range": {
+        "startLine": 312,
+        "startChar": 30,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f17abdc_f2737cde",
@@ -174,6 +324,30 @@
       "writtenOn": "2025-08-22T17:55:32Z",
       "side": 1,
       "message": "Ditto re never pulling nullptr in the vector",
+      "range": {
+        "startLine": 434,
+        "startChar": 29,
+        "endLine": 434,
+        "endChar": 62
+      },
+      "revId": "ff707f8f74e6b1164822eff469fd65fa801a5001",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69641e1b_c95ef30e",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-08-22T18:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f17abdc_f2737cde",
       "range": {
         "startLine": 434,
         "startChar": 29,
