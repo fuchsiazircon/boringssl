@@ -342,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44b8404a_65d890f5",
+        "filename": "crypto/mlkem/libcrux_mlkem.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3396573
+      },
+      "writtenOn": "2025-08-26T08:10:13Z",
+      "side": 1,
+      "message": "I opened an issue for the code generation and will link it here.\nhttps://github.com/AeneasVerif/eurydice/issues/262",
+      "parentUuid": "914042ec_21bc1af1",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "7aca88cb6b2b6d747bba698cf55ad1c248826ad6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d36672c_68115d5a",
         "filename": "crypto/mlkem/libcrux_mlkem.cc",
         "patchSetId": 7
