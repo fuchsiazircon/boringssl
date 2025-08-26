@@ -16,6 +16,24 @@
       "message": "The motivation for the `std::less` changes is unclear.",
       "revId": "027e390344cc9b2b4843185a35609bd709db7c0e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c34eff6_98e8f5b6",
+        "filename": "crypto/test/file_test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-26T22:12:44Z",
+      "side": 1,
+      "message": "Oh, that\u0027s because heterogeneous lookup requires you to opt-in at the container. Opt-in is spelled that way because C++. (go/totw/183 mentions it. I don\u0027t know why abseil.io/tips/144 doesn\u0027t... that one says you can make a custom transparent comparator, which is really tedious. I guess it links to https://en.cppreference.com/w/cpp/container/map/find which mentions it.)",
+      "parentUuid": "5cbfdb59_93313137",
+      "revId": "027e390344cc9b2b4843185a35609bd709db7c0e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
