@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f37882_fae2af6b",
+        "filename": "crypto/evp/evp_asn1.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "just wondering, is C++ fancy enough to allow `auto` here? (To avoid hard-coding the number of returned values.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8694abe1_a5046fdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/evp/evp_asn1.cc",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "static auto get_default_algs() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef18c20_c230f9bc",
+        "filename": "crypto/evp/evp_extra_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "remainder",
+      "range": {
+        "startLine": 1287,
+        "startChar": 71,
+        "endLine": 1287,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a76f406_3020ee3f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/evp/evp_extra_test.cc",
+              "range": {
+                "startLine": 1287,
+                "startChar": 0,
+                "endLine": 1288,
+                "endChar": 0
+              },
+              "replacement": "  // |EVP_parse_public_key| should accept trailing data and return the\n  // remainder.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e14456_57433748",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "in-development comment?",
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bb746f_3df1367b",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "delete \"of\".",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a97363_b4aeb376",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "missing word after this",
+      "range": {
+        "startLine": 141,
+        "startChar": 35,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e358e36_430d8945",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-27T18:46:20Z",
+      "side": 1,
+      "message": "\"with type\" was unclear to me.",
+      "range": {
+        "startLine": 157,
+        "startChar": 55,
+        "endLine": 157,
+        "endChar": 64
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
