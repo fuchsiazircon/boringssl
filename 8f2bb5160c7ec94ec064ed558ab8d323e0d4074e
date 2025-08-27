@@ -22,6 +22,30 @@
       },
       "revId": "8f2bb5160c7ec94ec064ed558ab8d323e0d4074e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3644966_d08dc6f9",
+        "filename": "crypto/test/test_util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-27T20:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ce077d_6586c1f3",
+      "range": {
+        "startLine": 83,
+        "startChar": 28,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "8f2bb5160c7ec94ec064ed558ab8d323e0d4074e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
