@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2654dd1b_f160d85c",
+        "filename": "crypto/pem/pem_all.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-27T18:04:55Z",
+      "side": 0,
+      "message": "Strictly speaking, we don\u0027t need to change this one. This is a carryover from an older iteration of the CL. But it\u0027s sufficiently non-obvious that the `EVP_PKEY` didn\u0027t use RSA-PSS that we may as well check.",
+      "revId": "75900208c3a4fded139a33eba07a74bdfbcc418d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

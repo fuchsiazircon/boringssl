@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8278df_02273b12",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-27T18:04:55Z",
+      "side": 1,
+      "message": "(This file is slightly more general than just SHA-256 because I originally implemented all three SHA-2 hashes and also the unconstrained parameters.)",
+      "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
