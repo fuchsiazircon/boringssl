@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd985bdc_dfbe0165",
+        "filename": "ssl/ssl_versions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-28T18:07:16Z",
+      "side": 1,
+      "message": "Note for myself: removing `algorithm` seems to be correct. I couldn\u0027t find a use of it.",
+      "revId": "4cb7cccba402c817cee29322a977a36a785453ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
