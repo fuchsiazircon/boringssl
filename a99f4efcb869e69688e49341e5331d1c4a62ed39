@@ -42,6 +42,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dd0372_44266bb6",
+        "filename": "crypto/evp/evp_asn1.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Needs to utter `std::array` but yeah, done.",
+      "parentUuid": "b6f37882_fae2af6b",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef18c20_c230f9bc",
@@ -83,6 +107,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a409c9e_97becc24",
+        "filename": "crypto/evp/evp_extra_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef18c20_c230f9bc",
+      "range": {
+        "startLine": 1287,
+        "startChar": 71,
+        "endLine": 1287,
+        "endChar": 79
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e14456_57433748",
@@ -100,6 +148,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8d6c98_1f0e3fef",
+        "filename": "crypto/evp/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c5e14456_57433748",
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04bb746f_3df1367b",
@@ -113,6 +179,30 @@
       "writtenOn": "2025-08-27T18:46:20Z",
       "side": 1,
       "message": "delete \"of\".",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e082b1dc_d707a62e",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bb746f_3df1367b",
       "range": {
         "startLine": 80,
         "startChar": 56,
@@ -146,6 +236,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de5287a_99c3ec17",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a97363_b4aeb376",
+      "range": {
+        "startLine": 141,
+        "startChar": 35,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e358e36_430d8945",
@@ -159,6 +273,30 @@
       "writtenOn": "2025-08-27T18:46:20Z",
       "side": 1,
       "message": "\"with type\" was unclear to me.",
+      "range": {
+        "startLine": 157,
+        "startChar": 55,
+        "endLine": 157,
+        "endChar": 64
+      },
+      "revId": "a99f4efcb869e69688e49341e5331d1c4a62ed39",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacd2c74_95436a46",
+        "filename": "include/openssl/evp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T16:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e358e36_430d8945",
       "range": {
         "startLine": 157,
         "startChar": 55,
