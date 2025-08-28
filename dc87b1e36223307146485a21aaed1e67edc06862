@@ -59,6 +59,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2f5435_2d75fa54",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T18:39:37Z",
+      "side": 1,
+      "message": "Done, although it\u0027s both SPKI and PKCS8 with params.",
+      "parentUuid": "d04d5889_f04394b8",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14729b63_d7b429ef",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-08-28T17:47:42Z",
       "side": 1,
       "message": "s/the//",
+      "range": {
+        "startLine": 69,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfb9f58_7b33d7d2",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-08-28T18:39:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14729b63_d7b429ef",
       "range": {
         "startLine": 69,
         "startChar": 50,
