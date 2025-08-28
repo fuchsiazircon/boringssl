@@ -16,6 +16,70 @@
       "message": "(This file is slightly more general than just SHA-256 because I originally implemented all three SHA-2 hashes and also the unconstrained parameters.)",
       "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04d5889_f04394b8",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-28T17:47:42Z",
+      "side": 1,
+      "message": "\"from\"? This verb tripped me up. \"by\" would make sense, but then perhaps mention where the limits come from. (The SPKI parameters?)",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ba3dd252_91c08984",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/evp/p_rsa.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  // restricted by the key\u0027s SubjectPublicKeyInfo. |md| and |mgf1md| may not\n  // change, and |saltlen| must be at least |md|\u0027s hash length.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14729b63_d7b429ef",
+        "filename": "crypto/evp/p_rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-28T17:47:42Z",
+      "side": 1,
+      "message": "s/the//",
+      "range": {
+        "startLine": 69,
+        "startChar": 50,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "dc87b1e36223307146485a21aaed1e67edc06862",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
