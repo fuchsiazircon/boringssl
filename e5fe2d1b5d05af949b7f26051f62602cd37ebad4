@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a52c2d_a1a26b66",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-30T00:52:54Z",
+      "side": 1,
+      "message": "drop comma.",
+      "range": {
+        "startLine": 613,
+        "startChar": 31,
+        "endLine": 613,
+        "endChar": 32
+      },
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56b862d_4b3561e0",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-30T00:52:54Z",
+      "side": 1,
+      "message": "nit: perhaps `constexpr uint8_t kInvalidTests[]` and iterate over a `Span`? (Your call; feel free to ignore.) If not, then just `const`.",
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abd07c8_30d0808b",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-30T00:52:54Z",
+      "side": 1,
+      "message": "`UNIVERSAL`",
+      "range": {
+        "startLine": 657,
+        "startChar": 14,
+        "endLine": 657,
+        "endChar": 22
+      },
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "237500b9_8100992a",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-08-30T00:52:54Z",
+      "side": 1,
+      "message": "Should `ptr` be checked as equal to `t.data() + t.size()`?",
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
