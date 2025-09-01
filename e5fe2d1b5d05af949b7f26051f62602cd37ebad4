@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "887603a3_38640cf1",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-01T02:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a52c2d_a1a26b66",
+      "range": {
+        "startLine": 613,
+        "startChar": 31,
+        "endLine": 613,
+        "endChar": 32
+      },
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d56b862d_4b3561e0",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-30T00:52:54Z",
       "side": 1,
       "message": "nit: perhaps `constexpr uint8_t kInvalidTests[]` and iterate over a `Span`? (Your call; feel free to ignore.) If not, then just `const`.",
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f353e9ea_757e0a3f",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-01T02:07:41Z",
+      "side": 1,
+      "message": "That would give a single bytestring rather than a list of bytestrings.",
+      "parentUuid": "d56b862d_4b3561e0",
       "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -64,6 +106,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da34c59_69719c8d",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-01T02:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abd07c8_30d0808b",
+      "range": {
+        "startLine": 657,
+        "startChar": 14,
+        "endLine": 657,
+        "endChar": 22
+      },
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237500b9_8100992a",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-08-30T00:52:54Z",
       "side": 1,
       "message": "Should `ptr` be checked as equal to `t.data() + t.size()`?",
+      "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9ffd17_5c51c597",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-01T02:07:41Z",
+      "side": 1,
+      "message": "If it didn\u0027t parse anything, I\u0027m not sure what it does to `ptr` is well-defined.",
+      "parentUuid": "237500b9_8100992a",
       "revId": "e5fe2d1b5d05af949b7f26051f62602cd37ebad4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
