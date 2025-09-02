@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb807bd_c19e2c7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-02T16:10:16Z",
+      "side": 1,
+      "message": "Due to a communication mishap I forgot to include this: Thanks to Guido Vranken for reporting that this case isn\u0027t handled well in the EVP printing functions.",
+      "revId": "1bc58a303ef577f4dc5c5ed0612e9766c85dce8c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
