@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402ce594_1a5ebf84",
+        "filename": "crypto/asn1/tasn_dec.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T17:47:02Z",
+      "side": 1,
+      "message": "This is because the new `asn1_d2i_ex_primitive` doesn\u0027t always free the destination on failure. It was easier to put it up here. Actually I think we might have had some leaks here already, because not every codepath does it...",
+      "revId": "e4b7acdb0d944dbd95ad8bf3811332d33a57a365",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
