@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7447e0_398f02d0",
+        "filename": "crypto/asn1/a_int.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:40:53Z",
+      "side": 0,
+      "message": "`ASN1_STRING_set` already internally checks this. (I suspect it didn\u0027t at the time.)",
+      "parentUuid": "0ea28f34_e86df1c8",
+      "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56d06708_ed3287e7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-03T17:46:44Z",
       "side": 0,
       "message": "Deliberate? Don\u0027t we often say that calling free twice is ok? (I would almost suggest zeroing the whole structure.)",
+      "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364f10a3_fa04f596",
+        "filename": "crypto/asn1/asn1_lib.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:40:53Z",
+      "side": 0,
+      "message": "Merge mishap. Restored in latest patchset.",
+      "parentUuid": "56d06708_ed3287e7",
       "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

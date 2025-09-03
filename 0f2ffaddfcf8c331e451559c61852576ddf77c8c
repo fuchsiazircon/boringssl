@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f59177_80436a73",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:40:53Z",
+      "side": 1,
+      "message": "Nah, `V_ASN1_NEG` is set on `ASN1_STRING` but not `ASN1_TYPE`.",
+      "parentUuid": "edcebca7_54bb62c1",
+      "range": {
+        "startLine": 360,
+        "startChar": 60,
+        "endLine": 360,
+        "endChar": 68
+      },
+      "revId": "0f2ffaddfcf8c331e451559c61852576ddf77c8c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ce2851_67059391",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-09-03T17:46:44Z",
       "side": 1,
       "message": "`V_ASN1_SET` appeared in the previous code. Does it need to be handled here?",
+      "revId": "0f2ffaddfcf8c331e451559c61852576ddf77c8c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5382e381_76233c88",
+        "filename": "crypto/asn1/tasn_dec.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:40:53Z",
+      "side": 1,
+      "message": "It doesn\u0027t, though I suppose we could handle it if we wanted to. After this change, this function handles:\n\n* The `utypes` that appear inside primitive `ASN1_ITEM`s\n* The `utypes` that appear as one of the primitives accepted in an mstring (n/a here)\n\nThis exists because of this thing:\nhttps://boringssl.googlesource.com/boringssl/+/f33224eb499a8f96aff9c15b71f99ec664818278/include/openssl/asn1t.h#575\n(Not sure why it\u0027s in asn1t.h instead of asn1.h)\n\nWhich is used by this type:\nhttps://boringssl.googlesource.com/boringssl/+/f33224eb499a8f96aff9c15b71f99ec664818278/crypto/x509/v3_genn.cc#46\n\nThe old code had to handle both the above cases and also every case supported by `ASN1_TYPE`. Since that\u0027s now parsed outside of this mess, I trimmed it from here. (That\u0027s also why `V_ASN1_OTHER` is gone.)",
+      "parentUuid": "45ce2851_67059391",
       "revId": "0f2ffaddfcf8c331e451559c61852576ddf77c8c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
