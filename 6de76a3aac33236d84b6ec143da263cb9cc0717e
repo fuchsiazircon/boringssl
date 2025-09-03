@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d991b5c5_c5a8f69a",
+        "filename": "crypto/x509/v3_skey.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:43:35Z",
+      "side": 0,
+      "message": "This was always impossible. Now it\u0027s more obvious.",
+      "revId": "6de76a3aac33236d84b6ec143da263cb9cc0717e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
