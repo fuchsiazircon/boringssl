@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616d6dcc_7cbca9ed",
+        "filename": "crypto/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:54:47Z",
+      "side": 1,
+      "message": "There\u0027s a `std::experimental::scope_exit` but apparently (a) they have a `std::experimental` and (b) they haven\u0027t decided to graduate this out of here. This is patterned lightly after `absl::Cleanup`, except I didn\u0027t bother making it movable and cancelable.",
+      "revId": "0def79d47d89388281fd22184c6439efe167c7cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1664049b_5e749290",
+        "filename": "crypto/x509/x_x509.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:54:47Z",
+      "side": 1,
+      "message": "Really need to get to C++ destructors...",
+      "revId": "0def79d47d89388281fd22184c6439efe167c7cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919a7117_48d90f63",
+        "filename": "crypto/x509/x_x509.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T19:54:47Z",
+      "side": 1,
+      "message": "`version \u003c X509_VERSION_1` tripped a compile warning now that it\u0027s unsigned, so I switched to writing it this way.",
+      "revId": "0def79d47d89388281fd22184c6439efe167c7cf",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
