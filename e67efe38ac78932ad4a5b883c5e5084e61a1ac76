@@ -16,6 +16,24 @@
       "message": "s/0/nullptr/",
       "revId": "e67efe38ac78932ad4a5b883c5e5084e61a1ac76",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22b6e07_c7e7e24b",
+        "filename": "crypto/asn1/a_bitstr.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T17:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67372d02_32bac970",
+      "revId": "e67efe38ac78932ad4a5b883c5e5084e61a1ac76",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
