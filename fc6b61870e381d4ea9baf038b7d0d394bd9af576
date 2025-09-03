@@ -22,6 +22,30 @@
       },
       "revId": "fc6b61870e381d4ea9baf038b7d0d394bd9af576",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8936707d_e07c6122",
+        "filename": "crypto/test/der_trailing_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-03T17:38:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6def7ba_de7bb458",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "fc6b61870e381d4ea9baf038b7d0d394bd9af576",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
