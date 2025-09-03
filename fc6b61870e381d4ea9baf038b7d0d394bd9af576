@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6def7ba_de7bb458",
+        "filename": "crypto/test/der_trailing_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-03T16:55:18Z",
+      "side": 1,
+      "message": "`in.size() + /* EOC space */ 2 + /* in case any lengths get larger */ 8`",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "fc6b61870e381d4ea9baf038b7d0d394bd9af576",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
