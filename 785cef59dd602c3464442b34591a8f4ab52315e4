@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0f0c95_98fb6476",
+        "filename": "crypto/x509/x509_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-03T14:40:10Z",
+      "side": 1,
+      "message": "Not NUL-terminated now. (Other instances below.)",
+      "range": {
+        "startLine": 1045,
+        "startChar": 33,
+        "endLine": 1045,
+        "endChar": 47
+      },
+      "revId": "785cef59dd602c3464442b34591a8f4ab52315e4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
