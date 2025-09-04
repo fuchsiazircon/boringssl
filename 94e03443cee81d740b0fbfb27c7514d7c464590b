@@ -69,6 +69,24 @@
       "parentUuid": "56d06708_ed3287e7",
       "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e43f0c_e761576e",
+        "filename": "crypto/asn1/asn1_lib.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-04T00:12:09Z",
+      "side": 0,
+      "message": "(Flagging because Gerrit still thinks the line was removed.)",
+      "parentUuid": "364f10a3_fa04f596",
+      "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
