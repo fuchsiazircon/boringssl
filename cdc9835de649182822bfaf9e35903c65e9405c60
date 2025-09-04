@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dd9549_71c3c50c",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:31:37Z",
+      "side": 1,
+      "message": "It\u0027s legal. `asn1_type_value_as_pointer` does it too. But, sure, we can pass in `out` I guess. 😊",
+      "parentUuid": "838082da_40bd98ad",
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b5a0c1e_3fef6257",
@@ -58,6 +76,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7291b70_6e7dcdc4",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b5a0c1e_3fef6257",
+      "range": {
+        "startLine": 234,
+        "startChar": 37,
+        "endLine": 234,
+        "endChar": 38
+      },
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ce7442_a542320b",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-09-04T00:12:01Z",
       "side": 1,
       "message": "didn\u0027t understand this wording.",
+      "range": {
+        "startLine": 263,
+        "startChar": 35,
+        "endLine": 263,
+        "endChar": 62
+      },
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a73d841_fe1337b8",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:31:37Z",
+      "side": 1,
+      "message": "Rephrased.",
+      "parentUuid": "d0ce7442_a542320b",
       "range": {
         "startLine": 263,
         "startChar": 35,
