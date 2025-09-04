@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c33466_4222d7b7",
+        "filename": "crypto/asn1/internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:29:32Z",
+      "side": 1,
+      "message": "set",
+      "range": {
+        "startLine": 294,
+        "startChar": 65,
+        "endLine": 294,
+        "endChar": 69
+      },
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fe8555_68435a48",
+        "filename": "crypto/asn1/internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:29:32Z",
+      "side": 1,
+      "message": "\". If an optional element is missing, \"",
+      "range": {
+        "startLine": 296,
+        "startChar": 38,
+        "endLine": 296,
+        "endChar": 53
+      },
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1f3521_76c49507",
+        "filename": "crypto/asn1/tasn_dec.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:29:32Z",
+      "side": 1,
+      "message": "Not immediately obvious that `len` is non-negative.",
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a05115_3c18c542",
+        "filename": "crypto/x509/x_name.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:29:32Z",
+      "side": 1,
+      "message": "not new, but here if `*val` then we\u0027ve freed it, but we\u0027ll leave the free pointer in `*val` on return. Seems odd to free `*val` so early.",
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
