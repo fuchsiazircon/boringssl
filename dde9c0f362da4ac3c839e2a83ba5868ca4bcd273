@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "169d74fe_8db99375",
+        "filename": "crypto/x509/x509_set.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T03:05:56Z",
+      "side": 1,
+      "message": "Yup. :-( There\u0027s a lot of that. This thing is kind of a disaster. I filed https://crbug.com/442860745 with some notes. I think if we want to fix this, we need to pester OpenSSL to work with us on fixing their API mistakes.",
+      "parentUuid": "767e8686_ae9819ee",
+      "revId": "dde9c0f362da4ac3c839e2a83ba5868ca4bcd273",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "442505ab_01d623cf",
         "filename": "crypto/x509/x_x509.cc",
         "patchSetId": 15
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-04T00:55:02Z",
       "side": 1,
       "message": "(I\u0027m mostly depending on the tests to ensure this is correct!)",
+      "revId": "dde9c0f362da4ac3c839e2a83ba5868ca4bcd273",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add1a383_6706178a",
+        "filename": "crypto/x509/x_x509.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T03:05:56Z",
+      "side": 1,
+      "message": "Same. :-) I did run it through TGP and it seemed happy.",
+      "parentUuid": "442505ab_01d623cf",
       "revId": "dde9c0f362da4ac3c839e2a83ba5868ca4bcd273",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
