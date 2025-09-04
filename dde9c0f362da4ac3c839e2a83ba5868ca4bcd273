@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767e8686_ae9819ee",
+        "filename": "crypto/x509/x509_set.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:55:02Z",
+      "side": 1,
+      "message": "I guess this is existing behaviour, but these mutating functions don\u0027t invalidate the cached serialization.",
+      "revId": "dde9c0f362da4ac3c839e2a83ba5868ca4bcd273",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442505ab_01d623cf",
+        "filename": "crypto/x509/x_x509.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:55:02Z",
+      "side": 1,
+      "message": "(I\u0027m mostly depending on the tests to ensure this is correct!)",
+      "revId": "dde9c0f362da4ac3c839e2a83ba5868ca4bcd273",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
