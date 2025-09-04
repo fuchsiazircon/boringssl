@@ -47,6 +47,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd4ffc7_12102ae6",
+        "filename": "crypto/asn1/internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c33466_4222d7b7",
+      "range": {
+        "startLine": 294,
+        "startChar": 65,
+        "endLine": 294,
+        "endChar": 69
+      },
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbca922_8e8a1b0a",
+        "filename": "crypto/asn1/internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e83ae63_80c0bcaa",
+      "range": {
+        "startLine": 294,
+        "startChar": 65,
+        "endLine": 294,
+        "endChar": 69
+      },
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4fe8555_68435a48",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-09-04T00:29:32Z",
       "side": 1,
       "message": "\". If an optional element is missing, \"",
+      "range": {
+        "startLine": 296,
+        "startChar": 38,
+        "endLine": 296,
+        "endChar": 53
+      },
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78143167_b841106a",
+        "filename": "crypto/asn1/internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fe8555_68435a48",
       "range": {
         "startLine": 296,
         "startChar": 38,
@@ -87,6 +159,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7499886_b266e48f",
+        "filename": "crypto/asn1/tasn_dec.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:47:46Z",
+      "side": 1,
+      "message": "It *should* be impossible at this point but yeah we should check. Added a check at top of this function. Later I want to rewrite this mess with `CBS` and then this will be moot.\n\n(Arguably, if the caller is obligated to make sure `(*in, len)` describes a valid span, the caller is implicitly obligated to make sure `len \u003e\u003d 0` and we can freely assume it. But we should just check.)",
+      "parentUuid": "6b1f3521_76c49507",
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a05115_3c18c542",
@@ -100,6 +190,24 @@
       "writtenOn": "2025-09-04T00:29:32Z",
       "side": 1,
       "message": "not new, but here if `*val` then we\u0027ve freed it, but we\u0027ll leave the free pointer in `*val` on return. Seems odd to free `*val` so early.",
+      "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddd30bb_8ad85472",
+        "filename": "crypto/x509/x_name.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:47:46Z",
+      "side": 1,
+      "message": "That... is odd. I dunno, this whole parser is horrfic, so I\u0027m inclined to not touch it until a later CL (not done yet) completely rewrites it.",
+      "parentUuid": "74a05115_3c18c542",
       "revId": "b20189d4f6fcd5a82685dadf0f999a8a92887653",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
