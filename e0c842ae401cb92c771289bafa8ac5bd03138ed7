@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f73869_cfd212af",
+        "filename": "crypto/ec/ec_asn1.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:24:06Z",
+      "side": 1,
+      "message": "These zero initial capacities should be at least 16 just to avoid a bunch of tiny mallocs.",
+      "range": {
+        "startLine": 442,
+        "startChar": 6,
+        "endLine": 442,
+        "endChar": 28
+      },
+      "revId": "e0c842ae401cb92c771289bafa8ac5bd03138ed7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b407f842_ce2581da",
+        "filename": "crypto/rsa/rsa_asn1.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:24:06Z",
+      "side": 1,
+      "message": "(here too)",
+      "revId": "e0c842ae401cb92c771289bafa8ac5bd03138ed7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
