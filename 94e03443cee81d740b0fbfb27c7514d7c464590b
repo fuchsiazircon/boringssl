@@ -105,6 +105,24 @@
       "parentUuid": "19e43f0c_e761576e",
       "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c09678f_bfd75870",
+        "filename": "crypto/asn1/asn1_lib.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-04T02:45:16Z",
+      "side": 0,
+      "message": "Unsure why I still saw it removed. It\u0027s certainly back now.",
+      "parentUuid": "af4182d4_cbd3d189",
+      "revId": "94e03443cee81d740b0fbfb27c7514d7c464590b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
