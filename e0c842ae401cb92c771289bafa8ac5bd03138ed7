@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf5533c_d58175b5",
+        "filename": "crypto/ec/ec_asn1.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:39:41Z",
+      "side": 1,
+      "message": "Done. We should possibly consider just turning 0 to 16 inside `CBB_init` because the default is silly. Or doing a two-pass thing to first count the length.\n\nAlthough it\u0027s not *totally* true that 0 is wrong. If the underlying function reserves all the space in one chunk (e.g. `EC_POINT_point2cbb`), it\u0027s actually better to leave it at zero so that we\u0027ll one-shot allocate the right size.\n\nMaybe `CBB_add_asn1` should internally reserve a little more than one byte, I dunno.\n\nAnyway, I went through and set some ballpark initial capacities for all but `EC_POINT_point2cbb`.",
+      "parentUuid": "59f73869_cfd212af",
+      "range": {
+        "startLine": 442,
+        "startChar": 6,
+        "endLine": 442,
+        "endChar": 28
+      },
+      "revId": "e0c842ae401cb92c771289bafa8ac5bd03138ed7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b407f842_ce2581da",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-09-04T00:24:06Z",
       "side": 1,
       "message": "(here too)",
+      "revId": "e0c842ae401cb92c771289bafa8ac5bd03138ed7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1155f1b_6bceb8e6",
+        "filename": "crypto/rsa/rsa_asn1.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-04T02:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b407f842_ce2581da",
       "revId": "e0c842ae401cb92c771289bafa8ac5bd03138ed7",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
