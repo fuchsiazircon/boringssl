@@ -16,6 +16,69 @@
       "message": "This is a big one. :-(",
       "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838082da_40bd98ad",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:12:01Z",
+      "side": 1,
+      "message": "Not undefined behaviour to construct an invalid pointer? (You could pass a pointer to this function or something instead.)",
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5a0c1e_3fef6257",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:12:01Z",
+      "side": 1,
+      "message": "missing ,",
+      "range": {
+        "startLine": 234,
+        "startChar": 37,
+        "endLine": 234,
+        "endChar": 38
+      },
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ce7442_a542320b",
+        "filename": "crypto/asn1/a_type.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5070
+      },
+      "writtenOn": "2025-09-04T00:12:01Z",
+      "side": 1,
+      "message": "didn\u0027t understand this wording.",
+      "range": {
+        "startLine": 263,
+        "startChar": 35,
+        "endLine": 263,
+        "endChar": 62
+      },
+      "revId": "cdc9835de649182822bfaf9e35903c65e9405c60",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
