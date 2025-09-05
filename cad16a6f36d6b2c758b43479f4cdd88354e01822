@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235161d1_04ce172b",
+        "filename": "crypto/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 3938599
+      },
+      "writtenOn": "2025-09-05T11:29:43Z",
+      "side": 1,
+      "message": "@davidben@google.com I suppose adding value_barrier_u8 was not a good idea for some reason, but I am not sure I understand why. Can you explain what to look out for here? I\u0027ll adjust the CL accordingly.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
