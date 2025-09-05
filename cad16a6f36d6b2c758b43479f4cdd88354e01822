@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e4ccd2_160de906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-05T22:03:35Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27992f5_828b3748",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-05T22:03:35Z",
+      "side": 1,
+      "message": "Let\u0027s make sure this doesn\u0027t impact perf too much. Do you mind running `bssl speed -filter CBC` on release builds with GCC and Clang on this? Specifically the \"open\" (decrypt) runs with CBC will exercise this.",
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd78640_ecf62739",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-05T22:03:35Z",
+      "side": 1,
+      "message": "Can you add a link to the bug with details? Use `https://crbug.com/` instead of `b/` as the prefix so it\u0027s publicly accessible.",
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15d58dc_67f39006",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-05T22:03:35Z",
+      "side": 1,
+      "message": "Style nit: Wrap to 80 chars",
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235161d1_04ce172b",
@@ -14,6 +82,30 @@
       "writtenOn": "2025-09-05T11:29:43Z",
       "side": 1,
       "message": "@davidben@google.com I suppose adding value_barrier_u8 was not a good idea for some reason, but I am not sure I understand why. Can you explain what to look out for here? I\u0027ll adjust the CL accordingly.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92008fe_b52c32bd",
+        "filename": "crypto/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-05T22:03:35Z",
+      "side": 1,
+      "message": "Looks like this dates to https://boringssl-review.googlesource.com/c/boringssl/+/60107 (git blame is great 😊)\n\nI\u0027m not sure what this is referring to. Probably that GCC does something not ideal here. @andreser@google.com do you remember what this was about?",
+      "parentUuid": "235161d1_04ce172b",
       "range": {
         "startLine": 275,
         "startChar": 0,
