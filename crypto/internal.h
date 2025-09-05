@@ -263,6 +263,14 @@ static inline uint64_t value_barrier_u64(uint64_t a) {
   return a;
 }
 
+// value_barrier_u8 behaves like |value_barrier_w| but takes a |uint8_t|.
+static inline uint8_t value_barrier_u8(uint8_t a) {
+#if defined(__GNUC__) || defined(__clang__)
+  __asm__("" : "+r"(a) : /* no inputs */);
+#endif
+  return a;
+}
+
 // |value_barrier_u8| could be defined as above, but compilers other than
 // clang seem to still materialize 0x00..00MM instead of reusing 0x??..??MM.
 
