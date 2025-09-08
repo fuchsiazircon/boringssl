@@ -114,6 +114,30 @@
       },
       "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464a3b73_26fb2139",
+        "filename": "crypto/internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 8749
+      },
+      "writtenOn": "2025-09-08T14:26:05Z",
+      "side": 1,
+      "message": "The non-ideal thing I was referring to is rather minor. If the caller of `value_barrier_u8` already had a register whose least significant 8 bits are the right ones, but there may be other bits, the other bits would be cleared unnecessarily, sometimes also allocating another register. I remember concluding that current usage of `value_barrier_w` on bytes as in `constant_time_select_8` is better, but I don\u0027t recall the detailed reasoning for that. If you have a benchmark where `value_barrier_u8` has measurable effects, it may be worth trying defining it both ways and measuring.",
+      "parentUuid": "c92008fe_b52c32bd",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
