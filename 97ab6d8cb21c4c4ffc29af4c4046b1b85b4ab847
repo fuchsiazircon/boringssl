@@ -16,6 +16,24 @@
       "message": "(p.s. `new_cache` leaked here and just below.)",
       "revId": "97ab6d8cb21c4c4ffc29af4c4046b1b85b4ab847",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c0d76_a606e76c",
+        "filename": "crypto/x509/x_name.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-08T20:36:36Z",
+      "side": 1,
+      "message": "Fixed. I tried to write a test for this, but I\u0027m actually not sure if it\u0027s possible, short of malloc failure. Adding an `X509_NAME_ENTRY` round-trips through serializing it, which means this one should never fail.\n\nThe other one can fail if some string value is not canonicalizable. But since we refuse to parse invalid UTF8String, BMPString, or UniversalString, you can\u0027t actually put something that won\u0027t decode in an X509_NAME.",
+      "parentUuid": "5a0c6583_a8d24a0b",
+      "revId": "97ab6d8cb21c4c4ffc29af4c4046b1b85b4ab847",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
