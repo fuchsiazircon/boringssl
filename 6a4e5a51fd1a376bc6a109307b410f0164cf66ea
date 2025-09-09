@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0c2621_7bcfa9bd",
+        "filename": "crypto/evp/p_rsa_asn1.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-09T18:19:38Z",
+      "side": 1,
+      "message": "We do end up parsing the same PSS params multiple times if you ask for all three PSS variations. We can probably try to be smarter, but I\u0027m assuming that our (non-allocating) parser is light enough that doing it 3x for a legacy algorithm doesn\u0027t matter.",
+      "revId": "6a4e5a51fd1a376bc6a109307b410f0164cf66ea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
