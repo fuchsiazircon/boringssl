@@ -23,7 +23,12 @@
 #include <openssl/pki/verify_error.h>
 #include <openssl/sha2.h>
 
+#include "openssl/pool.h"
+#include "parse_certificate.h"
+#include "parsed_certificate.h"
 #include "test_helpers.h"
+#include "trust_store.h"
+#include "trust_store_in_memory.h"
 
 BSSL_NAMESPACE_BEGIN
 
@@ -135,6 +140,29 @@ TEST(VerifyTest, DepthLimit) {
   EXPECT_FALSE(CertificateVerify(opts, &error));
   ASSERT_EQ(error.Code(), VerifyError::StatusCode::PATH_DEPTH_LIMIT_REACHED)
       << error.DiagnosticString();
+}
+
+TEST(VerifyTest, SignaturelessMTC) {
+  const std::string mtc = GetTestdata("mtc.der");
+  UniquePtr<CRYPTO_BUFFER> mtc_buffer(CRYPTO_BUFFER_new(
+      reinterpret_cast<const uint8_t *>(mtc.data()), mtc.size(), nullptr));
+  std::shared_ptr<const ParsedCertificate> parsed_mtc =
+      ParsedCertificate::Create(std::move(mtc_buffer),
+                                ParseCertificateOptions{}, nullptr);
+  const char log_id_str[] = "44363.48.3";
+  EXPECT_TRUE(parsed_mtc);
+  CertificateVerifyOptions opts;
+  opts.leaf_cert = mtc;
+  opts.time = 1762274217;
+
+  std::unique_ptr<VerifyTrustStore> trust_store(
+      VerifyTrustStore::FromDER("", nullptr));
+  std::shared_ptr<MTCAnchor> mtc_anchor(new MTCAnchor(log_id_str, {}));
+  trust_store->trust_store->AddMTCTrustAnchor(mtc_anchor);
+  opts.trust_store = trust_store.get();
+
+  VerifyError error;
+  ASSERT_TRUE(CertificateVerify(opts, &error)) << error.DiagnosticString();
 }
 
 BSSL_NAMESPACE_END

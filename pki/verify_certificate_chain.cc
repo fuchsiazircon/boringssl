@@ -765,13 +765,11 @@ class PathVerifier {
 
   // This function corresponds to RFC 5280 section 6.1.3's "Basic Certificate
   // Processing" procedure.
-  void BasicCertificateProcessing(const ParsedCertificate &cert,
-                                  bool is_target_cert,
-                                  bool is_target_cert_issuer,
-                                  const der::GeneralizedTime &time,
-                                  KeyPurpose required_key_purpose,
-                                  CertErrors *errors,
-                                  bool *shortcircuit_chain_validation);
+  void BasicCertificateProcessing(
+      const ParsedCertificate &cert, const CertificateTrust &trust,
+      bool is_target_cert, bool is_target_cert_issuer,
+      const der::GeneralizedTime &time, KeyPurpose required_key_purpose,
+      CertErrors *errors, bool *shortcircuit_chain_validation);
 
   // This function corresponds to RFC 5280 section 6.1.4's "Preparation for
   // Certificate i+1" procedure. |cert| is expected to be an intermediate.
@@ -1109,11 +1107,20 @@ void PathVerifier::ApplyPolicyConstraints(const ParsedCertificate &cert) {
   }
 }
 
+static bool VerifyMTC(const ParsedCertificate &cert,
+                      const CertificateTrust &trust) {
+  if (!trust.mtc_anchor) {
+    return false;
+  }
+  // TODO: implement
+  return true;
+}
+
 void PathVerifier::BasicCertificateProcessing(
-    const ParsedCertificate &cert, bool is_target_cert,
-    bool is_target_cert_issuer, const der::GeneralizedTime &time,
-    KeyPurpose required_key_purpose, CertErrors *errors,
-    bool *shortcircuit_chain_validation) {
+    const ParsedCertificate &cert, const CertificateTrust &trust,
+    bool is_target_cert, bool is_target_cert_issuer,
+    const der::GeneralizedTime &time, KeyPurpose required_key_purpose,
+    CertErrors *errors, bool *shortcircuit_chain_validation) {
   *shortcircuit_chain_validation = false;
   // Check that the signature algorithms in Certificate vs TBSCertificate
   // match. This isn't part of RFC 5280 section 6.1.3, but is mandated by
@@ -1139,6 +1146,11 @@ void PathVerifier::BasicCertificateProcessing(
                           cert.tbs_certificate_tlv(), cert.signature_value(),
                           working_public_key_.get(),
                           delegate_->GetVerifyCache())) {
+      *shortcircuit_chain_validation = true;
+      errors->AddError(cert_errors::kVerifySignedDataFailed);
+    }
+  } else if (is_target_cert && trust.mtc_anchor) {
+    if (!VerifyMTC(cert, trust)) {
       *shortcircuit_chain_validation = true;
       errors->AddError(cert_errors::kVerifySignedDataFailed);
     }
@@ -1517,7 +1529,9 @@ void PathVerifier::ProcessRootCertificate(const ParsedCertificate &cert,
   }
 
   // Use the certificate's SPKI and subject when verifying the next certificate.
-  working_public_key_ = ParseAndCheckPublicKey(cert.tbs().spki_tlv, errors);
+  if (!trust.mtc_anchor) {
+    working_public_key_ = ParseAndCheckPublicKey(cert.tbs().spki_tlv, errors);
+  }
   working_normalized_issuer_name_ = cert.normalized_subject();
 }
 
@@ -1703,9 +1717,9 @@ void PathVerifier::Run(
     //  * If it is the last certificate in the path (target certificate)
     //     - Then run "Wrap up"
     //     - Otherwise run "Prepare for Next cert"
-    BasicCertificateProcessing(cert, is_target_cert, is_target_cert_issuer,
-                               time, required_key_purpose, cert_errors,
-                               &shortcircuit_chain_validation);
+    BasicCertificateProcessing(
+        cert, last_cert_trust, is_target_cert, is_target_cert_issuer, time,
+        required_key_purpose, cert_errors, &shortcircuit_chain_validation);
     if (shortcircuit_chain_validation) {
       // Signature errors or unparsable SPKIs should short-circuit the rest of
       // the verification, as accumulating more errors from untrusted
