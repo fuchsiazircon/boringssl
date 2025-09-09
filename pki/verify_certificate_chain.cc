@@ -18,13 +18,19 @@
 #include <cassert>
 
 #include <openssl/base.h>
+#include <openssl/bytestring.h>
 #include "cert_error_params.h"
 #include "cert_errors.h"
 #include "common_cert_errors.h"
 #include "extended_key_usage.h"
 #include "input.h"
+#include "merkle_tree.h"
 #include "name_constraints.h"
+#include "openssl/mem.h"
+#include "openssl/sha2.h"
+#include "openssl/span.h"
 #include "parse_certificate.h"
+#include "parse_values.h"
 #include "signature_algorithm.h"
 #include "trust_store.h"
 #include "verify_signed_data.h"
@@ -765,13 +771,11 @@ class PathVerifier {
 
   // This function corresponds to RFC 5280 section 6.1.3's "Basic Certificate
   // Processing" procedure.
-  void BasicCertificateProcessing(const ParsedCertificate &cert,
-                                  bool is_target_cert,
-                                  bool is_target_cert_issuer,
-                                  const der::GeneralizedTime &time,
-                                  KeyPurpose required_key_purpose,
-                                  CertErrors *errors,
-                                  bool *shortcircuit_chain_validation);
+  void BasicCertificateProcessing(
+      const ParsedCertificate &cert, const CertificateTrust &trust,
+      bool is_target_cert, bool is_target_cert_issuer,
+      const der::GeneralizedTime &time, KeyPurpose required_key_purpose,
+      CertErrors *errors, bool *shortcircuit_chain_validation);
 
   // This function corresponds to RFC 5280 section 6.1.4's "Preparation for
   // Certificate i+1" procedure. |cert| is expected to be an intermediate.
@@ -1109,11 +1113,143 @@ void PathVerifier::ApplyPolicyConstraints(const ParsedCertificate &cert) {
   }
 }
 
+// This function implements draft-davidben-tls-merkle-tree-certs-08 section 7.2:
+// Verifying Certificate Signatures.
+static bool VerifyMTC(const ParsedCertificate &cert,
+                      const CertificateTrust &trust) {
+  // Step 1: Check that the TBSCertificate's signature field is id-alg-mtcProof
+  // (kMtcProofDraftDavidben07) with omitted parameters.
+  if (cert.signature_algorithm() !=
+      SignatureAlgorithm::kMtcProofDraftDavidben07) {
+    // When we parse the signature algorithm, we check that the parameters are
+    // omitted.
+    return false;
+  }
+
+  // Step 2: Decode the signatureValue as an MTCProof.
+  CBS mtc_proof(cert.signature_value().bytes());
+  uint64_t start, end;
+  CBS inclusion_proof, signatures;
+  if (!CBS_get_u64(&mtc_proof, &start) || !CBS_get_u64(&mtc_proof, &end) ||
+      !CBS_get_u16_length_prefixed(&mtc_proof, &inclusion_proof) ||
+      !CBS_get_u16_length_prefixed(&mtc_proof, &signatures) ||
+      CBS_len(&mtc_proof) != 0) {
+    return false;
+  }
+
+  // Step 3: Let index be the certificate's serial number.
+  uint64_t index;
+  if (!der::ParseUint64(cert.tbs().serial_number, &index)) {
+    return false;
+  }
+  // TODO: Implement step 3's revocation checks (or document that the caller is
+  // responsible).
+
+  // Step 5:
+  //
+  //   Construct a MerkleTreeCertEntry of type tbs_cert_entry with contents the
+  //   TBSCertificateLogEntry. Let entry_hash be the hash of the entry,
+  //   MTH({entry}) = HASH(0x00 || entry), as defined in Section 2.1.1 of
+  //   [RFC9162].
+  //
+  // A MerkleTreeCertEntry is defined as follows (section 5.3):
+  //
+  //   struct {
+  //       MerkleTreeCertEntryType type;
+  //       select (type) {
+  //          case null_entry: Empty;
+  //          case tbs_cert_entry: opaque tbs_cert_entry_data[N];
+  //          /* May be extended with future types. */
+  //       }
+  //   } MerkleTreeCertEntry;
+  //
+  // When type = tbs_cert_entry (0x0001), the MerkleTreeCertEntry entry - the
+  // input to HASH(0x00 || entry) - consists of the 16-bit value 0x0001 followed
+  // by the TBSCertificateLogEntry (constructed according to the instructions in
+  // step 4). The variable `entry` below corresponds to the input to HASH, i.e.
+  // it contains 0x00 (the MTH domain separator), 0x0001
+  // (MerkleTreeCertEntryType of tbs_cert_entry), and then the
+  // TBSCertificateLogEntry.
+  ScopedCBB entry;
+  CBB tbs_cert_log_entry;
+  if (!CBB_init(entry.get(), 0) ||
+      !CBB_add_u8(entry.get(), 0 /* MTH domain separator */) ||
+      !CBB_add_u16(entry.get(), 1 /* tbs_cert_entry */) ||
+      !CBB_add_asn1(entry.get(), &tbs_cert_log_entry, CBS_ASN1_SEQUENCE)) {
+    return false;
+  }
+  // Add version (if not V1):
+  CBB version;
+  if (cert.tbs().version != CertificateVersion::V1 &&
+      (!CBB_add_asn1(&tbs_cert_log_entry, &version,
+                     CBS_ASN1_CONTEXT_SPECIFIC | CBS_ASN1_CONSTRUCTED | 0) ||
+       !CBB_add_asn1_uint64(&version,
+                            static_cast<uint64_t>(cert.tbs().version)))) {
+    return false;
+  }
+  // Add issuer, validity, subject:
+  if (!CBB_add_bytes(&tbs_cert_log_entry, cert.tbs().issuer_tlv.data(),
+                     cert.tbs().issuer_tlv.size()) ||
+      !CBB_add_bytes(&tbs_cert_log_entry, cert.tbs().validity_tlv.data(),
+                     cert.tbs().validity_tlv.size()) ||
+      !CBB_add_bytes(&tbs_cert_log_entry, cert.tbs().subject_tlv.data(),
+                     cert.tbs().subject_tlv.size())) {
+    return false;
+  }
+  // Hash SPKI and add to entry.
+  CBB spki_hash;
+  uint8_t *hash_buf;
+  if (!CBB_add_asn1(&tbs_cert_log_entry, &spki_hash, CBS_ASN1_OCTETSTRING) ||
+      !CBB_add_space(&spki_hash, &hash_buf, SHA256_DIGEST_LENGTH)) {
+    return false;
+  }
+  SHA256(cert.tbs().spki_tlv.data(), cert.tbs().spki_tlv.size(), hash_buf);
+  // Add the stuff from the cert after the SPKI (issuerUniqueID,
+  // subjectUniqueID, extensions):
+  if (!CBB_add_bytes(&tbs_cert_log_entry, cert.tbs().cert_end_bytes.data(),
+                     cert.tbs().cert_end_bytes.size())) {
+    return false;
+  }
+
+  // Finally done assembling `entry` - compute its hash:
+  if (!CBB_flush(entry.get())) {
+    return false;
+  }
+  TreeHash entry_hash;
+  SHA256(CBB_data(entry.get()), CBB_len(entry.get()), entry_hash.data());
+
+  // Step 6: Let expected_subtree_hash be the result of evaluating the
+  // MTCProof's inclusion_proof.
+  std::optional<TreeHash> expected_subtree_hash =
+      EvaluateMerkleSubtreeInclusionProof(inclusion_proof, index, entry_hash,
+                                          {start, end});
+
+  // Step 7: If [start, end) matches a trusted subtree (Section 7.4), check that
+  // expected_subtree_hash is equal to the trusted subtree's hash. Return
+  // success if it matches and failure if it does not.
+  if (!trust.mtc_anchor) {
+    return false;
+  }
+  for (const auto &trusted_subtree : trust.mtc_anchor->TrustedSubtrees()) {
+    if (trusted_subtree.start != start || trusted_subtree.end != end) {
+      // This trusted_subtree doesn't match the one in the MTCProof.
+      continue;
+    }
+    return CRYPTO_memcmp(expected_subtree_hash->data(),
+                         trusted_subtree.hash.data(),
+                         expected_subtree_hash->size()) == 0;
+  }
+
+  // Step 8 would check the MTCProof's signatures if there's no matching trusted
+  // subtree. This implementation does not support that check yet.
+  return false;
+}
+
 void PathVerifier::BasicCertificateProcessing(
-    const ParsedCertificate &cert, bool is_target_cert,
-    bool is_target_cert_issuer, const der::GeneralizedTime &time,
-    KeyPurpose required_key_purpose, CertErrors *errors,
-    bool *shortcircuit_chain_validation) {
+    const ParsedCertificate &cert, const CertificateTrust &trust,
+    bool is_target_cert, bool is_target_cert_issuer,
+    const der::GeneralizedTime &time, KeyPurpose required_key_purpose,
+    CertErrors *errors, bool *shortcircuit_chain_validation) {
   *shortcircuit_chain_validation = false;
   // Check that the signature algorithms in Certificate vs TBSCertificate
   // match. This isn't part of RFC 5280 section 6.1.3, but is mandated by
@@ -1139,6 +1275,11 @@ void PathVerifier::BasicCertificateProcessing(
                           cert.tbs_certificate_tlv(), cert.signature_value(),
                           working_public_key_.get(),
                           delegate_->GetVerifyCache())) {
+      *shortcircuit_chain_validation = true;
+      errors->AddError(cert_errors::kVerifySignedDataFailed);
+    }
+  } else if (is_target_cert && trust.mtc_anchor) {
+    if (!VerifyMTC(cert, trust)) {
       *shortcircuit_chain_validation = true;
       errors->AddError(cert_errors::kVerifySignedDataFailed);
     }
@@ -1517,7 +1658,9 @@ void PathVerifier::ProcessRootCertificate(const ParsedCertificate &cert,
   }
 
   // Use the certificate's SPKI and subject when verifying the next certificate.
-  working_public_key_ = ParseAndCheckPublicKey(cert.tbs().spki_tlv, errors);
+  if (!trust.mtc_anchor) {
+    working_public_key_ = ParseAndCheckPublicKey(cert.tbs().spki_tlv, errors);
+  }
   working_normalized_issuer_name_ = cert.normalized_subject();
 }
 
@@ -1703,9 +1846,9 @@ void PathVerifier::Run(
     //  * If it is the last certificate in the path (target certificate)
     //     - Then run "Wrap up"
     //     - Otherwise run "Prepare for Next cert"
-    BasicCertificateProcessing(cert, is_target_cert, is_target_cert_issuer,
-                               time, required_key_purpose, cert_errors,
-                               &shortcircuit_chain_validation);
+    BasicCertificateProcessing(
+        cert, last_cert_trust, is_target_cert, is_target_cert_issuer, time,
+        required_key_purpose, cert_errors, &shortcircuit_chain_validation);
     if (shortcircuit_chain_validation) {
       // Signature errors or unparsable SPKIs should short-circuit the rest of
       // the verification, as accumulating more errors from untrusted
