@@ -26,8 +26,10 @@
 #include "cert_issuer_source.h"
 #include "certificate_policies.h"
 #include "common_cert_errors.h"
+#include "openssl/span.h"
 #include "parse_certificate.h"
 #include "parse_name.h"  // For CertDebugString.
+#include "parsed_certificate.h"
 #include "parser.h"
 #include "string_util.h"
 #include "trust_store.h"
@@ -204,6 +206,7 @@ class CertIssuersIter {
 
  private:
   void AddIssuers(ParsedCertificateList issuers);
+  void AddMTCIssuer();
   void DoAsyncIssuerQuery();
 
   // Returns true if |issuers_| contains unconsumed certificates.
@@ -265,6 +268,7 @@ void CertIssuersIter::GetNextIssuer(IssuerEntry *out) {
       cert_issuer_source->SyncGetIssuersOf(cert(), &new_issuers);
       AddIssuers(std::move(new_issuers));
     }
+    AddMTCIssuer();
   }
 
   // If there aren't any issuers, block until async results are ready.
@@ -322,6 +326,23 @@ void CertIssuersIter::AddIssuers(ParsedCertificateList new_issuers) {
     issuers_.push_back(std::move(entry));
     issuers_needs_sort_ = true;
   }
+}
+
+void CertIssuersIter::AddMTCIssuer() {
+  MTCAnchor *mtc_trust_anchor =
+      trust_store_->GetTrustedMTCIssuerOf(cert_.get());
+  if (!mtc_trust_anchor) {
+    return;
+  }
+  std::shared_ptr<const ParsedCertificate> a = mtc_trust_anchor->AsCert();
+  // Add one issuer for the mtc_trust_anchor.
+  present_issuers_.insert(BytesAsStringView(a->der_cert()));
+  IssuerEntry entry;
+  entry.cert = std::move(a);
+  entry.trust = mtc_trust_anchor->CertTrust();
+  entry.trust_and_key_id_match_ordering = 0; /* kTrustedAndKeyIdMatch */
+  issuers_.push_back(std::move(entry));
+  issuers_needs_sort_ = true;
 }
 
 void CertIssuersIter::DoAsyncIssuerQuery() {
