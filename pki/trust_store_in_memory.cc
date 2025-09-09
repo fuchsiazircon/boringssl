@@ -21,7 +21,10 @@ TrustStoreInMemory::~TrustStoreInMemory() = default;
 
 bool TrustStoreInMemory::IsEmpty() const { return entries_.empty(); }
 
-void TrustStoreInMemory::Clear() { entries_.clear(); }
+void TrustStoreInMemory::Clear() {
+  entries_.clear();
+  mtc_entries_.clear();
+}
 
 void TrustStoreInMemory::AddTrustAnchor(
     std::shared_ptr<const ParsedCertificate> cert) {
@@ -54,6 +57,10 @@ void TrustStoreInMemory::AddCertificateWithUnspecifiedTrust(
     std::shared_ptr<const ParsedCertificate> cert) {
   AddCertificate(std::move(cert), CertificateTrust::ForUnspecified());
 }
+void TrustStoreInMemory::AddTrustedMTCIssuer(MTCIssuer mtc_issuer) {
+  mtc_entries_.emplace(BytesAsStringView(mtc_issuer.NormalizedSubject()),
+                       std::move(mtc_issuer));
+}
 
 void TrustStoreInMemory::SyncGetIssuersOf(const ParsedCertificate *cert,
                                           ParsedCertificateList *issuers) {
@@ -73,6 +80,15 @@ CertificateTrust TrustStoreInMemory::GetTrust(const ParsedCertificate *cert) {
 
   const Entry *entry = GetEntry(cert);
   return entry ? entry->trust : CertificateTrust::ForUnspecified();
+}
+
+MTCIssuer *TrustStoreInMemory::GetTrustedMTCIssuerOf(
+    const ParsedCertificate *cert) {
+  auto entry = mtc_entries_.find(BytesAsStringView(cert->normalized_issuer()));
+  if (entry == mtc_entries_.end()) {
+    return nullptr;
+  }
+  return &entry->second;
 }
 
 bool TrustStoreInMemory::Contains(const ParsedCertificate *cert) const {

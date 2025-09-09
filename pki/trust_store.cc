@@ -16,6 +16,11 @@
 
 #include "trust_store.h"
 
+#include "openssl/base.h"
+#include "openssl/bytestring.h"
+#include "openssl/pool.h"
+#include "parse_certificate.h"
+#include "parsed_certificate.h"
 #include "string_util.h"
 
 BSSL_NAMESPACE_BEGIN
@@ -177,7 +182,77 @@ std::optional<CertificateTrust> CertificateTrust::FromDebugString(
   return trust;
 }
 
+MTCIssuer::MTCIssuer(Span<const uint8_t> issuer,
+                     Span<TrustedSubtree> trusted_subtrees)
+    : trusted_subtrees_(trusted_subtrees.begin(), trusted_subtrees.end()) {
+  CreateSyntheticCert(issuer);
+}
+
+der::Input MTCIssuer::NormalizedSubject() {
+  return synthetic_cert_->normalized_subject();
+}
+
+CertificateTrust MTCIssuer::CertTrust() {
+  CertificateTrust trust;
+  trust.type = CertificateTrustType::TRUSTED_ANCHOR;
+  trust.mtc_issuer = this;
+  return trust;
+}
+
+std::shared_ptr<const ParsedCertificate> MTCIssuer::AsCert() {
+  return synthetic_cert_;
+}
+
+void MTCIssuer::CreateSyntheticCert(Span<const uint8_t> issuer) {
+  bssl::ScopedCBB cbb;
+  CBB cert, tbs_cert, version, validity, signature;
+  BSSL_CHECK(CBB_init(cbb.get(), 0));
+  BSSL_CHECK(CBB_add_asn1(cbb.get(), &cert, CBS_ASN1_SEQUENCE));
+  // Fill the TBSCertificate
+  BSSL_CHECK(CBB_add_asn1(&cert, &tbs_cert, CBS_ASN1_SEQUENCE));
+  // version
+  BSSL_CHECK(
+      CBB_add_asn1(&tbs_cert, &version,
+                   CBS_ASN1_CONTEXT_SPECIFIC | CBS_ASN1_CONSTRUCTED | 0));
+  BSSL_CHECK(CBB_add_asn1_uint64(&version, 2));  // 2 is the enum value for v3
+  // serialNumber
+  BSSL_CHECK(CBB_add_asn1_uint64(&tbs_cert, 0));
+  // signature
+  BSSL_CHECK(CBB_add_asn1_element(&tbs_cert, CBS_ASN1_SEQUENCE, nullptr, 0));
+  // issuer
+  BSSL_CHECK(CBB_add_asn1_element(&tbs_cert, CBS_ASN1_SEQUENCE, nullptr, 0));
+  // validity
+  BSSL_CHECK(CBB_add_asn1(&tbs_cert, &validity, CBS_ASN1_SEQUENCE));
+  static const uint8_t notBefore[] = "00000101000000Z";
+  static const uint8_t notAfter[] = "99991231235960Z";
+  BSSL_CHECK(CBB_add_asn1_element(&validity, CBS_ASN1_GENERALIZEDTIME,
+                                  notBefore, sizeof(notBefore) - 1));
+  BSSL_CHECK(CBB_add_asn1_element(&validity, CBS_ASN1_GENERALIZEDTIME, notAfter,
+                                  sizeof(notAfter) - 1));
+  // subject
+  BSSL_CHECK(CBB_add_asn1_element(&tbs_cert, CBS_ASN1_SEQUENCE, issuer.data(),
+                                  issuer.size()));
+  // subjectPublicKeyInfo
+  BSSL_CHECK(CBB_add_asn1_element(&tbs_cert, CBS_ASN1_SEQUENCE, nullptr, 0));
+
+  // finish the outer Certificate with the signatureAlgorithm and signature.
+  BSSL_CHECK(CBB_add_asn1_element(&cert, CBS_ASN1_SEQUENCE, nullptr, 0));
+  BSSL_CHECK(CBB_add_asn1(&cert, &signature, CBS_ASN1_BITSTRING));
+  BSSL_CHECK(CBB_add_u8(&signature, 0));
+
+  BSSL_CHECK(CBB_flush(cbb.get()));
+
+  synthetic_cert_ = ParsedCertificate::Create(
+      bssl::UniquePtr<CRYPTO_BUFFER>(
+          CRYPTO_BUFFER_new(CBB_data(cbb.get()), CBB_len(cbb.get()), nullptr)),
+      ParseCertificateOptions{}, nullptr);
+}
+
 TrustStore::TrustStore() = default;
+
+MTCIssuer *TrustStore::GetTrustedMTCIssuerOf(const ParsedCertificate *cert) {
+  return nullptr;
+}
 
 void TrustStore::AsyncGetIssuersOf(const ParsedCertificate *cert,
                                    std::unique_ptr<Request> *out_req) {

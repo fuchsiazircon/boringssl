@@ -17,6 +17,7 @@
 #include <assert.h>
 
 #include <chrono>
+#include <memory>
 #include <optional>
 #include <string_view>
 
@@ -32,10 +33,12 @@
 #include "common_cert_errors.h"
 #include "encode_values.h"
 #include "input.h"
+#include "openssl/span.h"
 #include "parse_certificate.h"
 #include "parse_values.h"
 #include "parsed_certificate.h"
 #include "path_builder.h"
+#include "signature_algorithm.h"
 #include "simple_path_builder_delegate.h"
 #include "trust_store.h"
 #include "trust_store_in_memory.h"
@@ -271,6 +274,7 @@ std::optional<std::vector<std::vector<std::string>>> CertificateVerifyInternal(
       key_purpose = KeyPurpose::C2PA_MANIFEST;
       break;
   }
+
   CertPathBuilder path_builder(leaf_cert, trust_store, &path_builder_delegate,
                                verification_time, key_purpose,
                                InitialExplicitPolicy::kFalse,
@@ -309,6 +313,58 @@ std::optional<std::vector<std::vector<std::string>>> CertificateVerifyInternal(
 
   path_builder.SetExploreAllPaths(all_paths);
 
+  if (leaf_cert->signature_algorithm() ==
+      SignatureAlgorithm::kMtcProofDraftDavidben07) {
+    // No path building is performed for MTCs.
+    ParsedCertificateList certs = {leaf_cert};
+
+    MTCIssuer *trust_anchor =
+        trust_store->GetTrustedMTCIssuerOf(leaf_cert.get());
+    if (!trust_anchor) {
+      // Put something in |*out_error| to indicate that there's no
+      CertPathBuilderResultPath p;
+      p.certs = certs;
+      p.errors.GetErrorsForCert(0)->AddError(
+          cert_errors::kCertIsNotTrustAnchor);
+      *out_error = p.GetVerifyError();
+      return {};
+    }
+
+    // The callers of CertificateVerify expect a root cert at the end of the
+    // cert chain. VerifyCertificateChain gets the information about the trust
+    // anchor for the cert chain not only from |cert_trust| but also from the
+    // cert at the end of |certs| which it expects to be a root cert. (A better
+    // design would be to replace the CertificateTrust struct with a TrustAnchor
+    // object that included all information about the trust anchor.)
+    //
+    // Thus, we need to add the fake trust anchor to the end of |cert|.
+    certs.emplace_back(trust_anchor->AsCert());
+
+    CertificateTrust cert_trust = trust_anchor->CertTrust();
+    CertPathBuilderResultPath result_path;
+    result_path.last_cert_trust = cert_trust;
+    result_path.certs = certs;
+    VerifyCertificateChain(
+        certs, cert_trust, &path_builder_delegate, verification_time,
+        key_purpose, InitialExplicitPolicy::kFalse, {der::Input(kAnyPolicyOid)},
+        InitialPolicyMappingInhibit::kFalse, InitialAnyPolicyInhibit::kFalse,
+        nullptr, &result_path.errors);
+
+    *out_error = result_path.GetVerifyError();
+    if (out_status != nullptr) {
+      out_status->iteration_count_ = 1;
+      out_status->max_depth_seen_ = certs.size();
+    }
+    if (!result_path.IsValid()) {
+      return {};
+    }
+    std::vector<std::vector<std::string>> ret;
+    ret.push_back(std::vector<std::string>());
+    for (const auto &cert : certs) {
+      ret[0].emplace_back(BytesAsStringView(cert->der_cert()));
+    }
+    return ret;
+  }
   CertPathBuilder::Result result = path_builder.Run();
 
   if (out_status != nullptr) {
