@@ -15,6 +15,7 @@
 #ifndef BSSL_PKI_TRUST_STORE_H_
 #define BSSL_PKI_TRUST_STORE_H_
 
+#include <memory>
 #include <optional>
 
 #include <openssl/base.h>
@@ -44,6 +45,14 @@ enum class CertificateTrustType {
 
   LAST = TRUSTED_ANCHOR
 };
+
+struct TrustedSubtree {
+  uint64_t start;
+  uint64_t end;
+  std::vector<uint8_t> hash;
+};
+
+class MTCIssuer;
 
 // Describes the level of trust in a certificate.
 struct OPENSSL_EXPORT CertificateTrust {
@@ -130,6 +139,22 @@ struct OPENSSL_EXPORT CertificateTrust {
 
   // Optionally, require trusted leafs to be self-signed to be trusted.
   bool require_leaf_selfsigned = false;
+
+  MTCIssuer *mtc_issuer = nullptr;
+};
+
+class MTCIssuer {
+ public:
+  MTCIssuer(Span<const uint8_t> issuer, Span<TrustedSubtree> trusted_subtrees);
+
+  der::Input NormalizedSubject();
+  CertificateTrust CertTrust();
+  std::shared_ptr<const ParsedCertificate> AsCert();
+
+ private:
+  void CreateSyntheticCert(Span<const uint8_t> issuer);
+  std::shared_ptr<const ParsedCertificate> synthetic_cert_;
+  std::vector<TrustedSubtree> trusted_subtrees_;
 };
 
 // Interface for finding intermediates / trust anchors, and testing the
@@ -143,6 +168,12 @@ class OPENSSL_EXPORT TrustStore : public CertIssuerSource {
 
   // Returns the trusted of |cert|, which must be non-null.
   virtual CertificateTrust GetTrust(const ParsedCertificate *cert) = 0;
+
+  // Returns the TrustAnchor that issued |cert|, if one exists.
+  //
+  // TODO(nharper): Make this a pure virtual function once all TrustStore
+  // implementations have implemented this.
+  virtual MTCIssuer *GetTrustedMTCIssuerOf(const ParsedCertificate *cert);
 
   // Disable async issuers for TrustStore, as it isn't needed.
   void AsyncGetIssuersOf(const ParsedCertificate *cert,
