@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52747977_6d2b2093",
+        "filename": "crypto/fipsmodule/rsa/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-09T18:18:18Z",
+      "side": 1,
+      "message": "This makes me sad. We should try to cross the C++ runtime in libcrypto bridge...",
+      "revId": "12125740cb152ba4127134f8fa76d3d5dd7a0e26",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
