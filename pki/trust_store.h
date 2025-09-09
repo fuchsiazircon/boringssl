@@ -15,11 +15,15 @@
 #ifndef BSSL_PKI_TRUST_STORE_H_
 #define BSSL_PKI_TRUST_STORE_H_
 
+#include <array>
+#include <memory>
 #include <optional>
 
 #include <openssl/base.h>
 
 #include "cert_issuer_source.h"
+#include "merkle_tree.h"
+#include "openssl/sha2.h"
 #include "parsed_certificate.h"
 
 BSSL_NAMESPACE_BEGIN
@@ -44,6 +48,14 @@ enum class CertificateTrustType {
 
   LAST = TRUSTED_ANCHOR
 };
+
+struct TrustedSubtree {
+  uint64_t start;
+  uint64_t end;
+  std::array<uint8_t, SHA256_DIGEST_LENGTH> hash;
+};
+
+class MTCAnchor;
 
 // Describes the level of trust in a certificate.
 struct OPENSSL_EXPORT CertificateTrust {
@@ -130,6 +142,28 @@ struct OPENSSL_EXPORT CertificateTrust {
 
   // Optionally, require trusted leafs to be self-signed to be trusted.
   bool require_leaf_selfsigned = false;
+
+  const MTCAnchor *mtc_anchor = nullptr;
+};
+
+class MTCAnchor {
+ public:
+  // |trusted_subtrees| must be sorted by |start| when constructing an
+  // MTCAnchor.
+  MTCAnchor(std::string_view log_id, Span<TrustedSubtree> trusted_subtrees);
+
+  der::Input NormalizedSubject() const;
+  CertificateTrust CertTrust() const;
+  std::shared_ptr<const ParsedCertificate> AsCert() const;
+  Span<const TrustedSubtree> TrustedSubtrees() const;
+  std::optional<TreeHashConstSpan> SubtreeHash(uint64_t start,
+                                               uint64_t end) const;
+
+ private:
+  void CreateSyntheticCert(std::string_view log_id);
+
+  std::shared_ptr<const ParsedCertificate> synthetic_cert_;
+  std::vector<TrustedSubtree> trusted_subtrees_;
 };
 
 // Interface for finding intermediates / trust anchors, and testing the
@@ -143,6 +177,12 @@ class OPENSSL_EXPORT TrustStore : public CertIssuerSource {
 
   // Returns the trusted of |cert|, which must be non-null.
   virtual CertificateTrust GetTrust(const ParsedCertificate *cert) = 0;
+
+  // Returns the TrustAnchor that issued |cert|, if one exists.
+  //
+  // TODO(nharper): Make this a pure virtual function once all TrustStore
+  // implementations have implemented this.
+  virtual const MTCAnchor *GetTrustedMTCIssuerOf(const ParsedCertificate *cert);
 
   // Disable async issuers for TrustStore, as it isn't needed.
   void AsyncGetIssuersOf(const ParsedCertificate *cert,
