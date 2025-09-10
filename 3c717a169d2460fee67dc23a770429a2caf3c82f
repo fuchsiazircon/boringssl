@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2af37d_3d001843",
+        "filename": "crypto/x509/x509_cmp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-10T13:51:34Z",
+      "side": 1,
+      "message": "s/er//",
+      "range": {
+        "startLine": 112,
+        "startChar": 72,
+        "endLine": 112,
+        "endChar": 74
+      },
+      "revId": "3c717a169d2460fee67dc23a770429a2caf3c82f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
