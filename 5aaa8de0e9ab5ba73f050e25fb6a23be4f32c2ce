@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67ade77_dca36046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3938599
+      },
+      "writtenOn": "2025-09-10T09:53:38Z",
+      "side": 1,
+      "message": "I had the wrong type for the value barrier, fixed now.",
+      "revId": "5aaa8de0e9ab5ba73f050e25fb6a23be4f32c2ce",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
