@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ae6fc7_9bdb62a3",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65068b19_dfde025f",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3656bea6_8a2a3aa0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "Hmm. I\u0027m not quite following this paragraph. Is the \"general belief\" advice is flipped?\n\nSpecifying groups not selected by the server in *either* mode would give a suboptimal handshake, right? The difference is that the first mode is \"predict all of these groups\", while the second is for draft-ietf-tls-key-share-prediction (\"I have a pretty good guess that the server will pick these\" and then BoringSSL will internally pick just one of them)?",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66049c23_d51a0a64",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "(Chatted offline.) Yup, I got this backwards. Simplified this text and will make both configuration modes only per connection.",
+      "parentUuid": "3656bea6_8a2a3aa0",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -81,6 +117,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4863074b_2ea24b1f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a5555d_1ca2cb18",
+      "range": {
+        "startLine": 2643,
+        "startChar": 15,
+        "endLine": 2644,
+        "endChar": 21
+      },
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f821458_4155736e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done. Reorganized this comment block.",
+      "parentUuid": "7e35104d_6613c3f1",
+      "range": {
+        "startLine": 2644,
+        "startChar": 23,
+        "endLine": 2644,
+        "endChar": 25
+      },
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd435da4_b09e3298",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "Hmm, do we need this? I\u0027d have naively assumed that the caller would only have to call `SSL_set_client_key_shares` once per `SSL`, so there wouldn\u0027t be a need to reset. (You mostly can\u0027t reconfigure an `SSL` in the middle of its lifetime and get something useful. We do one handshake and that\u0027s it. There are a few options that can usefully be set later in the handshake, like after a client has seen CertificateRequest or a server has seen ClientHello, but doesn\u0027t really apply here.)",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abf9440_6abe538f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Thanks, removed this. I hadn\u0027t realized there would never be a legitimate need to reset. (I just added this since setting an empty list doesn\u0027t do the same thing as never having set it.)",
+      "parentUuid": "bd435da4_b09e3298",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -115,6 +217,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79ac076_c902ec76",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3d2375_4f17b4da",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b86af2d_6cf64a5a",
@@ -128,6 +248,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "Nit: Instead of this boolean, I think we can just move lines 2229 through 2251 into the `else` block. And then \"Evaluate pre-selected groups from the caller\" is perhaps just \"Determine the key shares to send\".",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c57e52_0938bfc5",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b86af2d_6cf64a5a",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -149,6 +287,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8985e42_834a91cc",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15a66a8_ed42a6bc",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d80dcdae_e5a7980a",
@@ -162,6 +318,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "The `has_second_group` thing works, but you could also make a `bssl::InplaceVector\u003cuint16_t, 2\u003e` and let it keep track of the counter for you. :-)",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5fe39c_871ab12a",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80dcdae_e5a7980a",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -183,6 +357,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3f7492_398ae8b4",
+        "filename": "ssl/internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c33486_d8191c78",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca82a8fd_94cef467",
@@ -196,6 +388,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "One horrible thing about our API is we actually often don\u0027t find out `SSL` is a client until very late. Callers often do:\n\n1. `SSL_CTX_new(TLS_method())` could be client or server\n2. `SSL_new(ctx)` could be client or server\n3. Configure everything, still could be client or server\n4. Call `SSL_connect` or `SSL_accept`, oh *now* we know....\n\n(Thanks, OpenSSL. They have `TLS_client_method`, `TLS_server_method`, but also just plain `TLS_method`. A long long time ago, tried to standardize on the role-specific `SSL_METHOD`s because this is absurd. But too many folks use plain `TLS_method`, so I went the other direction. If we have to support role-independent methods anyway, there\u0027s not really any use to having the role-specific ones. Just more case to consider.)\n\nWhich means that all the configuration APIs have to set things up for both modes. (Among many reasons why we often just save stuff the caller gave us and evaluate it later.)\n\nDitto below.",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbab5791_1fd9a32c",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Thanks for explaining, removed this `ssl-\u003eserver` check. I think nothing happens if a connection with this thing configured ends up being a server (only clients call `ssl_setup_key_shares()`).",
+      "parentUuid": "ca82a8fd_94cef467",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -219,6 +429,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99c5df41_c77438ff",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Hm, it doesn\u0027t necessarily though? It\u0027s fine to configure this without configuring the groups (just using the defaults, which after https://boringssl-review.googlesource.com/c/boringssl/+/81529 are found in `ssl-\u003econfig-\u003esupported_group_list`).",
+      "parentUuid": "07b55e54_a2f10f56",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea6b5928_8b6cfaa9",
         "filename": "ssl/ssl_test.cc",
         "patchSetId": 8
@@ -230,6 +458,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "Optional nit: We didn\u0027t do that in the ones above, but I\u0027d probably just move all this inside the test body. Then you can give them shorter names like `kTests`. These days I\u0027m super lazy and will just write:\n\n```\nTEST(MyAwesomeTest, AreWeAwesome) {\n  const struct {\n    // Why bother naming this struct...\n    std::string some_input;\n  } kTests[] \u003d {\n      {\"are we awesome?\"},\n      {\"test that we are awesome\"},\n      {\"yup, still awesome\"},\n  };\n  for (const auto \u0026t : kTests) {\n    SCOPED_TRACE(t.name);\n    EXPECT_THAT(t, IsAwesome());\n  }\n}\n```\n\n(Pro tip: clang-format will format struct literals wildly differently depending on if the last field has a trailing comma. I tend to include or omit the trailing comma based on what looks better.)",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad080f00_cf82cb2d",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6b5928_8b6cfaa9",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -247,6 +493,24 @@
       "writtenOn": "2025-09-03T21:02:44Z",
       "side": 1,
       "message": "Probably worth testing other cases like:\n\n* Can you configure lots of key shares? Maybe like every single supported one. :-)\n* Can you configure zero key shares?\n* If you configure lots of key shares, will the client actually let the server pick any one of them? I.e. if the server picks the first one, does it work? If it picks the last one? (If the server picks one we didn\u0027t offer, do we notice? I think we have a test for that already.)\n\nssl_test.cc has some tests for this, but they\u0027re just testing whether the internal state is set up right, not that we correctly handle it.\n\nNot specific to this CL, just vague thoughts on `ssl_test.cc` vs `runner`: The real rule for whether to use `ssl_test.cc` or `runner` is \"which is more easier\", but this is not very helpful.\n\nI\u0027ve generally found that `runner` works better for testing protocol behavior. It\u0027s a lot easier for `runner` to send weird stuff, inspect messages sent on the wire, etc. `ssl_test.cc` broadly can\u0027t send invalid things at all because we\u0027d need to patch the production code to do things it shouldn\u0027t.\n\nIn theory, that would be the end of it. The only thing that actually matters is whether our externally-visible behavior (how we react to bytes, getters) matches what our configuration is supposed to do.\n\nBut configuring BoringSSL from `runner` is tedious. Mapping config APIs to flags is kinda tedious but not bad. Mapping getters to other flags is a bit more tedious but okay, we can make `-expect-foo` flags (it\u0027d be nice to do better here). But once we have to test things like \"well, I configured this but then in this callback I reconfigured it that way and then I checked this getter in the callback instead of after the handshake...\" and it gets kinda hairy.\n\nOr sometimes it\u0027s easier to just inspect the internal state to see how a cipher string got compiled to, rather than inferring the result by running a handshake (or several handshakes) and seeing what happened.\n\nSo `ssl_test.cc` is a lot better when most of the complexity in the test is on that side, and you\u0027re okay just talking to yourself in the test.\n\nIdeally we wouldn\u0027t have this split, but Go made for a much, much easier fake TLS peer than C++ or (at the time) C, so here we are. 😊",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72040f8d_c164f1e4",
+        "filename": "ssl/test/runner/tls13_tests.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-11T23:52:15Z",
+      "side": 1,
+      "message": "Thanks for explaining! I added some more tests. PTAL\n\nThis also caused me to discover a bug where zero key shares was not handled correctly. (Previously we always sent a nonzero number of key shares, unless offering PAKE. The HelloRetryRequest parse logic was rejecting a key_share from the peer if the key_share_bytes was empty, which after this CL can now happen even in a non-PAKE scenario if the caller configures it, so I changed it to check directly if we have PAKE instead of inferring that from an empty key_share_bytes.)",
+      "parentUuid": "005dc7fd_d52a7618",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
