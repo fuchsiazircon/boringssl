@@ -53,13 +53,23 @@ namespace {
 template <typename Config>
 struct Flag {
   const char *name;
+  // has_param, if true, causes the parser to look for a param value following
+  // this flag's name.
   bool has_param;
   // skip_handshaker, if true, causes this flag to be skipped when
   // forwarding flags to the handshaker. This should be used with flags
   // that only impact connecting to the runner.
   bool skip_handshaker;
-  // If |has_param| is false, |param| will be nullptr.
+  // set_param is called after parsing to interpret and set the result on
+  // `config`. If `has_param` is false for this flag, `param` will be nullptr.
+  // `param` may also be nullptr if `param_optional` is true and no param was
+  // specified after the flag name. This function returns whether the param
+  // value (or lack thereof) was valid for this flag.
   std::function<bool(Config *config, const char *param)> set_param;
+  // param_optional, if true, indicates that the param value may be omitted. (A
+  // param value, if specified, must still be valid.) This allows a flag to
+  // distinguish between being supplied without params vs not being present.
+  bool param_optional = false;
 };
 
 template <typename Config>
@@ -166,6 +176,31 @@ Flag<Config> IntVectorFlag(const char *name, std::vector<T> Config::*field,
                         (config->*field).push_back(value);
                         return true;
                       }};
+}
+
+// This specifies a flag which may be added multiple times with int params, or
+// may be supplied a single time without a param (indicating that the field
+// should be set to an empty vector, having a distinct meaning from nullopt).
+template <typename Config, typename T>
+Flag<Config> OptionalIntVectorFlag(const char *name,
+                                   std::optional<std::vector<T>> Config::*field,
+                                   bool skip_handshaker = false) {
+  return Flag<Config>{name, /*has_param=*/true, skip_handshaker,
+                      [=](Config *config, const char *param) -> bool {
+                        if (!(config->*field)) {
+                          (config->*field).emplace();
+                          if (param == nullptr) {
+                            return true;
+                          }
+                        }
+                        T value;
+                        if (!param || !StringToInt(&value, param)) {
+                          return false;
+                        }
+                        (config->*field)->push_back(value);
+                        return true;
+                      },
+                      /*param_optional=*/true};
 }
 
 template <typename Config>
@@ -309,6 +344,10 @@ struct FlagNameComparator {
 };
 
 const Flag<TestConfig> *FindFlag(const char *name) {
+  // Flag names must begin with '-'.
+  if (!name || strlen(name) == 0 || name[0] != '-') {
+    return nullptr;
+  }
   static const std::vector<Flag<TestConfig>> flags = [] {
     std::vector<Flag<TestConfig>> ret = {
         IntFlag("-port", &TestConfig::port, /*skip_handshaker=*/true),
@@ -327,6 +366,7 @@ const Flag<TestConfig> *FindFlag(const char *name) {
         IntVectorFlag("-expect-peer-verify-pref",
                       &TestConfig::expect_peer_verify_prefs),
         IntVectorFlag("-curves", &TestConfig::curves),
+        OptionalIntVectorFlag("-key-shares", &TestConfig::key_shares),
         StringFlag("-trust-cert", &TestConfig::trust_cert),
         StringFlag("-expect-server-name", &TestConfig::expect_server_name),
         BoolFlag("-enable-ech-grease", &TestConfig::enable_ech_grease),
@@ -661,12 +701,15 @@ bool ParseConfig(int argc, char **argv, bool is_shim, TestConfig *out_initial,
 
     const char *param = nullptr;
     if (flag->has_param) {
-      if (i >= argc) {
-        fprintf(stderr, "Missing parameter for %s\n", name);
+      const char *next = i + 1 > argc ? nullptr : argv[i + 1];
+      if (next && !FindFlag(next)) {
+        ++i;
+        param = next;
+      }
+      if (!param && !flag->param_optional) {
+        fprintf(stderr, "Missing required parameter for %s\n", name);
         return false;
       }
-      i++;
-      param = argv[i];
     }
 
     if (!flag->skip_handshaker) {
@@ -679,6 +722,9 @@ bool ParseConfig(int argc, char **argv, bool is_shim, TestConfig *out_initial,
     if (!skip) {
       if (out != nullptr) {
         if (!flag->set_param(out, param)) {
+          if (!param) {
+            param = "(no parameter)";
+          }
           fprintf(stderr, "Invalid parameter for %s: %s\n", name, param);
           return false;
         }
@@ -687,6 +733,9 @@ bool ParseConfig(int argc, char **argv, bool is_shim, TestConfig *out_initial,
         if (!flag->set_param(out_initial, param) ||
             !flag->set_param(out_resume, param) ||
             !flag->set_param(out_retry, param)) {
+          if (!param) {
+            param = "(no parameter)";
+          }
           fprintf(stderr, "Invalid parameter for %s: %s\n", name, param);
           return false;
         }
@@ -2479,6 +2528,11 @@ bssl::UniquePtr<SSL> TestConfig::NewSSL(
   }
   if (!curves.empty() &&
       !SSL_set1_group_ids(ssl.get(), curves.data(), curves.size())) {
+    return nullptr;
+  }
+  if (key_shares.has_value() &&
+      !SSL_set_client_key_shares(ssl.get(), key_shares->data(),
+                                 key_shares->size())) {
     return nullptr;
   }
   if (initial_timeout_duration_ms > 0) {
