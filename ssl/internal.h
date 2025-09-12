@@ -2138,7 +2138,9 @@ bool ssl_setup_extension_permutation(SSL_HANDSHAKE *hs);
 //
 // - If |override_group_id| is zero and no selections were made by the caller
 //   via |SSL_set_client_key_shares|, it selects the first supported group and
-//   may select a second if at most one of the two is a post-quantum group.
+//   may select a second if at most one of the two is a post-quantum group,
+//   while preferring the hinted groups if a hint was provided via
+//   |SSL_set_client_key_share_hint|.
 //
 // GREASE will be included if enabled, when |override_group_id| is zero.
 bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id);
@@ -3296,6 +3298,10 @@ struct SSL_CONFIG {
   // in |supported_group_list|, and may not contain duplicates.
   std::optional<InplaceVector<uint16_t, kNumNamedGroups>>
       client_key_share_selections;
+
+  // For a client, this contains a set of groups that should be preferentially
+  // chosen when constructing the key_share extension.
+  Array<uint16_t> client_key_share_hint;
 
   // channel_id_private is the client's Channel ID private key, or null if
   // Channel ID should not be offered on this connection.
