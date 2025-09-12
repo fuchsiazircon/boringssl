@@ -2216,18 +2216,32 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
   } else if (ssl->config->client_key_share_selections.has_value()) {
     selected_key_shares = *(ssl->config->client_key_share_selections);
   } else {
-    // By default, predict the most preferred group.
-    if (!default_key_shares.TryPushBack(supported_group_list[0])) {
+    // By default, predict the most preferred group, pulling any hinted groups
+    // to the front of the list.
+    Array<uint16_t> groups_considering_hint;
+    if (!groups_considering_hint.CopyFrom(supported_group_list)) {
+      return false;
+    }
+    if (Span<const uint16_t> hinted_groups = ssl->config->client_key_share_hint;
+        !hinted_groups.empty()) {
+      std::stable_partition(
+          groups_considering_hint.begin(), groups_considering_hint.end(),
+          [hinted_groups](uint16_t group_id) {
+            return std::find(hinted_groups.begin(), hinted_groups.end(),
+                             group_id) != hinted_groups.end();
+          });
+    }
+    if (!default_key_shares.TryPushBack(groups_considering_hint[0])) {
       return false;
     }
     // We'll try to include one post-quantum and one classical initial key
     // share.
-    for (size_t i = 1; i < supported_group_list.size(); i++) {
+    for (size_t i = 1; i < groups_considering_hint.size(); i++) {
       if (is_post_quantum_group(default_key_shares[0]) ==
-          is_post_quantum_group(supported_group_list[i])) {
+          is_post_quantum_group(groups_considering_hint[i])) {
         continue;
       }
-      if (!default_key_shares.TryPushBack(supported_group_list[i])) {
+      if (!default_key_shares.TryPushBack(groups_considering_hint[i])) {
         return false;
       }
       assert(default_key_shares[1] != default_key_shares[0]);
