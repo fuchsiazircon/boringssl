@@ -2031,6 +2031,15 @@ int SSL_set_client_key_shares(SSL *ssl, const uint16_t *group_ids,
   return 1;
 }
 
+int SSL_set_client_key_share_hint(SSL *ssl, const uint16_t *group_ids,
+                                  size_t num_group_ids) {
+  if (!ssl->config) {
+    return 0;
+  }
+  auto span = Span(group_ids, num_group_ids);
+  return ssl->config->client_key_share_hint.CopyFrom(span);
+}
+
 int SSL_CTX_set_tmp_dh(SSL_CTX *ctx, const DH *dh) { return 1; }
 
 int SSL_set_tmp_dh(SSL *ssl, const DH *dh) { return 1; }
