@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cfd17e_c620acea",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2660,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:53:40Z",
+      "side": 1,
+      "message": "Let\u0027s cite draft-ietf-tls-key-share-prediction so it\u0027s clear this is what you\u0027re meant to use it with. I\u0027d also suggest naming it something like `SSL_set1_server_supported_group_hint` or so, and perhaps renaming `group_ids` to `server_groups` / `num_server_groups` to make it very clear this is not our list.\n\nPerhaps something like:\n\n\u003e `SSL_set1_server_supported_groups_hint`, when `ssl` is a client, indicates that the server is likely to support groups listed in `server_groups`, in order of decreasing server preference. It returns one on success and zero on error. This may be used when receiving a server hint such as draft-ietf-tls-key-share-prediction.\n\u003e\n\u003e If called, `ssl` will try to predict the server\u0027s selected named group based on `ssl`\u0027s local preferences and `server_groups`. If it predicts a group, it will then send an initial ClientHello with only this prediction, as in `SSL_set_client_key_shares`. This is a convenience function so that callers do not need to process the server preference list themselves.\n\u003e\n\u003e A server may implement groups not known to BoringSSL, so `server_groups` may contain unrecognized group IDs. If so, this function will ignore them.",
+      "revId": "93cc8a4c9aaeb1d9a59283be0b730f9443507e98",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf395f1f_4aa3ff2f",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:53:40Z",
+      "side": 1,
+      "message": "(Discussed offline, we only need to predict one thing.)",
+      "revId": "93cc8a4c9aaeb1d9a59283be0b730f9443507e98",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
