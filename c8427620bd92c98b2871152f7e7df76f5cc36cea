@@ -447,6 +447,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28ddf76e_7c74adc4",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "I guess, if you were going to configure the groups, you need to configure this first.\n\nI.e. if you wanted to call this function with X25519MLKEM768, you have to first enable it in the supported groups list.\n\n(Alternatively, you can defer the check to when the list is actually processed, in the ClientHello callback or so, and then callers can freely configure it in either order.)",
+      "parentUuid": "99c5df41_c77438ff",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea6b5928_8b6cfaa9",
         "filename": "ssl/ssl_test.cc",
         "patchSetId": 8
@@ -511,6 +529,23 @@
       "side": 1,
       "message": "Thanks for explaining! I added some more tests. PTAL\n\nThis also caused me to discover a bug where zero key shares was not handled correctly. (Previously we always sent a nonzero number of key shares, unless offering PAKE. The HelloRetryRequest parse logic was rejecting a key_share from the peer if the key_share_bytes was empty, which after this CL can now happen even in a non-PAKE scenario if the caller configures it, so I changed it to check directly if we have PAKE instead of inferring that from an empty key_share_bytes.)",
       "parentUuid": "005dc7fd_d52a7618",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48e2179_1ee3adfd",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "Stray delete?",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

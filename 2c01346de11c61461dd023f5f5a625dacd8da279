@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583b0239_c814a934",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "Perhaps \"the initial ClientHello\"\n\nSince we keep talking about trying to save a RTT and such. In the second ClientHello, there\u0027s nothing to configure.",
+      "range": {
+        "startLine": 2611,
+        "startChar": 0,
+        "endLine": 2611,
+        "endChar": 4
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd99e31_dc83f64e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "perhaps \"sent in the initial ClientHello\" to parallel the above.",
+      "range": {
+        "startLine": 2616,
+        "startChar": 62,
+        "endLine": 2617,
+        "endChar": 22
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2f67a2_1cc1973e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "This clause still reads funny to me. I think it\u0027s clearest to describe this as \"this is (likely) the server\u0027s preference list\". That also explains why it might have entries you don\u0027t support, etc.\n\nPerhaps, instead of using this text to say generally when you want to use one or the other, we just let the function\u0027s API docs make it clear what scenarios apply for each. The section just needs to give general context/guidance.\n\nIt also seems like the warnings for the two functions are actually different. For `SSL_set_client_key_shares`, the warnings are actually:\n\n* If you *don\u0027t* include the server\u0027s choice, you waste a roundtrip\n* If you include anything *other* than the server\u0027s choice, you waste CPU and bandwidth. Bandwidth costs are particularly high for PQ.\n\nWith probably the conclusion being you should set them based on what\u0027s commonly supported by servers.\n\nWhereas the warnings for the other one (`SSL_set_client_key_share_hint`, but I\u0027m thinking maybe we should name it something that makes it clearer you\u0027re passing in the server list), are actually just:\n\n* If you don\u0027t have a strong signal that this is *actually* the server list, we might predict the wrong one and you waste a RTT.\n\nSo altogether I\u0027m kinda leaning towards deleting this paragraph and then having `SSL_set_client_key_shares`\u0027s doc list the two failure modes above.\n\nWDYT?",
+      "range": {
+        "startLine": 2618,
+        "startChar": 22,
+        "endLine": 2619,
+        "endChar": 38
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02de5262_ff31d9d2",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "The feature you\u0027re building isn\u0027t *actually* varying it per-connection, right? We just need it per-connection because of Chromium\u0027s weird use of `SSL_CTX`. I think maybe we can just remove this.",
+      "range": {
+        "startLine": 2621,
+        "startChar": 16,
+        "endLine": 2621,
+        "endChar": 46
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ee91c7_8952efb5",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "Nit: We\u0027re really inconsistent but probably `set1` to capture that you\u0027re not taking ownership of the list.\n\nhttps://boringssl.googlesource.com/boringssl/+/HEAD/API-CONVENTIONS.md#ownership-and-lifetime",
+      "range": {
+        "startLine": 2646,
+        "startChar": 23,
+        "endLine": 2646,
+        "endChar": 26
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c307485b_344b73ba",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "I had a use case for this but punted it https://crbug.com/41292901",
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ce16a9_fe02bd46",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "Hmm. Having parses like this always kinda distress me. Not so relevant for integers, but what if it was a list of strings and I actually wanted to pass `-foo` to the flag?\n\nReally we should have done `-foo\u003dbar` and *really* we should have just made this a JSON blob but nevermind that.\n\nI dunno, for a low-tech solution, what if you just made a separate `-no-key-shares` toggle that means \"yes I actually want you to configure zero of them\". Kinda gross, but avoids this.\n\nWe could still keep them writing to the same `key_shares` field if we want. See how `OptionalBoolTrueFlag` and `OptionalBoolFalseFlag` work. (Or a separate `bool no_key_shares` works too. Meh.)",
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8894abc0_be77c48f",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-15T22:28:53Z",
+      "side": 1,
+      "message": "Mildly annoying that we\u0027ll need to update this if we add another key-share-less mode, but ah well.\n\nWhat we really need to do is rework the extension parsing so that the unsolicited-extension rule is captured automatically. We already remember which extensions we sent, just not in a way that\u0027s easily accessible to this code.",
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
