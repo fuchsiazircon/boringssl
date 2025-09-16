@@ -481,6 +481,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a249a36f_e082d06d",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-16T17:26:50Z",
+      "side": 1,
+      "message": "Sounds good. Leaving as-is SGTM. I\u0027ll suggest a note in the docs.",
+      "parentUuid": "a6c6b5b7_305176ba",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea6b5928_8b6cfaa9",
