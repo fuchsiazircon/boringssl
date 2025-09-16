@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a95a17_7239d38f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583b0239_c814a934",
+      "range": {
+        "startLine": 2611,
+        "startChar": 0,
+        "endLine": 2611,
+        "endChar": 4
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd99e31_dc83f64e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-15T22:28:53Z",
       "side": 1,
       "message": "perhaps \"sent in the initial ClientHello\" to parallel the above.",
+      "range": {
+        "startLine": 2616,
+        "startChar": 62,
+        "endLine": 2617,
+        "endChar": 22
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f5eb6e_765737f4",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fd99e31_dc83f64e",
       "range": {
         "startLine": 2616,
         "startChar": 62,
@@ -70,6 +118,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c87a4e_4bcb15ca",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "Done. Removed this paragraph and moved the relevant warnings into the function comment.",
+      "parentUuid": "cc2f67a2_1cc1973e",
+      "range": {
+        "startLine": 2618,
+        "startChar": 22,
+        "endLine": 2619,
+        "endChar": 38
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02de5262_ff31d9d2",
@@ -93,6 +165,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b30e1be_d4e189a8",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "02de5262_ff31d9d2",
+      "range": {
+        "startLine": 2621,
+        "startChar": 16,
+        "endLine": 2621,
+        "endChar": 46
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ee91c7_8952efb5",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-09-15T22:28:53Z",
       "side": 1,
       "message": "Nit: We\u0027re really inconsistent but probably `set1` to capture that you\u0027re not taking ownership of the list.\n\nhttps://boringssl.googlesource.com/boringssl/+/HEAD/API-CONVENTIONS.md#ownership-and-lifetime",
+      "range": {
+        "startLine": 2646,
+        "startChar": 23,
+        "endLine": 2646,
+        "endChar": 26
+      },
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea01c71_0ca75c9e",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ee91c7_8952efb5",
       "range": {
         "startLine": 2646,
         "startChar": 23,
@@ -146,6 +266,24 @@
       "writtenOn": "2025-09-15T22:28:53Z",
       "side": 1,
       "message": "Hmm. Having parses like this always kinda distress me. Not so relevant for integers, but what if it was a list of strings and I actually wanted to pass `-foo` to the flag?\n\nReally we should have done `-foo\u003dbar` and *really* we should have just made this a JSON blob but nevermind that.\n\nI dunno, for a low-tech solution, what if you just made a separate `-no-key-shares` toggle that means \"yes I actually want you to configure zero of them\". Kinda gross, but avoids this.\n\nWe could still keep them writing to the same `key_shares` field if we want. See how `OptionalBoolTrueFlag` and `OptionalBoolFalseFlag` work. (Or a separate `bool no_key_shares` works too. Meh.)",
+      "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca957e35_a16a6b2b",
+        "filename": "ssl/test/test_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "This is saying \"all flag names must begin with `-`\" (and also checks below that it matches a known flag), not that any string beginning with `-` must be a flag name. I just added this as an early return to avoid checking the entire list of flags for every token that might be parameter.\n\nBut I took your suggestion to do `-no-key-shares` instead, so removed this anyway.",
+      "parentUuid": "10ce16a9_fe02bd46",
       "revId": "2c01346de11c61461dd023f5f5a625dacd8da279",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

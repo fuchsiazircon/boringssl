@@ -465,6 +465,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c6b5b7_305176ba",
+        "filename": "ssl/ssl_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "I see. I originally wanted to be able to immediately return 0 or 1 depending on whether configuring the key shares worked, and be maximally strict about what key shares we accept.\n\nIf we\u0027d rather defer the check to when the configuration is processed to put together the ClientHello, I\u0027d have to relax the checks here at setting time (e.g. the check that it\u0027s a correctly ordered subsequence of the supported groups). And then I\u0027m not really sure how we\u0027d then communicate to the caller that configuring key shares failed.",
+      "parentUuid": "28ddf76e_7c74adc4",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea6b5928_8b6cfaa9",
         "filename": "ssl/ssl_test.cc",
         "patchSetId": 8
@@ -546,6 +564,24 @@
       "writtenOn": "2025-09-15T22:28:53Z",
       "side": 1,
       "message": "Stray delete?",
+      "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dc21cd_2f35671a",
+        "filename": "ssl/tls13_client.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-16T17:15:49Z",
+      "side": 1,
+      "message": "I moved it to lines 256..259 and it\u0027s not accurate now anyway (the \"in which case\" is no longer correct because we\u0027re now rejecting key_share from the peer on the basis of having PAKE, not on the basis of key_share_bytes being empty)",
+      "parentUuid": "c48e2179_1ee3adfd",
       "revId": "c8427620bd92c98b2871152f7e7df76f5cc36cea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
