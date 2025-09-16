@@ -2645,6 +2645,20 @@ OPENSSL_EXPORT int SSL_set1_client_key_shares(SSL *ssl,
                                               const uint16_t *group_ids,
                                               size_t num_group_ids);
 
+// SSL_set_client_key_share_hint configures |ssl| to preferentially choose
+// groups given in |group_ids| when constructing the client key_share extension,
+// if possible (while respecting restrictions on the total number and type of
+// selected key shares). Each member of |group_ids| should be one of the
+// |SSL_GROUP_*| constants. It returns one on success and zero on failure. The
+// hinted |group_ids| are not required to be in |ssl|'s supported groups
+// (those that are not supported will be silently ignored), and are not required
+// to be specified in any particular order. Groups that are not hinted may still
+// be selected. The hint will be ignored if key shares are explicitly specified
+// via |SSL_set_client_key_shares|.
+OPENSSL_EXPORT int SSL_set_client_key_share_hint(SSL *ssl,
+                                                 const uint16_t *group_ids,
+                                                 size_t num_group_ids);
+
 
 // Certificate verification.
 //
