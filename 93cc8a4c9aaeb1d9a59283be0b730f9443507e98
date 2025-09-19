@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf43c147_18f4bfb5",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2660,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-19T19:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cfd17e_c620acea",
+      "revId": "93cc8a4c9aaeb1d9a59283be0b730f9443507e98",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf395f1f_4aa3ff2f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-15T22:53:40Z",
       "side": 1,
       "message": "(Discussed offline, we only need to predict one thing.)",
+      "revId": "93cc8a4c9aaeb1d9a59283be0b730f9443507e98",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1428b3b4_f3559841",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-19T19:26:36Z",
+      "side": 1,
+      "message": "Done. Rewrote this logic.\n\nI think it makes sense for this prediction to override any explicitly set key shares (so the caller can do both, specifying some key shares as a fallback if the server\u0027s hint didn\u0027t work out), but to respect any explicitly set empty key shares (if you specifically wanted a HRR you probably still want that)... Unfortunately it\u0027s not as clean as having the hint always override explicit key shares (or vice versa). PTAL",
+      "parentUuid": "cf395f1f_4aa3ff2f",
       "revId": "93cc8a4c9aaeb1d9a59283be0b730f9443507e98",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
