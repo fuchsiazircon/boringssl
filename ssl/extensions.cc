@@ -20,6 +20,7 @@
 #include <string.h>
 
 #include <algorithm>
+#include <set>
 #include <utility>
 
 #include <openssl/aead.h>
@@ -2203,19 +2204,48 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_NO_GROUPS_SPECIFIED);
     return false;
   }
+  // Copy our supported groups into a set for easier lookups.
+  std::set<uint16_t> supported_groups{supported_group_list.begin(),
+                                      supported_group_list.end()};
+  assert(supported_group_list.size() == supported_groups.size());
 
-  InplaceVector<uint16_t, 2> default_key_shares;
+  std::optional<Span<const uint16_t>> selected_key_shares;
 
-  Span<const uint16_t> selected_key_shares;
-
-  // Determine the key shares to send.
+  // This is used for HelloRetryRequest, where we have already been given the
+  // correct group to use.
   if (override_group_id != 0) {
-    assert(std::find(supported_group_list.begin(), supported_group_list.end(),
-                     override_group_id) != supported_group_list.end());
-    selected_key_shares = Span(&override_group_id, 1u);
-  } else if (ssl->config->client_key_share_selections.has_value()) {
-    selected_key_shares = *(ssl->config->client_key_share_selections);
-  } else {
+    assert(supported_groups.count(override_group_id) == 1u);
+    selected_key_shares.emplace(&override_group_id, 1u);
+  }
+
+  // Respect an explicit request for HelloRetryRequest by setting zero key
+  // shares.
+  if (!selected_key_shares.has_value() &&
+      ssl->config->client_key_share_selections.has_value() &&
+      ssl->config->client_key_share_selections->empty()) {
+    selected_key_shares.emplace();
+  }
+
+  // First try to predict a server hinted group that we support.
+  if (!selected_key_shares.has_value()) {
+    for (const uint16_t &server_group :
+         ssl->config->server_supported_groups_hint) {
+      if (supported_groups.count(server_group) > 0u) {
+        selected_key_shares.emplace(&server_group, 1u);
+        break;
+      }
+    }
+  }
+
+  // Otherwise, try to use explicitly configured key shares from the caller.
+  if (!selected_key_shares.has_value() &&
+      ssl->config->client_key_share_selections.has_value()) {
+    selected_key_shares.emplace(*(ssl->config->client_key_share_selections));
+  }
+
+  // Run the default selection if we don't have anything better.
+  InplaceVector<uint16_t, 2> default_key_shares;
+  if (!selected_key_shares.has_value()) {
     // By default, predict the most preferred group.
     if (!default_key_shares.TryPushBack(supported_group_list[0])) {
       return false;
@@ -2233,8 +2263,10 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
       assert(default_key_shares[1] != default_key_shares[0]);
       break;
     }
-    selected_key_shares = default_key_shares;
+    selected_key_shares.emplace(default_key_shares);
   }
+
+  assert(selected_key_shares.has_value());
 
   bssl::ScopedCBB cbb;
   if (!CBB_init(cbb.get(), 64)) {
@@ -2251,7 +2283,7 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
   }
 
   CBB key_exchange;
-  for (const uint16_t group_id : selected_key_shares) {
+  for (const uint16_t group_id : *selected_key_shares) {
     UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
     if (key_share == nullptr ||                                    //
         !CBB_add_u16(cbb.get(), group_id) ||                       //
