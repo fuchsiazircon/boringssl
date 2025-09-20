@@ -16,6 +16,24 @@
       "message": "This obviously follows the existing code, so it\u0027s fine. But I think the point of versions in the X.509 family is that higher version numbers indicate that more fields were added, and so implementations are expected to accept unknown versions and accept trailing data in the TBS section.\n\nBut I guess we have extensions and so will never have another version number. (Esp if this reflects OpenSSL behaviour.)",
       "revId": "c6ed01a9ba601c5b8efa280443a9a4c3c53ecd3f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26eafa2_67c01f24",
+        "filename": "crypto/x509/x_crl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-20T23:22:51Z",
+      "side": 1,
+      "message": "It is odd. Mechanically, this is a bit strange. Imagine an X.509v1 implementation that doesn\u0027t know about extensions. If it tolerated newer versions + newer extensions, it would not know what critical extensions are and do the wrong thing.\n\nBut I think you\u0027re right that the `Version` type is not actually constrained. I always thought it was, but it\u0027s parentheses that are a constraint, not curly braces.\n\nWhat\u0027s not clear to me is whether appending fields is allowed. In the new ASN.1 syntax, you mark it with a `...` in the type. And actually ITU X.509 (10/2019) *does* have `...` markers in a bunch of types now.\n\nBut this isn\u0027t really meaningful because that was added by the time v3 already existed. When X.509 v1 (originally called version `1998` apparently) and X.509 v2 were defined, they didn\u0027t use an ASN.1 with extensibility markers. It is... unclear to me if ASN.1 just believed all types were extensible by append, or if there was just no such thing as extensible ASN.1.\n\nInterestingly, the `...` markers long post-date even X.509 v3. As late as X.509 (11/2008), X.509 v3 was defined without any extensibility markers on the core SEQUENCEs. That once cites the 2008 version of X.680, which already has `...`, so I think X.509 v3 existed as late as 2008 in a form where appending to SEQUENCEs was invalid.\n\nX.509 (10/2012) then adds the extensibility markers to a whole mess of types. It is unclear to me why they did that.\n\nStill, arguably we should read the 2012 document to mean that, whatever it used to be, you\u0027re now expected to tolerate appended fields. But I\u0027m very unclear on why.\n\nMore importantly, I don\u0027t think this extension point is viable. While OpenSSL doesn\u0027t reject unknown versions, it *does* reject trailing data so, for better or worse, that model of extension in X.509 is thoroughly dead.\n\nBut yeah, as you say, this is moot because we will never make a new version after we\u0027ve added extensions. ITU agrees too:\n\n\u003e The extensibility function was added in an earlier edition with version 3 of the public-key certificate and with version 2 of the certificate revocation list and was incorporated into the attribute certificate from its initial inception. This function is specified in clause 7. It is anticipated that any enhancements to this edition can be accommodated using this function and avoid the need to create new versions\n\nRegardless, that\u0027s probably something to sort out with out existing behavior. All this CL does is reject v1, which I think is unambiguously correct.",
+      "parentUuid": "3d6782a0_3ddabb71",
+      "revId": "c6ed01a9ba601c5b8efa280443a9a4c3c53ecd3f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
