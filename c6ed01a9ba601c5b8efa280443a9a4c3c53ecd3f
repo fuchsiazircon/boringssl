@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6782a0_3ddabb71",
+        "filename": "crypto/x509/x_crl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-20T19:15:07Z",
+      "side": 1,
+      "message": "This obviously follows the existing code, so it\u0027s fine. But I think the point of versions in the X.509 family is that higher version numbers indicate that more fields were added, and so implementations are expected to accept unknown versions and accept trailing data in the TBS section.\n\nBut I guess we have extensions and so will never have another version number. (Esp if this reflects OpenSSL behaviour.)",
+      "revId": "c6ed01a9ba601c5b8efa280443a9a4c3c53ecd3f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
