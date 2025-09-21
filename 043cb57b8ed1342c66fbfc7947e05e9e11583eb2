@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39520bb5_34194337",
+        "filename": "crypto/rand/urandom_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-21T00:23:09Z",
+      "side": 0,
+      "message": "I don\u0027t know why this wasn\u0027t incorporated into `kSeedLength` originally.",
+      "range": {
+        "startLine": 711,
+        "startChar": 55,
+        "endLine": 711,
+        "endChar": 72
+      },
+      "revId": "043cb57b8ed1342c66fbfc7947e05e9e11583eb2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

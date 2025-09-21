@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62771fe7_89593846",
+        "filename": "crypto/fipsmodule/rand/rand.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-21T00:23:09Z",
+      "side": 1,
+      "message": "I did not use `for_seed` here because `if_available` acted like plain sysrand, not the seed variant.",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 310,
+        "endChar": 18
+      },
+      "revId": "f9d0952cd18e81a07ec78d812932794886256166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf9d712_0f49c6dd",
+        "filename": "crypto/rand/urandom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-21T00:23:09Z",
+      "side": 1,
+      "message": "Were it not for the fact that we\u0027re only introducing new places where this is reachable, I think this complexity will have served its purpose.",
+      "revId": "f9d0952cd18e81a07ec78d812932794886256166",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
