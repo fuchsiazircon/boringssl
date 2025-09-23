@@ -40,6 +40,30 @@
       ],
       "revId": "2bb73786121488f9c1b92ee522a5b91396b22f99",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb93a84e_a1215b4e",
+        "filename": "crypto/fipsmodule/bn/montgomery_inv.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-23T20:56:56Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "21137c3f_f1bf580f",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "2bb73786121488f9c1b92ee522a5b91396b22f99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
