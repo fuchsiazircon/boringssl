@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de1d07b1_75899ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-23T13:36:54Z",
+      "side": 1,
+      "message": "a",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f5fb4c41_6a707d80",
         "filename": "crypto/fipsmodule/hmac/hmac.cc.inc",
         "patchSetId": 1
@@ -84,6 +101,24 @@
       "writtenOn": "2025-09-23T12:50:19Z",
       "side": 1,
       "message": "Here I think a better change would be to check whether HMAC returns nullptr if we were to worry about that. (`HMAC` is probably infallible these days, but we still document it as fallible.)",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac03a5f_facb0faa",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-23T13:36:54Z",
+      "side": 1,
+      "message": "If u wanna, I can add checking to return, instead initialize output_len\nf.e.\n\nreturn NULL !\u003d HMAC(EVP_sha256(), kInput, sizeof(kInput), kInput, sizeof(kInput), output, \u0026output_len) \u0026\u0026 \noutput_len \u003d\u003d sizeof(kPlaintextHMACSHA256) \u0026\u0026\nBORINGSSL_check_test(kPlaintextHMACSHA256, output,                              sizeof(kPlaintextHMACSHA256), \"HMAC-SHA-256 KAT\");",
+      "parentUuid": "3eac85fc_57f24c66",
       "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
