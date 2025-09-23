@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6271e0c1_dc420396",
+        "filename": "crypto/fipsmodule/hmac/hmac.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-23T13:29:08Z",
+      "side": 1,
+      "message": "Sure, but in HKDF_Expand it\u0027s call with out_len \u003d\u003d NULL\n https://github.com/google/boringssl/blob/a135fe1fad70e4f87b38b0adebd44d93da7eb173/crypto/fipsmodule/hkdf/hkdf.cc.inc#L92",
+      "parentUuid": "0d47de06_55e131b8",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3eac85fc_57f24c66",
         "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
         "patchSetId": 1
