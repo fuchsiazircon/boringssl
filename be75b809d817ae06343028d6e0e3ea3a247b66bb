@@ -88,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d57f65d_b8e16c75",
+        "filename": "crypto/fipsmodule/hmac/hmac.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-23T16:03:08Z",
+      "side": 1,
+      "message": "That\u0027s a good point! Indeed, looking around it\u0027s not true in the ecosystem that the output pointer is non-null. So we should update the documentation, but this specific change looks good.",
+      "parentUuid": "6271e0c1_dc420396",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eac85fc_57f24c66",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "If u wanna, I can add checking to return, instead initialize output_len\nf.e.\n\nreturn NULL !\u003d HMAC(EVP_sha256(), kInput, sizeof(kInput), kInput, sizeof(kInput), output, \u0026output_len) \u0026\u0026 \noutput_len \u003d\u003d sizeof(kPlaintextHMACSHA256) \u0026\u0026\nBORINGSSL_check_test(kPlaintextHMACSHA256, output,                              sizeof(kPlaintextHMACSHA256), \"HMAC-SHA-256 KAT\");",
       "parentUuid": "3eac85fc_57f24c66",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8809fe3_024a11d4",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-23T16:03:08Z",
+      "side": 1,
+      "message": "That looks good, thank you.",
+      "parentUuid": "cac03a5f_facb0faa",
       "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
