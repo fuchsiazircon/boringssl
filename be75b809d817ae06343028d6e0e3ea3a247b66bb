@@ -16,6 +16,23 @@
       "message": "Unintialized variable output_len \nIf in HMAC functions return error, it can be UB, cause output_len comparing with sizeof(kPlaintextHMACSHA256)",
       "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fb4c41_6a707d80",
+        "filename": "crypto/fipsmodule/hmac/hmac.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-23T11:35:06Z",
+      "side": 1,
+      "message": "If out_len nullptr then in 171 we have Dereference of null pointer",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
