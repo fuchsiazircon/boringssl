@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "febc1a40_b4979d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-23T11:33:25Z",
+      "side": 1,
+      "message": "Unintialized variable output_len \nIf in HMAC functions return error, it can be UB, cause output_len comparing with sizeof(kPlaintextHMACSHA256)",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
