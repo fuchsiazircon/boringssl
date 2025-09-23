@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21137c3f_f1bf580f",
+        "filename": "crypto/fipsmodule/bn/montgomery_inv.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-09-23T20:53:09Z",
+      "side": 1,
+      "message": "nit: wrong function name",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b25f3c73_ad1156cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/fipsmodule/bn/montgomery_inv.cc.inc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "// bn_neg_inv_mod_u64 calculates -1/n mod 2^64. |n| must be odd.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bb73786121488f9c1b92ee522a5b91396b22f99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
