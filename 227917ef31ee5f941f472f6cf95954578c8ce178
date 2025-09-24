@@ -16,6 +16,24 @@
       "message": "LGTM. I\u0027ll do a comment update in a separate CL. Due to rules, David would also have to approve this change.",
       "revId": "227917ef31ee5f941f472f6cf95954578c8ce178",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3067a2_234b1f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-24T19:21:07Z",
+      "side": 1,
+      "message": "Sure, thx",
+      "parentUuid": "93b16c35_57b92e67",
+      "revId": "227917ef31ee5f941f472f6cf95954578c8ce178",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
