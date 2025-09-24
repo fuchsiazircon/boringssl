@@ -157,6 +157,24 @@
       "parentUuid": "cac03a5f_facb0faa",
       "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050bfaa7_f6e4aabe",
+        "filename": "crypto/fipsmodule/self_check/self_check.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-09-24T08:05:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8809fe3_024a11d4",
+      "revId": "be75b809d817ae06343028d6e0e3ea3a247b66bb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
