@@ -70,6 +70,30 @@
       },
       "revId": "8a36113411bc103624a24c3e156c2304b7425893",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56be202d_fbd1663a",
+        "filename": "crypto/asn1/asn1_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-25T15:35:56Z",
+      "side": 1,
+      "message": "Oh. The \"buggy\" behavior doesn\u0027t omit those bytes. It also includes an OCTET STRING wrapper. It\u0027s weird.",
+      "parentUuid": "03b05ea3_cc19173a",
+      "range": {
+        "startLine": 2102,
+        "startChar": 23,
+        "endLine": 2102,
+        "endChar": 32
+      },
+      "revId": "8a36113411bc103624a24c3e156c2304b7425893",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
