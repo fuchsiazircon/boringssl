@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5137f2ed_c1262db5",
+        "filename": "util/fipstools/acvp/entropy_modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-25T19:36:44Z",
+      "side": 1,
+      "message": "Hmm, if we simultaneously link `libcrypto` and also `#include` this file, I thin we get duplicate symbols and an ODR violation.\n\nWe could wrap it in another namespace maybe, or export them for testing?",
+      "revId": "5fed9cc95931f157789d5b745503d7ec1105d4ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
