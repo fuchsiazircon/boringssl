@@ -16,6 +16,24 @@
       "message": "Hmm, if we simultaneously link `libcrypto` and also `#include` this file, I thin we get duplicate symbols and an ODR violation.\n\nWe could wrap it in another namespace maybe, or export them for testing?",
       "revId": "5fed9cc95931f157789d5b745503d7ec1105d4ad",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c349ad_2662d2c1",
+        "filename": "util/fipstools/acvp/entropy_modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-25T22:42:27Z",
+      "side": 1,
+      "message": "But the whole of sha512.cc.inc is in a `namespace {`. Doesn\u0027t that allow multiple inclusion?",
+      "parentUuid": "5137f2ed_c1262db5",
+      "revId": "5fed9cc95931f157789d5b745503d7ec1105d4ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
