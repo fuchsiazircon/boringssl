@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744b43f1_c2f0e778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T19:30:14Z",
+      "side": 1,
+      "message": "Worth having David take a look for HPKE stuff.",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff8f268_066e185a",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T19:30:14Z",
+      "side": 1,
+      "message": "nit: 80 chars. (Can run `clang-format -i` from within the repo and it should do the right thing.)",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f92fe0a_fa033ee3",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T19:30:14Z",
+      "side": 1,
+      "message": "Potentially `OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);`, but there might be reasons that you\u0027re aware of that you don\u0027t want to.",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5a76d7_17a87c8d",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T19:30:14Z",
+      "side": 1,
+      "message": "`// The public ML-KEM interface doesn\u0027t support providing the encap entropy so the BCM function is used here.`",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ea40b4_b568dffd",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T19:30:14Z",
+      "side": 1,
+      "message": "This `CBS` isn\u0027t actually used.",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
