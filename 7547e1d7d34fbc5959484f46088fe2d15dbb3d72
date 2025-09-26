@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5192b1ef_5bd31e64",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T18:27:54Z",
+      "side": 1,
+      "message": "ideally these would be defined as expressions. E.g. using `MLKEM_SEED_LEN` for the private key length.",
+      "revId": "7547e1d7d34fbc5959484f46088fe2d15dbb3d72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d18f085_6aa40c43",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T18:27:54Z",
+      "side": 1,
+      "message": "static_assert that `key-\u003epublic_key` is large enough.",
+      "revId": "7547e1d7d34fbc5959484f46088fe2d15dbb3d72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95e3882_1e59a3a5",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T18:27:54Z",
+      "side": 1,
+      "message": "static_assert that `key-\u003eprivate_key` is large enough. (Because I\u0027m not sure that it is.) You would need to switch to using a constant rather than `priv_key_len` for this, and thus depend on the fact that `MLKEM768_private_key_from_seed` is strict about the length. (Which I think it is, but check.)",
+      "revId": "7547e1d7d34fbc5959484f46088fe2d15dbb3d72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0abbff2_2c31a14c",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T18:27:54Z",
+      "side": 1,
+      "message": "static_assert that `key-\u003eprivate_key` and `key-\u003epublic_key` are large enough and write directly into them rather than bouncing via stack buffers.",
+      "revId": "7547e1d7d34fbc5959484f46088fe2d15dbb3d72",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
