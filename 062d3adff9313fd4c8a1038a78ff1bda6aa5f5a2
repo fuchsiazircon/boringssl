@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004c3283_1f499a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-26T15:50:07Z",
+      "side": 1,
+      "message": "This is internal API and thus there would have to be an internal need to carry this, but I don\u0027t know what that need is. The CL description should include the motivation for the change.",
+      "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
