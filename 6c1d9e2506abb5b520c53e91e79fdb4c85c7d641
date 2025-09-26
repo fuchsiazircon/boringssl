@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d95bc23_1416e3dc",
+        "filename": "crypto/x509/x509_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9190,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-26T15:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da7ef42_eba2d58d",
+      "range": {
+        "startLine": 9190,
+        "startChar": 0,
+        "endLine": 9190,
+        "endChar": 0
+      },
+      "revId": "6c1d9e2506abb5b520c53e91e79fdb4c85c7d641",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50051388_318e27b5",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-26T14:20:41Z",
       "side": 1,
       "message": "Please fix this WARNING reported by ClangTidy: check: bugprone-argument-comment\n\nargument name \u0027out_param_type\u0027 in comment does...\n\ncheck: bugprone-argument-comment\n\nargument name \u0027out_param_type\u0027 in comment does not match parameter name \u0027out_param_value\u0027 (https://clang.llvm.org/extra/clang-tidy/checks/bugprone/argument-comment.html)\n\n(Note: You can add `Skip-Clang-Tidy-Checks: bugprone-argument-comment` footer to the CL description to skip the check)\n\n(Lint observed on `android-clang-tidy-rel` and `linux-clang-tidy-rel`)",
+      "range": {
+        "startLine": 9199,
+        "startChar": 0,
+        "endLine": 9199,
+        "endChar": 0
+      },
+      "revId": "6c1d9e2506abb5b520c53e91e79fdb4c85c7d641",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df570c3c_dee32956",
+        "filename": "crypto/x509/x509_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9199,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-26T15:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50051388_318e27b5",
       "range": {
         "startLine": 9199,
         "startChar": 0,
