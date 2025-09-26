@@ -34,6 +34,24 @@
       "parentUuid": "5137f2ed_c1262db5",
       "revId": "5fed9cc95931f157789d5b745503d7ec1105d4ad",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79413c9_742dcc2c",
+        "filename": "util/fipstools/acvp/entropy_modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-26T00:07:21Z",
+      "side": 1,
+      "message": "Oh, I missed that! I agree that\u0027s fine then ODR-wise. 😊\n\n(Do we care that we\u0027re not actually calling into the module\u0027s version of the compiled code, but a separately compiled copy of it? I mean, it\u0027s the same source code...)",
+      "parentUuid": "75c349ad_2662d2c1",
+      "revId": "5fed9cc95931f157789d5b745503d7ec1105d4ad",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
