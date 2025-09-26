@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb409ea_774faed9",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-09-26T19:41:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9ff8f268_066e185a",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f92fe0a_fa033ee3",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-26T19:30:14Z",
       "side": 1,
       "message": "Potentially `OPENSSL_PUT_ERROR(EVP, EVP_R_DECODE_ERROR);`, but there might be reasons that you\u0027re aware of that you don\u0027t want to.",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7dcc16_b6c26908",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-09-26T19:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f92fe0a_fa033ee3",
       "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -69,6 +105,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8def596e_0eda72bf",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-09-26T19:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5a76d7_17a87c8d",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ea40b4_b568dffd",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-09-26T19:30:14Z",
       "side": 1,
       "message": "This `CBS` isn\u0027t actually used.",
+      "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adeacd1_fabd2688",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-09-26T19:41:44Z",
+      "side": 1,
+      "message": "Oops! Removed! Thanks!",
+      "parentUuid": "e5ea40b4_b568dffd",
       "revId": "fd09d67304cf7bfc7fa4d4326554df6a9ba8f71e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
