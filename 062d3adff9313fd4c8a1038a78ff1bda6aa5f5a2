@@ -16,6 +16,24 @@
       "message": "This is internal API and thus there would have to be an internal need to carry this, but I don\u0027t know what that need is. The CL description should include the motivation for the change.",
       "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65caac67_0240112e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4194849
+      },
+      "writtenOn": "2025-09-27T07:53:06Z",
+      "side": 1,
+      "message": "Thank you for your comment. As you said, there is not internal need to use my API. Issue #383778231 mentioned that \"SPAKE2+ could use this API, and get a small speed-up.\" Couldn\u0027t this be a reason?",
+      "parentUuid": "004c3283_1f499a2b",
+      "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
