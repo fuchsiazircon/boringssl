@@ -34,6 +34,24 @@
       "parentUuid": "004c3283_1f499a2b",
       "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667b817f_8d84852a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-09-29T17:52:56Z",
+      "side": 1,
+      "message": "I\u0027m afraid that I don\u0027t think we\u0027re too worried about the performance of SPAKE2+, at least not enough to carry curve-specific code like this.",
+      "parentUuid": "65caac67_0240112e",
+      "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
