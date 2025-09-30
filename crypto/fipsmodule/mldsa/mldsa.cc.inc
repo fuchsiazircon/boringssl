@@ -288,8 +288,7 @@ uint32_t reduce_once(uint32_t x) {
 uint32_t abs_signed(uint32_t x) {
   // return is_positive(x) ? x : -x;
   // Note: MSVC doesn't like applying the unary minus operator to unsigned types
-  // (warning C4146), so we write the negation as a bitwise not plus one
-  // (assuming two's complement representation).
+  // (warning C4146), so we negate by subtracting from zero.
   return constant_time_select_int(constant_time_lt_w(x, 0x80000000), x, 0u - x);
 }
 
