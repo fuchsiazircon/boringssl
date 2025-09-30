@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef8a07b_2c1fe6e7",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-09-30T16:05:09Z",
+      "side": 1,
+      "message": "Thanks!\n\nOh gosh, this is written goofily in so many ways, from converting `int` to `uint32_t` silently, to commenting something that we already assume throughout the code, to not just selecting on the high bit. We\u0027re also probably losing auto-vectorization from the value barrier.\n\nLet me see if I can improve this code a bit.",
+      "revId": "8fd167d74270350a1088a4188e01e14353049810",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
