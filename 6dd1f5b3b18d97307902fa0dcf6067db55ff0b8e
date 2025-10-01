@@ -58,6 +58,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c5f394_c160c378",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-01T21:01:22Z",
+      "side": 1,
+      "message": "Done. Removed the special case for zero-length configured groups.",
+      "parentUuid": "4cf7363f_c5ca1c3f",
+      "range": {
+        "startLine": 2682,
+        "startChar": 0,
+        "endLine": 2688,
+        "endChar": 8
+      },
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1297b54c_126527c1",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-10-01T17:04:39Z",
       "side": 1,
       "message": "We... really should change this, but so far we\u0027ve believed that `malloc` can fail and that we\u0027re responsible for handling this. `std::set` will internally `malloc` but throw `std::bad_alloc`, which we don\u0027t catch. So I think we technically can\u0027t use `std::set` in here yet. (This is dumb and we should flip this...)\n\nThat said, given that the number of groups is 4, I\u0027m not sure we want `std::set` anyway. `std::find` inside the supported group list is probably more efficient anyway. (Maybe we should have a `bssl::FlatSet` and `bssl::FlatMap` or something. There\u0027s some other code that also wants it. Orrrr we could finally stop believing in fallible mallocs.)\n\n(I think another comment below will also mean we only need to do this lookup once.)",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449c6dd6_7a156870",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-01T21:01:22Z",
+      "side": 1,
+      "message": "Done. (Should we have a presubmit or some other way of enforcing that we don\u0027t use std::set?)",
+      "parentUuid": "1297b54c_126527c1",
       "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -127,6 +169,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239d9b1d_848d8a26",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-01T21:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26a0f65_a650ff85",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbcdc066_09d0fb65",
@@ -144,6 +204,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338997be_93fbfd71",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-01T21:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbcdc066_09d0fb65",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4a48d2_0f9cb43a",
@@ -157,6 +235,24 @@
       "writtenOn": "2025-10-01T17:04:39Z",
       "side": 1,
       "message": "Aha. I suspect if we wrote this test in `runner`, it would have flagged the HRR bug. ;-)\n\nI might suggest porting these tests to runner. I think we have the tools for that? For the loops, we can just write a little for loop in Go with a custom struct and all.",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5796fbe0_2b40da17",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-01T21:01:22Z",
+      "side": 1,
+      "message": "Removed this special case behavior and updated test",
+      "parentUuid": "bf4a48d2_0f9cb43a",
       "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
