@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9a4a3f2_fa51f2c2",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T17:12:15Z",
+      "side": 1,
+      "message": "Yea, i mean EVP_CIPHER_CTX_key_length\nI\u0027ll think about whether it\u0027s possible to confirm this with a test and how to implement it.",
+      "parentUuid": "c35a1b25_2b9e9e5e",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075128de_5f9740cb",
         "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
         "patchSetId": 2
