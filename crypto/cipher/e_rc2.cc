@@ -311,7 +311,7 @@ static void RC2_set_key(RC2_KEY *key, int len, const uint8_t *data, int bits) {
   }
 
   // expand table
-  d = k[len - 1];
+  d = len == 0 ? 0 : k[len - 1];
   j = 0;
   for (i = len; i < 128; i++, j++) {
     d = key_table[(k[j] + d) & 0xff];

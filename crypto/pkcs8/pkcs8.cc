@@ -82,7 +82,11 @@ int pkcs12_key_gen(const char *pass, size_t pass_len, const uint8_t *salt,
         !pkcs12_encode_password(pass, pass_len, &pass_raw, &pass_raw_len)) {
       goto err;
     }
-
+    // If pass_raw_len == 0 will be division by 0
+    if (pass_raw_len == 0) {
+      goto err;
+    }
+    
     // In the spec, |block_size| is called "v", but measured in bits.
     size_t block_size = EVP_MD_block_size(md);
 
