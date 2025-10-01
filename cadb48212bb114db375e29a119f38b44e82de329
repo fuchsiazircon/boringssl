@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff613834_ad56f698",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-01T16:31:51Z",
+      "side": 1,
+      "message": "This is a static function so all calls are internal and, in that context, we know that `len` is either 5 or 16. Even if we wanted to ignore that, one would also have to worry about it being negative. What about an `assert` near the top of the function like `assert(len \u003e\u003d 1);`?",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075128de_5f9740cb",
         "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
         "patchSetId": 2
@@ -64,6 +81,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6073186e_b5de8798",
+        "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-01T16:31:51Z",
+      "side": 1,
+      "message": "I suspect that this is also impossible, but this condition is already assert-like, so seems reasonable to add here.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937b78e4_73d641c5",
@@ -77,6 +111,23 @@
       "writtenOn": "2025-10-01T16:25:07Z",
       "side": 1,
       "message": "It will not. When `pass_raw_len` is zero, `P_len` is also zero. In fact, this change breaks the `PKCS8Test.DecryptNull` test.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c029624_45aa3a2e",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-01T16:31:51Z",
+      "side": 1,
+      "message": "`pkcs12_encode_password` never succeeds with `pass_raw_len \u003d\u003d 0` because it appends a UCS-2 NUL sequence. But one could do:\n\n```\n// pkcs12_encode_password always produces non-empty output if successful.\nassert(pass_raw_len \u003e 0);\n```",
       "revId": "cadb48212bb114db375e29a119f38b44e82de329",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
