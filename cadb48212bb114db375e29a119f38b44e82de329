@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3edc807_dc9daff3",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T17:04:17Z",
+      "side": 1,
+      "message": "From doc for EVP_CIPHER_CTX_set_key_length, this, function can return 0 if cipher not configured",
+      "parentUuid": "85e53048_ca7abeff",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075128de_5f9740cb",
         "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
         "patchSetId": 2
@@ -111,6 +129,24 @@
       "writtenOn": "2025-10-01T16:25:07Z",
       "side": 1,
       "message": "It will not. When `pass_raw_len` is zero, `P_len` is also zero. In fact, this change breaks the `PKCS8Test.DecryptNull` test.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd66bb0_3691f004",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T17:04:17Z",
+      "side": 1,
+      "message": "Ok, i remove this change",
+      "parentUuid": "937b78e4_73d641c5",
       "revId": "cadb48212bb114db375e29a119f38b44e82de329",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
