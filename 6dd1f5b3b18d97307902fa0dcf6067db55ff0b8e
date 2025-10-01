@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd1201b_53bbbdbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "Sorry, missed this in my inbox.",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf7363f_c5ca1c3f",
+        "filename": "include/openssl/ssl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2688,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "If you configured zero key shares, it will also override this, right? Perhaps:\n\n\n\n\n```suggestion\n// on |ssl|\u0027s local preferences and |server_groups|. If it predicts a group, it\n// will then send an initial ClientHello with key_share extension containing\n// only this prediction. In this case, the prediction will any configuration\n// from |SSL_set1_client_key_shares|. This is a convenience function so that\n// callers do not need to process the server preference list themselves.\n```\n\nEdit: Oh, I see. The CL makes a zero-length list take precedent over this... should it? The caller can always just not pass this in. (Seems tidier to just not have special cases in the API.)",
+      "range": {
+        "startLine": 2682,
+        "startChar": 0,
+        "endLine": 2688,
+        "endChar": 8
+      },
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1297b54c_126527c1",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "We... really should change this, but so far we\u0027ve believed that `malloc` can fail and that we\u0027re responsible for handling this. `std::set` will internally `malloc` but throw `std::bad_alloc`, which we don\u0027t catch. So I think we technically can\u0027t use `std::set` in here yet. (This is dumb and we should flip this...)\n\nThat said, given that the number of groups is 4, I\u0027m not sure we want `std::set` anyway. `std::find` inside the supported group list is probably more efficient anyway. (Maybe we should have a `bssl::FlatSet` and `bssl::FlatMap` or something. There\u0027s some other code that also wants it. Orrrr we could finally stop believing in fallible mallocs.)\n\n(I think another comment below will also mean we only need to do this lookup once.)",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03524838_ca410d8d",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2222,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "I think this actually breaks HRR if you request zero groups. `override_group_id` needs to take precedence over everything else because `override_group_id` is used in the second ClientHello. (Confused how this didn\u0027t break tests. Maybe we\u0027re missing some tests somewhere?)",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26a0f65_a650ff85",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "Hmm. I think we want to use our order, not the server\u0027s order. Consider a server that wants to honor the client order for both MLKEM1024-preferring and MLKEM768-preferring clients. It can\u0027t send both orders, so it has to rely on the client asserting its order.\n\n(I guess right now the plan is for our 768-preferring clients don\u0027t offer 1024 at all, but in case we end up needing to offer it as a non-preferred curve later.)",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcdc066_09d0fb65",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "Think we don\u0027t actually need the parens here.",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4a48d2_0f9cb43a",
+        "filename": "ssl/ssl_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:04:39Z",
+      "side": 1,
+      "message": "Aha. I suspect if we wrote this test in `runner`, it would have flagged the HRR bug. ;-)\n\nI might suggest porting these tests to runner. I think we have the tools for that? For the loops, we can just write a little for loop in Go with a custom struct and all.",
+      "revId": "6dd1f5b3b18d97307902fa0dcf6067db55ff0b8e",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
