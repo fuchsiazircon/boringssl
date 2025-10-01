@@ -53,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "090e4b81_b7f999c9",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T15:56:27Z",
+      "side": 1,
+      "message": "Seems fine. One thing I find helpful is the `-json` flag to `bssl speed` and the ` util/compare_benchmarks.go` tool. (Maybe https://github.com/google/benchmark has something better?) Sometimes higher values passed to `-timeout` can also give something more stable.\n\nActually it looks like open was sometimes faster and sometimes slower? Not sure. Anyway, for these ciphers it should be fine at this point.",
+      "parentUuid": "8ab7d169_e6c4ddcc",
+      "revId": "cad16a6f36d6b2c758b43479f4cdd88354e01822",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bd78640_ecf62739",

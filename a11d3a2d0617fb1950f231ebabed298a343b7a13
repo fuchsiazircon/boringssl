@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68aab039_c7fab0e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T15:56:27Z",
+      "side": 1,
+      "message": "Sorry, this got buried in my inbox.",
+      "revId": "a11d3a2d0617fb1950f231ebabed298a343b7a13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d571de03_b337fe86",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T15:56:27Z",
+      "side": 1,
+      "message": "Style nit: 80 chars\n\n```suggestion\n    // The value barrier on |(in_len - 1 - i)| isn\u0027t needed to enforce\n    // constant-time. It is just there to prevent a false positive in\n    // constant-time checks by valgrind.\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 88
+      },
+      "revId": "a11d3a2d0617fb1950f231ebabed298a343b7a13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
