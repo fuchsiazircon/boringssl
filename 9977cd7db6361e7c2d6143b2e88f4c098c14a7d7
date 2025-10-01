@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01919d8_2ed4c2ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-10-01T18:11:07Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "9977cd7db6361e7c2d6143b2e88f4c098c14a7d7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61b05a1_3b002666",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-10-01T18:11:07Z",
+      "side": 1,
+      "message": "Why MLDSA and not MLKEM?",
+      "range": {
+        "startLine": 861,
+        "startChar": 26,
+        "endLine": 861,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5cd985ba_ad7312c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/hpke/hpke.cc",
+              "range": {
+                "startLine": 861,
+                "startChar": 0,
+                "endLine": 862,
+                "endChar": 0
+              },
+              "replacement": "static const EVP_HPKE_KEM kMLKEM \u003d {\n"
+            },
+            {
+              "path": "crypto/hpke/hpke.cc",
+              "range": {
+                "startLine": 877,
+                "startChar": 0,
+                "endLine": 879,
+                "endChar": 0
+              },
+              "replacement": "const EVP_HPKE_KEM *EVP_hpke_mlkem768(void) { return \u0026kMLKEM\u003cMLKEM768HPKE\u003e; }\nconst EVP_HPKE_KEM *EVP_hpke_mlkem1024(void) { return \u0026kMLKEM\u003cMLKEM1024HPKE\u003e; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9977cd7db6361e7c2d6143b2e88f4c098c14a7d7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
