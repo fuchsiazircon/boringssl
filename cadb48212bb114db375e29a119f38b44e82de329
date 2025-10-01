@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0435ca1_aab613a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T16:25:07Z",
+      "side": 1,
+      "message": "None of these seem to be bugs. The first two are impossible cases that the static analyzer is unable analyze. The third one is wrong and breaks things.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e53048_ca7abeff",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T16:25:07Z",
+      "side": 1,
+      "message": "I don\u0027t believe it is possible for `len` to be zero here. `EVP_CIPHER_CTX_set_key_length` rejects a zero key length. (Although we should test that...)\n\nAs for what the right behavior is when `len` is zero, I don\u0027t think we can just haphazardly pick zero. Skimming https://www.rfc-editor.org/rfc/rfc2268#section-2, I don\u0027t think that algorithm is well-defined at all when the key has length zero.\n\nThe RFC also says \"The key size is variable, from one byte up to 128 bytes\". So I think the thing to do is one of:\n\n* `BSSL_CHECK(len \u003e 0)` with a comment explaining why it\u0027s safe to assume this\n* Make `RC2_set_key` return success/failure and check for `len \u003d\u003d 0`, with `rc2_init_key` handling the error... even though it\u0027s actually impossible.\n\nAnd either way we should write a test that `EVP_CIPHER_CTX_set_key_length` returns an error for RC2.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075128de_5f9740cb",
+        "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T16:25:07Z",
+      "side": 1,
+      "message": "This is OK to check, but it is actually impossible for `num` to be zero here. A `BN_MONT_CTX` will never have a zero modulus.",
+      "range": {
+        "startLine": 346,
+        "startChar": 63,
+        "endLine": 346,
+        "endChar": 74
+      },
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937b78e4_73d641c5",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T16:25:07Z",
+      "side": 1,
+      "message": "It will not. When `pass_raw_len` is zero, `P_len` is also zero. In fact, this change breaks the `PKCS8Test.DecryptNull` test.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
