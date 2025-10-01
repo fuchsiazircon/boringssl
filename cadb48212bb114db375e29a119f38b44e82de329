@@ -202,6 +202,24 @@
       "parentUuid": "8c029624_45aa3a2e",
       "revId": "cadb48212bb114db375e29a119f38b44e82de329",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79daf8d4_11eb729e",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-01T17:06:47Z",
+      "side": 1,
+      "message": "Oh, right: we never even call it in that case. I guess the point then is that the `% pass_raw_len` below looks questionable. So I guess `assert(pass_raw_len !\u003d 0 || P_len \u003d\u003d 0)` above that loop captures the requirement.",
+      "parentUuid": "274d39de_095f85d8",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
