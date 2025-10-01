@@ -130,6 +130,24 @@
       "message": "`pkcs12_encode_password` never succeeds with `pass_raw_len \u003d\u003d 0` because it appends a UCS-2 NUL sequence. But one could do:\n\n```\n// pkcs12_encode_password always produces non-empty output if successful.\nassert(pass_raw_len \u003e 0);\n```",
       "revId": "cadb48212bb114db375e29a119f38b44e82de329",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274d39de_095f85d8",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T16:38:47Z",
+      "side": 1,
+      "message": "It actually does succeed. We treat `pass \u003d NULL` as wanting an empty password. It\u0027s horrific, but in practice we callers will need to try both forms of the empty password because people sometimes use either. :-(\n\nBut also because it does succeed, this change is wrong.",
+      "parentUuid": "8c029624_45aa3a2e",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
