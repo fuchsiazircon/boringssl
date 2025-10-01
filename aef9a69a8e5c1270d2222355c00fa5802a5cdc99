@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcdc91aa_a4b5ac87",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T15:27:27Z",
+      "side": 1,
+      "message": "Clangsa bug\nOut of bound access to memory preceding the field \u0027data\u0027 when len \u003d\u003d 0",
+      "revId": "aef9a69a8e5c1270d2222355c00fa5802a5cdc99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf9e232_1c0fa17f",
+        "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T15:27:27Z",
+      "side": 1,
+      "message": "Clangsa: \nThe left operand of \u0027\u003e\u003d\u0027 is a garbage value if num \u003d\u003d 0",
+      "revId": "aef9a69a8e5c1270d2222355c00fa5802a5cdc99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0136692_ad0cdf15",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-01T15:27:27Z",
+      "side": 1,
+      "message": "Clangsa: Division by zero",
+      "revId": "aef9a69a8e5c1270d2222355c00fa5802a5cdc99",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
