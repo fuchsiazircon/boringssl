@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c35a1b25_2b9e9e5e",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-01T17:06:20Z",
+      "side": 1,
+      "message": "Do you mean `EVP_CIPHER_CTX_key_length`? If the cipher is not configured, this will not be called at all, so that case is not relevant here.\n\nWe generally expect bugs to come with regression tests. So while static analyzers can be useful to flag bugs, it\u0027s best to try to write a test first. That will both meet our expectations around a bugfix and confirm whether the bug exists.",
+      "parentUuid": "f3edc807_dc9daff3",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075128de_5f9740cb",
         "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
         "patchSetId": 2
