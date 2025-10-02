@@ -16,6 +16,24 @@
       "message": "Thanks!\n\nOh gosh, this is written goofily in so many ways, from converting `int` to `uint32_t` silently, to commenting something that we already assume throughout the code, to not just selecting on the high bit. We\u0027re also probably losing auto-vectorization from the value barrier.\n\nLet me see if I can improve this code a bit.",
       "revId": "8fd167d74270350a1088a4188e01e14353049810",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49d7849_c4dfbddc",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-02T18:47:45Z",
+      "side": 1,
+      "message": "Done in https://boringssl.googlesource.com/boringssl/+/21544c52bb7e46bfb77c6e8d8273395af2ea3318",
+      "parentUuid": "2ef8a07b_2c1fe6e7",
+      "revId": "8fd167d74270350a1088a4188e01e14353049810",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
