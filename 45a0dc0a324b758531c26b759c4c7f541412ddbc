@@ -33,6 +33,24 @@
       "message": "```suggestion\n        selected_key_shares.emplace(\u0026*found_it, 1u);\n```\n\nI think this is currently relying on `bssl::Span::iterator` being a pointer.\n\nAlternatively, we could do the thing you previously did and write the for loop as \n\n```\n for (const uint16_t \u0026supported_group : supported_group_list) {\n```\n\nAnd then `emplace(\u0026supported_group, 1)` instead. Then you also don\u0027t need to save `found_it` anywhere. (And then we could even make a `bssl::Contains` helper because the `std::find` thing is a bit wordy.)",
       "revId": "45a0dc0a324b758531c26b759c4c7f541412ddbc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8c13de_a6c346a3",
+        "filename": "ssl/extensions.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-02T18:41:41Z",
+      "side": 1,
+      "message": "Done. I went with your second suggestion (not saving found_it seems cleaner).",
+      "parentUuid": "f8c395b2_da5230a0",
+      "revId": "45a0dc0a324b758531c26b759c4c7f541412ddbc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
