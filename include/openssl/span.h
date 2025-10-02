@@ -168,6 +168,12 @@ class Span : public internal::SpanStorage<T, N> {
   // NOLINTNEXTLINE(google-explicit-constructor): same as std::span.
   constexpr Span(T (&array)[NA]) : internal::SpanStorage<T, N>(array, NA) {}
 
+  template <size_t NA,
+            typename = std::enable_if_t<N == NA || N == dynamic_extent>>
+  // NOLINTNEXTLINE(google-explicit-constructor): same as std::span.
+  constexpr Span(std::array<T, NA> &array)
+      : internal::SpanStorage<T, N>(array.data(), NA) {}
+
   template <
       size_t NA, typename U,
       typename = std::enable_if_t<std::is_convertible_v<U (*)[], T (*)[]>>,
@@ -345,6 +351,11 @@ constexpr auto MakeConstSpan(const C &c)
 template <typename T, size_t size>
 constexpr Span<const T, size> MakeConstSpan(T (&array)[size]) {
   return array;
+}
+
+template <typename T, size_t size>
+constexpr Span<const T, size> MakeConstSpan(const std::array<T, size> &array) {
+  return Span<const T, size>(array);
 }
 
 inline Span<const uint8_t> StringAsBytes(std::string_view s) {
