@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d0e90b_08b12d74",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-03T16:52:46Z",
+      "side": 1,
+      "message": "Wrap in anonymous namespace otherwise these\u0027ll emit exported symbols.",
+      "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00500aa_fe2c64aa",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-03T16:52:46Z",
+      "side": 1,
+      "message": "I cannot say I\u0027m a fan of these massive templates, but eh. I\u0027ll make sure our EVP interface can handle this. Not thrilled about needing an external_entropy option in the API, but probably warranted. I\u0027ll name it for_testing or something.",
+      "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65395fd_08d1b0d1",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-03T16:52:46Z",
+      "side": 1,
+      "message": "Optional: Looks like this only fails based on `enc_len` anyway. We can remove the check at line 815 and just have this return `EVP_R_DECODE_ERROR`.",
+      "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
