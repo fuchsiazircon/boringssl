@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8460458_b3bc29f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-03T14:20:25Z",
+      "side": 1,
+      "message": "Upd commit message, only for one case",
+      "parentUuid": "f0435ca1_aab613a2",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e53048_ca7abeff",
@@ -112,6 +136,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd8c4ec_b5360241",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-03T14:20:25Z",
+      "side": 1,
+      "message": "Remove this point\nI will make a new PR on this file with test, when I can properly test this case.",
+      "parentUuid": "c9a4a3f2_fa51f2c2",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075128de_5f9740cb",
@@ -148,6 +190,30 @@
       "writtenOn": "2025-10-01T16:31:51Z",
       "side": 1,
       "message": "I suspect that this is also impossible, but this condition is already assert-like, so seems reasonable to add here.",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848ef49a_3230e4cb",
+        "filename": "crypto/fipsmodule/bn/exponentiation.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-03T14:20:25Z",
+      "side": 1,
+      "message": "keep this change, so that the analyzer does not swear.",
+      "parentUuid": "075128de_5f9740cb",
+      "range": {
+        "startLine": 346,
+        "startChar": 63,
+        "endLine": 346,
+        "endChar": 74
+      },
       "revId": "cadb48212bb114db375e29a119f38b44e82de329",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
