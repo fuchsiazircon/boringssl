@@ -154,6 +154,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fb3b7c_14454437",
+        "filename": "crypto/cipher/e_rc2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4352610
+      },
+      "writtenOn": "2025-10-06T12:10:32Z",
+      "side": 1,
+      "message": "Now is not actual",
+      "parentUuid": "ff613834_ad56f698",
+      "revId": "cadb48212bb114db375e29a119f38b44e82de329",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075128de_5f9740cb",
