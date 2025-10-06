@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40d1fdf_e70b3467",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-06T18:19:46Z",
+      "side": 0,
+      "message": "Ah whoops. Did not mean to remove these...",
+      "revId": "ff160a8c24551f3887aa96f9467fd27a0a3b049c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
