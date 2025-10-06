@@ -70,6 +70,24 @@
       "parentUuid": "667b817f_8d84852a",
       "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6af0bd4_3c6c5fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-06T17:45:54Z",
+      "side": 1,
+      "message": "Ah yeah, I think when I filed that bug, it was mostly a \"meh, I guess we could do this if perf becomes important\" than a burning needed.",
+      "parentUuid": "d4b0161b_8f2bab64",
+      "revId": "062d3adff9313fd4c8a1038a78ff1bda6aa5f5a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
