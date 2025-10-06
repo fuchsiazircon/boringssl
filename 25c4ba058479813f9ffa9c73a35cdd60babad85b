@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99261bba_d20e9d25",
+        "filename": "include/openssl/ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-06T21:18:10Z",
+      "side": 1,
+      "message": "This isn\u0027t quite what I meant from the email.\n\nThis seems to copy-paste the documentation from `hash_to_curve`, rather than account for the different security properties here. It also means we now have two lists of variants to update (neither of which were updated here).\n\nGiven that the section-level text is just about domain separation, which applies equally to both, let\u0027s revert the change to split them into separate sections. Instead, add a couple sentences to the newly added sections discussing the weaker properties you get out of them. I see RFC 9380 has some text you can cite, but we also should summarize them here.",
+      "revId": "25c4ba058479813f9ffa9c73a35cdd60babad85b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
