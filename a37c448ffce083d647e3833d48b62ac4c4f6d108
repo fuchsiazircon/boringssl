@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956bf5cb_2c6e0b86",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e095425_c4aa3e99",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d43f83a_f195dd1e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-07T20:46:34Z",
       "side": 1,
       "message": "This buffer only needs to be half as large if we\u0027re only deriving one thing.\n\n```suggestion\n  uint8_t buf[2 * EC_MAX_BYTES];\n```",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e56bb8_d9f1eedb",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d43f83a_f195dd1e",
       "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9638023f_785add65",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c7d996_011f49d2",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 0
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e5b0ed_de9209de",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-10-07T20:46:34Z",
       "side": 1,
       "message": "```suggestion\n  if (EC_GROUP_cmp(group, out-\u003egroup, nullptr) !\u003d 0) {\n```",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14275ec_ac1a096c",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e5b0ed_de9209de",
       "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -98,6 +176,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfacb6fe_a65b3149",
+        "filename": "include/openssl/ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b39065c_b9beb15d",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 60
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bfe5df_b043ad07",
@@ -111,6 +213,30 @@
       "writtenOn": "2025-10-07T20:46:34Z",
       "side": 1,
       "message": "Ditto.\n\n```suggestion\n// suite from RFC 9380. It returns one on success and zero on error.\n//\n// This is a nonuniform encoding from byte strings to points in |group|. That\n// is, the set of possible outputs is only a fraction of the points in |group|,\n// and some points in this set are more likely to be output than others. See\n// also RFC 9380, section 10.4\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 60
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e09697_fd278b2e",
+        "filename": "include/openssl/ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 16471
+      },
+      "writtenOn": "2025-10-07T21:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bfe5df_b043ad07",
       "range": {
         "startLine": 328,
         "startChar": 0,
