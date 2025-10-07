@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e095425_c4aa3e99",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "Style-nit: mind running clang-format over this? We write `Type *x` rather than `Type* x`. Ditto for the other additions.",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d43f83a_f195dd1e",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "This buffer only needs to be half as large if we\u0027re only deriving one thing.\n\n```suggestion\n  uint8_t buf[2 * EC_MAX_BYTES];\n```",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c7d996_011f49d2",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "Existing issue and all (I have to do a clang-tidy pass and fix it automatically), but\n\n```suggestion\n  if (EC_GROUP_cmp(group, out-\u003egroup, nullptr) !\u003d 0) {\n```",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 0
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e5b0ed_de9209de",
+        "filename": "crypto/ec/hash_to_curve.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "```suggestion\n  if (EC_GROUP_cmp(group, out-\u003egroup, nullptr) !\u003d 0) {\n```",
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b39065c_b9beb15d",
+        "filename": "include/openssl/ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "Thanks! Minor wordsmithing:\n\n\n\n```suggestion\n// suite from RFC 9380. It returns one on success and zero on error.\n//\n// This is a nonuniform encoding from byte strings to points in |group|. That\n// is, the set of possible outputs is only a fraction of the points in |group|,\n// and some points in this set are more likely to be output than others. See\n// also RFC 9380, section 10.4\n```",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 60
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bfe5df_b043ad07",
+        "filename": "include/openssl/ec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T20:46:34Z",
+      "side": 1,
+      "message": "Ditto.\n\n```suggestion\n// suite from RFC 9380. It returns one on success and zero on error.\n//\n// This is a nonuniform encoding from byte strings to points in |group|. That\n// is, the set of possible outputs is only a fraction of the points in |group|,\n// and some points in this set are more likely to be output than others. See\n// also RFC 9380, section 10.4\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 60
+      },
+      "revId": "a37c448ffce083d647e3833d48b62ac4c4f6d108",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
