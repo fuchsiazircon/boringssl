@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee90892_42d61143",
+        "filename": "include/openssl/tls1.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-07T02:43:28Z",
+      "side": 1,
+      "message": "(These ones are used all over the place, but the TXT ones seem to be unused.)",
+      "revId": "4bc9556548e0a7e3f1bacc8b6835a61ac3445d1a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
