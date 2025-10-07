@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e00c66b2_05d3057b",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-07T18:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d0e90b_08b12d74",
+      "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c00500aa_fe2c64aa",
         "filename": "crypto/hpke/hpke.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-03T16:52:46Z",
       "side": 1,
       "message": "Optional: Looks like this only fails based on `enc_len` anyway. We can remove the check at line 815 and just have this return `EVP_R_DECODE_ERROR`.",
+      "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188093b3_0bd3cdb3",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-07T18:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c65395fd_08d1b0d1",
       "revId": "053947052d44feea46d446f9b307a91bf340a5ff",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
