@@ -16,6 +16,24 @@
       "message": "Please note: no reviewers have been set on this change, so nobody will look at it. Did you mean to add reviewers?",
       "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8352094b_54cbfa2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11500
+      },
+      "writtenOn": "2025-10-08T06:20:46Z",
+      "side": 1,
+      "message": "I was going to check on the list first to see if was wanted/acceptable.  It [sounds like](https://groups.google.com/a/google.com/g/boringssl/c/HSVLIg2-bRM/m/BwYyEjjoAwAJ) there might be some reworking of the underlying ML-DSA APIs incoming, so this should probably wait for that.",
+      "parentUuid": "169b27d4_a3a731e4",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
