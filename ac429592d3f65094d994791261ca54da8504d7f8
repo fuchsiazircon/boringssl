@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b99f209_5f2dec3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-08T21:27:55Z",
+      "side": 1,
+      "message": "Landing this does mean that, before we can add SPKI and PKCS8 support to Rust, we\u0027ll have to add full external mu to EVP, which I had been treating as a stretch goal, but we can figure something out.\n\nWorst case, if we haven\u0027t done the EVP work yet, and find we have a short timetable on SPKI/PKCS8, we can probably re-export and re-import the seed, put this operation on a small performance penalty, and task Android with staffing work to recover the performance if they care.\n\nSo, yeah, landing this SGTM if we have a concrete need.",
+      "parentUuid": "c4819fad_07c11aff",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4a92056_f84543dd",
         "filename": "rust/bssl-crypto/src/mldsa.rs",
         "patchSetId": 5
