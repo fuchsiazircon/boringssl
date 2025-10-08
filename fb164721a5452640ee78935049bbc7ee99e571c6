@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fccfa2_6edbeb9a",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-08T18:03:46Z",
+      "side": 0,
+      "message": "This is never used in the public API, since we\u0027re based on seeds.",
+      "revId": "fb164721a5452640ee78935049bbc7ee99e571c6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

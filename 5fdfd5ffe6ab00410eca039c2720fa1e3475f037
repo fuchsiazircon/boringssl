@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90a9608_15495954",
+        "filename": "crypto/hpke/hpke.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-08T18:03:46Z",
+      "side": 1,
+      "message": "Maybe we should just make this public...",
+      "range": {
+        "startLine": 841,
+        "startChar": 41,
+        "endLine": 841,
+        "endChar": 76
+      },
+      "revId": "5fdfd5ffe6ab00410eca039c2720fa1e3475f037",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
