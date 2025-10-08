@@ -34,6 +34,40 @@
       "parentUuid": "169b27d4_a3a731e4",
       "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4819fad_07c11aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-08T18:03:34Z",
+      "side": 1,
+      "message": "+David: I saw the next CL initially. Exposing external-mu is possible, and I think this interface shouldn\u0027t have a problem with moving to EVP in the future if we wish.\n\ndrysdale: do you have a concrete need for this? Are you going to need it for other sizes too?",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a92056_f84543dd",
+        "filename": "rust/bssl-crypto/src/mldsa.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-08T18:03:34Z",
+      "side": 1,
+      "message": "if `std` is available, should this have an io.Write impl?\n\n(i.e. `#[cfg(feature \u003d \"std\")]\nimpl std::io::Write for Prehash65 {`)",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
