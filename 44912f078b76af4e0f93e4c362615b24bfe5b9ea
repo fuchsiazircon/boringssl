@@ -16,6 +16,24 @@
       "message": "+David: this one seems like a more obvious thing to support since it\u0027s just a copy-paste of existing stuff.",
       "revId": "44912f078b76af4e0f93e4c362615b24bfe5b9ea",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f65d06_5910431d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-08T21:28:47Z",
+      "side": 1,
+      "message": "Didn\u0027t look too carefully (happy to defer to your review) but SGTM.",
+      "parentUuid": "77423dbb_b2b0363b",
+      "revId": "44912f078b76af4e0f93e4c362615b24bfe5b9ea",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
