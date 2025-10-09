@@ -39,6 +39,30 @@
       },
       "revId": "a11d3a2d0617fb1950f231ebabed298a343b7a13",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bfe200_4fda02b2",
+        "filename": "crypto/cipher/tls_cbc.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3938599
+      },
+      "writtenOn": "2025-10-09T12:31:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d571de03_b337fe86",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 88
+      },
+      "revId": "a11d3a2d0617fb1950f231ebabed298a343b7a13",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
