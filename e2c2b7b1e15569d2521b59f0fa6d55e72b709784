@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8184e4_753cd47c",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "nit: should we just expect that it\u0027s sha256 and use std::array\u003cuint8_t, SHA256_DIGEST_LENGTH\u003e ?",
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06849b8_6463c7ca",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "nit: MTCAnchor to better match the draft naming?",
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b44c5b_02a8fe57",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "I think it would be better to take the log_id and synthesize the X.509 Name",
+      "range": {
+        "startLine": 148,
+        "startChar": 32,
+        "endLine": 148,
+        "endChar": 38
+      },
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab504fc_f6f78f36",
+        "filename": "pki/trust_store_in_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "I wonder if we should use shared_ptr for MTCIssuer? \n\nI think the trusted subtrees will be a non-negligible amount of memory, and we\u0027ll otherwise need to create a separate copy for each instance of the trust store that is created. (or I suppose an alternate approach would be to make the TrustStore shared, either directly or by holding it in a refptr on the chrome side and then only creating a new one when it changes, instead of making a new instance for each verifier - that might actually be the best approach, not sure if there is something I\u0027m forgetting for why we don\u0027t already do that..)",
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d9cba2_c65d1f83",
+        "filename": "pki/trust_store_in_memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "unlike `entries_`, these are implicitly trusted, so naming and comment should reflect that. Something like `trusted_mtc_anchors_`?",
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2293fb24_97e58491",
+        "filename": "pki/verify.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-10-09T23:35:51Z",
+      "side": 1,
+      "message": "(things that were mentioned during the meeting, but repeating here for posterity.)\n\n* Skipping the path builder means trust settings on the leaf aren\u0027t working. It\u0027s possible to directly trust or distrust the leaf but this skips the code that handles that.\n\n* The chrome side calls it through the PathBuilder API and also uses the delegate CheckPathAfterVerification which is called from the path builder, so we need some answer to the how does chrome use it question...",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 46
+      },
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
