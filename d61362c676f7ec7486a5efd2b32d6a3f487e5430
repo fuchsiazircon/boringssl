@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87848f65_9f2fb21b",
+        "filename": "crypto/x509/x_crl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-09T17:51:59Z",
+      "side": 1,
+      "message": "I think we can keep this part of the change and just let it through on certs. They don\u0027t seem to have problems with CRLs.",
+      "revId": "d61362c676f7ec7486a5efd2b32d6a3f487e5430",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
