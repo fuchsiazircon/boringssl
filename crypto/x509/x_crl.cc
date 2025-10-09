@@ -85,12 +85,9 @@ static int crl_parse_entry_extensions(X509_CRL *crl) {
       return 0;
     }
 
+    // TODO(crbug.com/442221114): Reject empty extensions lists.
     // Extensions is a SEQUENCE SIZE (1..MAX), so it cannot be empty. An empty
     // extensions list is encoded by omitting the OPTIONAL field.
-    if (exts != nullptr && sk_X509_EXTENSION_num(exts) == 0) {
-      OPENSSL_PUT_ERROR(ASN1, ASN1_R_DECODE_ERROR);
-      return 0;
-    }
 
     int crit;
     ASN1_ENUMERATED *reason = reinterpret_cast<ASN1_ENUMERATED *>(
@@ -153,13 +150,9 @@ static int crl_cb(int operation, ASN1_VALUE **pval, const ASN1_ITEM *it,
         return 0;
       }
 
+      // TODO(crbug.com/442221114): Reject empty extensions lists.
       // Extensions is a SEQUENCE SIZE (1..MAX), so it cannot be empty. An empty
       // extensions list is encoded by omitting the OPTIONAL field.
-      if (crl->crl->extensions != nullptr &&
-          sk_X509_EXTENSION_num(crl->crl->extensions) == 0) {
-        OPENSSL_PUT_ERROR(ASN1, ASN1_R_DECODE_ERROR);
-        return 0;
-      }
 
       if (!X509_CRL_digest(crl, EVP_sha256(), crl->crl_hash, NULL)) {
         return 0;
