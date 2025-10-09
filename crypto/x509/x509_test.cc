@@ -3912,8 +3912,10 @@ zspWN+WBRAAKZDQ/zJEI0H8pTTYAsw1lgD0MdKQ71SkNL1l3X3BiUS9Q98UV5A==
 
 // Test that the library rejects empty extension lists in CRLs.
 TEST(X509Test, EmptyCRLExtensions) {
-  EXPECT_FALSE(CRLFromPEM(kCRLEmptyExtensionPEM));
-  EXPECT_FALSE(CRLFromPEM(kCRLEmptyEntryExtensionPEM));
+  // TODO(crbug.com/442221114): Both of these CRLs with empty extension lists
+  // should be rejected, but for now we accept them.
+  EXPECT_TRUE(CRLFromPEM(kCRLEmptyExtensionPEM));
+  EXPECT_TRUE(CRLFromPEM(kCRLEmptyEntryExtensionPEM));
 }
 
 // Unlike upstream OpenSSL, we require a non-null store in
@@ -8977,6 +8979,9 @@ TEST(X509Test, VerifyUnusualTBSCert) {
       // A FALSE critical bit is encoded instead of omitted as DEFAULT.
       // TODO(crbug.com/442221114): The parser should reject this.
       "crypto/x509/test/unusual_tbs_critical_false_not_omitted.pem",
+      // Empty extension instead of omitting the entire field.
+      // TODO(crbug.com/442221114): The parser should reject this.
+      "crypto/x509/test/unusual_tbs_empty_extension_not_omitted.pem",
       // ecdsa-with-SHA256 AlgorithmIdentifier parameters are NULL instead of
       // omitted. We accept this due to b/167375496.
       "crypto/x509/test/unusual_tbs_null_sigalg_param.pem",
@@ -9000,8 +9005,6 @@ TEST(X509Test, VerifyUnusualTBSCert) {
   // The following inputs were once accepted, and thus preserved in signature
   // verification, but we no longer parse them at all.
   const char *kInvalidPaths[] = {
-      // Empty extension instead of omitting the entire field.
-      "crypto/x509/test/unusual_tbs_empty_extension_not_omitted.pem",
       // A v1 version is explicit encoded instead of omitted as DEFAULT.
       "crypto/x509/test/unusual_tbs_v1_not_omitted.pem",
   };
