@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d549faa3_4f448f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11500
+      },
+      "writtenOn": "2025-10-09T11:32:38Z",
+      "side": 1,
+      "message": "\u003e do you have a concrete need for this? Are you going to need it for other sizes too?\n\nYes, we\u0027re hoping to use this in the Rust reference implementation of Android KeyMint, which runs in secure environments (e.g. TrustZone on Pixel) that can\u0027t/shouldn\u0027t accumulate arbitrary-sized buffers to sign.\n\nAnd we\u0027re aiming to support ML-DSA-65 and ML-DSA-87 (the latter to keep CNSA 2.0 requirements happy) but not ML-DSA-44, hence the follow-up commit.",
+      "parentUuid": "2b99f209_5f2dec3f",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4a92056_f84543dd",
         "filename": "rust/bssl-crypto/src/mldsa.rs",
         "patchSetId": 5
@@ -84,6 +102,24 @@
       "writtenOn": "2025-10-08T18:03:34Z",
       "side": 1,
       "message": "if `std` is available, should this have an io.Write impl?\n\n(i.e. `#[cfg(feature \u003d \"std\")]\nimpl std::io::Write for Prehash65 {`)",
+      "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c42c2c_6060cc45",
+        "filename": "rust/bssl-crypto/src/mldsa.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 11500
+      },
+      "writtenOn": "2025-10-09T11:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a92056_f84543dd",
       "revId": "ac429592d3f65094d994791261ca54da8504d7f8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
