@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a03aba_4491f439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15776
+      },
+      "writtenOn": "2025-10-12T21:19:46Z",
+      "side": 1,
+      "message": "The choice of 515761 wasn\u0027t an accident at all. I constructed this test since I wanted to have an \"annoying\" prime for my implementation of `BN_mod_sqrt()`. There I test the first 31 numbers (rather than 22, which seemed equally as arbitrary) whether they are a quadratic non-residue I can work with in the \u003d 1 (mod 8) case.",
+      "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
