@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fbd189_07682afb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15776
+      },
+      "writtenOn": "2025-10-12T18:32:28Z",
+      "side": 1,
+      "message": "Another fix would be to use `BN_rand_range_ex(y, 22, p)` and to delete the `BN_ucmp()` and `BN_usub()` calls.",
+      "revId": "c52c5a39b1a13c5ada9bb4298ba640920d6340ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
