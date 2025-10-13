@@ -87,6 +87,24 @@
       "parentUuid": "c7423678_75d1245f",
       "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb587ea_7c5f3108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15776
+      },
+      "writtenOn": "2025-10-13T15:41:37Z",
+      "side": 1,
+      "message": "Err all numbers up to and including 32 are quadratic residues.",
+      "parentUuid": "aa24b482_d341323e",
+      "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
