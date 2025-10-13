@@ -105,6 +105,24 @@
       "parentUuid": "aa24b482_d341323e",
       "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69df0d52_7b76e85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-13T15:53:35Z",
+      "side": 1,
+      "message": "Reworded commit message, and also switch to `BN_rand_range_ex` as you suggested in the other CL.",
+      "parentUuid": "1cb587ea_7c5f3108",
+      "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
