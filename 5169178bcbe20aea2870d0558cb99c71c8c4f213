@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcac1d3_73d06b9e",
+        "filename": "include/openssl/bn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-13T15:55:17Z",
+      "side": 1,
+      "message": "nit: remove extraneous `it`",
+      "range": {
+        "startLine": 508,
+        "startChar": 71,
+        "endLine": 508,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3b6c2303_1acd40f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/bn.h",
+              "range": {
+                "startLine": 508,
+                "startChar": 0,
+                "endLine": 509,
+                "endChar": 0
+              },
+              "replacement": "// If |in| is non-NULL, the function, instead of allocating the result,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5169178bcbe20aea2870d0558cb99c71c8c4f213",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47970aff_3cc9a3f8",
+        "filename": "include/openssl/bn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-13T15:55:17Z",
+      "side": 1,
+      "message": "nit: should we write `|*in|` here?",
+      "range": {
+        "startLine": 509,
+        "startChar": 24,
+        "endLine": 509,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e1610422_9c6736c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/openssl/bn.h",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 510,
+                "endChar": 0
+              },
+              "replacement": "// stores the result in |*in| and returns |in| on success or NULL on failure.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5169178bcbe20aea2870d0558cb99c71c8c4f213",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
