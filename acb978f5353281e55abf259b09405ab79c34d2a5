@@ -69,6 +69,24 @@
       "parentUuid": "c0a03aba_4491f439",
       "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa24b482_d341323e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15776
+      },
+      "writtenOn": "2025-10-13T15:39:55Z",
+      "side": 1,
+      "message": "I revisited my notes. What happened is that I reimplemented `BN_mod_sqrt()` after the infinite loop issue that you and taviso found since the old implementation... left a few things to be desired.\n\nIn my implementation I decided to always return the square root between `0` and `(p-1)/2`. This broke tests in both `openssl/ruby` and `rust-openssl` since they checked for the specific root that OpenSSL happened to return in their cases. So I decided to choose a test case where OpenSSL would return a random answer to ensure that the tests in these binding libraries remain correct. Little did I expect that this would come back years later to annoy me due to this little buglet :)\n\nAnd yes, the prime is the first prime where 32 is a quadratic non-residue, which means that my code chooses a random non-square.",
+      "parentUuid": "c7423678_75d1245f",
+      "revId": "acb978f5353281e55abf259b09405ab79c34d2a5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
