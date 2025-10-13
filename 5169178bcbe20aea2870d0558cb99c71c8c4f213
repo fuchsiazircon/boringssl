@@ -42,6 +42,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "937d376e_caae990a",
+        "filename": "include/openssl/bn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-13T16:00:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dbcac1d3_73d06b9e",
+      "range": {
+        "startLine": 508,
+        "startChar": 71,
+        "endLine": 508,
+        "endChar": 74
+      },
+      "revId": "5169178bcbe20aea2870d0558cb99c71c8c4f213",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47970aff_3cc9a3f8",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "5169178bcbe20aea2870d0558cb99c71c8c4f213",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcd059a_0fa2bbf8",
+        "filename": "include/openssl/bn.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-13T16:00:17Z",
+      "side": 1,
+      "message": "Hmm. We\u0027re a bit inconsistent sometimes whether we say you store it in `*foo` or `foo`. The rest of the file just says things like \"BN_mod_sqr sets |r| \u003d |a|^2 mod |m|\", so I\u0027m inclined to just leave these as implicit, but yeah other times we do something else. *shrug*",
+      "parentUuid": "47970aff_3cc9a3f8",
+      "range": {
+        "startLine": 509,
+        "startChar": 24,
+        "endLine": 509,
+        "endChar": 28
+      },
       "revId": "5169178bcbe20aea2870d0558cb99c71c8c4f213",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
