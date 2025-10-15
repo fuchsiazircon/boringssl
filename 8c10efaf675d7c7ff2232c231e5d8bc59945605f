@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aaa935b3_eccda8d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-15T20:30:10Z",
+      "side": 1,
+      "message": "(Fixed the CL description to be a bit clearer about this.)\n\nI meant a CQ builder specifically for presubmits. I tried to add it earlier but something was wrong with it, and I haven\u0027t had a chance to look into it: https://boringssl-review.googlesource.com/c/boringssl/+/80727\n\nWe do run the pregenerate script in CQ via the boringssl recipe, but if we had a presubmit builder, I think we\u0027d be able to run it a bit more quickly since the presubmit recipe is lighter weight.\n\n\n\u003e would this make it hard for us to use the pre-made PRESUBMIT.py script, and should we care?\n\nI\u0027m not sure what pre-made PRESUBMIT.py script you\u0027re referring to. I think the way PRESUBMIT.py works in depot_tools is that all scripts named PRESUBMIT.py are additive.",
+      "parentUuid": "13a99407_2ae99d25",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f932b9b_19055f45",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
