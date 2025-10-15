@@ -15,7 +15,7 @@
 #ifndef OPENSSL_HEADER_SSL_SPAN_H
 #define OPENSSL_HEADER_SSL_SPAN_H
 
-#include <openssl/base.h>   // IWYU pragma: export
+#include <openssl/base.h>  // IWYU pragma: export
 
 #if !defined(BORINGSSL_NO_CXX)
 
@@ -24,6 +24,7 @@ extern "C++" {
 #include <stdlib.h>
 
 #include <algorithm>
+#include <limits>
 #include <string_view>
 #include <type_traits>
 
@@ -33,24 +34,27 @@ extern "C++" {
 
 #if defined(__cpp_lib_ranges) && __cpp_lib_ranges >= 201911L
 #include <ranges>
-BSSL_NAMESPACE_BEGIN
-template <typename T>
-class Span;
-BSSL_NAMESPACE_END
-
-// Mark `Span` as satisfying the `view` and `borrowed_range` concepts. This
-// should be done before the definition of `Span`, so that any inlined calls to
-// range functionality use the correct specializations.
-template <typename T>
-inline constexpr bool std::ranges::enable_view<bssl::Span<T>> = true;
-template <typename T>
-inline constexpr bool std::ranges::enable_borrowed_range<bssl::Span<T>> = true;
 #endif
 
 BSSL_NAMESPACE_BEGIN
+inline constexpr size_t dynamic_extent = std::numeric_limits<size_t>::max();
 
-template <typename T>
+template <typename T, size_t N = dynamic_extent>
 class Span;
+BSSL_NAMESPACE_END
+
+#if defined(__cpp_lib_ranges) && __cpp_lib_ranges >= 201911L
+// Mark `Span` as satisfying the `view` and `borrowed_range` concepts. This
+// should be done before the definition of `Span`, so that any inlined calls to
+// range functionality use the correct specializations.
+template <typename T, size_t N>
+inline constexpr bool std::ranges::enable_view<bssl::Span<T, N>> = true;
+template <typename T, size_t N>
+inline constexpr bool std::ranges::enable_borrowed_range<bssl::Span<T, N>> =
+    true;
+#endif
+
+BSSL_NAMESPACE_BEGIN
 
 namespace internal {
 template <typename T>
@@ -65,6 +69,34 @@ class SpanBase {
   }
 
   friend bool operator!=(Span<T> lhs, Span<T> rhs) { return !(lhs == rhs); }
+};
+
+// Container class to store the size of a span at runtime or compile time.
+template <typename T, size_t N>
+class SpanStorage : private SpanBase<const T> {
+ public:
+  constexpr SpanStorage(T *data, size_t size) : data_(data) {
+    if (size != N) {
+      abort();
+    }
+  }
+  constexpr T *data() const { return data_; }
+  constexpr size_t size() const { return N; }
+
+ private:
+  T *data_;
+};
+
+template <typename T>
+class SpanStorage<T, dynamic_extent> : private SpanBase<const T> {
+ public:
+  constexpr SpanStorage(T *data, size_t size) : data_(data), size_(size) {}
+  constexpr T *data() const { return data_; }
+  constexpr size_t size() const { return size_; }
+
+ private:
+  T *data_;
+  size_t size_;
 };
 
 // Heuristically test whether C is a container type that can be converted into
@@ -107,11 +139,9 @@ using EnableIfContainer = std::enable_if_t<
 // Note that Spans have value type sematics. They are cheap to construct and
 // copy, and should be passed by value whenever a method would otherwise accept
 // a reference or pointer to a container or array.
-template <typename T>
-class Span : private internal::SpanBase<const T> {
+template <typename T, size_t N>
+class Span : public internal::SpanStorage<T, N> {
  public:
-  static const size_t npos = static_cast<size_t>(-1);
-
   using element_type = T;
   using value_type = std::remove_cv_t<T>;
   using size_type = size_t;
@@ -123,54 +153,72 @@ class Span : private internal::SpanBase<const T> {
   using iterator = T *;
   using const_iterator = const T *;
 
-  constexpr Span() : Span(nullptr, 0) {}
-  constexpr Span(T *ptr, size_t len) : data_(ptr), size_(len) {}
+  template <typename U = T,
+            typename = std::enable_if_t<N == 0 || N == dynamic_extent, U>>
+  constexpr Span() : internal::SpanStorage<T, N>(nullptr, 0) {}
 
-  template <size_t N>
-  constexpr Span(T (&array)[N]) : Span(array, N) {}
+  // NOTE: This constructor may abort() at runtime if len differs from the
+  // compile-time size, if any.
+  constexpr Span(T *ptr, size_t len) : internal::SpanStorage<T, N>(ptr, len) {}
 
+  template <size_t NA,
+            typename = std::enable_if_t<N == NA || N == dynamic_extent>>
+  constexpr Span(T (&array)[NA]) : internal::SpanStorage<T, N>(array, NA) {}
+
+  template <
+      size_t NA, typename U,
+      typename = std::enable_if_t<std::is_convertible_v<U (*)[], T (*)[]>, U>,
+      typename = std::enable_if_t<N == dynamic_extent || N == NA, U>>
+  constexpr Span(Span<U, NA> other)
+      : internal::SpanStorage<T, N>(other.data(), other.size()) {}
+
+  // NOTE: This constructor may abort() at runtime if the container's length
+  // differs from the compile-time size, if any.
   template <typename C, typename = internal::EnableIfContainer<C, T>,
             typename = std::enable_if_t<std::is_const<T>::value, C>>
   constexpr Span(const C &container)
-      : data_(container.data()), size_(container.size()) {}
+      : internal::SpanStorage<T, N>(container.data(), container.size()) {}
 
+  // NOTE: This constructor may abort() at runtime if the container's length
+  // differs from the compile-time size, if any.
   template <typename C, typename = internal::EnableIfContainer<C, T>,
             typename = std::enable_if_t<!std::is_const<T>::value, C>>
   constexpr explicit Span(C &container)
-      : data_(container.data()), size_(container.size()) {}
+      : internal::SpanStorage<T, N>(container.data(), container.size()) {}
 
-  constexpr T *data() const { return data_; }
-  constexpr size_t size() const { return size_; }
-  constexpr bool empty() const { return size_ == 0; }
+  using internal::SpanStorage<T, N>::data;
+  using internal::SpanStorage<T, N>::size;
+  constexpr bool empty() const { return size() == 0; }
 
-  constexpr iterator begin() const { return data_; }
-  constexpr const_iterator cbegin() const { return data_; }
-  constexpr iterator end() const { return data_ + size_; }
+  constexpr iterator begin() const { return data(); }
+  constexpr const_iterator cbegin() const { return data(); }
+  constexpr iterator end() const { return data() + size(); }
   constexpr const_iterator cend() const { return end(); }
 
   constexpr T &front() const {
-    if (size_ == 0) {
+    if (size() == 0) {
       abort();
     }
-    return data_[0];
+    return data()[0];
   }
   constexpr T &back() const {
-    if (size_ == 0) {
+    if (size() == 0) {
       abort();
     }
-    return data_[size_ - 1];
+    return data()[size() - 1];
   }
 
   constexpr T &operator[](size_t i) const {
-    if (i >= size_) {
+    if (i >= size()) {
       abort();
     }
-    return data_[i];
+    return data()[i];
   }
   T &at(size_t i) const { return (*this)[i]; }
 
-  constexpr Span subspan(size_t pos = 0, size_t len = npos) const {
-    if (pos > size_) {
+  // NOTE: This method may abort() at runtime if pos is out of range.
+  constexpr Span<T> subspan(size_t pos = 0, size_t len = dynamic_extent) const {
+    if (pos > size()) {
       // absl::Span throws an exception here. Note std::span and Chromium
       // base::span additionally forbid pos + len being out of range, with a
       // special case at npos/dynamic_extent, while absl::Span::subspan clips
@@ -178,35 +226,67 @@ class Span : private internal::SpanBase<const T> {
       // the future.
       abort();
     }
-    return Span(data_ + pos, std::min(size_ - pos, len));
+    return Span<T>(data() + pos, std::min(size() - pos, len));
   }
 
-  constexpr Span first(size_t len) const {
-    if (len > size_) {
+  // NOTE: This method may abort() at runtime if len is out of range.
+  template <
+      size_t pos, size_t len = dynamic_extent,
+      size_t out_len = (len != dynamic_extent
+                            ? (N != dynamic_extent ? std::min(N - pos, len)
+                                                   : dynamic_extent)
+                            : (N != dynamic_extent ? N - pos : dynamic_extent))>
+  constexpr Span<T, out_len> subspan() const {
+    if (pos > size()) {
+      // absl::Span throws an exception here. Note std::span and Chromium
+      // base::span additionally forbid pos + len being out of range, with a
+      // special case at npos/dynamic_extent, while absl::Span::subspan clips
+      // the span. For now, we align with absl::Span in case we switch to it in
+      // the future.
       abort();
     }
-    return Span(data_, len);
+    return Span<T, out_len>(data() + pos, std::min(size() - pos, len));
   }
 
-  constexpr Span last(size_t len) const {
-    if (len > size_) {
+  // NOTE: This method may abort() at runtime if len is out of range.
+  constexpr Span<T> first(size_t len) const {
+    if (len > size()) {
       abort();
     }
-    return Span(data_ + size_ - len, len);
+    return Span<T>(data(), len);
   }
 
- private:
-  T *data_;
-  size_t size_;
+  // NOTE: This method may abort() at runtime if len is out of range.
+  template <size_t len>
+  constexpr Span<T, len> first() const {
+    if (len > size()) {
+      abort();
+    }
+    return Span<T, len>(data(), len);
+  }
+
+  // NOTE: This method may abort() at runtime if len is out of range.
+  constexpr Span<T> last(size_t len) const {
+    if (len > size()) {
+      abort();
+    }
+    return Span<T>(data() + size() - len, len);
+  }
+
+  // NOTE: This method may abort() at runtime if len is out of range.
+  template <size_t len>
+  constexpr Span<T, len> last() const {
+    if (len > size()) {
+      abort();
+    }
+    return Span<T, len>(data() + size() - len, len);
+  }
 };
-
-template <typename T>
-const size_t Span<T>::npos;
 
 template <typename T>
 Span(T *, size_t) -> Span<T>;
 template <typename T, size_t size>
-Span(T (&array)[size]) -> Span<T>;
+Span(T (&array)[size]) -> Span<T, size>;
 template <
     typename C,
     typename T = std::remove_pointer_t<decltype(std::declval<C>().data())>,
@@ -224,8 +304,8 @@ constexpr auto MakeSpan(C &c) -> decltype(MakeSpan(c.data(), c.size())) {
 }
 
 template <typename T, size_t N>
-constexpr Span<T> MakeSpan(T (&array)[N]) {
-  return Span<T>(array, N);
+constexpr Span<T, N> MakeSpan(T (&array)[N]) {
+  return array;
 }
 
 template <typename T>
@@ -240,7 +320,7 @@ constexpr auto MakeConstSpan(const C &c)
 }
 
 template <typename T, size_t size>
-constexpr Span<const T> MakeConstSpan(T (&array)[size]) {
+constexpr Span<const T, size> MakeConstSpan(T (&array)[size]) {
   return array;
 }
 
