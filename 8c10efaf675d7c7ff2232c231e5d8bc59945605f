@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6d8c2d96_78c1b9c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-15T21:21:50Z",
+      "side": 1,
+      "message": "Ah alright, I just added a TODO, maybe I\u0027ll deal with this later. We\u0027re not running the presubmit recipe on CQ now anyway.",
+      "parentUuid": "ad1a5246_03c2f3f9",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f932b9b_19055f45",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
