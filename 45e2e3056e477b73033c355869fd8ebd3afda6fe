@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc643925_e105f1ec",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T14:29:39Z",
+      "side": 1,
+      "message": "Turns out we only need to define this for dynamic size, and the constructor will also accept static size via implicit copnversion. So, simply reverted the changes to this file, but added a test to cover the constructor with both kinds of spans.",
+      "parentUuid": "3569663d_22d526bf",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1c789ff_38b99ee2",
