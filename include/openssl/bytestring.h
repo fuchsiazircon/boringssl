@@ -20,11 +20,6 @@
 #include <openssl/span.h>
 #include <time.h>
 
-#if defined(__cplusplus)
-extern "C" {
-#endif
-
-
 // Bytestrings are used for parsing and building TLS and ASN.1 messages.
 //
 // A "CBS" (CRYPTO ByteString) represents a string of bytes in memory and
@@ -43,6 +38,10 @@ struct cbs_st {
 
 #if !defined(BORINGSSL_NO_CXX)
   // Allow implicit conversions to and from bssl::Span<const uint8_t>.
+  template <size_t S>
+  cbs_st(bssl::Span<const uint8_t, S> span)
+      : data(span.data()), len(span.size()) {}
+  // DO NOT SUBMIT Why do we still need this one? Shouldn't the above imply it?
   cbs_st(bssl::Span<const uint8_t> span)
       : data(span.data()), len(span.size()) {}
   operator bssl::Span<const uint8_t>() const { return bssl::Span(data, len); }
@@ -53,6 +52,11 @@ struct cbs_st {
   cbs_st &operator=(const cbs_st &) = default;
 #endif
 };
+
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
 
 // CBS_init sets |cbs| to point to |data|. It does not take ownership of
 // |data|.
