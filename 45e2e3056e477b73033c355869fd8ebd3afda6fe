@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3569663d_22d526bf",
+        "filename": "include/openssl/bytestring.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T08:28:55Z",
+      "side": 1,
+      "message": "https://godbolt.org/z/YKGW7hej1 appears to fail too, so this issue appears shared between both span types. It can\u0027t seem to deduce a working value for the size (which could be either the actual length of the input, or dynamic_extent).",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 79
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c789ff_38b99ee2",
+        "filename": "ssl/ssl_cipher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T08:28:55Z",
+      "side": 1,
+      "message": "Required by std::span too: https://godbolt.org/z/s5hajsPv7",
+      "range": {
+        "startLine": 1576,
+        "startChar": 0,
+        "endLine": 1576,
+        "endChar": 61
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5561a207_69decd52",
+        "filename": "ssl/ssl_key_share.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T08:28:55Z",
+      "side": 1,
+      "message": "Required by std::span too: https://godbolt.org/z/s5hajsPv7",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 80
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3eba4b_6abfdfb7",
+        "filename": "ssl/ssl_privkey.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T08:28:55Z",
+      "side": 1,
+      "message": "Required by std::span too: https://godbolt.org/z/MzTWsWv3h",
+      "range": {
+        "startLine": 511,
+        "startChar": 35,
+        "endLine": 511,
+        "endChar": 39
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
