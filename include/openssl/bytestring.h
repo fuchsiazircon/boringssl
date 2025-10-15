@@ -20,11 +20,6 @@
 #include <openssl/span.h>
 #include <time.h>
 
-#if defined(__cplusplus)
-extern "C" {
-#endif
-
-
 // Bytestrings are used for parsing and building TLS and ASN.1 messages.
 //
 // A "CBS" (CRYPTO ByteString) represents a string of bytes in memory and
@@ -53,6 +48,11 @@ struct cbs_st {
   cbs_st &operator=(const cbs_st &) = default;
 #endif
 };
+
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
 
 // CBS_init sets |cbs| to point to |data|. It does not take ownership of
 // |data|.
