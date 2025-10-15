@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c97ac61_29bc7e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-15T09:45:39Z",
+      "side": 1,
+      "message": "Hi! Sending you this change for b/390229582 for early review. There are some open things which I marked with DO NOT SUBMIT or open comments from me that we probably should discuss.\n\nThank you!",
+      "revId": "e0732b83aadc3f6ab1d0a5d4dde95352188c91e0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
