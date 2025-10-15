@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1a5246_03c2f3f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-15T20:58:08Z",
+      "side": 1,
+      "message": "Oh, gotcha. I stole part of this script from another PRESUBMIT.py in chromium that just runs `go version` to check if the system `go` exists. I forgot about the Perl dependency. But maybe an easy way to make it run on the bots is to fall back to the util/bot copy of Go and Perl? Let me give that a try.",
+      "parentUuid": "8cc5abd9_19e27ea7",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f932b9b_19055f45",
