@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a99407_2ae99d25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-15T20:21:35Z",
+      "side": 1,
+      "message": "Would running it on Gerrit just mean running it on CQ? We\u0027re actually already doing that in our normal CQ jobs.\n\nRunning it on `git cl upload` seems reasonable, so I\u0027m on board with that. One question (you know more about this than me I think): would this make it hard for us to use the pre-made `PRESUBMIT.py` script, and should we care? The pregenerate script depends on Perl and Go, which the default recipe probably doesn\u0027t know how to put together.",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f932b9b_19055f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-15T20:21:35Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
