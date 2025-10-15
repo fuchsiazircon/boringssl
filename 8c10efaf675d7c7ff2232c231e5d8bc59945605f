@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc5abd9_19e27ea7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-15T20:36:37Z",
+      "side": 1,
+      "message": "Oh sorry, typo. I meant, if we add this `PRESUBMIT.py` check with some very esoteric dependencies, would using the `presubmit` recipe in that CL no longer be possible? The `boringssl` recipe goes through a moderate amount of trouble to get a copy of Go and Perl on the tree.\n\n(The `git cl presubmit` version is just running with your locally-installed Go and Perl, but the bots won\u0027t have a Go. The non-Windows one will have a Perl.)",
+      "parentUuid": "aaa935b3_eccda8d2",
+      "revId": "8c10efaf675d7c7ff2232c231e5d8bc59945605f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f932b9b_19055f45",
