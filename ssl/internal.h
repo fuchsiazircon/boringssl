@@ -122,10 +122,10 @@ template <typename T, typename Name, size_t S1, size_t S2>
 inline size_t GetAllNames(const char **out, size_t max_out,
                           Span<const char *const, S1> fixed_names,
                           Name(T::*name), Span<const T, S2> objects) {
-  auto span = bssl::Span(out, max_out);
+  bssl::Span<const char *> span = bssl::Span(out, max_out);
   for (size_t i = 0; !span.empty() && i < fixed_names.size(); i++) {
     span[0] = fixed_names[i];
-    span = span.subspan(1);
+    span = span.subspan<1>();
   }
   span = span.subspan(0, objects.size());
   for (size_t i = 0; i < span.size(); i++) {
@@ -1358,10 +1358,11 @@ size_t ssl_ech_confirmation_signal_hello_offset(const SSL *ssl);
 // |transcript| with |msg|. The |ECH_CONFIRMATION_SIGNAL_LEN| bytes from
 // |offset| in |msg| are replaced with zeros before hashing. This function
 // returns true on success, and false on failure.
-bool ssl_ech_accept_confirmation(const SSL_HANDSHAKE *hs, Span<uint8_t> out,
-                                 Span<const uint8_t> client_random,
-                                 const SSLTranscript &transcript, bool is_hrr,
-                                 Span<const uint8_t> msg, size_t offset);
+bool ssl_ech_accept_confirmation(
+    const SSL_HANDSHAKE *hs, Span<uint8_t, ECH_CONFIRMATION_SIGNAL_LEN> out,
+    Span<const uint8_t, SSL3_RANDOM_SIZE> client_random,
+    const SSLTranscript &transcript, bool is_hrr, Span<const uint8_t> msg,
+    size_t offset);
 
 // ssl_is_valid_ech_public_name returns true if |public_name| is a valid ECH
 // public name and false otherwise. It is exported for testing.
@@ -2967,9 +2968,9 @@ struct hm_header_st {
 struct DTLSIncomingMessage {
   static constexpr bool kAllowUniquePtr = true;
 
-  Span<uint8_t> msg() { return Span(data).subspan(DTLS1_HM_HEADER_LENGTH); }
+  Span<uint8_t> msg() { return Span(data).subspan<DTLS1_HM_HEADER_LENGTH>(); }
   Span<const uint8_t> msg() const {
-    return Span(data).subspan(DTLS1_HM_HEADER_LENGTH);
+    return Span(data).subspan<DTLS1_HM_HEADER_LENGTH>();
   }
   size_t msg_len() const { return msg().size(); }
 
