@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb563be_c581e364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-16T13:15:13Z",
+      "side": 1,
+      "message": "Hi,\n\nthis would be the first and trivial refactor to start using compile-time absl::Span sizes.\n\nI can not measure a performance difference in `bssl speeds` yet, though.\n\nHave a nice day,\n\nRudolf",
+      "revId": "0357f6b2509c1847008ac76b00d920e95c7301f8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
