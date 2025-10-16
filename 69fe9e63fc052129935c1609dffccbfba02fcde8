@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de1bc93_a5189641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-16T22:10:14Z",
+      "side": 1,
+      "message": "Bah, sorry, today kinda got away from me. 😞 One quick comment before I pop off to a class, but I will try to do a full review this evening.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9b44fb_5059f495",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-16T22:10:14Z",
+      "side": 1,
+      "message": "So, here is a horrible thing about C++: if you make a zero-sized struct, it rounded up to one byte if you embed it as a field, unless you mark it `[[no_unique_address]]`, which is only available in C++20.\nhttps://godbolt.org/z/saxq1Mesa\n\nAlso for more fun, the Windows API ignores `[[no_unique_address]]` and you need `[[msvc::no_unique_address]]`\nhttps://en.cppreference.com/w/cpp/language/attributes/no_unique_address\n\nThere was an old subclassing trick which was the old strategy because, even since the earliest C++ days, you could subclass a zero-size struct this way. If you look in any STL, that\u0027s how they store things like comparators because comparators are almost always empty, and the STL often needs to work pre-C++20.\n\nBut subclassing `SizeContainer` seems odd. I would suggest instead that, instead of `SizeContainer`, we just make the helper class something like `SpanStorage` and it gives you both `data()` and `size()` together. Basically a version of span, but without all the methods.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
