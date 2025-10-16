@@ -342,7 +342,7 @@ static bool is_hex_component(Span<const uint8_t> in) {
   if (in.size() < 2 || in[0] != '0' || (in[1] != 'x' && in[1] != 'X')) {
     return false;
   }
-  for (uint8_t b : in.subspan(2)) {
+  for (uint8_t b : in.subspan<2>()) {
     if (!OPENSSL_isxdigit(b)) {
       return false;
     }
