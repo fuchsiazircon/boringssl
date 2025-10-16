@@ -278,7 +278,7 @@ int RunModuleWrapper() {
     }
 
     auto &reply_callback = name == "getConfig" ? write_reply : buffer_reply;
-    if (!handler(args.subspan(1).data(), reply_callback)) {
+    if (!handler(args.subspan<1>().data(), reply_callback)) {
       fprintf(stderr, "\'%s\' operation failed.\n", std::string(name).c_str());
       return 3;
     }
