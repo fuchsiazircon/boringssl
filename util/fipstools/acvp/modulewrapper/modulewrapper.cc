@@ -903,7 +903,7 @@ static bool HashMCT(const Span<const uint8_t> args[],
     memcpy(buf + DigestLength * 2, digest, DigestLength);
   }
 
-  return write_reply({Span(buf).subspan(2 * DigestLength, DigestLength)});
+  return write_reply({Span(buf).subspan<2 * DigestLength, DigestLength>()});
 }
 
 static uint32_t GetIterations(const Span<const uint8_t> iterations_bytes) {

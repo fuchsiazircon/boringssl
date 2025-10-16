@@ -284,7 +284,7 @@ class ChaChaRecordNumberEncrypter : public RecordNumberEncrypter {
       return false;
     }
     uint32_t counter = CRYPTO_load_u32_le(sample.data());
-    Span<const uint8_t> nonce = sample.subspan(4);
+    auto nonce = sample.subspan<4>();
     OPENSSL_memset(out.data(), 0, out.size());
     CRYPTO_chacha_20(out.data(), out.data(), out.size(), key_, nonce.data(),
                      counter);
@@ -558,8 +558,8 @@ static bool tls13_psk_binder(uint8_t *out, size_t *out_len,
     if (truncated.size() < DTLS1_HM_HEADER_LENGTH) {
       return false;
     }
-    auto header = truncated.subspan(0, 4);
-    auto body = truncated.subspan(12);
+    auto header = truncated.subspan<0, 4>();
+    auto body = truncated.subspan<12>();
     if (!transcript.CopyToHashContext(ctx.get(), digest) ||
         !EVP_DigestUpdate(ctx.get(), header.data(), header.size()) ||
         !EVP_DigestUpdate(ctx.get(), body.data(), body.size()) ||
@@ -659,7 +659,7 @@ bool ssl_ech_accept_confirmation(const SSL_HANDSHAKE *hs, Span<uint8_t> out,
 
   // We represent DTLS messages with the longer DTLS 1.2 header, but DTLS 1.3
   // removes the extra fields from the transcript.
-  auto header = msg.subspan(0, SSL3_HM_HEADER_LENGTH);
+  auto header = msg.subspan<0, SSL3_HM_HEADER_LENGTH>();
   size_t full_header_len =
       SSL_is_dtls(hs->ssl) ? DTLS1_HM_HEADER_LENGTH : SSL3_HM_HEADER_LENGTH;
   auto before_zeros = msg.subspan(full_header_len, offset - full_header_len);
