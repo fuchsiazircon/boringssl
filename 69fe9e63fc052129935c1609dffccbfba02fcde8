@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "216a749b_2a894b11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6fccf3_a3569057",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7de1bc93_a5189641",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -69,6 +87,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "172443dd_7fa97318",
+        "filename": "crypto/bytestring/bytestring_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "Yes, thanks!",
+      "parentUuid": "ab0e5af9_fffad84a",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9b44fb_5059f495",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-10-16T22:10:14Z",
       "side": 1,
       "message": "So, here is a horrible thing about C++: if you make a zero-sized struct, it rounded up to one byte if you embed it as a field, unless you mark it `[[no_unique_address]]`, which is only available in C++20.\nhttps://godbolt.org/z/saxq1Mesa\n\nAlso for more fun, the Windows API ignores `[[no_unique_address]]` and you need `[[msvc::no_unique_address]]`\nhttps://en.cppreference.com/w/cpp/language/attributes/no_unique_address\n\nThere was an old subclassing trick which was the old strategy because, even since the earliest C++ days, you could subclass a zero-size struct this way. If you look in any STL, that\u0027s how they store things like comparators because comparators are almost always empty, and the STL often needs to work pre-C++20.\n\nBut subclassing `SizeContainer` seems odd. I would suggest instead that, instead of `SizeContainer`, we just make the helper class something like `SpanStorage` and it gives you both `data()` and `size()` together. Basically a version of span, but without all the methods.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00d556e_7311e533",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "Oops. Fixed, and added a test for it that checks that `sizeof` of the two types differs.",
+      "parentUuid": "6c9b44fb_5059f495",
       "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -103,6 +157,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155ed291_d8454ffd",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "Without the parameter, the template args depend on the class template args only, and it simply won\u0027t do SFINAE then.",
+      "parentUuid": "04b264b9_3e5fd7f4",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0e34cd_a796a758",
@@ -116,6 +188,24 @@
       "writtenOn": "2025-10-17T02:56:40Z",
       "side": 1,
       "message": "I notice that the official span type is generally `explicit` when the extent is static and implicit when it\u0027s dynamic.\nhttps://en.cppreference.com/w/cpp/container/span/span.html\n\nI guess this is so that if you pass a random container to a function taking `span\u003cuint8_t, 16\u003e`, we don\u0027t just silently do a length check (or, in the standard, UB) and instead we have to have asked for the conversion.\n\nAlas, we don\u0027t get `explicit(bool)` in C++17, so introducing it would actually be rather a nuisance. (Maybe a base class with two subclasses? Or even more SFINAE?) Do you think it makes sense to do it here?",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae236db7_9da1df46",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "I didn\u0027t find a clean way to do this (the base class hackery is bad enough as is, and SFINAE can\u0027t switch between two constructors of equal type). Gonna leave it as is then; at least this code won\u0027t invoke UB but just possibly fail.",
+      "parentUuid": "4d0e34cd_a796a758",
       "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -150,6 +240,24 @@
       "writtenOn": "2025-10-17T02:56:40Z",
       "side": 1,
       "message": "Hmm. If the caller passes the wrong `out_len` in, goofy things will happen. What if instead we wrote a little `constexpr` function that computed this and then you can just write `Span\u003cT, SubspanOutputLen(...)\u003e`.\n\nAlso this gives awkward behavior like if you write `span.subspan\u003c2, 4\u003e()` and `span` is a dynamic span, the result is *still* a dynamic span. You have to write `span.subspan\u003c2\u003e().first\u003c4\u003e()`.\n\n...maybe we *should* just go switch from the clipping `subspan` to the exact `subspan`. Thoughts?",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2688b9_bec9d3ee",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "As existing code relies on the clipping (I marked a place doing so with a static target max size), kept it as is for now. Expanded the comment though to give a rationale for such a future change.\n\nDone the refactor suggested, and also elaborated on the delta vs std::span. May want to turn the behavior into std::span\u0027s in a subsequent change, but preferably not this one yet to keep refactors like this away from actual semantics change.",
+      "parentUuid": "9d16ddd9_32d19360",
       "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

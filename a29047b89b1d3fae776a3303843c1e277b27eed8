@@ -46,6 +46,30 @@
       },
       "revId": "a29047b89b1d3fae776a3303843c1e277b27eed8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d4fb78_2dd574bb",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T04:34:32Z",
+      "side": 1,
+      "message": "Right, that\u0027s the issue. Expanded the test on this.",
+      "parentUuid": "fec5ccf4_36b4b77c",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "a29047b89b1d3fae776a3303843c1e277b27eed8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
