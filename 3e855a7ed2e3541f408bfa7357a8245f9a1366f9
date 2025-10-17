@@ -45,6 +45,30 @@
       },
       "revId": "3e855a7ed2e3541f408bfa7357a8245f9a1366f9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be4a45c_ec3a44f9",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 13281
+      },
+      "writtenOn": "2025-10-17T19:37:52Z",
+      "side": 1,
+      "message": "I can do that, but should also point out that the `BCM_mldsa65_sign_message_representative` also skips the self-tests in case that needs to be fixed?",
+      "parentUuid": "41ac7d38_926d582c",
+      "range": {
+        "startLine": 2432,
+        "startChar": 39,
+        "endLine": 2432,
+        "endChar": 54
+      },
+      "revId": "3e855a7ed2e3541f408bfa7357a8245f9a1366f9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
