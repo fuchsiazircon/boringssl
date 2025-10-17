@@ -212,6 +212,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a1d83f46_b9064a08",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T13:23:14Z",
+      "side": 1,
+      "message": "Actually I found a _kinda clean_ way:\n\nTwo constructors\n\nSpan(const Container \u0026)\nSpan(const Container \u0026, internal::AllowRedeclaringConstructor \u003d {})\n\n_can_ SFINAE against each other, and the second one still works correctly as a container-constructor.\n\nThus, done that now, which allows me to remove the crash warning from the constructor that\u0027s frequently used to refer to a std::array.",
+      "parentUuid": "ae236db7_9da1df46",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "badeed48_8ac58c79",
         "filename": "include/openssl/span.h",
         "patchSetId": 18
