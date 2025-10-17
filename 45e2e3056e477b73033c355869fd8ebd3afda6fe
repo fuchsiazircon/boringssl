@@ -94,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e26d8_ab389c11",
+        "filename": "ssl/ssl_key_share.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5561a207_69decd52",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 80
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3eba4b_6abfdfb7",
@@ -107,6 +131,30 @@
       "writtenOn": "2025-10-15T08:28:55Z",
       "side": 1,
       "message": "Required by std::span too: https://godbolt.org/z/MzTWsWv3h",
+      "range": {
+        "startLine": 511,
+        "startChar": 35,
+        "endLine": 511,
+        "endChar": 39
+      },
+      "revId": "45e2e3056e477b73033c355869fd8ebd3afda6fe",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6600b720_04d60dc8",
+        "filename": "ssl/ssl_privkey.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Is it still required now that you\u0027ve added the `S1` and `S2` parameters?",
+      "parentUuid": "bd3eba4b_6abfdfb7",
       "range": {
         "startLine": 511,
         "startChar": 35,

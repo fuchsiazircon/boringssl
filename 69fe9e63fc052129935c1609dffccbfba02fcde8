@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6fccf3_a3569057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Add in the commit message:\n\n```\nBug: 390229582\n```\n\nThen when the CL lands, we\u0027ll get a comment on the bug.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7de1bc93_a5189641",
@@ -18,6 +35,40 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522c6b60_352357aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0e5af9_fffad84a",
+        "filename": "crypto/bytestring/bytestring_test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Did you mean to write `bssl::Span\u003cconst uint8_t\u003e(buf)` here? Seems they\u0027re both static extents right now.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9b44fb_5059f495",
@@ -31,6 +82,108 @@
       "writtenOn": "2025-10-16T22:10:14Z",
       "side": 1,
       "message": "So, here is a horrible thing about C++: if you make a zero-sized struct, it rounded up to one byte if you embed it as a field, unless you mark it `[[no_unique_address]]`, which is only available in C++20.\nhttps://godbolt.org/z/saxq1Mesa\n\nAlso for more fun, the Windows API ignores `[[no_unique_address]]` and you need `[[msvc::no_unique_address]]`\nhttps://en.cppreference.com/w/cpp/language/attributes/no_unique_address\n\nThere was an old subclassing trick which was the old strategy because, even since the earliest C++ days, you could subclass a zero-size struct this way. If you look in any STL, that\u0027s how they store things like comparators because comparators are almost always empty, and the STL often needs to work pre-C++20.\n\nBut subclassing `SizeContainer` seems odd. I would suggest instead that, instead of `SizeContainer`, we just make the helper class something like `SpanStorage` and it gives you both `data()` and `size()` together. Basically a version of span, but without all the methods.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b264b9_3e5fd7f4",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "I\u0027m not all that good at SFINAE. Why do you need the `U \u003d T` parameter? Is it sufficient to just write this?\n\n```\ntemplate \u003ctypename \u003d std::enable_if_t\u003cN \u003d\u003d 0 || N \u003d\u003d dynamic_extent\u003e\u003e\nconstexpr Span() : data_(nullptr), size_(0) {}\n```",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0e34cd_a796a758",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "I notice that the official span type is generally `explicit` when the extent is static and implicit when it\u0027s dynamic.\nhttps://en.cppreference.com/w/cpp/container/span/span.html\n\nI guess this is so that if you pass a random container to a function taking `span\u003cuint8_t, 16\u003e`, we don\u0027t just silently do a length check (or, in the standard, UB) and instead we have to have asked for the conversion.\n\nAlas, we don\u0027t get `explicit(bool)` in C++17, so introducing it would actually be rather a nuisance. (Maybe a base class with two subclasses? Or even more SFINAE?) Do you think it makes sense to do it here?",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badeed48_8ac58c79",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Oh yeah, we probably should switch to the STL and //base version. I don\u0027t think we\u0027ll pick up `absl::Span` at this rate. Ah well, separate thing.\n\nWhen/if we do that, we might want to follow Chromium\u0027s lead with https://chromium-review.googlesource.com/c/chromium/src/+/6271923 and https://chromium-review.googlesource.com/c/chromium/src/+/6282431 because the default argument business doesn\u0027t work great once you remove the implicit `std::min`.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d16ddd9_32d19360",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Hmm. If the caller passes the wrong `out_len` in, goofy things will happen. What if instead we wrote a little `constexpr` function that computed this and then you can just write `Span\u003cT, SubspanOutputLen(...)\u003e`.\n\nAlso this gives awkward behavior like if you write `span.subspan\u003c2, 4\u003e()` and `span` is a dynamic span, the result is *still* a dynamic span. You have to write `span.subspan\u003c2\u003e().first\u003c4\u003e()`.\n\n...maybe we *should* just go switch from the clipping `subspan` to the exact `subspan`. Thoughts?",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1815d065_597bd653",
+        "filename": "pki/input.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Oh whoops, we never finished that. Something else to do. This class has a silly history. The `pki` directory originally lived in Chromium and predates `base::span` existing in Chromium. Had we written it now, we would have just used a plain span type.",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da7141a_a95be661",
+        "filename": "ssl/ssl_versions.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-17T02:56:40Z",
+      "side": 1,
+      "message": "Whoops.",
       "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
