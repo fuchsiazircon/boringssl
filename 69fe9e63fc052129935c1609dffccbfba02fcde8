@@ -282,6 +282,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0c2ea952_d86c41ec",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T13:27:27Z",
+      "side": 1,
+      "message": "Created https://boringssl-review.googlesource.com/c/boringssl/+/82928/3 where I audited all existing subspan() callers for whether they rely on the clipping or not (and in all those that clip, I added a comment). Once all this is in and confirmed working, a good next step could be eliminating the clipping entirely.",
+      "parentUuid": "5e2688b9_bec9d3ee",
+      "revId": "69fe9e63fc052129935c1609dffccbfba02fcde8",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1815d065_597bd653",
         "filename": "pki/input.h",
         "patchSetId": 18
