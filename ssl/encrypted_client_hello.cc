@@ -290,8 +290,9 @@ bool ssl_client_hello_decrypt(SSL_HANDSHAKE *hs, uint8_t *out_alert,
   assert(reinterpret_cast<uintptr_t>(client_hello_outer->extensions +
                                      client_hello_outer->extensions_len) >=
          reinterpret_cast<uintptr_t>(payload.data() + payload.size()));
-  Span<uint8_t> payload_aad = Span(aad).subspan(
-      payload.data() - client_hello_outer->client_hello, payload.size());
+  Span<uint8_t> payload_aad =
+      Span(aad).subspan(payload.data() - client_hello_outer->client_hello,
+                        /* up to */ payload.size());
   OPENSSL_memset(payload_aad.data(), 0, payload_aad.size());
 
   // Decrypt the EncodedClientHelloInner.
