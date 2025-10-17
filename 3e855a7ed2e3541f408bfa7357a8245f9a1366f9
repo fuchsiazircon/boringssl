@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a52b936_1170985c",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-17T19:28:43Z",
+      "side": 1,
+      "message": "Verify",
+      "range": {
+        "startLine": 1910,
+        "startChar": 34,
+        "endLine": 1910,
+        "endChar": 38
+      },
+      "revId": "3e855a7ed2e3541f408bfa7357a8245f9a1366f9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ac7d38_926d582c",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-17T19:28:43Z",
+      "side": 1,
+      "message": "This is bypassing the self-tests. `mldsa_verify_internal` triggers self-tests before calling the real function. This path jumps over that. Probably rename `mldsa_verify_mu` to `mldsa_verify_mu_no_self_test` and add a `mldsa_verify_mu` wrapper which triggers self-tests.",
+      "range": {
+        "startLine": 2432,
+        "startChar": 39,
+        "endLine": 2432,
+        "endChar": 54
+      },
+      "revId": "3e855a7ed2e3541f408bfa7357a8245f9a1366f9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
