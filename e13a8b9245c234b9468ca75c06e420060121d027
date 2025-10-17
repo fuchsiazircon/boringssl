@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b802d13c_ac1c585b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-17T13:28:43Z",
+      "side": 1,
+      "message": "I found this \"hard to see\" memcpy call that might overstep array bounds.\n\nIt probably doesn\u0027t, but let\u0027s add an assert there so we\u0027ll find out quickly if it does (also, for documentation).",
+      "revId": "e13a8b9245c234b9468ca75c06e420060121d027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
