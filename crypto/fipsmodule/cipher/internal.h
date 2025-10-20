@@ -95,8 +95,8 @@ struct evp_cipher_st {
   int (*init)(EVP_CIPHER_CTX *ctx, const uint8_t *key, const uint8_t *iv,
               int enc);
 
-  int (*cipher)(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
-                size_t inl);
+  int (*cipher)(EVP_CIPHER_CTX *ctx, size_t *out, size_t outs,
+                const uint8_t *in, size_t inl);
 
   // cleanup, if non-NULL, releases memory associated with the context. It is
   // called if |EVP_CTRL_INIT| succeeds. Note that |init| may not have been
