@@ -515,11 +515,29 @@ int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   }
 }
 
+int EVP_CipherUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                        size_t *out_len, const uint8_t *in, size_t in_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptUpdate_ex(ctx, out, out_size, out_len, in, in_len);
+  } else {
+    return EVP_DecryptUpdate_ex(ctx, out, out_size, out_len, in, in_len);
+  }
+}
+
 int EVP_CipherFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
   if (ctx->encrypt) {
     return EVP_EncryptFinal_ex(ctx, out, out_len);
   } else {
     return EVP_DecryptFinal_ex(ctx, out, out_len);
+  }
+}
+
+int EVP_CipherFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                        size_t *out_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptFinal_ex2(ctx, out, out_size, out_len);
+  } else {
+    return EVP_DecryptFinal_ex2(ctx, out, out_size, out_len);
   }
 }
 
