@@ -14,8 +14,8 @@
 
 #include <openssl/evp.h>
 
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -31,8 +31,8 @@
 #include <openssl/bn.h>
 #include <openssl/bytestring.h>
 #include <openssl/crypto.h>
-#include <openssl/digest.h>
 #include <openssl/dh.h>
+#include <openssl/digest.h>
 #include <openssl/dsa.h>
 #include <openssl/ec.h>
 #include <openssl/err.h>
@@ -137,8 +137,9 @@ static bool ImportKey(FileTest *t, KeyMap *key_map, KeyRole key_role) {
   auto parse_func = key_role == KeyRole::kPublic
                         ? &EVP_PKEY_from_subject_public_key_info
                         : &EVP_PKEY_from_private_key_info;
-  auto parse_default_func = key_role == KeyRole::kPublic ? &EVP_parse_public_key
-                                                 : &EVP_parse_private_key;
+  auto parse_default_func = key_role == KeyRole::kPublic
+                                ? &EVP_parse_public_key
+                                : &EVP_parse_private_key;
   auto marshal_func = key_role == KeyRole::kPublic ? &EVP_marshal_public_key
                                                    : &EVP_marshal_private_key;
 
@@ -620,7 +621,7 @@ static bool TestEVPOperation(FileTest *t, const KeyMap *key_map,
   int (*key_op_init)(EVP_PKEY_CTX *ctx) = nullptr;
   int (*key_op)(EVP_PKEY_CTX *ctx, uint8_t *out, size_t *out_len,
                 const uint8_t *in, size_t in_len) = nullptr;
-  int (*md_op_init)(EVP_MD_CTX * ctx, EVP_PKEY_CTX * *pctx, const EVP_MD *type,
+  int (*md_op_init)(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx, const EVP_MD *type,
                     ENGINE *e, EVP_PKEY *pkey) = nullptr;
   bool is_verify = false;
   if (t->GetType() == "Decrypt") {
@@ -696,8 +697,7 @@ static bool TestEVPOperation(FileTest *t, const KeyMap *key_map,
   }
 
   bssl::UniquePtr<EVP_PKEY_CTX> ctx(EVP_PKEY_CTX_new(key, nullptr));
-  if (!ctx ||
-      !key_op_init(ctx.get()) ||
+  if (!ctx || !key_op_init(ctx.get()) ||
       !MaybeReplaceWithCopy(&ctx, copy_ctx) ||
       (digest != nullptr &&
        !EVP_PKEY_CTX_set_signature_md(ctx.get(), digest)) ||
@@ -832,7 +832,7 @@ static void RunWycheproofVerifyTest(const char *path) {
     t->IgnoreAllUnusedInstructions();
 
     std::vector<uint8_t> der;
-    ASSERT_TRUE(t->GetInstructionBytes(&der, "keyDer"));
+    ASSERT_TRUE(t->GetInstructionBytes(&der, "publicKeyDer"));
     CBS cbs;
     CBS_init(&cbs, der.data(), der.size());
     bssl::UniquePtr<EVP_PKEY> key(EVP_parse_public_key(&cbs));
@@ -1049,7 +1049,9 @@ static void RunWycheproofDecryptTest(
         EVP_PKEY_decrypt(ctx.get(), out.data(), &len, ct.data(), ct.size());
     // BoringSSL does not enforce policies on weak keys and leaves it to the
     // caller.
-    bool is_valid = result.IsValid({"SmallModulus"});
+    bool is_valid =
+        result.IsValid({"SmallModulus", "Constructed", "EncryptionWithLabel",
+                        "SmallIntegerCiphertext"});
     EXPECT_EQ(ret, is_valid ? 1 : 0);
     if (is_valid) {
       out.resize(len);
