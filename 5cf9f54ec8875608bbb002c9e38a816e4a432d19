@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15763ff_6aeaec68",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "Optional: I think all this predates that macro, but we have `BSSL_CHECK` macro, which might be a little tighter for all aborts.",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187458c0_2f4393ac",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "What a language... 😭\n\nI think another way you could do this is put all the common methods on a base class, and then wire up the constructors to a subclass, but eh this works.",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fc0a5f_a58fec84",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "Do we need the second parameter to all the `enable_if_t`s? The parameter isn\u0027t actually used, so I\u0027d assume the default `void` is just fine.",
+      "range": {
+        "startLine": 174,
+        "startChar": 22,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5494bb5_36dabd51",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "Optional: FWIW, if we end up having to write this, I don\u0027t think we gain anything from subclasses vs. just embedding. (The subclassing vs embedding distinction just matters if the type is empty.) But subclassing is fine too. *shrug*",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d11fcce6_e452f7bc",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "We could probably go further and just write:\n\n```suggestion\n  static_assert(sizeof(Span\u003cint, 4\u003e) \u003d\u003d sizeof(int*));\n  struct ExpectedSpanInt { int *data; size_t len; };\n  static_assert(sizeof(Span\u003cint\u003e) \u003d\u003d sizeof(ExpectedSpanInt));\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50435d7a_94544c54",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "Perhaps \"Static extent constructor can only be invoked explicitly\"?",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7adc9e_45b160e6",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "Did you mean to write `TestConstCtor\u003c4\u003e`?\n\nEdit: Actually, are the `TestConstCtor` calls in this test and the above redundant with the tests below?",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ac3ac0_74797864",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T04:27:00Z",
+      "side": 1,
+      "message": "This NOTE comment and the one below seem out-of-date.",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
