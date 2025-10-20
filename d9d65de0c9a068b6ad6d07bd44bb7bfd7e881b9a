@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183e75f4_7cc6703e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-20T15:15:44Z",
+      "side": 1,
+      "message": "Hello BoringSSL. I would like to update Wycheproof test vectors to a more recent version. In this iteration, I will focus on getting the tests running again. I would like to follow up with work on the build system to generate the `txt`s automatically instead of checking them into the repository, and with that use the JSONs as the source of test vectors.",
+      "revId": "d9d65de0c9a068b6ad6d07bd44bb7bfd7e881b9a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
