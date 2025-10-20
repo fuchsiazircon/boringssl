@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fccb10_e35b0000",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T17:22:36Z",
+      "side": 1,
+      "message": "Let\u0027s file a separate bug for this, just because this isn\u0027t about extents.",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203c59e5_f7a368c5",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T17:22:36Z",
+      "side": 1,
+      "message": "I think this one\u0027s actually always exact, though gosh is this code unfortunate. (This one is my fault.)",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
