@@ -285,10 +285,12 @@ static void TestCipherAPI(const EVP_CIPHER *cipher, Operation op, bool padding,
   }
 }
 
-static void TestLowLevelAPI(
-    const EVP_CIPHER *cipher, Operation op, bool in_place, size_t chunk_size,
-    bssl::Span<const uint8_t> key, bssl::Span<const uint8_t> iv,
-    bssl::Span<const uint8_t> plaintext, bssl::Span<const uint8_t> ciphertext) {
+static void TestLowLevelAPI(const EVP_CIPHER *cipher, Operation op,
+                            bool in_place, size_t chunk_size,
+                            bssl::Span<const uint8_t> key,
+                            bssl::Span<const uint8_t> iv,
+                            bssl::Span<const uint8_t> plaintext,
+                            bssl::Span<const uint8_t> ciphertext) {
   bool encrypt = op == Operation::kEncrypt;
   bssl::Span<const uint8_t> in = encrypt ? plaintext : ciphertext;
   bssl::Span<const uint8_t> expected = encrypt ? ciphertext : plaintext;
@@ -656,8 +658,8 @@ TEST(CipherTest, GCMIncrementingIV) {
                        bool enc) {
     // Make a reference ciphertext.
     bssl::ScopedEVP_CIPHER_CTX ref;
-    ASSERT_TRUE(EVP_EncryptInit_ex(ref.get(), kCipher, /*impl=*/nullptr,
-                                   kKey, /*iv=*/nullptr));
+    ASSERT_TRUE(EVP_EncryptInit_ex(ref.get(), kCipher, /*impl=*/nullptr, kKey,
+                                   /*iv=*/nullptr));
     ASSERT_TRUE(EVP_CIPHER_CTX_ctrl(ref.get(), EVP_CTRL_AEAD_SET_IVLEN,
                                     static_cast<int>(iv.size()), nullptr));
     ASSERT_TRUE(EVP_EncryptInit_ex(ref.get(), /*cipher=*/nullptr,
@@ -936,7 +938,7 @@ TEST(CipherTest, GCMIncrementingIV) {
     ASSERT_NO_FATAL_FAILURE(expect_iv(ctx.get(), iv, /*enc=*/true));
   }
 
-    {
+  {
     // Same as above, but with a larger IV.
     const uint8_t kFixedIV[8] = {1, 2, 3, 4, 5, 6, 7, 8};
     bssl::ScopedEVP_CIPHER_CTX ctx;
