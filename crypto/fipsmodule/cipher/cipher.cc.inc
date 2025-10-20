@@ -214,6 +214,18 @@ static int block_remainder(const EVP_CIPHER_CTX *ctx, int len) {
 
 int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
                       const uint8_t *in, int in_len) {
+  size_t out_len_size_t;
+  // TODO checked conversion of in_len.
+  int result =
+      EVP_EncryptUpdate_ex(ctx, out, std::numeric_limits<size_t>::max(),
+                           &out_len_size_t, in, in_len);
+  // TODO checked conversion of out_len_size_t.
+  *out_len = out_len_size_t;
+  return result;
+}
+
+int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                         size_t *out_len, const uint8_t *in, size_t in_len) {
   if (ctx->poisoned) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
@@ -232,7 +244,7 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    int ret = ctx->cipher->cipher(ctx, out, in, in_len);
+    int ret = ctx->cipher->cipher(ctx, out, out_size, in, in_len);
     if (ret < 0) {
       return 0;
     } else {
@@ -304,6 +316,16 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
 }
 
 int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
+  size_t out_len_size_t;
+  int result = EVP_EncryptFinal_ex2(
+      ctx, out, std::numeric_limits<size_t>::max(), &out_len_size_t);
+  // TODO checked conversion of out_len_size_t.
+  *out_len = out_len_size_t;
+  return result;
+}
+
+int EVP_EncryptFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                         size_t *out_len) {
   int n;
   unsigned int i, b, bl;
 
@@ -357,6 +379,18 @@ out:
 
 int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
                       const uint8_t *in, int in_len) {
+  size_t out_len_size_t;
+  // TODO checked conversion of in_len.
+  int result =
+      EVP_DecryptUpdate_ex(ctx, out, std::numeric_limits<size_t>::max(),
+                           &out_len_size_t, in, in_len);
+  // TODO checked conversion of out_len_size_t.
+  *out_len = out_len_size_t;
+  return result;
+}
+
+int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
+                         const uint8_t *in, int in_len) {
   if (ctx->poisoned) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
@@ -371,7 +405,7 @@ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    int r = ctx->cipher->cipher(ctx, out, in, in_len);
+    int r = ctx->cipher->cipher(ctx, out, out_size, in, in_len);
     if (r < 0) {
       *out_len = 0;
       return 0;
@@ -419,7 +453,17 @@ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   return 1;
 }
 
-int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
+int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
+  size_t out_len_size_t;
+  int result = EVP_DecryptFinal_ex2(
+      ctx, out, std::numeric_limits<size_t>::max(), &out_len_size_t);
+  // TODO checked conversion of out_len_size_t.
+  *out_len = out_len_size_t;
+  return result;
+}
+
+int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                         size_t out_size, size_t *out_len) {
   int i, n;
   unsigned int b;
   *out_len = 0;
@@ -515,11 +559,29 @@ int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   }
 }
 
+int EVP_CipherUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                        size_t *out_len, const uint8_t *in, size_t in_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptUpdate_ex(ctx, out, out_size, out_len, in, in_len);
+  } else {
+    return EVP_DecryptUpdate_ex(ctx, out, out_size, out_len, in, in_len);
+  }
+}
+
 int EVP_CipherFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
   if (ctx->encrypt) {
     return EVP_EncryptFinal_ex(ctx, out, out_len);
   } else {
     return EVP_DecryptFinal_ex(ctx, out, out_len);
+  }
+}
+
+int EVP_CipherFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                        size_t *out_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptFinal_ex2(ctx, out, out_size, out_len);
+  } else {
+    return EVP_DecryptFinal_ex2(ctx, out, out_size, out_len);
   }
 }
 
