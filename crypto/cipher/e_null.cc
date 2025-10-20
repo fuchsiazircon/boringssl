@@ -16,6 +16,8 @@
 
 #include <string.h>
 
+#include <openssl/cipher.h>
+#include <openssl/err.h>
 #include <openssl/nid.h>
 
 #include "../fipsmodule/cipher/internal.h"
@@ -27,12 +29,16 @@ static int null_init_key(EVP_CIPHER_CTX *ctx, const uint8_t *key,
   return 1;
 }
 
-static int null_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
-                       size_t in_len) {
+static ssize_t null_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                           const uint8_t *in, size_t in_len) {
+  if (in_len > out_size) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+    return -1;
+  }
   if (in != out) {
     OPENSSL_memcpy(out, in, in_len);
   }
-  return 1;
+  return in_len;
 }
 
 static const EVP_CIPHER n_cipher = {
@@ -44,6 +50,7 @@ static const EVP_CIPHER n_cipher = {
     /*flags=*/0,
     /*init=*/null_init_key,
     /*cipher=*/null_cipher,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
