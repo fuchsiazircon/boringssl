@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc4fb39_7159704c",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T17:17:16Z",
+      "side": 1,
+      "message": "It does seem like pretty much all the `subspan\u003cN\u003e()` calls in this CL are no-ops. Static subspan will only give you a static result span if the input was static. So I don\u0027t think we\u0027re actually getting much out of having it be a compile-time constant vs a runtime one, except that maybe the compiler is less able to dedup code when it chose not to inline it.\n\nI might suggest leaving those alone since it\u0027s a little shorter / conventional to call a normal method.",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9d9bcc_f11bb20b",
+        "filename": "ssl/internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T17:17:16Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b62074_d4dc931b",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-20T17:17:16Z",
+      "side": 1,
+      "message": "Since the callback takes dynamic-extent spans anyway and this is kinda verbose (I forget... why is `template` needed here?), we\u0027re just converting back up afterwards, maybe not worth bothering?",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
