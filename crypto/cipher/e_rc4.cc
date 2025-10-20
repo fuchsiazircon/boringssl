@@ -16,6 +16,7 @@
 #include <string.h>
 
 #include <openssl/cipher.h>
+#include <openssl/err.h>
 #include <openssl/nid.h>
 #include <openssl/rc4.h>
 
@@ -30,12 +31,15 @@ static int rc4_init_key(EVP_CIPHER_CTX *ctx, const uint8_t *key,
   return 1;
 }
 
-static int rc4_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
-                      size_t in_len) {
+static ssize_t rc4_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t out_size,
+                          const uint8_t *in, size_t in_len) {
+  if (out_size < in_len) {
+    OPENSSL_PUT_ERROR(CRYPTO, CIPHER_R_BUFFER_TOO_SMALL);
+    return -1;
+  }
   RC4_KEY *rc4key = (RC4_KEY *)ctx->cipher_data;
-
   RC4(rc4key, in_len, in, out);
-  return 1;
+  return in_len;
 }
 
 static const EVP_CIPHER rc4 = {
@@ -47,6 +51,8 @@ static const EVP_CIPHER rc4 = {
     /*flags=*/EVP_CIPH_VARIABLE_LENGTH,
     /*init=*/rc4_init_key,
     /*cipher=*/rc4_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
