@@ -95,8 +95,21 @@ struct evp_cipher_st {
   int (*init)(EVP_CIPHER_CTX *ctx, const uint8_t *key, const uint8_t *iv,
               int enc);
 
-  int (*cipher)(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
-                size_t inl);
+  // cipher encrypts/decrypts |in|, write output to |out|. Must be whole blocks
+  // unless the cipher has the |EVP_CIPH_FLAG_CUSTOM_CIPHER| flag. Writes
+  // exactly |len| bytes.
+  //
+  // For ciphers where encryption and decryption operations differ, |init|
+  // shall set an internal state for this.
+  //
+  // Returns 1 on success, or 0 on error.
+  int (*cipher_update)(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
+                       size_t len);
+
+  // add_aad adds |in| to the authenticated data for the encryption operation.
+  //
+  // Returns 1 on success, or 0 on error.
+  int (*add_aad)(EVP_CIPHER_CTX *ctx, const uint8_t *in, size_t inl);
 
   // cleanup, if non-NULL, releases memory associated with the context. It is
   // called if |EVP_CTRL_INIT| succeeds. Note that |init| may not have been
