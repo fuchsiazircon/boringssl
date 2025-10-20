@@ -51,6 +51,8 @@ static const EVP_CIPHER evp_des_cbc = {
     /*flags=*/EVP_CIPH_CBC_MODE,
     /*init=*/des_init_key,
     /*cipher=*/des_cbc_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
@@ -80,6 +82,8 @@ static const EVP_CIPHER evp_des_ecb = {
     /*flags=*/EVP_CIPH_ECB_MODE,
     /*init=*/des_init_key,
     /*cipher=*/des_ecb_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
@@ -119,6 +123,8 @@ static const EVP_CIPHER evp_des_ede3_cbc = {
     /*flags=*/EVP_CIPH_CBC_MODE,
     /*init=*/des_ede3_init_key,
     /*cipher=*/des_ede3_cbc_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
@@ -144,6 +150,8 @@ static const EVP_CIPHER evp_des_ede_cbc = {
     /*flags=*/EVP_CIPH_CBC_MODE,
     /*init=*/des_ede_init_key,
     /*cipher=*/des_ede3_cbc_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
@@ -174,6 +182,8 @@ static const EVP_CIPHER evp_des_ede = {
     /*flags=*/EVP_CIPH_ECB_MODE,
     /*init=*/des_ede_init_key,
     /*cipher=*/des_ede_ecb_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };
@@ -189,6 +199,8 @@ static const EVP_CIPHER evp_des_ede3 = {
     /*flags=*/EVP_CIPH_ECB_MODE,
     /*init=*/des_ede3_init_key,
     /*cipher=*/des_ede_ecb_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/nullptr,
 };

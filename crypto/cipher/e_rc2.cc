@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <openssl/cipher.h>
+#include <openssl/err.h>
 #include <openssl/nid.h>
 
 #include "../fipsmodule/cipher/internal.h"
@@ -351,21 +352,31 @@ static int rc2_init_key(EVP_CIPHER_CTX *ctx, const uint8_t *key,
   return 1;
 }
 
-static int rc2_cbc_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
-                          size_t inl) {
+static ssize_t rc2_cbc_cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t outs,
+                              const uint8_t *in, size_t inl) {
   EVP_RC2_KEY *key = (EVP_RC2_KEY *)ctx->cipher_data;
   static const size_t kChunkSize = 0x10000;
-
+  size_t ret = 0;
   while (inl >= kChunkSize) {
+    if (outs < kChunkSize) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+      return -1;
+    }
     RC2_cbc_encrypt(in, out, kChunkSize, &key->ks, ctx->iv, ctx->encrypt);
     inl -= kChunkSize;
     in += kChunkSize;
+    outs -= kChunkSize;
     out += kChunkSize;
+    ret += kChunkSize;
   }
   if (inl) {
+    if (outs < inl) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+      return -1;
+    }
     RC2_cbc_encrypt(in, out, inl, &key->ks, ctx->iv, ctx->encrypt);
   }
-  return 1;
+  return ret;
 }
 
 static int rc2_ctrl(EVP_CIPHER_CTX *ctx, int type, int arg, void *ptr) {
@@ -395,6 +406,8 @@ static const EVP_CIPHER rc2_40_cbc = {
     /*flags=*/EVP_CIPH_CBC_MODE | EVP_CIPH_VARIABLE_LENGTH | EVP_CIPH_CTRL_INIT,
     /*init=*/rc2_init_key,
     /*cipher=*/rc2_cbc_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/rc2_ctrl,
 };
@@ -410,6 +423,8 @@ static const EVP_CIPHER rc2_cbc = {
     /*flags=*/EVP_CIPH_CBC_MODE | EVP_CIPH_VARIABLE_LENGTH | EVP_CIPH_CTRL_INIT,
     /*init=*/rc2_init_key,
     /*cipher=*/rc2_cbc_cipher,
+    /*custom_flush=*/nullptr,
+    /*add_aad=*/nullptr,
     /*cleanup=*/nullptr,
     /*ctrl=*/rc2_ctrl,
 };
