@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bc915523_2a674767",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "Done; also changed all other abort()s to BSSL_CHECK.\n\nLong-term I want to have BSSL_CHECK at least optional print the condition that failed - getting rid of plain abort() is a stepping stone towards that.",
+      "parentUuid": "e15763ff_6aeaec68",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "187458c0_2f4393ac",
         "filename": "include/openssl/span.h",
         "patchSetId": 22
@@ -58,6 +76,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd059e57_844d73b8",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "If I use void, it will only work if the expression actually uses another template argument (or else it won\u0027t SFINAE).\n\nHowever, this particular one can have the , U removed, so I did that; for others, the extra argument of enable_if can\u0027t be removed without losing SFINAE.",
+      "parentUuid": "17fc0a5f_a58fec84",
+      "range": {
+        "startLine": 174,
+        "startChar": 22,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5494bb5_36dabd51",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-10-20T04:27:00Z",
       "side": 1,
       "message": "Optional: FWIW, if we end up having to write this, I don\u0027t think we gain anything from subclasses vs. just embedding. (The subclassing vs embedding distinction just matters if the type is empty.) But subclassing is fine too. *shrug*",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bc9ede_69517994",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "Subclassing is needed to gain the operator\u003d\u003d friend functions from the base class; without the subclassing I can\u0027t achieve that const and non-const objects are comparable (basically, I tried and lots of implicit conversions on operator\u003d\u003d don\u0027t work unless the subclassing is done the way it is).\n\nAnd if we need to subclass anyway, it\u0027s IMHO better to also add the fields on the same path.\n\n(BTW I did this because subclassing from a template only makes the fields accessible this way or via this-\u003efieldname_, and well, fieldname() is shorter so I went with that)",
+      "parentUuid": "b5494bb5_36dabd51",
       "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -98,6 +158,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e736cfb1_7a5e9a5a",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "That makes it an API guarantee, but yeah, fine.\n\nI mostly did it, but made the second case comparing to std::pair\u003cint *, size_t\u003e primarily for the better assert message.",
+      "parentUuid": "d11fcce6_e452f7bc",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50435d7a_94544c54",
@@ -111,6 +195,24 @@
       "writtenOn": "2025-10-20T04:27:00Z",
       "side": 1,
       "message": "Perhaps \"Static extent constructor can only be invoked explicitly\"?",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba6d329_94d1204b",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "50435d7a_94544c54",
       "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -138,6 +240,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0081bec8_4cd0838d",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "Actually it was the wrong constructor - fixed it. This was meant to use the two-arg one after all.",
+      "parentUuid": "cc7adc9e_45b160e6",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5ac3ac0_74797864",
@@ -151,6 +277,24 @@
       "writtenOn": "2025-10-20T04:27:00Z",
       "side": 1,
       "message": "This NOTE comment and the one below seem out-of-date.",
+      "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798a029f_6dede3fe",
+        "filename": "ssl/span_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-20T06:31:22Z",
+      "side": 1,
+      "message": "Rather, redundant with the better explanatory comment below, so removed them. Thanks!",
+      "parentUuid": "a5ac3ac0_74797864",
       "revId": "5cf9f54ec8875608bbb002c9e38a816e4a432d19",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
