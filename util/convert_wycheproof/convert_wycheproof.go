@@ -145,7 +145,7 @@ func convertWycheproof(f io.Writer, jsonPath string) error {
 			// Wycheproof files include keys in multiple formats. Skip PEM and
 			// JWK formats. We process DER more easily. PEM has newlines and
 			// JWK is a JSON object.
-			if k == "type" || k == "tests" || strings.HasSuffix(k, "Pem") || strings.HasSuffix(k, "Jwk") || k == "jwk" {
+			if k == "type" || k == "tests" || k == "source" || strings.HasSuffix(k, "Pem") || strings.HasSuffix(k, "Jwk") || k == "jwk" {
 				continue
 			}
 			if err := printAttribute(f, k, group[k], true); err != nil {
