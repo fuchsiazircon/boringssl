@@ -15,7 +15,7 @@
 #ifndef OPENSSL_HEADER_CIPHER_H
 #define OPENSSL_HEADER_CIPHER_H
 
-#include <openssl/base.h>   // IWYU pragma: export
+#include <openssl/base.h>  // IWYU pragma: export
 
 #if defined(__cplusplus)
 extern "C" {
@@ -141,6 +141,20 @@ OPENSSL_EXPORT int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                      int *out_len, const uint8_t *in,
                                      int in_len);
 
+// EVP_EncryptUpdate_ex encrypts |in_len| bytes from |in| to |out| of size
+// |out_size|. The number of output bytes may be up to |in_len| plus the block
+// length minus one and |out| must have sufficient space. The number of bytes
+// actually output is written to |*out_len|. It returns one on success and zero
+// otherwise.
+//
+// If |ctx| is an AEAD cipher, e.g. |EVP_aes_128_gcm|, and |out| is NULL, this
+// function instead adds |in_len| bytes from |in| to the AAD and sets |*out_len|
+// to |in_len|. The AAD must be fully specified in this way before this function
+// is used to encrypt plaintext.
+OPENSSL_EXPORT int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                        size_t out_size, size_t *out_len,
+                                        const uint8_t *in, size_t in_len);
+
 // EVP_EncryptFinal_ex writes at most a block of ciphertext to |out| and sets
 // |*out_len| to the number of bytes written. If padding is enabled (the
 // default) then standard padding is applied to create the final block. If
@@ -150,10 +164,19 @@ OPENSSL_EXPORT int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out,
 OPENSSL_EXPORT int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                        int *out_len);
 
+// EVP_EncryptFinal_ex2 writes at most a block of ciphertext to |out| of size
+// |out_size| and sets |*out_len| to the number of bytes written. If padding is
+// enabled (the default) then standard padding is applied to create the final
+// block. If padding is disabled (with |EVP_CIPHER_CTX_set_padding|) then any
+// partial block remaining will cause an error. The function returns one on
+// success and zero otherwise.
+OPENSSL_EXPORT int EVP_EncryptFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                        size_t out_size, size_t *out_len);
+
 // EVP_DecryptUpdate decrypts |in_len| bytes from |in| to |out|. The number of
-// output bytes may be up to |in_len| plus the block length minus one and |out|
-// must have sufficient space. The number of bytes actually output is written
-// to |*out_len|. It returns one on success and zero otherwise.
+// output bytes may be up to |in_len| plus the block length and |out| must have
+// sufficient space. The number of bytes actually output is written to
+// |*out_len|. It returns one on success and zero otherwise.
 //
 // If |ctx| is an AEAD cipher, e.g. |EVP_aes_128_gcm|, and |out| is NULL, this
 // function instead adds |in_len| bytes from |in| to the AAD and sets |*out_len|
@@ -162,6 +185,20 @@ OPENSSL_EXPORT int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
 OPENSSL_EXPORT int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                      int *out_len, const uint8_t *in,
                                      int in_len);
+
+// EVP_DecryptUpdate_ex decrypts |in_len| bytes from |in| to |out| of size
+// |out_size|. The number of output bytes may be up to |in_len| plus the block
+// length and |out| must have sufficient space. The number of bytes actually
+// output is written to |*out_len|. It returns one on success and zero
+// otherwise.
+//
+// If |ctx| is an AEAD cipher, e.g. |EVP_aes_128_gcm|, and |out| is NULL, this
+// function instead adds |in_len| bytes from |in| to the AAD and sets |*out_len|
+// to |in_len|. The AAD must be fully specified in this way before this function
+// is used to decrypt ciphertext.
+OPENSSL_EXPORT int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                        size_t out_size, size_t *out_len,
+                                        const uint8_t *in, size_t in_len);
 
 // EVP_DecryptFinal_ex writes at most a block of ciphertext to |out| and sets
 // |*out_len| to the number of bytes written. If padding is enabled (the
@@ -172,16 +209,36 @@ OPENSSL_EXPORT int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out,
 OPENSSL_EXPORT int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                        int *out_len);
 
+// EVP_DecryptFinal_ex2 writes at most a block of ciphertext to |out| of size
+// |out_size| and sets |*out_len| to the number of bytes written. If padding is
+// enabled (the default) then padding is removed from the final block.
+//
+// WARNING: it is unsafe to call this function with unauthenticated
+// ciphertext if padding is enabled.
+OPENSSL_EXPORT int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                        size_t out_size, size_t *out_len);
+
 // EVP_CipherUpdate calls either |EVP_EncryptUpdate| or |EVP_DecryptUpdate|
 // depending on how |ctx| has been setup.
 OPENSSL_EXPORT int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                     int *out_len, const uint8_t *in,
                                     int in_len);
 
+// EVP_CipherUpdate calls either |EVP_EncryptUpdate_ex| or
+// |EVP_DecryptUpdate_ex| depending on how |ctx| has been setup.
+OPENSSL_EXPORT int EVP_CipherUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                       size_t out_size, size_t *out_len,
+                                       const uint8_t *in, size_t in_len);
+
 // EVP_CipherFinal_ex calls either |EVP_EncryptFinal_ex| or
 // |EVP_DecryptFinal_ex| depending on how |ctx| has been setup.
 OPENSSL_EXPORT int EVP_CipherFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
                                       int *out_len);
+
+// EVP_CipherFinal_ex calls either |EVP_EncryptFinal_ex2| or
+// |EVP_DecryptFinal_ex2| depending on how |ctx| has been setup.
+OPENSSL_EXPORT int EVP_CipherFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                       size_t out_size, size_t *out_len);
 
 
 // Cipher context accessors.
@@ -414,6 +471,11 @@ OPENSSL_EXPORT int EVP_DecryptFinal(EVP_CIPHER_CTX *ctx, uint8_t *out,
 OPENSSL_EXPORT int EVP_Cipher(EVP_CIPHER_CTX *ctx, uint8_t *out,
                               const uint8_t *in, size_t in_len);
 
+// Same as EVP_Cipher, but the output buffer size is given.
+OPENSSL_EXPORT int EVP_Cipher_ex(EVP_CIPHER_CTX *ctx, uint8_t *out,
+                                 size_t out_size, size_t *out_len,
+                                 const uint8_t *in, size_t in_len);
+
 // EVP_add_cipher_alias does nothing and returns one.
 OPENSSL_EXPORT int EVP_add_cipher_alias(const char *a, const char *b);
 
@@ -536,7 +598,7 @@ struct evp_cipher_ctx_st {
   const EVP_CIPHER *cipher;
 
   // app_data is a pointer to opaque, user data.
-  void *app_data;      // application stuff
+  void *app_data;  // application stuff
 
   // cipher_data points to the |cipher| specific state.
   void *cipher_data;
