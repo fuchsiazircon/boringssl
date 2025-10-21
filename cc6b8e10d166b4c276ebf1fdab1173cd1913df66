@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd4f93d_cfa47a12",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:57:56Z",
+      "side": 1,
+      "message": "Windows actually doesn\u0027t have `ssize_t`. There\u0027s `ossl_ssize_t`, though we generally prefer `int` with a `size_t` out-param when that sort of thing is needed.\n\nThat said, I wonder if we actually need as complicated of a convention. The only `EVP_CIPH_FLAG_CUSTOM_CIPHER` is AES-GCM, and that...\n\n* Has a block size of 1, so \"must be whole blocks\" is just always true\n* Always reads and writes the same number of bytes, so I think *all* `cipher` functions read and write a whole number of bytes\n\nSo I think we can actually normalize everything to:\n\n```\n  // cipher_update encrypts or decrypts |inl| bytes from |in|, writing |inl|\n  // bytes of output to |out|. |inl| must be a multiple of the block size.\n  // It returns one on success and zero on error.\n  int (*cipher_update)(\n      EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in, size_t inl);\n```\n\nI renamed from `cipher` to `cipher_update` in an attempt to distinguish from `EVP_Cipher` because the `EVP_Cipher` function tons more things than this operation. It\u0027s much closer to `EVP_CipherUpdate`.\n\nAs a bonus, this removes the `EVP_CIPH_FLAG_CUSTOM_CIPHER` special case, at least in the internals!",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2e9354_a3316c23",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:57:56Z",
+      "side": 1,
+      "message": "Similarly to above, the only `EVP_CIPH_FLAG_CUSTOM_CIPHER` cipher has no output on finish, so I think we can simplify this to:\n\n```\n// cipher_final, if not NULL, finalizes the encryption or decryption\n// operation. It returns one on success and zero on error. This function\n// may be used to, e.g., finish computing an authentication tag. It may be\n// set to NULL if there is no finalization work to do.\nint (*cipher_final)(EVP_CIPHER_CTX *ctx);\n```\n\nI think `final` or `cipher_final` is a better name than `custom_flush`. It matches `EVP_CipherFinal`. \"flush\" also sounds like you\u0027re flushing a stream and might continue writing, rather than being completely done.",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc43411_0cc74e26",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:57:56Z",
+      "side": 1,
+      "message": "If there\u0027s only success/failure to return, we usually prefer one on success and zero on error, as if it were a `bool`. (And now that this is inside the library, we probably could probably could use spans, make it return `bool`, and all kinds of things, but we probably need to get rid of those `extern \"C\"`s before going too far down that road.)",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
