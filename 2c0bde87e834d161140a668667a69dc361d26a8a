@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3ead46_eb851f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Nice! I haven\u0027t looked at the test file yet and probably need a second pass over the inclusion proof, but flushing comments before heading out for the day.",
+      "revId": "2c0bde87e834d161140a668667a69dc361d26a8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6483b9e5_48e4573f",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "I haven\u0027t looked too carefully at this file yet, but probably worth testing some potentially overflow cases with a tree of size UINT64_MAX.\n\nLeft some notes in https://github.com/davidben/merkle-tree-certs/issues/153 for how to generate that.",
+      "revId": "2c0bde87e834d161140a668667a69dc361d26a8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

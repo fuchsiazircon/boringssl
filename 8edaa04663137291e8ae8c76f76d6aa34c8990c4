@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8547ffe4_a436f9ef",
+        "filename": ".clang-format-ignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Clang-format tries to format `build.json`??",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7f5a4e_472825e5",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "`out` can now be `Span\u003cuint8_t, SHA256_DIGEST_LENGTH\u003e` and be bounds-safe. (Hmm, although we may need to add a `std::array` overload next to the C array one. That\u0027s easy enough.)\n\nTBH `left` and `right` should also be sized spans. This function actually assumes they\u0027re fixed-length because otherwise this procedure isn\u0027t injective. (Related comment below.)",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6049f214_6d66d646",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "All of these functions can fail on allocation failure and libpki doesn\u0027t have the history of caring about that that libcrypto and libssl has, so we can just `BSSL_CHECK` all these.\n\nBut also these actually cannot fail because we\u0027ve embedded the data inside the `EVP_MD_CTX`.\n\nBetter yet, we can make it obvious this can\u0027t fail, and avoid some virtual dispatch, by just using the `SHA256_*` functions from `\u003copenssl/sha2.h\u003e`.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0c36d6_7bd9cd81",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "I think we either need the node and proof hashes to be `Span\u003cconst uint8_t, SHA256_DIGEST_LENGTH\u003e`, or add a bunch of runtime length checks throughout. Let\u0027s just capture it in the type so this is easy.\n\nIf they\u0027re not the right size, I believe:\n\n- The `CRYPTO_memcmp` at the bottom might overflow\n- The `HashNode` calls might fail injectivity and get confused\n\nSince we have the tools in the type system, maybe just the second one.\n\nThis might make `proof` a little annoying to pass in, but see comment below:",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66484b5_2ba879be",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Instead of iterators, we can do something more bounds-safe by instead implementing the \"remove\" operation as `proof \u003d proof.subspan(1)`.\n\nExcept I would actually suggest something else. Let\u0027s pass it as `Span\u003cconst uint8_t\u003e proof` with semantics of:\n\n- This is all the hashes concatenated\n- If it wasn\u0027t a multiple of 32, this function will return an error.\n\nAnd then we peel hashes off with a function like:\n\n```\nstd::optional\u003cSpan\u003cconst uint8_t, 32\u003e\u003e NextProofHash(Span\u003cconst uint8_t\u003e *proof) {\n  if (proof-\u003esize() \u003c 32) {\n    return std::nullopt;\n  }\n  auto ret \u003d proof-\u003efirst\u003c32\u003e();\n  *proof \u003d proof-\u003esubspan(32);\n}\n```\n\nThe iteration part can look something like this:\n\n```\nwhile (!proof.empty()) {\n  auto c \u003d NextProofHash(proof);\n  if (!c) {\n    return false;\n  }\n  \n  ...\n}\n```\n\nReasons:\n\n1. The caller is going to get this as a big concatenated buffer anyway. Now this function does no allocations.\n\n2. While allocations aren\u0027t terribly expensive, the caller would need to do some mildly annoying work to extract a vector of statically-sized 32-byte spans. This sidesteps that.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad8ea0f_ac3316c7",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "`n \u003c\u003d subtree.end`\n\nOtherwise you can\u0027t verify subtrees on the right edge of the tree, or inclusion proofs for the last element. Unless I\u0027m confused.\n\n(Guessing we\u0027ll also want to update tests.)",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10935c08_9b4097aa",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "```suggestion\n\n#include \u003copenssl/sha2.h\u003e\n#include \u003copenssl/span.h\u003e\n```\n\n(base.h is included by everything and marked iwyu export.)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4589d50_14ff39d3",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "This is... technically an ODR violation for very stupid reasons, even though it will actually be fine.\n\ntl;dr: This needs to be an inline function. If we want it to be private, we can make it a private static method of `Subtree`.\n\nAn inline function like `Subtree::Split()` is emitted in every compilation unit that uses it, but then dedup\u0027d afterwards. For that to work, C++ says it is UB if any of the definitions is \"different\" in any way. This is ODR (One Definition Rule).\n\nhttps://en.cppreference.com/w/cpp/language/definition.html#:~:text\u003dName%20lookup%20from%20within%20each%20definition%20finds%20the%20same%20entities%20(after%20overload%20resolution)%2C%20except%20that%3A\n\nThe problem is, when we have a file-local symbol (e.g. an anonymous namespace), every compilation unit has a different `pow2smaller`, which means that every copy of `Subtree::Split` has bound the name to a different `pow2smaller`.\n\nThis doesn\u0027t *actually* matter because this is really just UB in the sense of \"the language cannot promise weird stuff won\u0027t happen\", but \"weird stuff\" won\u0027t happen because it doesn\u0027t matter which TU-specific instance of `pow2smaller` it bound to, the functions all do the same thing, especially because the compiler is almost definitely going to inline it anyway.\n\nAn example of how this could actually break is if `Subtree::Split` took a pointer to `pow2smaller` and then returned it. Each copy of `Subtree::Split` will be taking pointers to *different* functions and so the compiler might then get confused and miscompile code.\n\nAnyway, all this to say, this should be an inline symbol, not a file-local symbol, because it\u0027s in a header.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adaed653_509ac99f",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Worth an `assert` or something?",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db82d2a2_aaf5eb46",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Let\u0027s maybe add a comment like:\n\n// TODO(crbug.com/404286922): Replace this with `std::bit_floor(n - 1)` when we can use C++20.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bf35ba_ad6fcfdd",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "I\u0027m... 99% sure this is the same?\n\n```suggestion\n  n \u003e\u003e\u003d 1;\n  return n + 1;\n```\n\nReason is this won\u0027t overflow when `n` is close to 2^64. (Maybe worth a test?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ff414a_e290a2ad",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Nice",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a20e3a5_8d6d8dd3",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Extremely optional: I find these both a little easier to read when written as:\n\n```\n  return start \u003c\u003d index \u0026\u0026 index \u003c end;\n  \n  return start \u003c\u003d subtree.start \u0026\u0026 subtree.end \u003c\u003d end;\n```\n\nBut only if you do too.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3a46b6_f1f4e9df",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Nit: In the spec, I\u0027ve been calling the boolean-returning thing \"verify\" and the hash-returning thing \"evaluate\".\n\nAlso nit: I\u0027d probably s/SubtreeProof/SubtreeConsistencyProof/ just to match the spec formulation.",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a48f49_da2e1322",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T23:34:24Z",
+      "side": 1,
+      "message": "Do you think it\u0027s worth having a `EvaluateMerkleSubtreeInclusionProof` function, even if it\u0027s a special case of this function. The reason being it\u0027s... actually a couple steps away from a special case.\n\nA Merkle Tree inclusion proof (RFC 9162, 2.1.3) is a special case of a subtree consistency proof, but a subtree consistency proof is a few subtractions away from a Merkle tree inclusion proof. It\u0027s fairly minor, but we\u0027re left making the caller do the first couple of steps here, and that subtraction might underflow if they don\u0027t do all of it.\nhttps://davidben.github.io/merkle-tree-certs/draft-davidben-tls-merkle-tree-certs.html#name-evaluating-a-subtree-inclus\n\n(A specialized subtree inclusion proof checker is also just a lot less code, but meh.)",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
