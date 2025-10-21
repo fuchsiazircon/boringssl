@@ -1,0 +1,175 @@
+// Copyright 2025 The BoringSSL Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include <openssl/aead.h>
+#include <openssl/err.h>
+#include <openssl/evp.h>
+#include <openssl/mem.h>
+
+#include "../crypto/internal.h"
+#include "./internal.h"
+#include "benchmark/benchmark.h"
+
+namespace {
+// kTLSADLen is the number of bytes of additional data that TLS passes to
+// AEADs.
+const size_t kTLSADLen = 13;
+// kLegacyADLen is the number of bytes that TLS passes to the "legacy" AEADs.
+// These are AEADs that weren't originally defined as AEADs, but which we use
+// via the AEAD interface. In order for that to work, they have some TLS
+// knowledge in them and construct a couple of the AD bytes internally.
+const size_t kLegacyADLen = kTLSADLen - 2;
+
+void BM_SpeedAEADChunk(benchmark::State &state, std::string name, size_t ad_len,
+                       evp_aead_direction_t direction, const EVP_AEAD *aead) {
+  const unsigned kAlignment = 16;
+  size_t chunk_len_selector = state.range(0);
+  size_t chunk_len = kChunkLengths[chunk_len_selector];
+  name += ChunkLenSuffix(chunk_len);
+  bssl::ScopedEVP_AEAD_CTX ctx;
+  const size_t key_len = EVP_AEAD_key_length(aead);
+  const size_t nonce_len = EVP_AEAD_nonce_length(aead);
+  const size_t overhead_len = EVP_AEAD_max_overhead(aead);
+
+  auto key = std::make_unique<uint8_t[]>(key_len);
+  OPENSSL_memset(key.get(), 0, key_len);
+  auto nonce = std::make_unique<uint8_t[]>(nonce_len);
+  OPENSSL_memset(nonce.get(), 0, nonce_len);
+  auto in_storage = std::make_unique<uint8_t[]>(chunk_len + kAlignment);
+  // N.B. for EVP_AEAD_CTX_seal_scatter the input and output buffers may be the
+  // same size. However, in the direction == evp_aead_open case we still use
+  // non-scattering seal, hence we add overhead_len to the size of this buffer.
+  auto out_storage =
+      std::make_unique<uint8_t[]>(chunk_len + overhead_len + kAlignment);
+  auto in2_storage =
+      std::make_unique<uint8_t[]>(chunk_len + overhead_len + kAlignment);
+  auto ad = std::make_unique<uint8_t[]>(ad_len);
+  OPENSSL_memset(ad.get(), 0, ad_len);
+  auto tag_storage = std::make_unique<uint8_t[]>(overhead_len + kAlignment);
+
+  uint8_t *const in =
+      static_cast<uint8_t *>(align_pointer(in_storage.get(), kAlignment));
+  OPENSSL_memset(in, 0, chunk_len);
+  uint8_t *const out =
+      static_cast<uint8_t *>(align_pointer(out_storage.get(), kAlignment));
+  OPENSSL_memset(out, 0, chunk_len + overhead_len);
+  uint8_t *const tag =
+      static_cast<uint8_t *>(align_pointer(tag_storage.get(), kAlignment));
+  OPENSSL_memset(tag, 0, overhead_len);
+  uint8_t *const in2 =
+      static_cast<uint8_t *>(align_pointer(in2_storage.get(), kAlignment));
+
+  if (!EVP_AEAD_CTX_init_with_direction(ctx.get(), aead, key.get(), key_len,
+                                        EVP_AEAD_DEFAULT_TAG_LENGTH,
+                                        evp_aead_seal)) {
+    fprintf(stderr, "Failed to create EVP_AEAD_CTX.\n");
+    ERR_print_errors_fp(stderr);
+    abort();
+  }
+
+  if (direction == evp_aead_seal) {
+    for (auto _guard : state) {
+      size_t tag_len;
+      if (!EVP_AEAD_CTX_seal_scatter(ctx.get(), out, tag, &tag_len,
+                                     overhead_len, nonce.get(), nonce_len, in,
+                                     chunk_len, nullptr, 0, ad.get(), ad_len)) {
+        fprintf(stderr, "EVP_AEAD_CTX_seal failed.\n");
+        ERR_print_errors_fp(stderr);
+        abort();
+      }
+    }
+
+  } else {
+    size_t out_len;
+    EVP_AEAD_CTX_seal(ctx.get(), out, &out_len, chunk_len + overhead_len,
+                      nonce.get(), nonce_len, in, chunk_len, ad.get(), ad_len);
+
+    ctx.Reset();
+    if (!EVP_AEAD_CTX_init_with_direction(ctx.get(), aead, key.get(), key_len,
+                                          EVP_AEAD_DEFAULT_TAG_LENGTH,
+                                          evp_aead_open)) {
+      fprintf(stderr, "Failed to create EVP_AEAD_CTX.\n");
+      ERR_print_errors_fp(stderr);
+      abort();
+    }
+
+    for (auto _guard : state) {
+      size_t in2_len;
+      // N.B. EVP_AEAD_CTX_open_gather is not implemented for
+      // all AEADs.
+      if (!EVP_AEAD_CTX_open(ctx.get(), in2, &in2_len, chunk_len + overhead_len,
+                             nonce.get(), nonce_len, out, out_len, ad.get(),
+                             ad_len)) {
+        fprintf(stderr, "EVP_AEAD_CTX_open failed.\n");
+        ERR_print_errors_fp(stderr);
+        abort();
+      }
+    }
+  }
+}
+
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES128GCM, "AES-128-GCM",
+                  kTLSADLen, evp_aead_seal, EVP_aead_aes_128_gcm())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES256GCM, "AES-256-GCM",
+                  kTLSADLen, evp_aead_seal, EVP_aead_aes_256_gcm())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealChaCha20Poly1305,
+                  "ChaCha20-Poly1305", kTLSADLen, evp_aead_seal,
+                  EVP_aead_chacha20_poly1305())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealDES_EDE3_CBC_SHA1,
+                  "DES-EDE3-CBC-SHA1", kLegacyADLen, evp_aead_seal,
+                  EVP_aead_des_ede3_cbc_sha1_tls())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES_128_CBC_SHA1,
+                  "AES-128-CBC-SHA1", kLegacyADLen, evp_aead_seal,
+                  EVP_aead_aes_128_cbc_sha1_tls())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES_256_CBC_SHA1,
+                  "AES-256-CBC-SHA1", kLegacyADLen, evp_aead_seal,
+                  EVP_aead_aes_256_cbc_sha1_tls())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADOpenSealAES_128_CBC_SHA1,
+                  "AES-128-CBC-SHA1", kLegacyADLen, evp_aead_open,
+                  EVP_aead_aes_128_cbc_sha1_tls())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADOpenSealAES_256_CBC_SHA1,
+                  "AES-256-CBC-SHA1", kLegacyADLen, evp_aead_open,
+                  EVP_aead_aes_256_cbc_sha1_tls())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+
+// == AES 128 GCM SIV, Seal and Open ==
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES_128_GCM_SIV, "AES-128-GCM-SIV",
+                  kTLSADLen, evp_aead_seal, EVP_aead_aes_128_gcm_siv())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES_256_GCM_SIV, "AES-256-GCM-SIV",
+                  kTLSADLen, evp_aead_seal, EVP_aead_aes_256_gcm_siv())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADOpenSealAES_128_GCM_SIV,
+                  "AES-128-GCM-SIV", kTLSADLen, evp_aead_open,
+                  EVP_aead_aes_128_gcm_siv())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADOpenSealAES_256_GCM_SIV,
+                  "AES-256-GCM-SIV", kTLSADLen, evp_aead_open,
+                  EVP_aead_aes_256_gcm_siv())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+
+BENCHMARK_CAPTURE(BM_SpeedAEADChunk, AEADSealAES_128_CCM_Bluetooth,
+                  "AES-128-CCM-Bluetooth", kTLSADLen, evp_aead_seal,
+                  EVP_aead_aes_128_ccm_bluetooth())
+    ->DenseRange(0, kChunkLengths.size() - 1);
+
+}  // namespace
