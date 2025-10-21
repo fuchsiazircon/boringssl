@@ -58,6 +58,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING AND
   endif()
 endif()
 
+if(BUILD_BENCHMARK)
+  set(GOOGLETEST_PATH "${PROJECT_SOURCE_DIR}/third_party/googletest")
+  set(BENCHMARK_DOWNLOAD_DEPENDENCIES OFF)
+  set(BENCHMARK_ENABLE_TESTING OFF)
+  add_subdirectory(third_party/benchmark)
+endif()
+
 string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWER)
 if(NOT FIPS)
   if(CMAKE_BUILD_TYPE_LOWER STREQUAL "relwithassert" OR
@@ -492,6 +499,11 @@ if(BUILD_TESTING)
   add_custom_target(boringssl_all_tests)
 
   add_subdirectory(ssl/test)
+endif()
+
+if(BUILD_BENCHMARK)
+  add_custom_target(boringssl_all_benchmarks)
+  add_subdirectory(bench)
 endif()
 
 if(OPENSSL_ASM)
