@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64eb294_6cc8ac8f",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:12:32Z",
+      "side": 1,
+      "message": "Sorry, missed this in the earlier version, this one is guaranteed to be the right size. By the time we call this function, we have a mess with the header and all, so we can just write this:\n\n```suggestion\n  auto header \u003d msg.first\u003cSSL3_HM_HEADER_LENGTH\u003e();\n```",
+      "revId": "7b9a4bc246b7d0f3fd715a0fa3df531d5f88bdff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

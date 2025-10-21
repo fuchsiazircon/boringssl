@@ -36,6 +36,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d29c4e_872281e6",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:12:32Z",
+      "side": 1,
+      "message": "Oh, my point is that the following code would never allow the resulting buffer to be static extent:\n\n```\nspan\u003cT, dynamic_extent\u003e in \u003d whatever;\nauto subspan \u003d in.subspan\u003c2\u003e();\n```\n\nWhatever we pass this function to, `subspan` will be a `span\u003cT, dynamic_extent\u003e` because `dynamic - 2` is still `dynamic`. And since the input is dynamic, the compiler doesn\u0027t gain anything from knowing that `pos` is 2, because a check for `2 \u003c\u003d dynamic` is still unknown at comile-time.\n\nOnce we fix clipping, *this* code *will* gain something from the static extent:\n\n```\nspan\u003cT, dynamic_extent\u003e in \u003d whatever;\nauto subspan \u003d in.subspan\u003c2, 4\u003e();\n```\n\nBut the one-parameter version seems to not do much for dynamic spans.",
+      "parentUuid": "8739ef02_dd63005f",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf9d9bcc_f11bb20b",
