@@ -206,6 +206,18 @@ from within `ssl/test/runner`.
 Both sets of tests may also be run with `ninja -C build run_tests`, but CMake
 3.2 or later is required to avoid Ninja's output buffering.
 
+# Running Benchmarks
+
+Benchmarks need to be built by passing in `-DBUILD_BENCHMARK=ON` to CMake.
+To invoke the benchmarks, execute the `bssl_bench` binary.
+You have the option to enumerate all of the benchmarks first by passing in
+`--benchmark_list_tests`.
+To run specific benchmarks, you may pass in `--benchmark_filter=$regex` where
+`$regex` is a [`re2`](https://github.com/google/re2/wiki/syntax) regular
+expression.
+For more benchmark configuration options, you may read the manual by passing
+in `--help` flag on launch.
+
 # Pre-generated Files
 
 If modifying perlasm files, or `util/pregenerate/build.json`, you will need to
