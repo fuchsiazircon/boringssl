@@ -42,6 +42,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4280f5c5_8538c207",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:31:27Z",
+      "side": 1,
+      "message": "Hmm. I changed them both to verb phrases, which seemed to be a little less awkward. :-)",
+      "parentUuid": "3b949bae_9c3ba62c",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "435aadb3_e68c65de",
@@ -93,6 +117,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f24b2a3_04bbce94",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:31:27Z",
+      "side": 1,
+      "message": "I suspect \"patchset\" is something only existing Gerrit folks will understand. Added a parenthetical.",
+      "parentUuid": "435aadb3_e68c65de",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d8e521e_2147ddae",
@@ -134,6 +182,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "384b51e4_c0fd89ba",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8e521e_2147ddae",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18ae23f2_546ed23f",
@@ -171,6 +243,30 @@
           ]
         }
       ],
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb864034_f15ec888",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:31:27Z",
+      "side": 1,
+      "message": "I just copied over the existing sentence. :-P Done.",
+      "parentUuid": "18ae23f2_546ed23f",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 31
+      },
       "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
