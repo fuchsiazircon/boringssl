@@ -54,6 +54,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8520c25e_719e18ee",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-21T18:38:56Z",
+      "side": 1,
+      "message": "Yeah; my point is that at least for some such code I see hope that eventually we may want to make the function itself take static extent.\n\nI will do another pass and see if I can remove more such cases, and maybe also formulate a rule like \"if we _know_ the extent has to be dynamic anyway based on not just the existing function signature but also the use case being inherently dynamic size, don\u0027t bother with the template variants\".",
+      "parentUuid": "19d29c4e_872281e6",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf9d9bcc_f11bb20b",
