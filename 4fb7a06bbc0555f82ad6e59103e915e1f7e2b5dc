@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af7d14c_c64a6c73",
+        "filename": ".clang-format-ignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-21T20:39:21Z",
+      "side": 1,
+      "message": "`git clang-format HEAD^` keeps trying to reformat build.json.",
+      "revId": "4fb7a06bbc0555f82ad6e59103e915e1f7e2b5dc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

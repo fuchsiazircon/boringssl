@@ -16,6 +16,24 @@
       "message": "(This isn\u0027t ready for review yet. The code makes some assumptions about buffer sizes when computing hashes, which at the least should be documented, and if using a caller-supplied buffer, should check that it\u0027s big enough. Also, some of the vectors in the API should probably be Spans, though that\u0027s more of a performance optimization to avoid unneeded copying of data.)",
       "revId": "90fe48e70b887cd8200a873760312337fae4e3b5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaa68c5_2d86e33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-21T20:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36c0d7a_79f46214",
+      "revId": "90fe48e70b887cd8200a873760312337fae4e3b5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
