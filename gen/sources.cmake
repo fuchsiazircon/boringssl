@@ -245,6 +245,32 @@ set(
 )
 
 set(
+  BENCH_SOURCES
+
+  bench/aead.cc
+  bench/aes.cc
+  bench/base64.cc
+  bench/curve25519.cc
+  bench/ecdh.cc
+  bench/ecdsa.cc
+  bench/hash.cc
+  bench/hash_to_curve.cc
+  bench/hrss.cc
+  bench/mldsa.cc
+  bench/mlkem.cc
+  bench/mlkem1024.cc
+  bench/rand.cc
+  bench/rsa.cc
+  bench/rsakeygen.cc
+  bench/scrypt.cc
+  bench/siphash.cc
+  bench/slhdsa.cc
+  bench/spake2.cc
+  bench/trust_token.cc
+  bench/x509.cc
+)
+
+set(
   BSSL_SOURCES
 
   tool/args.cc
@@ -1197,6 +1223,12 @@ set(
   ENTROPY_MODULEWRAPPER_INTERNAL_HEADERS
 
   util/fipstools/acvp/modulewrapper/modulewrapper.h
+)
+
+set(
+  FIPS_BENCH_SOURCES
+
+  bench/fips/selftest.cc
 )
 
 set(
