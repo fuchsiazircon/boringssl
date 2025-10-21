@@ -33,6 +33,24 @@
       "message": "I think this one\u0027s actually always exact, though gosh is this code unfortunate. (This one is my fault.)",
       "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2860b5_ad59e416",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-21T05:21:39Z",
+      "side": 1,
+      "message": "I suspected that but can\u0027t prove it. It seems to not follow from any of the asserts.\n\nMaybe should add an assert here instead of making this change? What do you think? My issue is I can\u0027t quite see why this must always be true; in particular I wonder if it\u0027s false _if the function is called wrong_.\n\nWhat we know (by also assuming there is sufficient aliasing between payload and client_hello_outer):\n\n- payload.data is not before client_hello_outer-\u003eextensions\n- payload.data + payload.size is not after client_hello_outer-\u003eextensions + client_hello_outer-\u003eextensions_len\n\nThus, payload is entirely contained in client_hello_outer-\u003eextensions.._len.\n\naad however is a copy from client_hello_outer-\u003eclient_hello.._len.\n\nSo I guess the question is, do we guarantee that client_hello_outer-\u003eextensions.._len is always inside client_hello_outer-\u003eclient_hello.._len?\n\nIt\u0027d kinda make sense, but is this actually guaranteed?",
+      "parentUuid": "203c59e5_f7a368c5",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
