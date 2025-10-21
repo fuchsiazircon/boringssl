@@ -553,6 +553,7 @@ both_builders(
             # configuration does not check pure virtuals
             "BORINGSSL_ALLOW_CXX_RUNTIME": "1",
             "RUST_BINDINGS": "x86_64-unknown-linux-gnu",
+            "BUILD_TESTING": "1",
         },
         # Also build and test the Rust code.
         "rust": True,
@@ -583,6 +584,7 @@ both_builders(
             "CMAKE_ASM_FLAGS": "-m32 -msse2",
             "CMAKE_CXX_FLAGS": "-m32 -msse2",
             "CMAKE_C_FLAGS": "-m32 -msse2",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -600,6 +602,7 @@ both_builders(
             "CMAKE_ASM_FLAGS": "-m32 -msse2",
             "CMAKE_C_FLAGS": "-m32 -msse2",
             "CMAKE_CXX_FLAGS": "-m32 -msse2",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -639,6 +642,7 @@ both_builders(
             "CMAKE_ASM_FLAGS": "-m32 -msse2",
             "CMAKE_C_FLAGS": "-m32 -msse2",
             "CMAKE_CXX_FLAGS": "-m32 -msse2",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -664,6 +668,7 @@ both_builders(
         "clang": True,
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "Release",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -679,6 +684,7 @@ both_builders(
             "CMAKE_BUILD_TYPE": "Release",
             "MSAN": "1",
             "USE_CUSTOM_LIBCXX": "1",
+            "BUILD_TESTING": "1",
         },
         "gclient_vars": {
             "checkout_libcxx": True,
@@ -718,6 +724,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "RelWithAsserts",
             "UBSAN": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -729,6 +736,7 @@ both_builders(
     properties = {
         "cmake_args": {
             "FIPS": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -741,6 +749,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "Release",
             "FIPS": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -753,6 +762,7 @@ both_builders(
         "clang": True,
         "cmake_args": {
             "FIPS": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -766,6 +776,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "Release",
             "FIPS": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -780,6 +791,7 @@ both_builders(
             "ASAN": "1",
             "FIPS": "1",
             "OPENSSL_NO_ASM": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -793,6 +805,7 @@ both_builders(
         "cmake_args": {
             "FUZZ": "1",
             "LIBFUZZER_FROM_DEPS": "1",
+            "BUILD_TESTING": "1",
         },
         "gclient_vars": {
             "checkout_fuzzer": True,
@@ -809,6 +822,7 @@ both_builders(
         "cmake_args": {
             "ASAN": "1",
             "OPENSSL_NO_ASM": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -822,6 +836,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_C_FLAGS": "-DOPENSSL_NO_THREADS_CORRUPT_MEMORY_AND_LEAK_SECRETS_IF_THREADED=1",
             "CMAKE_CXX_FLAGS": "-DOPENSSL_NO_THREADS_CORRUPT_MEMORY_AND_LEAK_SECRETS_IF_THREADED=1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -848,6 +863,7 @@ both_builders(
     properties = {
         "cmake_args": {
             "BUILD_SHARED_LIBS": "1",
+            "BUILD_TESTING": "1",
         },
         # The default Linux build may not depend on the C++ runtime. This is
         # easy to check when building shared libraries.
@@ -863,6 +879,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_C_FLAGS": "-DOPENSSL_SMALL=1",
             "CMAKE_CXX_FLAGS": "-DOPENSSL_SMALL=1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -875,6 +892,7 @@ both_builders(
         "cmake_args": {
             "OPENSSL_NO_ASM": "1",
             "OPENSSL_NO_SSE2_FOR_TESTING": "1",
+            "BUILD_TESTING": "1",
         },
     },
 )
@@ -893,6 +911,7 @@ both_builders(
     properties = {
         "cmake_args": {
             "RUST_BINDINGS": "x86_64-apple-darwin",
+            "BUILD_TESTING": "1",
         },
         # Also build and test the Rust code.
         "rust": True,
@@ -929,6 +948,7 @@ both_builders(
     properties = {
         "cmake_args": {
             "RUST_BINDINGS": "aarch64-apple-darwin",
+            "BUILD_TESTING": "1",
         },
         # Also build and test the Rust code.
         "rust": True,
@@ -959,6 +979,7 @@ both_builders(
     properties = {
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "Release",
+            "BUILD_TESTING": "1",
         },
         "msvc_target": "x86",
     },
@@ -1022,6 +1043,9 @@ both_builders(
     cq_compile_only = WIN_HOST,  # Reduce CQ cycle times.
     properties = {
         "msvc_target": "x64",
+        "cmake_args": {
+            "BUILD_TESTING": "1",
+        },
     },
 )
 
@@ -1034,6 +1058,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_BUILD_TYPE": "Release",
             "RUST_BINDINGS": "x86_64-pc-windows-msvc",
+            "BUILD_TESTING": "1",
         },
         "msvc_target": "x64",
         # Also build and test the Rust code.
@@ -1065,6 +1090,7 @@ both_builders(
         "cmake_args": {
             "CMAKE_C_FLAGS": "-DOPENSSL_SMALL=1",
             "CMAKE_CXX_FLAGS": "-DOPENSSL_SMALL=1",
+            "BUILD_TESTING": "1",
         },
         "msvc_target": "x64",
     },
