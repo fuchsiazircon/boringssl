@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d167b7b0_55ce71ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:16:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2fccb10_e35b0000",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "203c59e5_f7a368c5",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I suspected that but can\u0027t prove it. It seems to not follow from any of the asserts.\n\nMaybe should add an assert here instead of making this change? What do you think? My issue is I can\u0027t quite see why this must always be true; in particular I wonder if it\u0027s false _if the function is called wrong_.\n\nWhat we know (by also assuming there is sufficient aliasing between payload and client_hello_outer):\n\n- payload.data is not before client_hello_outer-\u003eextensions\n- payload.data + payload.size is not after client_hello_outer-\u003eextensions + client_hello_outer-\u003eextensions_len\n\nThus, payload is entirely contained in client_hello_outer-\u003eextensions.._len.\n\naad however is a copy from client_hello_outer-\u003eclient_hello.._len.\n\nSo I guess the question is, do we guarantee that client_hello_outer-\u003eextensions.._len is always inside client_hello_outer-\u003eclient_hello.._len?\n\nIt\u0027d kinda make sense, but is this actually guaranteed?",
       "parentUuid": "203c59e5_f7a368c5",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead762fe_9c633ba7",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-21T18:16:48Z",
+      "side": 1,
+      "message": "\u003e So I guess the question is, do we guarantee that client_hello_outer-\u003eextensions.._len is always inside client_hello_outer-\u003eclient_hello.._len?\n\nWe do. I mean, if we don\u0027t, we\u0027re already UB because `payload.data() - client_hello_outer-\u003eclient_hello` would be illegal in this case. (It\u0027s hard to totally encapsulate it because `SSL_CLIENT_HELLO` has to be a public type and C structs are a bit exposed, but no `SSL_CLIENT_HELLO` from outside the library will ever make it into this function. We reuse the type just because it\u0027s easier to not have two of them.)\n\nBasically what\u0027s going on here is that you could parse nested structures either be working with `(ptr, len)` and then keep subspanning, or you could keep a big span and then maintain `(offset, len)` into the bug span as you parse.\n\nThe first representation is much more convenient because it means you only have one type to toss around. But it becomes inconvenient if you want to figure out the offset... you *can* figure out the offset if you dip into pointer subtraction, but that\u0027s not safe.\n\nHowever, since needing to figure out the offset is *so* rare, so far we\u0027ve just conceded a bit of gross code and done the pointer subtraction.",
+      "parentUuid": "ed2860b5_ad59e416",
       "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
