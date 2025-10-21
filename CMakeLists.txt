@@ -14,6 +14,9 @@
 
 cmake_minimum_required(VERSION 3.22)
 
+option(BUILD_TESTING "Build tests" OFF)
+option(BUILD_BENCHMARK "Build benchmarks" OFF)
+
 # Defer enabling C and CXX languages.
 project(BoringSSL NONE)
 
@@ -56,6 +59,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING AND
   else()
     message("pkgconfig not found. Disabling unwind tests.")
   endif()
+endif()
+
+if(BUILD_BENCHMARK)
+  set(GOOGLETEST_PATH "${PROJECT_SOURCE_DIR}/third_party/googletest")
+  set(BENCHMARK_DOWNLOAD_DEPENDENCIES OFF)
+  set(BENCHMARK_ENABLE_TESTING OFF)
+  add_subdirectory(third_party/benchmark)
 endif()
 
 string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWER)
@@ -701,6 +711,31 @@ if(BUILD_TESTING)
 
   add_executable(jitter_deltas util/fipstools/entropy/jitter_deltas.cc)
   target_link_libraries(jitter_deltas crypto)
+endif()
+
+if(BUILD_BENCHMARK)
+  add_library(bench_main bench/main.cc)
+  target_link_libraries(bench_main crypto benchmark::benchmark)
+  set_target_properties(
+    bench_main
+    PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED YES)
+
+  add_executable(bssl_bench ${BENCH_SOURCES})
+  target_link_libraries(
+    bssl_bench
+    ssl pki crypto
+    bench_main
+    benchmark::benchmark)
+  set_target_properties(
+    bssl_bench
+    PROPERTIES
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED YES)
+  if(FIPS)
+    target_sources(bssl_bench ${FIPS_BENCH_SOURCES})
+  endif()
 endif()
 
 if(FIPS)
