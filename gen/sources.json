@@ -219,6 +219,31 @@
       "gen/bcm/x86_64-mont5-win.asm"
     ]
   },
+  "bench": {
+    "srcs": [
+      "bench/aead.cc",
+      "bench/aes.cc",
+      "bench/base64.cc",
+      "bench/curve25519.cc",
+      "bench/ecdh.cc",
+      "bench/ecdsa.cc",
+      "bench/hash.cc",
+      "bench/hash_to_curve.cc",
+      "bench/hrss.cc",
+      "bench/mldsa.cc",
+      "bench/mlkem.cc",
+      "bench/mlkem1024.cc",
+      "bench/rand.cc",
+      "bench/rsa.cc",
+      "bench/rsakeygen.cc",
+      "bench/scrypt.cc",
+      "bench/siphash.cc",
+      "bench/slhdsa.cc",
+      "bench/spake2.cc",
+      "bench/trust_token.cc",
+      "bench/x509.cc"
+    ]
+  },
   "bssl": {
     "srcs": [
       "tool/args.cc",
@@ -1145,6 +1170,11 @@
     ],
     "internal_hdrs": [
       "util/fipstools/acvp/modulewrapper/modulewrapper.h"
+    ]
+  },
+  "fips_bench": {
+    "srcs": [
+      "bench/fips/selftest.cc"
     ]
   },
   "fuzz": {
