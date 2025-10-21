@@ -245,6 +245,15 @@ set(
 )
 
 set(
+  BENCH_SOURCES
+
+  bench/aead.cc
+  bench/aes.cc
+  bench/hash.cc
+  bench/rsa.cc
+)
+
+set(
   BSSL_SOURCES
 
   tool/args.cc

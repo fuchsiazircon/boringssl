@@ -1063,6 +1063,11 @@
             "fuzz/*.cc"
         ]
     },
+    "bench": {
+        "srcs": [
+            "bench/*.cc"
+        ]
+    },
     "rust_bssl_sys": {
         "srcs": [
             "rust/bssl-sys/src/*.rs"

@@ -236,6 +236,13 @@ bcm_sources_nasm = [
     "gen/bcm/x86_64-mont5-win.asm",
 ]
 
+bench_sources = [
+    "bench/aead.cc",
+    "bench/aes.cc",
+    "bench/hash.cc",
+    "bench/rsa.cc",
+]
+
 bssl_sources = [
     "tool/args.cc",
     "tool/ciphers.cc",

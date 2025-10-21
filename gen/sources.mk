@@ -232,6 +232,12 @@ boringssl_bcm_sources_nasm := \
   gen/bcm/x86_64-mont-win.asm \
   gen/bcm/x86_64-mont5-win.asm
 
+boringssl_bench_sources := \
+  bench/aead.cc \
+  bench/aes.cc \
+  bench/hash.cc \
+  bench/rsa.cc
+
 boringssl_bssl_sources := \
   tool/args.cc \
   tool/ciphers.cc \

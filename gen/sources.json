@@ -219,6 +219,14 @@
       "gen/bcm/x86_64-mont5-win.asm"
     ]
   },
+  "bench": {
+    "srcs": [
+      "bench/aead.cc",
+      "bench/aes.cc",
+      "bench/hash.cc",
+      "bench/rsa.cc"
+    ]
+  },
   "bssl": {
     "srcs": [
       "tool/args.cc",
