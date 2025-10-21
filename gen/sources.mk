@@ -232,6 +232,27 @@ boringssl_bcm_sources_nasm := \
   gen/bcm/x86_64-mont-win.asm \
   gen/bcm/x86_64-mont5-win.asm
 
+boringssl_bench_sources := \
+  bench/aead.cc \
+  bench/aes.cc \
+  bench/base64.cc \
+  bench/curve25519.cc \
+  bench/ecdh.cc \
+  bench/ecdsa.cc \
+  bench/hash.cc \
+  bench/hash_to_curve.cc \
+  bench/hrss.cc \
+  bench/mldsa.cc \
+  bench/mlkem.cc \
+  bench/mlkem1024.cc \
+  bench/rsa.cc \
+  bench/rsakeygen.cc \
+  bench/scrypt.cc \
+  bench/siphash.cc \
+  bench/slhdsa.cc \
+  bench/trust_token.cc \
+  bench/x509.cc
+
 boringssl_bssl_sources := \
   tool/args.cc \
   tool/ciphers.cc \
@@ -1144,6 +1165,9 @@ boringssl_entropy_modulewrapper_sources := \
 
 boringssl_entropy_modulewrapper_internal_headers := \
   util/fipstools/acvp/modulewrapper/modulewrapper.h
+
+boringssl_fips_bench_sources := \
+  bench/fips/selftest.cc
 
 boringssl_fuzz_sources := \
   fuzz/arm_cpuinfo.cc \
