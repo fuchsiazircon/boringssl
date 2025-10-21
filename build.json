@@ -1052,7 +1052,6 @@
             "tool/rand.cc",
             "tool/server.cc",
             "tool/sign.cc",
-            "tool/speed.cc",
             "tool/tool.cc",
             "tool/transport_common.cc"
         ],
@@ -1067,6 +1066,36 @@
         // FuzzTest, this will be moot.
         "srcs": [
             "fuzz/*.cc"
+        ]
+    },
+    "bench": {
+        "srcs": [
+            "bench/aead.cc",
+            "bench/aes.cc",
+            "bench/base64.cc",
+            "bench/curve25519.cc",
+            "bench/ecdh.cc",
+            "bench/ecdsa.cc",
+            "bench/hash.cc",
+            "bench/hash_to_curve.cc",
+            "bench/hrss.cc",
+            "bench/mldsa.cc",
+            "bench/mlkem1024.cc",
+            "bench/mlkem768.cc",
+            "bench/rand.cc",
+            "bench/rsa.cc",
+            "bench/rsakeygen.cc",
+            "bench/scrypt.cc",
+            "bench/siphash.cc",
+            "bench/slhdsa.cc",
+            "bench/spake2.cc",
+            "bench/trust_token.cc",
+            "bench/x509.cc"
+        ]
+    },
+    "fips_bench": {
+        "srcs": [
+            "bench/fips/*.cc"
         ]
     },
     "rust_bssl_sys": {
