@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8739ef02_dd63005f",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-21T05:14:09Z",
+      "side": 1,
+      "message": "Personally I\u0027d still prefer doing it anyway as it allows for some compile-time checks, or may allow for some in the future (i.e. the buffer is passed to other functions that conceivably could later be changed to use compile-time sizing).\n\nIn particular in cases like this one where the subspan is only used locally and there\u0027s no chance for any compile-time checking anyway, I reverted it.\n\nMade up this rule in the commit msg now:\n\nNot doing this change in cases where:\n\n- The span is only used within the same function in a simple scope with no chance for errors compile-time checks would catch\n- The span is only passed to other functions or returned in cases where _obviously_ the span has to be runtime sized (like if calling through a function pointer or returning as a return value)\n- A \"template\" keyword is needed harming readability\n\nThis instance hits the first category - there\u0027s simply nothing the compiler can possibly catch here as the span is not even stored or passed anywhere, just iterated on with a range-for.",
+      "parentUuid": "7fc4fb39_7159704c",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf9d9bcc_f11bb20b",
         "filename": "ssl/internal.h",
         "patchSetId": 12
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-20T17:17:16Z",
       "side": 1,
       "message": "Since the callback takes dynamic-extent spans anyway and this is kinda verbose (I forget... why is `template` needed here?), we\u0027re just converting back up afterwards, maybe not worth bothering?",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd927127_744d1e54",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-21T05:14:09Z",
+      "side": 1,
+      "message": "Reverted this one, and codified a rule in the commit msg (this one hits two of the three points):\n\nNot doing this change in cases where:\n\n- The span is only used within the same function in a simple scope with no chance for errors compile-time checks would catch\n- The span is only passed to other functions or returned in cases where _obviously_ the span has to be runtime sized (like if calling through a function pointer or returning as a return value)\n- A \"template\" keyword is needed harming readability",
+      "parentUuid": "b7b62074_d4dc931b",
       "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
