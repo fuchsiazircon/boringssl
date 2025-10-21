@@ -1,0 +1,178 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b949bae_9c3ba62c",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-21T18:13:12Z",
+      "side": 1,
+      "message": "nit: The depot_tools workflow also interacts with Gerrit. Maybe call this \"vanilla Gerrit workflow\" or \"direct Gerrit workflow\" or similar?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ce6f8f58_03bf0ec6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "CONTRIBUTING.md",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "### Direct Gerrit workflow\n"
+            }
+          ]
+        }
+      ],
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435aadb3_e68c65de",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-21T18:13:12Z",
+      "side": 1,
+      "message": "nit: s/version/patchset/g ?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ae5dab0d_7ab5678e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "CONTRIBUTING.md",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "patchset of it. (Use the `git rebase` or `git commit --amend` commands.)\n"
+            },
+            {
+              "path": "CONTRIBUTING.md",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "new patchsets of commits in the series, `git rebase -i` may be helpful.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8e521e_2147ddae",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-21T18:13:12Z",
+      "side": 1,
+      "message": "optional: link to go/gerrit-dev-workflows for internal users?",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f7de2f4_2eb68aef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "CONTRIBUTING.md",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "Internal users may also find go/gerrit-dev-workflows helpful.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ae23f2_546ed23f",
+        "filename": "CONTRIBUTING.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-21T18:13:12Z",
+      "side": 1,
+      "message": "This sentence might be underselling this benefit, IMHO. The depot_tools presubmit scripts can catch common/trivial errors locally at upload time instead of waiting for a slower CQ run.",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cfaa9253_1ca37379",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "CONTRIBUTING.md",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "upload a change. This also has the advantage of automatically running relevant\n`PRESUBMIT.py` checks, which can catch common/trivial errors locally at upload\ntime instead of waiting for a slower CQ run.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "673e9327da81368b56b4d9c80e707aa61ae47027",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
