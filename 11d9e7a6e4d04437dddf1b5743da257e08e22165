@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03105b8_2cebf787",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-22T19:07:43Z",
+      "side": 1,
+      "message": "nit: end each sentence with a period.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "911f61ed_87007024",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/obj/objects.go",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 433,
+                "endChar": 0
+              },
+              "replacement": "// - NID_foo is the integer NID of foo.\n// - SN_foo is the \"short name\" of foo, omitted if there is no short name.\n// - LN_foo is the \"long name\" of foo, omitted if there is no long name.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48a204f_904ae627",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-22T19:07:43Z",
+      "side": 1,
+      "message": "typo: separated",
+      "range": {
+        "startLine": 435,
+        "startChar": 36,
+        "endLine": 435,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4519b8e8_c77c6e53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/obj/objects.go",
+              "range": {
+                "startLine": 435,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "// - OBJ_ENC_foo expands to a comma-separated sequence of bytes for foo\u0027s OID\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954f4d0f_fe64c334",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-22T19:07:43Z",
+      "side": 1,
+      "message": "optional nit: (maybe I\u0027m just unfamiliar with Go style but) this would be cleaner as an early `continue` that doesn\u0027t try to encode a 1-component OID so you can unindent the main logic.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e376905_efef432c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/obj/objects.go",
+              "range": {
+                "startLine": 476,
+                "startChar": 0,
+                "endLine": 491,
+                "endChar": 0
+              },
+              "replacement": "\t\tif len(oid) \u003c\u003d 1 {\n\t\t\tfmt.Fprintf(\u0026b, \"\\n\")\n\t\t\tcontinue\n\t\t}\n\t\toidDER, err :\u003d asn1.Marshal(oid)\n\t\tif err !\u003d nil {\n\t\t\treturn fmt.Errorf(\"error marshalling %s for %s: %s\", oid, obj.name, err)\n\t\t}\n\t\tvar oidRaw asn1.RawValue\n\t\tif _, err :\u003d asn1.Unmarshal(oidDER, \u0026oidRaw); err !\u003d nil {\n\t\t\treturn err\n\t\t}\n\t\tvar oidEncStr strings.Builder\n\t\tfor _, val :\u003d range oidRaw.Bytes {\n\t\t\tif oidEncStr.Len() !\u003d 0 {\n\t\t\t\toidEncStr.WriteString(\", \")\n"
+            },
+            {
+              "path": "crypto/obj/objects.go",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tfmt.Fprintf(\u0026oidEncStr, \"0x%02x\", val)\n"
+            },
+            {
+              "path": "crypto/obj/objects.go",
+              "range": {
+                "startLine": 494,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "\t\tfmt.Fprintf(\u0026b, \"#define OBJ_ENC_%s %s\\n\", obj.name, oidEncStr.String())\n"
+            }
+          ]
+        }
+      ],
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
