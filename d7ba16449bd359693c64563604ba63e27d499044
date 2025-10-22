@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b1095f_c4da8626",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-22T21:21:23Z",
+      "side": 1,
+      "message": "Maybe we can use a regex for any capitalized word preceding NULL, that seems to catch most of the ASN.1 usages?",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "d7ba16449bd359693c64563604ba63e27d499044",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb30b82_5aa81670",
