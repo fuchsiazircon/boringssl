@@ -34,6 +34,24 @@
       "parentUuid": "c64eb294_6cc8ac8f",
       "revId": "7b9a4bc246b7d0f3fd715a0fa3df531d5f88bdff",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86198f8_776c08e8",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T16:59:07Z",
+      "side": 1,
+      "message": "It also just follows from this function being used to manipulate encoded DTLS messages. :) The rest of this function would be wrong without that invairant.",
+      "parentUuid": "f8351334_a89b92b3",
+      "revId": "7b9a4bc246b7d0f3fd715a0fa3df531d5f88bdff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
