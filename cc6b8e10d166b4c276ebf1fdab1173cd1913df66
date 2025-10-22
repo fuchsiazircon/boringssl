@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e05ef81_3692301e",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T16:27:35Z",
+      "side": 1,
+      "message": "I may be misinterpreting when cipher_final gets called. At the end of encryption/decryption, or _before_ encryption/decryption but after submitting any AAD? Can you maybe point me at code that uses EVP_CIPHER for AEAD?",
+      "parentUuid": "eea20b62_ede0971e",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc43411_0cc74e26",
         "filename": "crypto/fipsmodule/cipher/internal.h",
         "patchSetId": 14
