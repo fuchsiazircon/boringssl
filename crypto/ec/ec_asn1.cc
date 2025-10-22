@@ -26,6 +26,7 @@
 #include <openssl/err.h>
 #include <openssl/mem.h>
 #include <openssl/nid.h>
+#include <openssl/pool.h>
 
 #include "../bytestring/internal.h"
 #include "../fipsmodule/ec/internal.h"
@@ -114,8 +115,22 @@ EC_KEY *ec_key_parse_private_key(
   // Although RFC 5915 specifies the length of the key, OpenSSL historically
   // got this wrong, so accept any length. See upstream's
   // 30cd4ff294252c4b6a4b69cbef6a5b4117705d22.
+
+  // Big endian zero pad what we got by always making a copy of
+  // key_len bytes, to avoid leaking wire_len if we got a non padded
+  // value. (Of course this is pointless if the actual reading of the
+  // bytes from wherever thy came from can be observed).
+  size_t key_len = BN_num_bytes(EC_GROUP_get0_order(group));
+  uint8_t *key_data;
+  const uint8_t *wire_data = CBS_data(&private_key);
+  size_t wire_len = CBS_len(&private_key);
+  bssl::UniquePtr<CRYPTO_BUFFER> key_buffer(CRYPTO_BUFFER_alloc(&key_data, key_len));
+  for (size_t i = 0; i < key_len; i++) {
+    uint8_t data = (i > wire_len - 1) ? 0 : wire_data[wire_len - 1 - i];
+    key_data[key_len - 1 - i] = data;
+  }
   bssl::UniquePtr<BIGNUM> priv_key(
-      BN_bin2bn(CBS_data(&private_key), CBS_len(&private_key), nullptr));
+      BN_bin2bn(key_data, key_len, nullptr));
   ret->pub_key = EC_POINT_new(group);
   if (priv_key == nullptr || ret->pub_key == nullptr ||
       !EC_KEY_set_private_key(ret.get(), priv_key.get())) {
