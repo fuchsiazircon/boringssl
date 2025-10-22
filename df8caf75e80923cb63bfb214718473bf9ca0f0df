@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badc9a83_92438b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-22T12:02:46Z",
+      "side": 1,
+      "message": "This patch contains the correct Change-ID as per the new contribution guidelines. It also contains some amendments to the existing test fixtures, so that the test data schema agrees with that in upstream Wycheproof.",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
