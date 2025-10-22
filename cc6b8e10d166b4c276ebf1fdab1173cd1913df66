@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2415878_236686a0",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T16:32:10Z",
+      "side": 1,
+      "message": "The order is:\n1. Init\n2. AAD\n3. Cipher data\n4. Final\n\nIt\u0027s because AES-GCM puts the AAD in before the data. `TestCipherAPI` in `crypto/cipher/cipher_test.cc` will show it but I will not claim that function is easy to read. :-(",
+      "parentUuid": "4e05ef81_3692301e",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc43411_0cc74e26",
         "filename": "crypto/fipsmodule/cipher/internal.h",
         "patchSetId": 14
