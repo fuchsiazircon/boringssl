@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fef83f3_d67b96db",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "Super nitpicky nitpick:\n\n\n\n```suggestion\n# Local data for developer tooling\n```",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4189e262_146ae742",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "Mind also updating the `third_party/wycheproof_testvectors/METADATA` file?",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e22b4b_68d5f4f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "Add `Bug: 42290453` to associate the CL with the bug.",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "badc9a83_92438b3c",
@@ -14,6 +65,57 @@
       "writtenOn": "2025-10-22T12:02:46Z",
       "side": 1,
       "message": "This patch contains the correct Change-ID as per the new contribution guidelines. It also contains some amendments to the existing test fixtures, so that the test data schema agrees with that in upstream Wycheproof.",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90978ec_6427d02a",
+        "filename": "crypto/curve25519/x25519_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "Style nits:\n\nWe usually block our includes up in funny ways.\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nAlso thus far I think we\u0027ve usually included C headers with the C spelling rather than the C++ spelling. I\u0027m not sure if there was any strong reason for this. Just how things shook up. (Style guide says \"Note that the C headers such as stddef.h are essentially interchangeable with their C++ counterparts (cstddef). Either style is acceptable, but prefer consistency with existing code.\")",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02eb3ae_cfc79b18",
+        "filename": "third_party/wycheproof_testvectors/mlkem_768_test.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "Oh, we should enable these too, though in a separate CL would definitely be most straightforward. Mind comment to the list of files in the conversion script like:\n\n```\nTODO(crbug.com/42290453): Enable ML-KEM-768 and ML-KEM-1024 tests\n```",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc71302_2950dcfe",
+        "filename": "util/convert_wycheproof/convert_wycheproof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:25:49Z",
+      "side": 1,
+      "message": "`testvectors_v1` ended up rearranging some tests into different files. For example, this file is now gone, but instead it\u0027s split into `ed25519_test.json` (we want that one) and `ed448_test.json` (we don\u0027t implement that one).\n\nI think the thing to do is to start from a directory with `*.json` and `*.txt` removed (leaving just LICENSE and METADATA), then copy over the new files, then run the conversion.\n\nI expect you\u0027ll find a handful of missing files, where you\u0027ll need to find where they put the new ones instead and update some tests. I.e. it *should* be the case that you don\u0027t have to update any existing tests because they\u0027ll all exist, in some form, in the new test vectors.\n\nAlso, as a heads-up, you will bump into one small mess here: The `mldsa_*_standard_*_test` tests were... never actually in upstream Wycheproof. They were dropped in here, but this was probably a mistake. They now exist as differently-named files in Wycheproof.\n\nIf it\u0027s easy to switch our tests to the new ones, let\u0027s just do that. If not, feel free to leave those files in there and we\u0027ll just fix that as a separate change.",
       "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
