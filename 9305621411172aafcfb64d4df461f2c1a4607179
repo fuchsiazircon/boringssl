@@ -87,6 +87,24 @@
       "parentUuid": "ed2860b5_ad59e416",
       "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c248db69_33fb6795",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T06:39:14Z",
+      "side": 1,
+      "message": "Thanks! Added an assert to also check that `extensions` is inside `client_hello`, which closes the chain.",
+      "parentUuid": "ead762fe_9c633ba7",
+      "revId": "9305621411172aafcfb64d4df461f2c1a4607179",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
