@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4086ea34_b89f573f",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T07:44:47Z",
+      "side": 1,
+      "message": "Thanks, will do.\n\nThis also means that I don\u0027t need an output size arg here, but may want to rename the inl argument to just \"len\", applying equally to input and output.",
+      "parentUuid": "9fd4f93d_cfa47a12",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da2e9354_a3316c23",
         "filename": "crypto/fipsmodule/cipher/internal.h",
         "patchSetId": 14
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eea20b62_ede0971e",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T07:44:47Z",
+      "side": 1,
+      "message": "Essentially you\u0027re saying that we are OK to make it so ` EVP_CIPH_FLAG_CUSTOM_CIPHER` ciphers can\u0027t have any blocksize other than 1, essentially making them behave like stream ciphers API-wise.\n\nThis does mean that after this change, a custom cipher won\u0027t be _able_ to implement something like CBC anymore, as custom ciphers won\u0027t be able to introduce a block concept and perform padding.\n\nI now wonder if we even need the flag at all then... as IIRC all the padding logic simply does nothing if the blocksize is 1. Thus we\u0027ll just need the part to submit the AAD.",
+      "parentUuid": "da2e9354_a3316c23",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cc43411_0cc74e26",
         "filename": "crypto/fipsmodule/cipher/internal.h",
         "patchSetId": 14
@@ -54,6 +96,24 @@
       "writtenOn": "2025-10-21T18:57:56Z",
       "side": 1,
       "message": "If there\u0027s only success/failure to return, we usually prefer one on success and zero on error, as if it were a `bool`. (And now that this is inside the library, we probably could probably could use spans, make it return `bool`, and all kinds of things, but we probably need to get rid of those `extern \"C\"`s before going too far down that road.)",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1d7af9_33d5c9a5",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T07:44:47Z",
+      "side": 1,
+      "message": "Ack, will do. Given the other comment about us being able to assume in len \u003d\u003d out len for all ciphers (even custom), this sounds fine.\n\nAlso, good to know that there\u0027s no strong reason to keep this header C - probably won\u0027t change that in this CL, but good to know.",
+      "parentUuid": "3cc43411_0cc74e26",
       "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
