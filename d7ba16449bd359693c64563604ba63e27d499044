@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb30b82_5aa81670",
+        "filename": "crypto/mem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-22T21:09:23Z",
+      "side": 1,
+      "message": "missing \u0027l\u0027",
+      "range": {
+        "startLine": 124,
+        "startChar": 13,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "d7ba16449bd359693c64563604ba63e27d499044",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2911a954_f1e1d3b9",
+        "filename": "crypto/mem.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-22T21:09:23Z",
+      "side": 1,
+      "message": "(and here)",
+      "range": {
+        "startLine": 132,
+        "startChar": 59,
+        "endLine": 132,
+        "endChar": 65
+      },
+      "revId": "d7ba16449bd359693c64563604ba63e27d499044",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
