@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b36e934f_9673e1d9",
+        "filename": "ssl/encrypted_client_hello.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T07:08:59Z",
+      "side": 1,
+      "message": "Added a rule:\n\n- The span is runtime-sized based on a runtime-sized function argument           \n  or other data source that can\u0027t feasibly be made statically sized              \n\nThat takes care of a few that quite surely won\u0027t ever become static.",
+      "parentUuid": "8520c25e_719e18ee",
+      "revId": "964f25f00bc14e4e9b3f6e9668fe9b4cf0ec5b5d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf9d9bcc_f11bb20b",
         "filename": "ssl/internal.h",
         "patchSetId": 12

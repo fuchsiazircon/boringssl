@@ -16,6 +16,24 @@
       "message": "Sorry, missed this in the earlier version, this one is guaranteed to be the right size. By the time we call this function, we have a mess with the header and all, so we can just write this:\n\n```suggestion\n  auto header \u003d msg.first\u003cSSL3_HM_HEADER_LENGTH\u003e();\n```",
       "revId": "7b9a4bc246b7d0f3fd715a0fa3df531d5f88bdff",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8351334_a89b92b3",
+        "filename": "ssl/tls13_enc.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-22T07:08:59Z",
+      "side": 1,
+      "message": "Hm... it follows from SSL3_HM_HEADER_LENGTH being 4, and thus smaller than offset + ECH_CONFIRMATION_SIGNAL_LEN and DTLS1_HM_HEADER_LENGTH.\n\nSo, put a comment regarding this, and changed it to first\u003c indeed.",
+      "parentUuid": "c64eb294_6cc8ac8f",
+      "revId": "7b9a4bc246b7d0f3fd715a0fa3df531d5f88bdff",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
