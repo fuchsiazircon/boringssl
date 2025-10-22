@@ -16,6 +16,23 @@
       "message": "well, just in the spirit of sillyness.",
       "revId": "8030e653190280511c2ac0c50051f56874f6bcd9",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f00a891_0898b4f0",
+        "filename": "crypto/ec/ec_asn1.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-22T18:34:55Z",
+      "side": 1,
+      "message": "Hahaha. Definitely don\u0027t need a `CRYPTO_BUFFER` here (just a small stack array will do), but I think this is kinda pointless. The trace of memory access is still going to leak this.\n\nThis is really what `BN_bin2bn` is doing under the hood anyway because we store it as a series of words.\n\nThe oss-security report is just not a constant-time bug in the decoder. The researcher just does not understand how the ECPrivateKey format works. The leak has *already happened* before this function is even called. The sizes of the files leak it. There\u0027s nothing useful we can do here, and this has nothing to do with constant-time `BIGNUM`.",
+      "revId": "8030e653190280511c2ac0c50051f56874f6bcd9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
