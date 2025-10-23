@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5914ba4_a0a519f9",
+        "filename": "crypto/evp/evp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 300,
+        "startChar": 36,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520681d8_d69a4584",
+        "filename": "crypto/evp/evp_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "Here\u0027s an annoying comment, sorry: everywhere else we have `MLDSA` and `mldsa`. I know that NIST writes ML-DSA, but they also write SHA-256 and we don\u0027t have `sha_256`.",
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e63f75_a4ba5b04",
+        "filename": "crypto/evp/p_mldsa.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "Either remove `a` or remove `data` from the end of the sentence.",
+      "range": {
+        "startLine": 63,
+        "startChar": 53,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53af13e5_bf858da6",
+        "filename": "crypto/evp/p_mldsa.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "nit: other methods have a blank line between them.",
+      "fixSuggestions": [
+        {
+          "fixId": "be202452_7b4db92f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "crypto/evp/p_mldsa.cc",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec147df8_a0962c19",
+        "filename": "crypto/evp/p_mldsa.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "Comment incomplete.",
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f1db14_8a0c8150",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:58:12Z",
+      "side": 1,
+      "message": "Should we memcmp the whole key? (If we\u0027re sure that `public_key_hash` is always coherent then no need, but we need to insure that property.)",
+      "revId": "0eecf4f93187baaede8c476212a036dedba524af",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
