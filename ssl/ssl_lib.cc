@@ -34,6 +34,7 @@
 
 #include "../crypto/internal.h"
 #include "internal.h"
+#include "preference_list.h"
 
 #if defined(OPENSSL_WINDOWS)
 #include <sys/timeb.h>
@@ -454,7 +455,11 @@ SSL_CTX *SSL_CTX_new(const SSL_METHOD *method) {
     return nullptr;
   }
 
-  if (!ret->supported_group_list.CopyFrom(DefaultSupportedGroupIds())) {
+  ret->supported_groups_preference_list =
+      MakeUnique<SSLSupportedGroupsPreferenceList>();
+  if (ret->supported_groups_preference_list == nullptr ||
+      !ret->supported_groups_preference_list->AppendSingletons(
+          DefaultSupportedGroupIds())) {
     return nullptr;
   }
 
@@ -531,8 +536,16 @@ SSL *SSL_new(SSL_CTX *ctx) {
   ssl->config->aes_hw_override_value = ctx->aes_hw_override_value;
   ssl->config->compliance_policy = ctx->compliance_policy;
 
-  if (!ssl->config->supported_group_list.CopyFrom(ctx->supported_group_list) ||
-      !ssl->config->alpn_client_proto_list.CopyFrom(
+  if (ctx->supported_groups_preference_list != nullptr) {
+    auto supported_groups = MakeUnique<SSLSupportedGroupsPreferenceList>();
+    if (supported_groups == nullptr) {
+      return nullptr;
+    }
+    *supported_groups = *ctx->supported_groups_preference_list;
+    ssl->config->supported_groups_preference_list.swap(supported_groups);
+  }
+
+  if (!ssl->config->alpn_client_proto_list.CopyFrom(
           ctx->alpn_client_proto_list) ||
       !ssl->config->verify_sigalgs.CopyFrom(ctx->verify_sigalgs)) {
     return nullptr;
@@ -1841,47 +1854,84 @@ static bool check_group_ids(Span<const uint16_t> group_ids) {
       return false;
     }
   }
-  return check_no_duplicates(group_ids);
+  return true;
 }
 
-// validate_key_shares returns whether the `requested_key_shares` are free of
-// duplicates and are a (correctly ordered) subsequence of the supported
-// `groups`.
-static bool validate_key_shares(Span<const uint16_t> requested_key_shares,
-                                Span<const uint16_t> groups) {
+// Attempts to produce an array of preference list elements combining
+// `requested_key_shares` with `groups`, if valid. The client key shares are
+// valid if `requested_key_shares` are free of duplicates and are a (correctly
+// ordered) subsequence of the supported `groups`. Returns std::nullopt if
+// allocation fails. Returns an array of preference list elements with none of
+// them specified as client key shares, if the `requested_key_shares` are
+// invalid with respect to `groups`. Outputs whether the `requested_key_shares`
+// were valid into `*were_key_shares_valid_out`, if provided.
+static std::optional<Array<NamedGroupPreferenceListElement>>
+make_supported_groups_elements(Span<const uint16_t> requested_key_shares,
+                               Span<const uint16_t> groups,
+                               bool *were_key_shares_valid_out = nullptr) {
+  Array<NamedGroupPreferenceListElement> elements;
+  if (!elements.InitForOverwrite(groups.size())) {
+    return std::nullopt;
+  }
+  bool ignored;
+  if (were_key_shares_valid_out == nullptr) {
+    were_key_shares_valid_out = &ignored;
+  }
+  *were_key_shares_valid_out = false;
+  for (size_t i = 0u; i < groups.size(); ++i) {
+    elements[i] = NamedGroupPreferenceListElement();
+    elements[i].value = groups[i];
+  }
   if (!check_no_duplicates(requested_key_shares)) {
-    return false;
+    return elements;
   }
   if (requested_key_shares.size() > groups.size()) {
-    return false;
+    return elements;
   }
   size_t key_shares_idx = 0u, groups_idx = 0u;
   while (key_shares_idx < requested_key_shares.size() &&
          groups_idx < groups.size()) {
-    if (requested_key_shares[key_shares_idx] == groups[groups_idx++]) {
+    auto &cur_element = elements[groups_idx++];
+    if (requested_key_shares[key_shares_idx] == cur_element.value) {
       ++key_shares_idx;
+      cur_element.is_client_key_share = true;
     }
   }
-  return key_shares_idx == requested_key_shares.size();
+  *were_key_shares_valid_out = key_shares_idx == requested_key_shares.size();
+  if (!*were_key_shares_valid_out) {
+    for (auto &element : elements) {
+      element.is_client_key_share = false;
+    }
+  }
+  return elements;
 }
 
-static void clear_key_shares_if_invalid(SSL_CONFIG *config) {
-  if (!config->client_key_share_selections) {
-    return;
+static bool copy_client_key_shares(SSL_CONFIG *config,
+                                   Array<uint16_t> *client_key_shares_out) {
+  if (config->supported_groups_preference_list == nullptr) {
+    return false;
   }
-  if (!validate_key_shares(*(config->client_key_share_selections),
-                           config->supported_group_list)) {
-    config->client_key_share_selections.reset();
-  }
+  return config->supported_groups_preference_list->EnsureNormalized()
+      .CopyElementValuesIf(NamedGroupPreferenceListElement::IsClientKeyShare,
+                           client_key_shares_out);
 }
 
 int SSL_CTX_set1_group_ids(SSL_CTX *ctx, const uint16_t *group_ids,
                            size_t num_group_ids) {
-  auto span = Span(group_ids, num_group_ids);
-  if (span.empty()) {
-    span = DefaultSupportedGroupIds();
+  auto groups_span = Span(group_ids, num_group_ids);
+  if (groups_span.empty()) {
+    groups_span = DefaultSupportedGroupIds();
   }
-  return check_group_ids(span) && ctx->supported_group_list.CopyFrom(span);
+  if (!check_group_ids(groups_span) || !check_no_duplicates(groups_span)) {
+    return 0;
+  }
+  auto supported_groups = MakeUnique<SSLSupportedGroupsPreferenceList>();
+  if (supported_groups == nullptr ||
+      !supported_groups->AppendSingletons(groups_span)) {
+    return 0;
+  }
+  ctx->supported_groups_preference_list.swap(supported_groups);
+  return 1;
 }
 
 int SSL_set1_group_ids(SSL *ssl, const uint16_t *group_ids,
@@ -1889,16 +1939,41 @@ int SSL_set1_group_ids(SSL *ssl, const uint16_t *group_ids,
   if (!ssl->config) {
     return 0;
   }
-  auto span = Span(group_ids, num_group_ids);
-  if (span.empty()) {
-    span = DefaultSupportedGroupIds();
+  auto groups_span = Span(group_ids, num_group_ids);
+  if (groups_span.empty()) {
+    groups_span = DefaultSupportedGroupIds();
   }
-  if (check_group_ids(span) &&
-      ssl->config->supported_group_list.CopyFrom(span)) {
-    clear_key_shares_if_invalid(ssl->config.get());
-    return 1;
+  if (!check_group_ids(groups_span) || !check_no_duplicates(groups_span)) {
+    return 0;
   }
-  return 0;
+  auto supported_groups = MakeUnique<SSLSupportedGroupsPreferenceList>();
+  if (supported_groups == nullptr) {
+    return 0;
+  }
+  bool ok = false;
+  // Preserve and carry over any previously set client key shares.
+  if (ssl->config->client_key_share_set) {
+    Array<uint16_t> client_key_shares;
+    if (!copy_client_key_shares(ssl->config.get(), &client_key_shares)) {
+      return 0;
+    }
+    bool were_key_shares_valid = false;
+    std::optional<Array<NamedGroupPreferenceListElement>> elements =
+        make_supported_groups_elements(client_key_shares, groups_span,
+                                       &were_key_shares_valid);
+    if (!elements.has_value()) {
+      return 0;
+    }
+    ok = supported_groups->AppendSingletons(*elements);
+    ssl->config->client_key_share_set = were_key_shares_valid;
+  } else {
+    ok = supported_groups->AppendSingletons(groups_span);
+  }
+  if (!ok) {
+    return 0;
+  }
+  ssl->config->supported_groups_preference_list.swap(supported_groups);
+  return 1;
 }
 
 static bool ssl_nids_to_group_ids(Array<uint16_t> *out_group_ids,
@@ -1926,20 +2001,19 @@ static bool ssl_nids_to_group_ids(Array<uint16_t> *out_group_ids,
 }
 
 int SSL_CTX_set1_groups(SSL_CTX *ctx, const int *groups, size_t num_groups) {
-  return ssl_nids_to_group_ids(&ctx->supported_group_list,
-                               Span(groups, num_groups));
+  Array<uint16_t> group_ids;
+  if (!ssl_nids_to_group_ids(&group_ids, Span(groups, num_groups))) {
+    return 0;
+  }
+  return SSL_CTX_set1_group_ids(ctx, group_ids.data(), group_ids.size());
 }
 
 int SSL_set1_groups(SSL *ssl, const int *groups, size_t num_groups) {
-  if (!ssl->config) {
+  Array<uint16_t> group_ids;
+  if (!ssl_nids_to_group_ids(&group_ids, Span(groups, num_groups))) {
     return 0;
   }
-  if (ssl_nids_to_group_ids(&ssl->config->supported_group_list,
-                            Span(groups, num_groups))) {
-    clear_key_shares_if_invalid(ssl->config.get());
-    return 1;
-  }
-  return 0;
+  return SSL_set1_group_ids(ssl, group_ids.data(), group_ids.size());
 }
 
 static bool ssl_str_to_group_ids(Array<uint16_t> *out_group_ids,
@@ -1983,18 +2057,19 @@ static bool ssl_str_to_group_ids(Array<uint16_t> *out_group_ids,
 }
 
 int SSL_CTX_set1_groups_list(SSL_CTX *ctx, const char *groups) {
-  return ssl_str_to_group_ids(&ctx->supported_group_list, groups);
+  Array<uint16_t> group_ids;
+  if (!ssl_str_to_group_ids(&group_ids, groups)) {
+    return 0;
+  }
+  return SSL_CTX_set1_group_ids(ctx, group_ids.data(), group_ids.size());
 }
 
 int SSL_set1_groups_list(SSL *ssl, const char *groups) {
-  if (!ssl->config) {
+  Array<uint16_t> group_ids;
+  if (!ssl_str_to_group_ids(&group_ids, groups)) {
     return 0;
   }
-  if (ssl_str_to_group_ids(&ssl->config->supported_group_list, groups)) {
-    clear_key_shares_if_invalid(ssl->config.get());
-    return 1;
-  }
-  return 0;
+  return SSL_set1_group_ids(ssl, group_ids.data(), group_ids.size());
 }
 
 uint16_t SSL_get_group_id(const SSL *ssl) {
@@ -2020,14 +2095,26 @@ int SSL_set1_client_key_shares(SSL *ssl, const uint16_t *group_ids,
     return 0;
   }
   auto requested_key_shares = Span(group_ids, num_group_ids);
-  if (!validate_key_shares(requested_key_shares,
-                           ssl->config->supported_group_list)) {
+  Array<uint16_t> supported_group_ids;
+  if (ssl->config->supported_groups_preference_list == nullptr ||
+      !ssl->config->supported_groups_preference_list->EnsureNormalized()
+           .CopyElementValues(&supported_group_ids)) {
     return 0;
   }
-
-  assert(requested_key_shares.size() <= kNumNamedGroups);
-  ssl->config->client_key_share_selections.emplace();
-  ssl->config->client_key_share_selections->CopyFrom(requested_key_shares);
+  bool were_key_shares_valid;
+  std::optional<Array<NamedGroupPreferenceListElement>> elements =
+      make_supported_groups_elements(requested_key_shares, supported_group_ids,
+                                     &were_key_shares_valid);
+  if (!elements.has_value() || !were_key_shares_valid) {
+    return 0;
+  }
+  auto supported_groups = MakeUnique<SSLSupportedGroupsPreferenceList>();
+  if (supported_groups == nullptr ||
+      !supported_groups->AppendSingletons(*elements)) {
+    return 0;
+  }
+  ssl->config->supported_groups_preference_list.swap(supported_groups);
+  ssl->config->client_key_share_set = true;
   return 1;
 }
 
