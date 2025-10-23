@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31fe1ca_7b346c92",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-23T13:18:37Z",
+      "side": 1,
+      "message": "I have https://fusion2.corp.google.com/presubmit/822990523/OCL:822990523:BASE:822987847:1761221956156:cae6f8f6;groups\u003dNewlyBroken,NewlyFailing,PossiblyNewlyFailing/targets running to see if this trap can be hit. Performing EncryptFinal using an EncryptUpdate with NULL inputs has worked before, but was never documented for either BoringSSL or OpenSSL, and breaking it doesn\u0027t break BoringSSL\u0027s own tests.\n\nSo trying if we can just remove this case.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
