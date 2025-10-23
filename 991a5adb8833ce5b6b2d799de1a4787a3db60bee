@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74e24d1_a5475990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T20:18:17Z",
+      "side": 1,
+      "message": "Does this match up with some existing OpenSSL APIs? Not sure that we would add this otherwise.",
+      "revId": "991a5adb8833ce5b6b2d799de1a4787a3db60bee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
