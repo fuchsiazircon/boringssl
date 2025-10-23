@@ -16,6 +16,24 @@
       "message": "Does this match up with some existing OpenSSL APIs? Not sure that we would add this otherwise.",
       "revId": "991a5adb8833ce5b6b2d799de1a4787a3db60bee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b02784_248c5c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:21:22Z",
+      "side": 1,
+      "message": "It doesn\u0027t yet, but we have enough callers of this in first-party code that I think something bounds-safe would be useful. OpenSSL were also receptive to fixing this API, so I think we can tell them we implemented this: https://github.com/openssl/openssl/issues/22628\n\n(Haven\u0027t looked at this CL yet.)",
+      "parentUuid": "c74e24d1_a5475990",
+      "revId": "991a5adb8833ce5b6b2d799de1a4787a3db60bee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
