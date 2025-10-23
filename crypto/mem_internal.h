@@ -380,6 +380,8 @@ template <typename T, size_t N>
 class InplaceVector {
  public:
   using value_type = std::remove_cv_t<T>;
+  using iterator = T *;
+  using const_iterator = const T *;
 
   InplaceVector() = default;
   InplaceVector(const InplaceVector &other) { *this = other; }
@@ -430,10 +432,10 @@ class InplaceVector {
     return data()[size_ - 1];
   }
 
-  T *begin() { return data(); }
-  const T *begin() const { return data(); }
-  T *end() { return data() + size_; }
-  const T *end() const { return data() + size_; }
+  iterator begin() { return data(); }
+  const_iterator begin() const { return data(); }
+  iterator end() { return data() + size_; }
+  const_iterator end() const { return data() + size_; }
 
   void clear() { Shrink(0); }
 

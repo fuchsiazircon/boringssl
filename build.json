@@ -738,7 +738,8 @@
             "include/openssl/tls1.h"
         ],
         "internal_hdrs": [
-            "ssl/internal.h"
+            "ssl/internal.h",
+            "ssl/preference_list.h"
         ]
     },
     "decrepit": {
@@ -1018,6 +1019,7 @@
     "ssl_test": {
         "srcs": [
             "crypto/test/gtest_main.cc",
+            "ssl/preference_list_test.cc",
             "ssl/span_test.cc",
             "ssl/ssl_c_test.c",
             "ssl/ssl_internal_test.cc",
