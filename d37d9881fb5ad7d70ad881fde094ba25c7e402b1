@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cc8099b2_c45ac291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T17:37:19Z",
+      "side": 1,
+      "message": "Alternatively, crbug.com/42290234 to make our functions return something more uniform and we can do it at the type level. That\u0027s probably more robust than the assert anyway, but a bigger lift.",
+      "parentUuid": "32e580cc_39400610",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d37d9881fb5ad7d70ad881fde094ba25c7e402b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4044068d_2c648967",
         "filename": "ssl/test/runner/handshake_server.go",
         "patchSetId": 1
