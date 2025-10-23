@@ -22,6 +22,70 @@
       },
       "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8e1be5_966c2621",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:24:28Z",
+      "side": 1,
+      "message": "Also slightly unclear if this is block length \u003e 1 or in_len \u003e 1.",
+      "parentUuid": "4f97d414_072f83de",
+      "range": {
+        "startLine": 154,
+        "startChar": 60,
+        "endLine": 154,
+        "endChar": 65
+      },
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da87d3c_1a977192",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:24:28Z",
+      "side": 1,
+      "message": "Possibly for a separate CL, I wonder if we should say a bit more anyway. Because this probably makes it seem like a lot of correct callers are wrong. Something like this (I think this is true?):\n\n\u003e The total output length across all `EVP_DecryptUpdate` and `EVP_DecryptFinal_ex` calls will not exceed the total input length. However, in ciphers whose the block size is not 1, such as CBC, individual calls to `EVP_DecryptUpdate` may output more or less than `in_len` bytes. In this case, the maximum output length is `in_len` plus the block size.\n\n(Dunno if we want to say something similar about `EVP_EncryptUpdate`.)",
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624ff7e7_1d1f4282",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:24:28Z",
+      "side": 1,
+      "message": "This is also slightly sloppy about block size \u003d 1. If block size is 1, it won\u0027t output anything, right? Ditto with `EVP_EncryptFinal_ex`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 59
+      },
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
