@@ -118,12 +118,21 @@ class PreferenceList {
   using const_iterator = Iterator<typename ConstEntryList::const_iterator>;
   using iterator = const_iterator;
 
-  const_iterator data() const { return const_iterator(entries_.data()); }
-  size_t size() const { return entries_.size(); }
+  const_iterator data() const {
+    assert(normalized_);
+    return const_iterator(entries_.data());
+  }
+  size_t size() const {
+    assert(normalized_);
+    return entries_.size();
+  }
   bool empty() const { return size() == 0u; }
   const_iterator begin() const { return data(); }
   const_iterator end() const { return const_iterator(data().ptr_ + size()); }
-  const T &operator[](size_t i) const { return entries_[i].element(); }
+  const T &operator[](size_t i) const {
+    assert(normalized_);
+    return entries_[i].element();
+  }
 
   PreferenceList() = default;
   ~PreferenceList() = default;
@@ -132,6 +141,7 @@ class PreferenceList {
   PreferenceList &operator=(const PreferenceList<N, T> &other) {
     if (this != &other) {
       entries_.CopyFrom(other.entries_);
+      normalized_ = other.normalized_;
     }
     return *this;
   }
@@ -140,6 +150,7 @@ class PreferenceList {
   PreferenceList &operator=(PreferenceList<N, T> &&other) {
     if (this != &other) {
       entries_ = std::move(other.entries_);
+      normalized_ = other.normalized_;
     }
     return *this;
   }
@@ -160,6 +171,23 @@ class PreferenceList {
   // on success and false on failure.
   bool AppendEquipreferenceGroup(Span<const T> equipref_group);
   bool AppendEquipreferenceGroup(Span<const uint16_t> equipref_group_values);
+
+  // Remove removes an element from the list, if it is present. Returns number
+  // of removed elements.
+  size_t Remove(uint16_t elem_value);
+
+  // RemoveIf removes all elements for which `pred` returns true when passed the
+  // element. Returns number of removed elements.
+  template <typename Pred>
+  size_t RemoveIf(Pred pred);
+
+  // EnsureNormalized ensures that the list is normalized: entries in `entries_`
+  // are in nonincreasing score order starting from the max possible score (N),
+  // there are no entries with score zero, and score values are consecutive
+  // decreasing integers with no gaps. Removal operations may de-normalize the
+  // list. All of the remaining public methods for querying the list assume that
+  // the list is normalized.
+  const PreferenceList &EnsureNormalized();
 
   // ChooseBestShared returns the most-preferred element in our list whose value
   // also appears in `peer_ordered_list`. Among elements with equal preference
@@ -209,7 +237,10 @@ class PreferenceList {
  private:
   using Score = typename Entry::Score;
 
-  // VerifyNormalized iterates over `entries_` to check its consistency. If
+  // DoNormalize puts the list into a normalized state.
+  void DoNormalize();
+
+  // VerifyNormalized iterates over `entries_` to verify it is normalized. If
   // `elems_out` and `with_next_flags_out` are non-null, then this function also
   // populates those arrays with a copy of the data while iterating, with
   // semantics documented in CopyElementValues(). If the array pointer arguments
@@ -230,8 +261,14 @@ class PreferenceList {
   }
 
   // entries_ stores elements with their scores. Entries are always in
-  // nonincreasing score order.
+  // nonincreasing score order, except for any tombstoned elements (with score
+  // zero), which are ony removed when normalizing.
   EntryList entries_;
+
+  // normalized_ tracks whether the list must already be normalized. If false,
+  // it may coincidentally look normalized, but cannot be assumed to be
+  // normalized.
+  bool normalized_ = true;
 };
 
 
@@ -286,6 +323,7 @@ bool PreferenceList<N, T>::AppendEquipreferenceGroup(
       }
     }
   }
+  EnsureNormalized();
   // Check for duplicates between existing entries and new additions.
   for (const Entry &existing_entry : entries_) {
     for (const T &new_elem : equipref_group) {
@@ -326,6 +364,36 @@ bool PreferenceList<N, T>::AppendEquipreferenceGroup(
 }
 
 template <size_t N, typename T>
+size_t PreferenceList<N, T>::Remove(uint16_t elem_value) {
+  return RemoveIf([elem_value](T x) { return x.value == elem_value; });
+}
+
+template <size_t N, typename T>
+template <typename Pred>
+size_t PreferenceList<N, T>::RemoveIf(Pred pred) {
+  size_t num_removed = 0u;
+  for (Entry &entry : entries_) {
+    if (entry.score_ > 0u && CallPred(pred, entry.element())) {
+      entry.score_ = 0u;
+      ++num_removed;
+    }
+  }
+  if (num_removed > 0u) {
+    normalized_ = false;
+  }
+  return num_removed;
+}
+
+template <size_t N, typename T>
+const PreferenceList<N, T> &PreferenceList<N, T>::EnsureNormalized() {
+  if (!normalized_) {
+    DoNormalize();
+  }
+  assert(normalized_);
+  return *this;
+}
+
+template <size_t N, typename T>
 std::optional<T> PreferenceList<N, T>::ChooseBestShared(
     Span<const uint16_t> peer_ordered_list) const {
   return ChooseBestSharedIf([](const T &) { return true; },
@@ -337,6 +405,7 @@ template <typename Pred>
 std::optional<T> PreferenceList<N, T>::ChooseBestSharedIf(
     Pred pred,
     Span<const uint16_t> peer_ordered_list) const {
+  assert(normalized_);
   if (entries_.empty() || peer_ordered_list.empty()) {
     return std::nullopt;
   }
@@ -366,6 +435,7 @@ std::optional<T> PreferenceList<N, T>::ChooseBestSharedIf(
 
 template <size_t N, typename T>
 bool PreferenceList<N, T>::Contains(uint16_t elem_value) const {
+  assert(normalized_);
   for (const Entry &entry: entries_) {
     if (entry.element().value == elem_value) {
       return true;
@@ -377,6 +447,7 @@ bool PreferenceList<N, T>::Contains(uint16_t elem_value) const {
 template <size_t N, typename T>
 bool PreferenceList<N, T>::CopyElementValues(
     Array<uint16_t> *elem_values_out, Array<bool> *with_next_flags_out) const {
+  assert(normalized_);
   Array<T> elements;
   if (!CopyElements(&elements, with_next_flags_out)) {
     return false;
@@ -395,6 +466,7 @@ bool PreferenceList<N, T>::CopyElementValues(
 template <size_t N, typename T>
 bool PreferenceList<N, T>::CopyElements(
     Array<T> *elems_out, Array<bool> *with_next_flags_out) const {
+  assert(normalized_);
   size_t num_entries = entries_.size();
   Array<T> elements;
   Array<bool> with_next_flags;
@@ -416,6 +488,7 @@ template <size_t N, typename T>
 template <typename Pred>
 bool PreferenceList<N, T>::CopyElementValuesIf(
     Pred pred, Array<uint16_t> *elem_values_out) const {
+  assert(normalized_);
   Array<uint16_t> element_values;
   if (!element_values.InitForOverwrite(entries_.size())) {
     return false;
@@ -435,6 +508,7 @@ template <size_t N, typename T>
 template <typename Pred>
 bool PreferenceList<N, T>::CopyElementsIf(Pred pred,
                                           Array<T> *elems_out) const {
+  assert(normalized_);
   Array<T> elements;
   if (!elements.InitForOverwrite(entries_.size())) {
     return false;
@@ -448,6 +522,29 @@ bool PreferenceList<N, T>::CopyElementsIf(Pred pred,
   elements.Shrink(num_elements);
   *elems_out = std::move(elements);
   return true;
+}
+
+template <size_t N, typename T>
+void PreferenceList<N, T>::DoNormalize() {
+  entries_.EraseIf([](const Entry &entry) { return entry.score_ == 0u; });
+  // Fix any gaps in score values that may have been created by removals. If we
+  // don't fix gaps, the PackedSize value may not accommodate all N elements
+  // as it should.
+  Score cur_group_new_score = N;
+  std::optional<Score> cur_group_old_score;
+  for (Entry &entry : entries_) {
+    assert(entry.score_ > 0u);
+    if (!cur_group_old_score.has_value()) {
+      cur_group_old_score.emplace(entry.score_);
+    } else if (*cur_group_old_score > entry.score_) {
+      cur_group_old_score = entry.score_;
+      --cur_group_new_score;
+      assert(cur_group_new_score > 0u);
+    }
+    entry.score_ = cur_group_new_score;
+  }
+  assert(VerifyNormalized());
+  normalized_ = true;
 }
 
 template <size_t N, typename T>
