@@ -42,6 +42,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c648572_ff02278b",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03105b8_2cebf787",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 0
+      },
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48a204f_904ae627",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c890b8_9aaf5c62",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48a204f_904ae627",
+      "range": {
+        "startLine": 435,
+        "startChar": 36,
+        "endLine": 435,
+        "endChar": 44
+      },
       "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -158,6 +206,30 @@
       "side": 1,
       "message": "(I\u0027m happy either way.)",
       "parentUuid": "954f4d0f_fe64c334",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 19
+      },
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dba1c80_7ae70dfc",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T20:36:18Z",
+      "side": 1,
+      "message": "No strong feelings. This doesn\u0027t feel like an early return to me, but I\u0027m not sure why. I think it might be that the `OBJ_ENC` branch isn\u0027t really any more special than the other branches, except that it\u0027s (annoyingly) a little bit longer.\n\nBut actually I forgot there\u0027s already an `encodeOID` function, so now this is much shorter.",
+      "parentUuid": "85fda41d_3130d02f",
       "range": {
         "startLine": 476,
         "startChar": 0,
