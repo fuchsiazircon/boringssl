@@ -214,29 +214,34 @@ bool tls1_get_shared_group(SSL_HANDSHAKE *hs, uint16_t *out_group_id) {
   // support our favoured group. Thus we do not special-case an empty
   // |peer_supported_group_list|.
 
-  Span<const uint16_t> groups = hs->config->supported_group_list;
-  Span<const uint16_t> pref, supp;
+  if (hs->config->supported_groups_preference_list == nullptr) {
+    return false;
+  }
+  hs->config->supported_groups_preference_list->EnsureNormalized();
+  auto is_compatible_with_protocol_version = [ssl](uint16_t group_id) {
+    // Post-quantum key agreements don't fit in the u8-length-prefixed
+    // ECPoint field in TLS 1.2 and below.
+    return ssl_protocol_version(ssl) >= TLS1_3_VERSION ||
+           !is_post_quantum_group(group_id);
+  };
   if (ssl->options & SSL_OP_CIPHER_SERVER_PREFERENCE) {
-    pref = groups;
-    supp = hs->peer_supported_group_list;
-  } else {
-    pref = hs->peer_supported_group_list;
-    supp = groups;
+    std::optional<NamedGroupPreferenceListElement> best_shared_group =
+        hs->config->supported_groups_preference_list->ChooseBestSharedIf(
+            is_compatible_with_protocol_version, hs->peer_supported_group_list);
+    if (!best_shared_group.has_value()) {
+      return false;
+    }
+    *out_group_id = best_shared_group->value;
+    return true;
   }
 
-  for (uint16_t pref_group : pref) {
-    for (uint16_t supp_group : supp) {
-      if (pref_group == supp_group &&
-          // Post-quantum key agreements don't fit in the u8-length-prefixed
-          // ECPoint field in TLS 1.2 and below.
-          (ssl_protocol_version(ssl) >= TLS1_3_VERSION ||
-           !is_post_quantum_group(pref_group))) {
-        *out_group_id = pref_group;
-        return true;
-      }
+  for (uint16_t peer_group : hs->peer_supported_group_list) {
+    if (is_compatible_with_protocol_version(peer_group) &&
+        hs->config->supported_groups_preference_list->Contains(peer_group)) {
+      *out_group_id = peer_group;
+      return true;
     }
   }
-
   return false;
 }
 
@@ -252,13 +257,9 @@ bool tls1_check_group_id(const SSL_HANDSHAKE *hs, uint16_t group_id) {
     return false;
   }
 
-  for (uint16_t supported : hs->config->supported_group_list) {
-    if (supported == group_id) {
-      return true;
-    }
-  }
-
-  return false;
+  return hs->config->supported_groups_preference_list != nullptr &&
+         hs->config->supported_groups_preference_list->EnsureNormalized()
+             .Contains(group_id);
 }
 
 // kVerifySignatureAlgorithms is the default list of accepted signature
@@ -2199,66 +2200,75 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
     return true;
   }
 
-  const Span<const uint16_t> supported_group_list =
-      hs->config->supported_group_list;
-  if (supported_group_list.empty()) {
+  if (hs->config->supported_groups_preference_list == nullptr ||
+      hs->config->supported_groups_preference_list->EnsureNormalized()
+          .empty()) {
     OPENSSL_PUT_ERROR(SSL, SSL_R_NO_GROUPS_SPECIFIED);
     return false;
   }
 
-  std::optional<Span<const uint16_t>> selected_key_shares;
+  InplaceVector<uint16_t, kNumNamedGroups> selected_key_shares;
 
   // This is used for HelloRetryRequest, where we have already been given the
   // correct group to use.
-  if (override_group_id != 0) {
-    assert(std::find(supported_group_list.begin(), supported_group_list.end(),
-                     override_group_id) != supported_group_list.end());
-    selected_key_shares.emplace(&override_group_id, 1u);
+  if (override_group_id != 0 &&
+      !selected_key_shares.TryPushBack(override_group_id)) {
+    return false;
   }
 
   // First try to predict the most preferred (by our preference order) group
   // that was hinted by the server.
-  const auto &server_hint_list = ssl->config->server_supported_groups_hint;
-  if (!selected_key_shares.has_value() && !server_hint_list.empty()) {
-    for (const uint16_t &supported_group : supported_group_list) {
-      if (std::find(server_hint_list.begin(), server_hint_list.end(),
-                    supported_group) != server_hint_list.end()) {
-        selected_key_shares.emplace(&supported_group, 1u);
-        break;
-      }
+  Span<const uint16_t> server_hint_list =
+      ssl->config->server_supported_groups_hint;
+  if (selected_key_shares.empty() && !server_hint_list.empty()) {
+    std::optional<NamedGroupPreferenceListElement> chosen_element =
+        hs->config->supported_groups_preference_list->ChooseBestShared(
+            server_hint_list);
+    if (chosen_element.has_value() &&
+        !selected_key_shares.TryPushBack(chosen_element->value)) {
+      return false;
     }
   }
 
   // Otherwise, try to use explicitly configured key shares from the caller.
-  if (!selected_key_shares.has_value() &&
-      ssl->config->client_key_share_selections.has_value()) {
-    selected_key_shares.emplace(*ssl->config->client_key_share_selections);
-  }
-
-  // Run the default selection if we don't have anything better.
-  InplaceVector<uint16_t, 2> default_key_shares;
-  if (!selected_key_shares.has_value()) {
-    // By default, predict the most preferred group.
-    if (!default_key_shares.TryPushBack(supported_group_list[0])) {
+  if (selected_key_shares.empty()) {
+    Array<uint16_t> client_key_shares;
+    if (!hs->config->supported_groups_preference_list->CopyElementValuesIf(
+            NamedGroupPreferenceListElement::IsClientKeyShare,
+            &client_key_shares)) {
       return false;
     }
-    // We'll try to include one post-quantum and one classical initial key
-    // share.
-    for (size_t i = 1; i < supported_group_list.size(); i++) {
-      if (is_post_quantum_group(default_key_shares[0]) ==
-          is_post_quantum_group(supported_group_list[i])) {
-        continue;
-      }
-      if (!default_key_shares.TryPushBack(supported_group_list[i])) {
-        return false;
-      }
-      assert(default_key_shares[1] != default_key_shares[0]);
-      break;
+    if (!client_key_shares.empty() &&
+        !selected_key_shares.TryCopyFrom(client_key_shares)) {
+      return false;
     }
-    selected_key_shares.emplace(default_key_shares);
   }
 
-  assert(selected_key_shares.has_value());
+  // Run the default selection if we don't have any explicit key shares.
+  if (!ssl->config->client_key_share_set && selected_key_shares.empty()) {
+    for (uint16_t group_id : *hs->config->supported_groups_preference_list) {
+      // By default, predict the most preferred group.
+      if (selected_key_shares.empty()) {
+        if (!selected_key_shares.TryPushBack(group_id)) {
+          return false;
+        }
+        continue;
+      }
+      // We'll try to include one post-quantum and one classical initial key
+      // share.
+      if (is_post_quantum_group(selected_key_shares[0]) ==
+          is_post_quantum_group(group_id)) {
+        continue;
+      }
+      if (!selected_key_shares.TryPushBack(group_id)) {
+        return false;
+      }
+      assert(selected_key_shares[1] != selected_key_shares[0]);
+      break;
+    }
+  }
+
+  assert(ssl->config->client_key_share_set || !selected_key_shares.empty());
 
   bssl::ScopedCBB cbb;
   if (!CBB_init(cbb.get(), 64)) {
@@ -2275,7 +2285,7 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
   }
 
   CBB key_exchange;
-  for (const uint16_t group_id : *selected_key_shares) {
+  for (const uint16_t group_id : selected_key_shares) {
     UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
     if (key_share == nullptr ||                                    //
         !CBB_add_u16(cbb.get(), group_id) ||                       //
@@ -2299,10 +2309,8 @@ static bool ext_key_share_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   }
 
   // The caller may explicitly configure empty key shares to request a
-  // HelloRetryRequest.
-  assert(!hs->key_share_bytes.empty() ||
-         (hs->config->client_key_share_selections.has_value() &&
-          hs->config->client_key_share_selections->empty()));
+  // HelloRetryRequest, but in all other cases the key share must not be empty.
+  assert(!hs->key_share_bytes.empty() || hs->config->client_key_share_set);
 
   CBB contents, kse_bytes;
   if (!CBB_add_u16(out_compressible, TLSEXT_TYPE_key_share) ||
@@ -2541,7 +2549,7 @@ static bool ext_supported_groups_add_clienthello(const SSL_HANDSHAKE *hs,
     return false;
   }
 
-  for (uint16_t group : hs->config->supported_group_list) {
+  for (uint16_t group : *hs->config->supported_groups_preference_list) {
     if (is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) {
       continue;
     }
