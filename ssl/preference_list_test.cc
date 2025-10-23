@@ -59,6 +59,7 @@ using TestPreferenceList =
 TEST(PreferenceListTest, EmptyList) {
   TestPreferenceList list;
 
+  // Should work without explicitly normalizing the list.
   EXPECT_TRUE(list.empty());
   EXPECT_EQ(list.size(), 0u);
 
@@ -84,6 +85,7 @@ TEST(PreferenceListTest, AppendOneElement) {
   TestPreferenceList list;
   EXPECT_TRUE(list.Append(elem));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_FALSE(list.empty());
   EXPECT_EQ(list.size(), 1u);
   EXPECT_THAT(list, ElementsAre(1));
@@ -112,6 +114,7 @@ TEST(PreferenceListTest, AppendOneElementValue) {
   TestPreferenceList list;
   EXPECT_TRUE(list.Append(1));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_FALSE(list.empty());
   EXPECT_EQ(list.size(), 1u);
   EXPECT_THAT(list, ElementsAre(1));
@@ -145,6 +148,7 @@ TEST(PreferenceListTest, AppendSingletonElements) {
   TestPreferenceList list;
   EXPECT_TRUE(list.AppendSingletons(elements));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_EQ(list.size(), 3u);
   EXPECT_THAT(list, ElementsAre(1, 2, 3));
 
@@ -171,6 +175,7 @@ TEST(PreferenceListTest, AppendSingletonValues) {
   std::vector<uint16_t> values = {1, 2, 3};
   EXPECT_TRUE(list.AppendSingletons(values));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_EQ(list.size(), 3u);
   EXPECT_THAT(list, ElementsAre(1, 2, 3));
 
@@ -195,6 +200,7 @@ TEST(PreferenceListTest, AppendEquipreferenceGroupElements) {
   TestPreferenceList list;
   EXPECT_TRUE(list.AppendEquipreferenceGroup(elements));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_EQ(list.size(), 3u);
   EXPECT_THAT(list, UnorderedElementsAre(1, 2, 3));
 
@@ -216,6 +222,7 @@ TEST(PreferenceListTest, AppendEquipreferenceGroupValues) {
   std::vector<uint16_t> group = {1, 2, 3};
   EXPECT_TRUE(list.AppendEquipreferenceGroup(group));
 
+  // Should work without explicitly normalizing the list.
   EXPECT_EQ(list.size(), 3u);
   EXPECT_THAT(list, UnorderedElementsAre(1, 2, 3));
 
@@ -295,13 +302,139 @@ TEST(PreferenceListTest, CapacityLimit) {
   EXPECT_FALSE(list.Append(6));
 }
 
+TEST(PreferenceListTest, RemoveSingleton) {
+  TestPreferenceList list;
+  std::vector<uint16_t> values = {1, 2, 3};
+  EXPECT_TRUE(list.AppendSingletons(values));
+
+  EXPECT_EQ(list.Remove(2), 1u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 2u);
+  EXPECT_THAT(list, ElementsAre(1, 3));
+
+  Array<uint16_t> values_copy;
+  Array<bool> with_next_flags;
+
+  EXPECT_TRUE(list.CopyElementValues(&values_copy, &with_next_flags));
+  EXPECT_THAT(values_copy, ElementsAre(1, 3));
+  // 1 > 3.
+  EXPECT_THAT(with_next_flags, ElementsAre(false, false));
+}
+
+TEST(PreferenceListTest, RemoveFromGroup) {
+  TestPreferenceList list;
+  std::vector<uint16_t> group = {1, 2, 3};
+  EXPECT_TRUE(list.AppendEquipreferenceGroup(group));
+
+  EXPECT_EQ(list.Remove(2), 1u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 2u);
+  EXPECT_THAT(list, UnorderedElementsAre(1, 3));
+
+  Array<uint16_t> values_copy;
+  Array<bool> with_next_flags;
+
+  EXPECT_TRUE(list.CopyElementValues(&values_copy, &with_next_flags));
+  EXPECT_THAT(values_copy, UnorderedElementsAre(1, 3));
+  // (1 == 3) remaining.
+  EXPECT_THAT(with_next_flags, ElementsAre(true, false));
+
+  // Keep removing group elements to verify end/empty behavior.
+  EXPECT_EQ(list.Remove(3), 1u);
+  EXPECT_EQ(list.Remove(1), 1u);
+
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_TRUE(list.EnsureNormalized().empty());
+}
+
+TEST(PreferenceListTest, RemoveIf) {
+  TestPreferenceList list;
+  // 1 > 2 > 3 > 4 > 5
+  std::vector<uint16_t> values = {1, 2, 3, 4, 5};
+  EXPECT_TRUE(list.AppendSingletons(values));
+
+  size_t removed = list.RemoveIf([](uint16_t val) { return val % 2 == 0; });
+  EXPECT_EQ(removed, 2u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 3u);
+  EXPECT_THAT(list, ElementsAre(1, 3, 5));
+
+  Array<uint16_t> values_copy;
+  Array<bool> with_next_flags;
+  EXPECT_TRUE(list.CopyElementValues(&values_copy, &with_next_flags));
+  EXPECT_THAT(with_next_flags, ElementsAre(false, false, false));
+}
+
+TEST(PreferenceListTest, RemoveIfElement) {
+  std::vector<TestPreferenceListElement> elements;
+  elements.emplace_back(1, false);
+  elements.emplace_back(2, true);
+  elements.emplace_back(3, true);
+  elements.emplace_back(4, false);
+  elements.emplace_back(5, true);
+
+  TestPreferenceList list;
+  EXPECT_TRUE(list.AppendSingletons(elements));
+
+  size_t removed = list.RemoveIf(GetFabulousPred(false));
+  EXPECT_EQ(removed, 2u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 3u);
+  EXPECT_THAT(list, ElementsAre(2, 3, 5));
+
+  Array<uint16_t> values_copy;
+  Array<bool> with_next_flags;
+
+  EXPECT_TRUE(list.CopyElementValues(&values_copy, &with_next_flags));
+  EXPECT_THAT(with_next_flags, ElementsAre(false, false, false));
+}
+
+TEST(PreferenceListTest, RemoveEntireGroup) {
+  TestPreferenceList list;
+  // 1 > (2 == 3) > 4
+  EXPECT_TRUE(list.Append(1));
+  EXPECT_TRUE(list.AppendEquipreferenceGroup(std::vector<uint16_t>{2, 3}));
+  EXPECT_TRUE(list.Append(4));
+
+  // Remove 2 and 3, leaving a score gap between the remaining elements.
+  EXPECT_EQ(list.Remove(2), 1u);
+  EXPECT_EQ(list.Remove(3), 1u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 2u);
+  EXPECT_THAT(list, ElementsAre(1, 4));
+
+  Array<uint16_t> values_copy;
+  Array<bool> with_next_flags;
+
+  EXPECT_TRUE(list.CopyElementValues(&values_copy, &with_next_flags));
+  EXPECT_THAT(values_copy, ElementsAre(1, 4));
+  // 1 > 4
+  EXPECT_THAT(with_next_flags, ElementsAre(false, false));
+}
+
 TEST(PreferenceListTest, ChooseBestSharedStrictOrder) {
   // 1 > 2 > 3
   TestPreferenceList list;
   EXPECT_TRUE(list.AppendSingletons(std::vector<uint16_t>{1, 2, 3}));
 
   std::vector<uint16_t> peer = {2, 1};
-  auto choice = list.ChooseBestShared(peer);
+  auto choice = list.EnsureNormalized().ChooseBestShared(peer);
   EXPECT_TRUE(choice.has_value());
   EXPECT_EQ(choice->value, 1u);
 
@@ -322,7 +455,7 @@ TEST(PreferenceListTest, ChooseBestSharedEquipreference) {
   EXPECT_TRUE(list.AppendEquipreferenceGroup(elements));
 
   std::vector<uint16_t> peer = {3, 2, 1};
-  auto choice = list.ChooseBestShared(peer);
+  auto choice = list.EnsureNormalized().ChooseBestShared(peer);
   EXPECT_EQ(choice->value, 1u);
 
   peer = {3, 2};
@@ -339,7 +472,7 @@ TEST(PreferenceListTest, ChooseBestSharedNoMatch) {
   EXPECT_TRUE(list.Append(1));
 
   std::vector<uint16_t> peer = {2, 3};
-  EXPECT_FALSE(list.ChooseBestShared(peer).has_value());
+  EXPECT_FALSE(list.EnsureNormalized().ChooseBestShared(peer).has_value());
 
   peer = {};
   EXPECT_FALSE(list.ChooseBestShared(peer).has_value());
@@ -356,7 +489,8 @@ TEST(PreferenceListTest, ChooseBestSharedIf) {
   EXPECT_TRUE(list.AppendEquipreferenceGroup(elements));
 
   std::vector<uint16_t> peer = {3, 2, 1};
-  auto choice = list.ChooseBestSharedIf(GetFabulousPred(true), peer);
+  auto choice =
+      list.EnsureNormalized().ChooseBestSharedIf(GetFabulousPred(true), peer);
   EXPECT_EQ(choice->value, 2u);
   choice = list.ChooseBestSharedIf(GetFabulousPred(false), peer);
   EXPECT_EQ(choice->value, 1u);
@@ -381,7 +515,7 @@ TEST(PreferenceListTest, Contains) {
   std::vector<uint16_t> values = {1, 2, 3};
   EXPECT_TRUE(list.AppendSingletons(values));
 
-  EXPECT_FALSE(list.Contains(0));
+  EXPECT_FALSE(list.EnsureNormalized().Contains(0));
   EXPECT_TRUE(list.Contains(1));
   EXPECT_TRUE(list.Contains(2));
   EXPECT_TRUE(list.Contains(3));
@@ -417,12 +551,18 @@ TEST(PreferenceListTest, Iterate) {
   elements.emplace_back(1, false);
   elements.emplace_back(2, true);
   elements.emplace_back(3, false);
+  elements.emplace_back(5, false);
   elements.emplace_back(4, true);
 
   TestPreferenceList list;
   EXPECT_TRUE(list.AppendSingletons(elements));
 
-  EXPECT_EQ(list.size(), 4u);
+  EXPECT_EQ(list.Remove(5), 1u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  EXPECT_EQ(list.EnsureNormalized().size(), 4u);
   EXPECT_THAT(list, ElementsAre(1, 2, 3, 4));
 
   uint16_t expected = 1;
@@ -440,10 +580,39 @@ TEST(PreferenceListTest, ElementAccess) {
 
   TestPreferenceList list;
   EXPECT_TRUE(list.AppendSingletons(elements));
+  list.EnsureNormalized();
 
   for (uint16_t i = 0u; i < 4; ++i) {
     EXPECT_EQ(list[i].value, i + 1);
   }
+}
+
+TEST(PreferenceListTest, AddWhileDenormalized) {
+  std::vector<TestPreferenceListElement> elements;
+  elements.emplace_back(1, false);
+  elements.emplace_back(2, true);
+  elements.emplace_back(3, false);
+  elements.emplace_back(5, false);
+  elements.emplace_back(4, true);
+
+  TestPreferenceList list;
+  EXPECT_TRUE(list.AppendSingletons(elements));
+
+  EXPECT_EQ(list.Remove(5), 1u);
+
+  // The list has become de-normalized.
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+
+  // Add the element 5 back at the end. This automatically normalizes the list.
+  EXPECT_TRUE(list.Append(elements[3]));
+  EXPECT_EQ(list.size(), 5u);
+  EXPECT_THAT(list, ElementsAre(1, 2, 3, 4, 5));
+
+  // Removing the element 5 again also de-normalizes the list, even though it is
+  // at the end of the list.
+  EXPECT_EQ(list.Remove(5), 1u);
+  EXPECT_DEATH_IF_SUPPORTED(list.size(), "normalized");
+  EXPECT_EQ(list.EnsureNormalized().size(), 4u);
 }
 
 }  // namespace
