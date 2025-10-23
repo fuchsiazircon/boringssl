@@ -326,6 +326,7 @@ BSSL_NAMESPACE_BEGIN
 //    A         E
 //    B -> D -> F
 //    C
+// TODO(chlily): Replace this with a generic PreferenceList.
 struct SSLCipherPreferenceList {
   static constexpr bool kAllowUniquePtr = true;
 

@@ -2833,10 +2833,12 @@ boringssl_ssl_headers := \
   include/openssl/tls1.h
 
 boringssl_ssl_internal_headers := \
-  ssl/internal.h
+  ssl/internal.h \
+  ssl/preference_list.h
 
 boringssl_ssl_test_sources := \
   crypto/test/gtest_main.cc \
+  ssl/preference_list_test.cc \
   ssl/span_test.cc \
   ssl/ssl_c_test.c \
   ssl/ssl_internal_test.cc \
