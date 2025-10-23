@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32e580cc_39400610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T17:30:16Z",
+      "side": 1,
+      "message": "I can try sticking an assert. It\u0027s *slightly* sketchy because, on malloc failure, that assert will fail. But malloc failures are a lie. Let\u0027s do that separately.",
+      "parentUuid": "6351f333_6b3dd684",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "d37d9881fb5ad7d70ad881fde094ba25c7e402b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4044068d_2c648967",
         "filename": "ssl/test/runner/handshake_server.go",
         "patchSetId": 1
