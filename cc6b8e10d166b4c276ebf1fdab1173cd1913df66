@@ -72,6 +72,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a700db5_cd386117",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-23T08:52:38Z",
+      "side": 1,
+      "message": "Tests still pass when routing crypto_update for custom ciphers through the block-managing path, which is good news.\n\nStill had to keep special cases for AEAD operation, but this is better nevertheless.",
+      "parentUuid": "0b46ebc9_4b734933",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2e9354_a3316c23",
@@ -161,6 +185,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7374fe7c_4dd43d8c",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-23T08:52:38Z",
+      "side": 1,
+      "message": "Thanks! This helps, and I got tests to pass now.",
+      "parentUuid": "a2415878_236686a0",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc43411_0cc74e26",
@@ -210,6 +252,24 @@
       "side": 1,
       "message": "Ah yeah, I\u0027d really like to make all the internals C++ linkage because it makes the symbol prefixing story much much easier. (Then only public symbols and asm symbols need to be `#define`\u0027d. Internal C++ symbols can use `inline namespace`.) The main thing I\u0027m not sure about is what to do about types whose names peek into the public API.",
       "parentUuid": "8f1d7af9_33d5c9a5",
+      "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a8b2cc_61e36975",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-23T08:52:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2eaf32_091e53d2",
       "revId": "cc6b8e10d166b4c276ebf1fdab1173cd1913df66",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
