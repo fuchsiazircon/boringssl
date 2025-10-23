@@ -142,6 +142,30 @@
       ],
       "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fda41d_3130d02f",
+        "filename": "crypto/obj/objects.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-23T19:20:24Z",
+      "side": 1,
+      "message": "(I\u0027m happy either way.)",
+      "parentUuid": "954f4d0f_fe64c334",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 19
+      },
+      "revId": "11d9e7a6e4d04437dddf1b5743da257e08e22165",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
