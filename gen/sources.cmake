@@ -2926,12 +2926,14 @@ set(
   SSL_INTERNAL_HEADERS
 
   ssl/internal.h
+  ssl/preference_list.h
 )
 
 set(
   SSL_TEST_SOURCES
 
   crypto/test/gtest_main.cc
+  ssl/preference_list_test.cc
   ssl/span_test.cc
   ssl/ssl_c_test.c
   ssl/ssl_internal_test.cc
