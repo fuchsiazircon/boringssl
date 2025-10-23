@@ -33,6 +33,24 @@
       "message": "I haven\u0027t looked too carefully at this file yet, but probably worth testing some potentially overflow cases with a tree of size UINT64_MAX.\n\nLeft some notes in https://github.com/davidben/merkle-tree-certs/issues/153 for how to generate that.",
       "revId": "2c0bde87e834d161140a668667a69dc361d26a8a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70da297_512ef232",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Added some tests for that.",
+      "parentUuid": "6483b9e5_48e4573f",
+      "revId": "2c0bde87e834d161140a668667a69dc361d26a8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

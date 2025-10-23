@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75966f4f_97a30297",
+        "filename": ".clang-format-ignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "When I run it as `git clang-format HEAD^`, it does. Not sure why.",
+      "parentUuid": "8547ffe4_a436f9ef",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7f5a4e_472825e5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "`out` can now be `Span\u003cuint8_t, SHA256_DIGEST_LENGTH\u003e` and be bounds-safe. (Hmm, although we may need to add a `std::array` overload next to the C array one. That\u0027s easy enough.)\n\nTBH `left` and `right` should also be sized spans. This function actually assumes they\u0027re fixed-length because otherwise this procedure isn\u0027t injective. (Related comment below.)",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b4dc48_f22ea252",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7f5a4e_472825e5",
       "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -52,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e64263_1c42366f",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Good point about using `SHA256_*` directly instead of EVP. Done.",
+      "parentUuid": "6049f214_6d66d646",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc0c36d6_7bd9cd81",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "I think we either need the node and proof hashes to be `Span\u003cconst uint8_t, SHA256_DIGEST_LENGTH\u003e`, or add a bunch of runtime length checks throughout. Let\u0027s just capture it in the type so this is easy.\n\nIf they\u0027re not the right size, I believe:\n\n- The `CRYPTO_memcmp` at the bottom might overflow\n- The `HashNode` calls might fail injectivity and get confused\n\nSince we have the tools in the type system, maybe just the second one.\n\nThis might make `proof` a little annoying to pass in, but see comment below:",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91533478_4e6ceed7",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Used the tools in the type system to state that everything is `SHA256_DIGEST_LENGTH` long.",
+      "parentUuid": "bc0c36d6_7bd9cd81",
       "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -86,6 +158,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3971528_951955d2",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "AFAICT, this function currently does no allocations (though its caller has to allocate a vector or similar to contain the spans that point at the elements of the proof array).\n\nI agree that changing it to take a single Span\u003cconst uint8_t\u003e for the proof is probably better in the long term because in actual use we\u0027ll get the proof from a single continuous buffer. For now, the proof comes as a vector of arrays, so it\u0027s easier to take that in instead of serializing to a single buffer when generating the proof. (This is a weak argument and really I\u0027m just lazy. The proof generation is test-only and I should be able to change it to spit out a single array. OTOH, there is one test that checks that proofs are made up of specific elements, which is more annoying to do if the proof is a single array.)",
+      "parentUuid": "b66484b5_2ba879be",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad8ea0f_ac3316c7",
@@ -99,6 +189,30 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "`n \u003c\u003d subtree.end`\n\nOtherwise you can\u0027t verify subtrees on the right edge of the tree, or inclusion proofs for the last element. Unless I\u0027m confused.\n\n(Guessing we\u0027ll also want to update tests.)",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd80c891_b662be28",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "I added some test coverage as part of the UINT64_MAX coverage, and the existing ValidProofs test covers subtrees on the right edge (and every other position).\n\nThis condition is correct. It allows for subtree.end equal to n, and only rejects if subtree.end is larger than n.\n\n(The draft says to check that `end \u003c\u003d n`, and if that\u0027s not true, reject. Negating that is `end \u003e n`, or flipping the sides, `n \u003c end`, which is what\u0027s here. The `if` statement here is the statement to reject, while `end \u003c\u003d n` from the draft is a prerequisite.)",
+      "parentUuid": "5ad8ea0f_ac3316c7",
       "range": {
         "startLine": 52,
         "startChar": 28,
@@ -132,6 +246,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48455053_fee37550",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10935c08_9b4097aa",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4589d50_14ff39d3",
@@ -145,6 +283,24 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "This is... technically an ODR violation for very stupid reasons, even though it will actually be fine.\n\ntl;dr: This needs to be an inline function. If we want it to be private, we can make it a private static method of `Subtree`.\n\nAn inline function like `Subtree::Split()` is emitted in every compilation unit that uses it, but then dedup\u0027d afterwards. For that to work, C++ says it is UB if any of the definitions is \"different\" in any way. This is ODR (One Definition Rule).\n\nhttps://en.cppreference.com/w/cpp/language/definition.html#:~:text\u003dName%20lookup%20from%20within%20each%20definition%20finds%20the%20same%20entities%20(after%20overload%20resolution)%2C%20except%20that%3A\n\nThe problem is, when we have a file-local symbol (e.g. an anonymous namespace), every compilation unit has a different `pow2smaller`, which means that every copy of `Subtree::Split` has bound the name to a different `pow2smaller`.\n\nThis doesn\u0027t *actually* matter because this is really just UB in the sense of \"the language cannot promise weird stuff won\u0027t happen\", but \"weird stuff\" won\u0027t happen because it doesn\u0027t matter which TU-specific instance of `pow2smaller` it bound to, the functions all do the same thing, especially because the compiler is almost definitely going to inline it anyway.\n\nAn example of how this could actually break is if `Subtree::Split` took a pointer to `pow2smaller` and then returned it. Each copy of `Subtree::Split` will be taking pointers to *different* functions and so the compiler might then get confused and miscompile code.\n\nAnyway, all this to say, this should be an inline symbol, not a file-local symbol, because it\u0027s in a header.",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b68098_d5577cb3",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "In retrospect, a private static member of `Subtree` sounds obvious. Changed it to that, which if I understand correctly what you\u0027re saying about ODR violations, should resolve that.",
+      "parentUuid": "d4589d50_14ff39d3",
       "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -172,6 +328,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1badde4c_8ebb1431",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Eh, might as well.",
+      "parentUuid": "adaed653_509ac99f",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 65
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db82d2a2_aaf5eb46",
@@ -189,6 +369,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1992d601_e1622232",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "I didn\u0027t know there\u0027s a function that does this (that we can\u0027t use). Added a TODO.",
+      "parentUuid": "db82d2a2_aaf5eb46",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35bf35ba_ad6fcfdd",
@@ -202,6 +400,30 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "I\u0027m... 99% sure this is the same?\n\n```suggestion\n  n \u003e\u003e\u003d 1;\n  return n + 1;\n```\n\nReason is this won\u0027t overflow when `n` is close to 2^64. (Maybe worth a test?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9793c5ce_2de61c2b",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Yes, I think they\u0027re the same. I added tests for the Split function, which overflowed in the old formulation and passes in the new formulation. I also added a comment explaining/proving how this code works.",
+      "parentUuid": "35bf35ba_ad6fcfdd",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -246,6 +468,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be48401_d0a1bf95",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Yes, those are a bit easier to read, since they read as `start \u003c\u003d index \u003c end` or `start \u003c\u003d subtree \u003c\u003d end`.",
+      "parentUuid": "0a20e3a5_8d6d8dd3",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3a46b6_f1f4e9df",
@@ -269,6 +509,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccad2cf6_e5f66e14",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "Very good point about SubtreeProof being unclear. Changed VerifyMerkleSubtreeProof to EvaluateMerkleSubtreeConsistencyProof.",
+      "parentUuid": "2a3a46b6_f1f4e9df",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a48f49_da2e1322",
@@ -282,6 +546,24 @@
       "writtenOn": "2025-10-21T23:34:24Z",
       "side": 1,
       "message": "Do you think it\u0027s worth having a `EvaluateMerkleSubtreeInclusionProof` function, even if it\u0027s a special case of this function. The reason being it\u0027s... actually a couple steps away from a special case.\n\nA Merkle Tree inclusion proof (RFC 9162, 2.1.3) is a special case of a subtree consistency proof, but a subtree consistency proof is a few subtractions away from a Merkle tree inclusion proof. It\u0027s fairly minor, but we\u0027re left making the caller do the first couple of steps here, and that subtraction might underflow if they don\u0027t do all of it.\nhttps://davidben.github.io/merkle-tree-certs/draft-davidben-tls-merkle-tree-certs.html#name-evaluating-a-subtree-inclus\n\n(A specialized subtree inclusion proof checker is also just a lot less code, but meh.)",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acdec16_947b9f3b",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-23T22:41:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure yet if it\u0027s worth having that as a separate function. How about I wait until I\u0027m closer to wiring this up to https://boringssl-review.googlesource.com/c/boringssl/+/82727, and if the underflow or additional steps becomes a concern, I\u0027ll add that `EvaluateMerkleSubtreeInclusionProof` function in its own CL.",
+      "parentUuid": "48a48f49_da2e1322",
       "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
