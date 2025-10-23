@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4044068d_2c648967",
+        "filename": "ssl/test/runner/handshake_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-23T17:10:57Z",
+      "side": 1,
+      "message": "This is so that a non-nil but empty `[]byte{}` still causes the test server to send something. (The TLS 1.3 path did something already.)",
+      "revId": "d37d9881fb5ad7d70ad881fde094ba25c7e402b1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
