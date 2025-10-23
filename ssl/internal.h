@@ -46,6 +46,7 @@
 #include "../crypto/lhash/internal.h"
 #include "../crypto/mem_internal.h"
 #include "../crypto/spake2plus/internal.h"
+#include "preference_list.h"
 
 
 #if defined(OPENSSL_WINDOWS)
@@ -957,6 +958,20 @@ Span<const NamedGroup> NamedGroups();
 
 // kNumNamedGroups is the number of supported groups.
 constexpr size_t kNumNamedGroups = 7u;
+
+struct NamedGroupPreferenceListElement : PreferenceListElement {
+  // For a client, `is_client_key_share` indicates whether the named group
+  // represented by this element should be sent in the key_share extension in
+  // the initial ClientHello.
+  bool is_client_key_share = false;
+
+  static bool IsClientKeyShare(NamedGroupPreferenceListElement elem) {
+    return elem.is_client_key_share;
+  }
+};
+
+using SSLSupportedGroupsPreferenceList =
+    PreferenceList<kNumNamedGroups, NamedGroupPreferenceListElement>;
 
 // DefaultSupportedGroupIds returns the list of IDs for the default groups that
 // are supported when the caller hasn't explicitly configured supported groups.
@@ -3288,20 +3303,14 @@ struct SSL_CONFIG {
   // Trust anchor IDs to be requested in the trust_anchors extension.
   std::optional<Array<uint8_t>> requested_trust_anchors;
 
-  // Our list of supported groups. If this list is modified, for a client,
-  // |client_key_share_selections| must be reset if the key shares are no longer
-  // a valid subsequence of the supported group list.
-  Array<uint16_t> supported_group_list;
+  // Our list of supported groups in preference order. Elements of the list
+  // store the group_id and, for a client, whether the corresponding group
+  // should be sent in the client's key_share extension.
+  UniquePtr<SSLSupportedGroupsPreferenceList> supported_groups_preference_list;
 
-  // For a client, this may contain a subsequence of the group IDs in
-  // |suppported_group_list|, which gives the groups for which key shares should
-  // be sent in the client's key_share extension. This is non-nullopt iff
-  // |SSL_set1_client_key_shares| was successfully called to configure key
-  // shares. If non-nullopt, these groups are in the same order as they appear
-  // in |supported_group_list|, and may not contain duplicates.
-  std::optional<InplaceVector<uint16_t, kNumNamedGroups>>
-      client_key_share_selections;
-
+  // For a client, this tracks whether any (possibly empty) list of key_share
+  // groups was explicitly configured.
+  bool client_key_share_set = false;
   // For a client, this contains a list of groups believed to be supported by
   // the server, in server preference order.
   Array<uint16_t> server_supported_groups_hint;
@@ -3948,7 +3957,8 @@ struct ssl_ctx_st : public bssl::RefCounted<ssl_ctx_st> {
   bssl::Vector<bssl::CertCompressionAlg> cert_compression_algs;
 
   // Supported group values inherited by SSL structure
-  bssl::Array<uint16_t> supported_group_list;
+  bssl::UniquePtr<bssl::SSLSupportedGroupsPreferenceList>
+      supported_groups_preference_list;
 
   // channel_id_private is the client's Channel ID private key, or null if
   // Channel ID should not be offered on this connection.

@@ -187,24 +187,27 @@ static bool apply_remote_features(SSL *ssl, CBS *in) {
     }
     supported_groups[idx++] = group;
   }
-  Span<const uint16_t> configured_groups =
-      ssl->s3->hs->config->supported_group_list;
-  Array<uint16_t> new_configured_groups;
-  if (!new_configured_groups.InitForOverwrite(configured_groups.size())) {
+  Array<uint16_t> new_group_ids;
+  if (ssl->s3->hs->config->supported_groups_preference_list == nullptr ||
+      // Find the intersection of the supported groups from remote features and
+      // the currently-configured groups.
+      !ssl->s3->hs->config->supported_groups_preference_list->EnsureNormalized()
+           .CopyElementValuesIf(
+               [&supported_groups](const auto &element) {
+                 return std::find(supported_groups.begin(),
+                                  supported_groups.end(),
+                                  element.value) != supported_groups.end();
+               },
+               &new_group_ids) ||
+      new_group_ids.empty()) {
     return false;
   }
-  idx = 0;
-  for (uint16_t configured_group : configured_groups) {
-    if (std::find(supported_groups.begin(), supported_groups.end(),
-                  configured_group) != supported_groups.end()) {
-      new_configured_groups[idx++] = configured_group;
-    }
-  }
-  if (idx == 0) {
+  auto new_supported_groups = MakeUnique<SSLSupportedGroupsPreferenceList>();
+  if (new_supported_groups == nullptr ||
+      !new_supported_groups->AppendSingletons(new_group_ids)) {
     return false;
   }
-  new_configured_groups.Shrink(idx);
-  ssl->config->supported_group_list = std::move(new_configured_groups);
+  ssl->config->supported_groups_preference_list.swap(new_supported_groups);
 
   CBS alps;
   CBS_init(&alps, nullptr, 0);

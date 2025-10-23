@@ -47,6 +47,7 @@
 #include "../crypto/test/file_util.h"
 #include "../crypto/test/test_util.h"
 #include "internal.h"
+#include "preference_list.h"
 
 #if defined(OPENSSL_WINDOWS)
 // Windows defines struct timeval in winsock2.h.
@@ -651,9 +652,11 @@ TEST(SSLTest, CurveRules) {
     ASSERT_TRUE(ctx);
 
     ASSERT_TRUE(SSL_CTX_set1_groups_list(ctx.get(), t.rule));
-    ASSERT_EQ(t.expected.size(), ctx->supported_group_list.size());
+    ASSERT_EQ(t.expected.size(),
+              ctx->supported_groups_preference_list->EnsureNormalized().size());
     for (size_t i = 0; i < t.expected.size(); i++) {
-      EXPECT_EQ(t.expected[i], ctx->supported_group_list[i]);
+      EXPECT_EQ(t.expected[i],
+                (*ctx->supported_groups_preference_list)[i].value);
     }
   }
 
@@ -676,24 +679,28 @@ TEST(SSLTest, DefaultCurves) {
     bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
     ASSERT_TRUE(ctx);
     // The new context is populated with the default group list.
-    EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
 
     // Set some other list to check that it is set away from the default.
     const uint16_t kArbitraryGroupIds[] = {SSL_GROUP_X25519};
     ASSERT_TRUE(SSL_CTX_set1_group_ids(ctx.get(), kArbitraryGroupIds,
                                        std::size(kArbitraryGroupIds)));
-    EXPECT_THAT(ctx->supported_group_list, Not(ElementsAreArray(kDefaults)));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                Not(ElementsAreArray(kDefaults)));
 
     bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
     ASSERT_TRUE(ssl);
-    EXPECT_THAT(ssl->config->supported_group_list,
+    EXPECT_THAT(*ssl->config->supported_groups_preference_list,
                 Not(ElementsAreArray(kDefaults)));
 
     // Setting an empty list restores the defaults.
     ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), nullptr, 0));
-    EXPECT_THAT(ssl->config->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ssl->config->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
     ASSERT_TRUE(SSL_CTX_set1_group_ids(ctx.get(), nullptr, 0));
-    EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
   }
 
   // Test the NID APIs.
@@ -701,24 +708,28 @@ TEST(SSLTest, DefaultCurves) {
     bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
     ASSERT_TRUE(ctx);
     // The new context is populated with the default group list.
-    EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
 
     // Set some other list to check that it is set away from the default.
     const int kArbitraryNids[] = {NID_X9_62_prime256v1};
     ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), kArbitraryNids,
                                     std::size(kArbitraryNids)));
-    EXPECT_THAT(ctx->supported_group_list, Not(ElementsAreArray(kDefaults)));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                Not(ElementsAreArray(kDefaults)));
 
     bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
     ASSERT_TRUE(ssl);
-    EXPECT_THAT(ssl->config->supported_group_list,
+    EXPECT_THAT(*ssl->config->supported_groups_preference_list,
                 Not(ElementsAreArray(kDefaults)));
 
     // Setting an empty list restores the defaults.
     ASSERT_TRUE(SSL_set1_groups(ssl.get(), nullptr, 0));
-    EXPECT_THAT(ssl->config->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ssl->config->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
     ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), nullptr, 0));
-    EXPECT_THAT(ctx->supported_group_list, ElementsAreArray(kDefaults));
+    EXPECT_THAT(*ctx->supported_groups_preference_list,
+                ElementsAreArray(kDefaults));
   }
 }
 
@@ -810,17 +821,22 @@ TEST(SSLTest, SetClientKeyShares) {
     ASSERT_TRUE(ctx);
     bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
     ASSERT_TRUE(ssl);
-    ASSERT_FALSE(ssl->config->client_key_share_selections.has_value());
+    ASSERT_FALSE(ssl->config->client_key_share_set);
 
     ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), t.supported_groups.data(),
                                    t.supported_groups.size()));
     EXPECT_EQ(SSL_set1_client_key_shares(ssl.get(), t.key_shares.data(),
                                          t.key_shares.size()),
               t.expected_success);
+    EXPECT_EQ(ssl->config->client_key_share_set, t.expected_success);
     if (t.expected_success) {
-      ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
-      EXPECT_THAT(ssl->config->client_key_share_selections.value(),
-                  ElementsAreArray(t.key_shares));
+      Array<uint16_t> key_shares;
+      ASSERT_TRUE(
+          ssl->config->supported_groups_preference_list->EnsureNormalized()
+              .CopyElementValuesIf(
+                  NamedGroupPreferenceListElement::IsClientKeyShare,
+                  &key_shares));
+      EXPECT_THAT(key_shares, ElementsAreArray(t.key_shares));
     }
   }
 }
@@ -833,7 +849,7 @@ TEST(SSLTest, ClientKeySharesResetAfterChangingGroups) {
   ASSERT_TRUE(ctx);
   bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
   ASSERT_TRUE(ssl);
-  ASSERT_FALSE(ssl->config->client_key_share_selections.has_value());
+  ASSERT_FALSE(ssl->config->client_key_share_set);
 
   // An initial groups list and key shares that are compatible.
   const uint16_t kGroups1[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519};
@@ -842,8 +858,13 @@ TEST(SSLTest, ClientKeySharesResetAfterChangingGroups) {
       SSL_set1_group_ids(ssl.get(), kGroups1, std::size(kGroups1)));
   ASSERT_TRUE(SSL_set1_client_key_shares(ssl.get(), kKeyShares,
                                          std::size(kKeyShares)));
-  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
-  EXPECT_EQ(ssl->config->client_key_share_selections->size(), 2u);
+  ASSERT_TRUE(ssl->config->client_key_share_set);
+  Array<uint16_t> key_shares;
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_EQ(key_shares.size(), 2u);
 
   // A new groups list that is still compatible with the previously set key
   // shares.
@@ -851,15 +872,58 @@ TEST(SSLTest, ClientKeySharesResetAfterChangingGroups) {
                                SSL_GROUP_X25519};
   ASSERT_TRUE(
       SSL_set1_group_ids(ssl.get(), kGroups2, std::size(kGroups2)));
-  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
-  EXPECT_EQ(ssl->config->client_key_share_selections->size(), 2u);
+  ASSERT_TRUE(ssl->config->client_key_share_set);
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_EQ(key_shares.size(), 2u);
 
   // A new groups list that is no longer compatible with the previously set key
   // shares.
   const uint16_t kGroups3[] = {SSL_GROUP_MLKEM1024, SSL_GROUP_X25519};
   ASSERT_TRUE(
       SSL_set1_group_ids(ssl.get(), kGroups3, std::size(kGroups3)));
-  EXPECT_FALSE(ssl->config->client_key_share_selections.has_value());
+  EXPECT_FALSE(ssl->config->client_key_share_set);
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_EQ(key_shares.size(), 0u);
+}
+
+TEST(SSLTest, EmptyClientKeyShareSelectionPreserved) {
+  bssl::UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
+  ASSERT_TRUE(ctx);
+  bssl::UniquePtr<SSL> ssl(SSL_new(ctx.get()));
+  ASSERT_TRUE(ssl);
+
+  // Set explicit groups.
+  const uint16_t kGroups[] = {SSL_GROUP_X25519, SSL_GROUP_SECP256R1};
+  ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), kGroups, std::size(kGroups)));
+
+  // Explicitly set empty key shares (e.g. to trigger HelloRetryRequest).
+  ASSERT_TRUE(SSL_set1_client_key_shares(ssl.get(), nullptr, 0));
+  EXPECT_TRUE(ssl->config->client_key_share_set);
+
+  Array<uint16_t> key_shares;
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_TRUE(key_shares.empty());
+
+  // Update supported groups. This should preserve the "explicitly empty" state
+  // of key shares.
+  const uint16_t kNewGroups[] = {SSL_GROUP_SECP256R1, SSL_GROUP_X25519};
+  ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), kNewGroups, std::size(kNewGroups)));
+
+  EXPECT_TRUE(ssl->config->client_key_share_set);
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_TRUE(key_shares.empty());
 }
 
 TEST(SSLTest, ServerSupportedGroupsHint) {
@@ -957,9 +1021,13 @@ TEST(SSLTest, ServerHintOverridesClientKeyShareSelections) {
   const uint16_t kKeyShares[] = {SSL_GROUP_SECP256R1};
   ASSERT_TRUE(
       SSL_set1_client_key_shares(ssl.get(), kKeyShares, std::size(kKeyShares)));
-  ASSERT_TRUE(ssl->config->client_key_share_selections.has_value());
-  EXPECT_THAT(ssl->config->client_key_share_selections.value(),
-              ElementsAreArray(kKeyShares));
+  ASSERT_TRUE(ssl->config->client_key_share_set);
+  Array<uint16_t> key_shares;
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_THAT(key_shares, ElementsAreArray(kKeyShares));
   const uint16_t kServerHint[] = {SSL_GROUP_X25519};
   ASSERT_TRUE(SSL_set1_server_supported_groups_hint(ssl.get(), kServerHint,
                                                     std::size(kServerHint)));
@@ -982,7 +1050,13 @@ TEST(SSLTest, ServerHintOverridesEmptyClientKeyShareSelections) {
   ASSERT_TRUE(SSL_set1_group_ids(ssl.get(), kGroups, std::size(kGroups)));
 
   ASSERT_TRUE(SSL_set1_client_key_shares(ssl.get(), nullptr, 0));
-  EXPECT_TRUE(ssl->config->client_key_share_selections->empty());
+  EXPECT_TRUE(ssl->config->client_key_share_set);
+  Array<uint16_t> key_shares;
+  ASSERT_TRUE(
+      ssl->config->supported_groups_preference_list->EnsureNormalized()
+          .CopyElementValuesIf(
+              NamedGroupPreferenceListElement::IsClientKeyShare, &key_shares));
+  EXPECT_TRUE(key_shares.empty());
   const uint16_t kServerHint[] = {SSL_GROUP_X25519};
   ASSERT_TRUE(SSL_set1_server_supported_groups_hint(ssl.get(), kServerHint,
                                                     std::size(kServerHint)));
@@ -6814,12 +6888,15 @@ TEST(SSLTest, ApplyHandoffRemovesUnsupportedCurves) {
   };
 
   // The default list of groups is used before applying the handoff.
-  EXPECT_THAT(server->config->supported_group_list,
+  EXPECT_THAT(*server->config->supported_groups_preference_list,
               ElementsAreArray({SSL_GROUP_X25519, SSL_GROUP_SECP256R1,
                                 SSL_GROUP_SECP384R1}));
   ASSERT_TRUE(SSL_apply_handoff(server.get(), handoff));
-  EXPECT_EQ(1u, server->config->supported_group_list.size());
-  EXPECT_EQ(SSL_GROUP_SECP256R1, server->config->supported_group_list[0]);
+  EXPECT_EQ(1u,
+            server->config->supported_groups_preference_list->EnsureNormalized()
+                .size());
+  EXPECT_EQ(SSL_GROUP_SECP256R1,
+            (*server->config->supported_groups_preference_list)[0].value);
 }
 
 TEST(SSLTest, ZeroSizedWiteFlushesHandshakeMessages) {
