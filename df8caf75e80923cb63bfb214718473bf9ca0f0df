@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c952e76_ec141138",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7fef83f3_d67b96db",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4189e262_146ae742",
@@ -35,6 +53,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29994ae1_8b87ffd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4189e262_146ae742",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74e22b4b_68d5f4f5",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-22T18:25:49Z",
       "side": 1,
       "message": "Add `Bug: 42290453` to associate the CL with the bug.",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f99ad28_36d3a291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74e22b4b_68d5f4f5",
       "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -117,6 +171,24 @@
       "writtenOn": "2025-10-22T18:25:49Z",
       "side": 1,
       "message": "Oh, we should enable these too, though in a separate CL would definitely be most straightforward. Mind comment to the list of files in the conversion script like:\n\n```\nTODO(crbug.com/42290453): Enable ML-KEM-768 and ML-KEM-1024 tests\n```",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c53769f_f2bd1555",
+        "filename": "third_party/wycheproof_testvectors/mlkem_768_test.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f02eb3ae_cfc79b18",
       "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

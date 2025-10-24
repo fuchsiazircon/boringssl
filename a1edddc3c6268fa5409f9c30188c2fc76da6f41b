@@ -3,6 +3,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ac1a732_18aecf1a",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "This test suite is the exception. It seems to be covered in another PKCS1.5 test.",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67619df8_7606076d",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "We have coverage here in `rsa_pkcs1_1024_sig_gen_test`.",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df169fa_1b5cbda1",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "We have coverage.",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5812e312_8efa0a68",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "We have coverage",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbc5628_3055f32a",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "We have coverage",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3917c6_f7a9d61a",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3627,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "We have coverage",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9dc0bf4_14f178a6",
         "filename": "third_party/wycheproof_testvectors/rsa_signature_test.txt",
         "patchSetId": 3
@@ -31,6 +133,30 @@
       "writtenOn": "2025-10-24T15:29:11Z",
       "side": 0,
       "message": "o",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 518
+      },
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0115e713_379c6bf4",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "2987dfd1_1d5c7129",
       "range": {
         "startLine": 17,
         "startChar": 6,

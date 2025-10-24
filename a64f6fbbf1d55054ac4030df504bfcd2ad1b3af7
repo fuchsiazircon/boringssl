@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61659895_7ae3624a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:43:47Z",
+      "side": 1,
+      "message": "Okay I sorted out that we only have a handful of test vectors covered in the RSA PKCS1 test data. The rest needs to be restored.",
+      "revId": "a64f6fbbf1d55054ac4030df504bfcd2ad1b3af7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
