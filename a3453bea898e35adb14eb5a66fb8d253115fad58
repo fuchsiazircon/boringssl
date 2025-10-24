@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6da6fa_a7ce2f9a",
+        "filename": "crypto/evp/evp_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-10-24T20:42:05Z",
+      "side": 1,
+      "message": "nit: this is just for `alg`, right? Can we just capture `\u0026alg`?",
+      "range": {
+        "startLine": 854,
+        "startChar": 21,
+        "endLine": 854,
+        "endChar": 25
+      },
+      "revId": "a3453bea898e35adb14eb5a66fb8d253115fad58",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
