@@ -22,6 +22,30 @@
       },
       "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c593c1_8d91110d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-24T13:56:24Z",
+      "side": 1,
+      "message": "We have one hit on https://fusion2.corp.google.com/presubmit/822990523/OCL:822990523:BASE:823507462:1761313077984:59a35f85;groups\u003dAlreadyFailing,Pending,NewlyFailing,PossiblyNewlyFailing,PossiblyAlreadyFailing/targets. Gotta look what this is and possibly fix it on one of the two sides before this change can be submitted.",
+      "parentUuid": "d31fe1ca_7b346c92",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
