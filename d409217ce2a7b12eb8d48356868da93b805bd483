@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90a8205_50df1971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:57:45Z",
+      "side": 1,
+      "message": "Bazel and flags are a little tricky. Bazel really really flags to be set at the root project, so you don\u0027t get ODR violations everywhere when different compilation units have different flags.\n\nBut I see Tensorflow also sets `-fno-strict-aliasing` and yeah this is probably prudent.",
+      "revId": "d409217ce2a7b12eb8d48356868da93b805bd483",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
