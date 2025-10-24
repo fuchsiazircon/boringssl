@@ -22,6 +22,52 @@
       },
       "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb34d7a5_6d545024",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:39:22Z",
+      "side": 1,
+      "message": "Something else I missed: s/whose the block size/whose block size/",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a999b2_3ab28761",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:39:22Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
