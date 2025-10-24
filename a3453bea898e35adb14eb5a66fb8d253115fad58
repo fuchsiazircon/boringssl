@@ -22,6 +22,30 @@
       },
       "revId": "a3453bea898e35adb14eb5a66fb8d253115fad58",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17280540_d2ab3ea7",
+        "filename": "crypto/evp/evp_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:16:02Z",
+      "side": 1,
+      "message": "We could. I tend to just write `[\u0026]` to avoid thinking about things when it\u0027s a non-escaping lambda. Style guide doesn\u0027t seem to say anything useful either way here. *shrug*",
+      "parentUuid": "fd6da6fa_a7ce2f9a",
+      "range": {
+        "startLine": 854,
+        "startChar": 21,
+        "endLine": 854,
+        "endChar": 25
+      },
+      "revId": "a3453bea898e35adb14eb5a66fb8d253115fad58",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
