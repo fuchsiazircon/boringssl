@@ -34,6 +34,24 @@
       "parentUuid": "c74e24d1_a5475990",
       "revId": "991a5adb8833ce5b6b2d799de1a4787a3db60bee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6259013d_d46bf9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-24T06:10:55Z",
+      "side": 1,
+      "message": "I do have to leave a note to self that we decided to standadize on \"first size_t *out_len, then size_t out_size\", mainly because that\u0027s also what the AEAD module uses (even though I find it kinda odd).",
+      "parentUuid": "58b02784_248c5c23",
+      "revId": "991a5adb8833ce5b6b2d799de1a4787a3db60bee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
