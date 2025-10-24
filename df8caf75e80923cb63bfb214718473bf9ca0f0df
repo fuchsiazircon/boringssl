@@ -158,6 +158,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4705bd_5773bcf7",
+        "filename": "crypto/curve25519/x25519_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:44:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5fe8d1b0_12e101af",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f02eb3ae_cfc79b18",
