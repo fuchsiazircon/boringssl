@@ -71,6 +71,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50cd210_a0f07ceb",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:23:41Z",
+      "side": 0,
+      "message": "Aha, nevermind, found it. It got renamed to \"small signature\" in the verify tests, so we\u0027re good.",
+      "parentUuid": "890d2d5c_975aa2d7",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df169fa_1b5cbda1",
@@ -102,6 +120,24 @@
       "side": 0,
       "message": "Ditto re short signature",
       "parentUuid": "8df169fa_1b5cbda1",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f76aaae_d92a512f",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:23:41Z",
+      "side": 0,
+      "message": "(Seems this is fine.)",
+      "parentUuid": "f4d5a445_4c15fabc",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -141,6 +177,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e34a90_94147f1f",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:23:41Z",
+      "side": 0,
+      "message": "(Seems this is fine.)",
+      "parentUuid": "64f3ce23_13f4389c",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccbc5628_3055f32a",
@@ -172,6 +226,24 @@
       "side": 0,
       "message": "Ditto re short signature",
       "parentUuid": "ccbc5628_3055f32a",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831ef3b9_efcf8064",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:23:41Z",
+      "side": 0,
+      "message": "(Seems this is fine.)",
+      "parentUuid": "d5cbf3f3_dded948a",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
