@@ -205,15 +205,85 @@ int EVP_DecryptInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
 
 // block_remainder returns the number of bytes to remove from |len| to get a
 // multiple of |ctx|'s block size.
-static int block_remainder(const EVP_CIPHER_CTX *ctx, int len) {
+static size_t block_remainder(const EVP_CIPHER_CTX *ctx, size_t len) {
   // |block_size| must be a power of two.
   assert(ctx->cipher->block_size != 0);
   assert((ctx->cipher->block_size & (ctx->cipher->block_size - 1)) == 0);
   return len & (ctx->cipher->block_size - 1);
 }
 
+template <typename A, typename B>
+static constexpr int try_convert(A a, B *b) {
+  // a must fit into C.
+  if (a < 0) {
+    if (static_cast<intmax_t>(a) <
+        static_cast<intmax_t>(std::numeric_limits<B>::min())) {
+      return 0;
+    }
+  } else {
+    if (static_cast<uintmax_t>(a) >
+        static_cast<uintmax_t>(std::numeric_limits<B>::max())) {
+      return 0;
+    }
+  }
+  if (b != nullptr) {
+    *b = a;
+  }
+  return 1;
+}
+
+template <typename A, typename B, typename C>
+static constexpr int try_add(A a, B b, C *c) {
+  C ac, bc;
+  if (!try_convert(a, &ac)) {
+    return 0;
+  }
+  if (!try_convert(b, &bc)) {
+    return 0;
+  }
+  if (ac > 0 && bc > 0) {
+    if (bc > std::numeric_limits<C>::max() - ac) {
+      return 0;
+    }
+  }
+  if (ac < 0 && bc < 0) {
+    if (bc < std::numeric_limits<C>::min() - ac) {
+      return 0;
+    }
+  }
+  if (c != nullptr) {
+    *c = ac + bc;
+  }
+  return 1;
+}
+
 int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
                       const uint8_t *in, int in_len) {
+  size_t max_out_len;
+  if (!try_add(in_len, ctx->cipher->block_size - 1, &max_out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  size_t in_len_size_t;
+  if (!try_convert(in_len, &in_len_size_t)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  size_t out_len_size_t;
+  int result = EVP_EncryptUpdate_ex(ctx, out, &out_len_size_t, max_out_len, in,
+                                    in_len_size_t);
+  if (!try_convert(out_len_size_t, out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  return result;
+}
+
+int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
+                         size_t max_out_len, const uint8_t *in, size_t in_len) {
   if (ctx->poisoned) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
@@ -225,45 +295,57 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
 
   // Ciphers that use blocks may write up to |bl| extra bytes. Ensure the output
   // does not overflow |*out_len|.
-  int bl = ctx->cipher->block_size;
-  if (bl > 1 && in_len > INT_MAX - bl) {
+  size_t bl = ctx->cipher->block_size;
+  if (!try_add(in_len, bl, static_cast<size_t *>(nullptr))) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
     return 0;
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    int ret = ctx->cipher->cipher(ctx, out, in, in_len);
-    if (ret < 0) {
-      return 0;
-    } else {
-      *out_len = ret;
+    if (in == NULL) {
+      abort();  // DO NOT SUBMIT
+      *out_len = 0;
+      if (!ctx->cipher->cipher_final(ctx)) {
+        return 0;
+      }
+      ctx->poisoned = 0;
+      return 1;
+    } else if (out == NULL) {
+      if (!ctx->cipher->add_aad(ctx, in, in_len)) {
+        *out_len = 0;
+        return 0;
+      }
+      *out_len = in_len;  // Even though no output was written!
+      ctx->poisoned = 0;
+      return 1;
     }
+  }
+
+  if (in_len == 0) {
+    *out_len = 0;
     ctx->poisoned = 0;
     return 1;
   }
 
-  if (in_len <= 0) {
-    *out_len = 0;
-    if (in_len == 0) {
-      ctx->poisoned = 0;
-      return 1;
-    }
-    return 0;
-  }
-
   if (ctx->buf_len == 0 && block_remainder(ctx, in_len) == 0) {
-    if (ctx->cipher->cipher(ctx, out, in, in_len)) {
-      *out_len = in_len;
-      ctx->poisoned = 0;
-      return 1;
-    } else {
+    if (max_out_len < in_len) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
       *out_len = 0;
       return 0;
     }
+    if (!ctx->cipher->cipher_update(ctx, out, in, in_len)) {
+      *out_len = 0;
+      return 0;
+    }
+    *out_len = in_len;
+    max_out_len -= in_len;
+    ctx->poisoned = 0;
+    return 1;
   }
 
-  int i = ctx->buf_len;
-  assert(bl <= (int)sizeof(ctx->buf));
+  size_t i = ctx->buf_len;
+  assert(bl <= sizeof(ctx->buf));
   if (i != 0) {
     if (bl - i > in_len) {
       OPENSSL_memcpy(&ctx->buf[i], in, in_len);
@@ -272,15 +354,22 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
       ctx->poisoned = 0;
       return 1;
     } else {
-      int j = bl - i;
+      size_t j = bl - i;
       OPENSSL_memcpy(&ctx->buf[i], in, j);
-      if (!ctx->cipher->cipher(ctx, out, ctx->buf, bl)) {
+      if (max_out_len < bl) {
+        OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+        *out_len = 0;
+        return 0;
+      }
+      if (!ctx->cipher->cipher_update(ctx, out, ctx->buf, bl)) {
+        *out_len = 0;
         return 0;
       }
       in_len -= j;
       in += j;
       out += bl;
       *out_len = bl;
+      max_out_len -= bl;
     }
   } else {
     *out_len = 0;
@@ -289,10 +378,17 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   i = block_remainder(ctx, in_len);
   in_len -= i;
   if (in_len > 0) {
-    if (!ctx->cipher->cipher(ctx, out, in, in_len)) {
+    if (max_out_len < in_len) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+      *out_len = 0;
+      return 0;
+    }
+    if (!ctx->cipher->cipher_update(ctx, out, in, in_len)) {
+      *out_len = 0;
       return 0;
     }
     *out_len += in_len;
+    max_out_len -= in_len;
   }
 
   if (i != 0) {
@@ -304,23 +400,32 @@ int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
 }
 
 int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
-  int n;
-  unsigned int i, b, bl;
+  size_t out_len_size_t;
+  int result =
+      EVP_EncryptFinal_ex2(ctx, out, &out_len_size_t, ctx->cipher->block_size);
+  if (!try_convert(out_len_size_t, out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  return result;
+}
+
+int EVP_EncryptFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
+                         size_t max_out_len) {
+  size_t b, bl, n;
 
   if (ctx->poisoned) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    *out_len = 0;
     return 0;
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    // When EVP_CIPH_FLAG_CUSTOM_CIPHER is set, the return value of |cipher| is
-    // the number of bytes written, or -1 on error. Otherwise the return value
-    // is one on success and zero on error.
-    const int num_bytes = ctx->cipher->cipher(ctx, out, nullptr, 0);
-    if (num_bytes < 0) {
+    *out_len = 0;
+    if (!ctx->cipher->cipher_final(ctx)) {
       return 0;
     }
-    *out_len = num_bytes;
     goto out;
   }
 
@@ -335,6 +440,7 @@ int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
   if (ctx->flags & EVP_CIPH_NO_PADDING) {
     if (bl) {
       OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_DATA_NOT_MULTIPLE_OF_BLOCK_LENGTH);
+      *out_len = 0;
       return 0;
     }
     *out_len = 0;
@@ -342,10 +448,16 @@ int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
   }
 
   n = b - bl;
-  for (i = bl; i < b; i++) {
+  for (size_t i = bl; i < b; i++) {
     ctx->buf[i] = n;
   }
-  if (!ctx->cipher->cipher(ctx, out, ctx->buf, b)) {
+  if (max_out_len < b) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  if (!ctx->cipher->cipher_update(ctx, out, ctx->buf, b)) {
+    *out_len = 0;
     return 0;
   }
   *out_len = b;
@@ -357,48 +469,88 @@ out:
 
 int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
                       const uint8_t *in, int in_len) {
+  size_t max_out_len;
+  if (!try_add(in_len,
+               ctx->cipher->block_size > 1 ? ctx->cipher->block_size : 0,
+               &max_out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  size_t in_len_size_t;
+  if (!try_convert(in_len, &in_len_size_t)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  size_t out_len_size_t;
+  int result = EVP_DecryptUpdate_ex(ctx, out, &out_len_size_t, max_out_len, in,
+                                    in_len_size_t);
+  if (!try_convert(out_len_size_t, out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  return result;
+}
+
+int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
+                         size_t max_out_len, const uint8_t *in, size_t in_len) {
   if (ctx->poisoned) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
+    *out_len = 0;
     return 0;
   }
 
   // Ciphers that use blocks may write up to |bl| extra bytes. Ensure the output
-  // does not overflow |*out_len|.
-  unsigned int b = ctx->cipher->block_size;
-  if (b > 1 && in_len > INT_MAX - (int)b) {
+  // does not overflow |*out_len| even if stored as an |int|.
+  size_t b = ctx->cipher->block_size;
+  if (!try_add(in_len, b, static_cast<size_t *>(nullptr))) {
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
     return 0;
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    int r = ctx->cipher->cipher(ctx, out, in, in_len);
-    if (r < 0) {
+    if (in == NULL) {
+      abort();  // DO NOT SUBMIT
       *out_len = 0;
-      return 0;
-    } else {
-      *out_len = r;
+      return ctx->cipher->cipher_final(ctx);
+    } else if (out == NULL) {
+      if (!ctx->cipher->add_aad(ctx, in, in_len)) {
+        *out_len = 0;
+        return 0;
+      }
+      *out_len = in_len;  // Even though no output was written!
+      return 1;
     }
+  }
+
+  if (in_len == 0) {
+    *out_len = 0;
     return 1;
   }
 
-  if (in_len <= 0) {
-    *out_len = 0;
-    return in_len == 0;
-  }
-
   if (ctx->flags & EVP_CIPH_NO_PADDING) {
-    return EVP_EncryptUpdate(ctx, out, out_len, in, in_len);
+    // Use the shared block handling logic from encryption.
+    return EVP_EncryptUpdate_ex(ctx, out, out_len, max_out_len, in, in_len);
   }
 
   assert(b <= sizeof(ctx->final));
   int fix_len = 0;
   if (ctx->final_used) {
+    if (max_out_len < b) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+      return 0;
+    }
     OPENSSL_memcpy(out, ctx->final, b);
     out += b;
+    max_out_len -= b;
     fix_len = 1;
   }
 
-  if (!EVP_EncryptUpdate(ctx, out, out_len, in, in_len)) {
+  // Use the shared block handling logic from encryption.
+  if (!EVP_EncryptUpdate_ex(ctx, out, out_len, max_out_len, in, in_len)) {
     return 0;
   }
 
@@ -419,9 +571,22 @@ int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   return 1;
 }
 
-int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
-  int i, n;
-  unsigned int b;
+int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
+  size_t out_len_size_t;
+  int result =
+      EVP_DecryptFinal_ex2(ctx, out, &out_len_size_t, ctx->cipher->block_size);
+  if (!try_convert(out_len_size_t, out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    *out_len = 0;
+    return 0;
+  }
+  return result;
+}
+
+int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                         size_t *out_len, size_t max_out_len) {
+  size_t b;
+
   *out_len = 0;
 
   if (ctx->poisoned) {
@@ -430,11 +595,8 @@ int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
   }
 
   if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
-    i = ctx->cipher->cipher(ctx, out, nullptr, 0);
-    if (i < 0) {
+    if (!ctx->cipher->cipher_final(ctx)) {
       return 0;
-    } else {
-      *out_len = i;
     }
     goto out;
   }
@@ -445,7 +607,6 @@ int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
       OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_DATA_NOT_MULTIPLE_OF_BLOCK_LENGTH);
       return 0;
     }
-    *out_len = 0;
     goto out;
   }
 
@@ -458,13 +619,13 @@ int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
 
     // The following assumes that the ciphertext has been authenticated.
     // Otherwise it provides a padding oracle.
-    n = ctx->final[b - 1];
-    if (n == 0 || n > (int)b) {
+    size_t n = ctx->final[b - 1];
+    if (n == 0 || n > b) {
       OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
       return 0;
     }
 
-    for (i = 0; i < n; i++) {
+    for (size_t i = 0; i < n; i++) {
       if (ctx->final[--b] != n) {
         OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
         return 0;
@@ -472,12 +633,14 @@ int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out, int *out_len) {
     }
 
     n = ctx->cipher->block_size - n;
-    for (i = 0; i < n; i++) {
+    if (max_out_len < n) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+      return 0;
+    }
+    for (size_t i = 0; i < n; i++) {
       out[i] = ctx->final[i];
     }
     *out_len = n;
-  } else {
-    *out_len = 0;
   }
 
 out:
@@ -487,7 +650,40 @@ out:
 
 int EVP_Cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
                size_t in_len) {
-  const int ret = ctx->cipher->cipher(ctx, out, in, in_len);
+  const int kError =
+      (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) ? -1 : 0;
+
+  size_t max_out_len;
+  if (!try_add(in_len,
+               ctx->cipher->block_size > 1
+                   ? ctx->cipher->block_size - !!ctx->encrypt
+                   : 0,
+               &max_out_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+    return kError;
+  }
+
+  size_t out_len;
+  if (in == NULL) {
+    if (!ctx->cipher->cipher_final(ctx)) {
+      return kError;
+    }
+    out_len = 0;
+  } else if (out == NULL) {
+    if (!ctx->cipher->add_aad(ctx, in, in_len)) {
+      return kError;
+    }
+    out_len = in_len;  // Yes, even though no output was written!
+  } else {
+    if (max_out_len < in_len) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+      return kError;
+    }
+    if (!ctx->cipher->cipher_update(ctx, out, in, in_len)) {
+      return kError;
+    }
+    out_len = in_len;
+  }
 
   // |EVP_CIPH_FLAG_CUSTOM_CIPHER| never sets the FIPS indicator via
   // |EVP_Cipher| because it's complicated whether the operation has completed
@@ -499,11 +695,20 @@ int EVP_Cipher(EVP_CIPHER_CTX *ctx, uint8_t *out, const uint8_t *in,
   // because whether |ret| indicates success or not depends on whether
   // |EVP_CIPH_FLAG_CUSTOM_CIPHER| is set. (This unreasonable, but matches
   // OpenSSL.)
-  if (!(ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) && ret) {
+  if (!(ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER)) {
     EVP_Cipher_verify_service_indicator(ctx);
   }
 
-  return ret;
+  // Custom ciphers return byte count; regular ciphers return boolean.
+  if (ctx->cipher->flags & EVP_CIPH_FLAG_CUSTOM_CIPHER) {
+    int out_len_int;
+    if (!try_convert(out_len, &out_len_int)) {
+      OPENSSL_PUT_ERROR(CIPHER, ERR_R_OVERFLOW);
+      return kError;
+    }
+    return out_len;
+  }
+  return 1;
 }
 
 int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
@@ -515,11 +720,29 @@ int EVP_CipherUpdate(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len,
   }
 }
 
+int EVP_CipherUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
+                        size_t max_out_len, const uint8_t *in, size_t in_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptUpdate_ex(ctx, out, out_len, max_out_len, in, in_len);
+  } else {
+    return EVP_DecryptUpdate_ex(ctx, out, out_len, max_out_len, in, in_len);
+  }
+}
+
 int EVP_CipherFinal_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, int *out_len) {
   if (ctx->encrypt) {
     return EVP_EncryptFinal_ex(ctx, out, out_len);
   } else {
     return EVP_DecryptFinal_ex(ctx, out, out_len);
+  }
+}
+
+int EVP_CipherFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
+                        size_t max_out_len) {
+  if (ctx->encrypt) {
+    return EVP_EncryptFinal_ex2(ctx, out, out_len, max_out_len);
+  } else {
+    return EVP_DecryptFinal_ex2(ctx, out, out_len, max_out_len);
   }
 }
 
