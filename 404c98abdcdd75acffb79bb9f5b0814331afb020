@@ -34,6 +34,177 @@
       "parentUuid": "656fd09d_b989afe0",
       "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a25959_699799a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "Meant to look at this whole CL, but it got very late and I just had time to look at the header. :-(",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838337cc_fccd1918",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "Let\u0027s move the unsafe ones to the deprecated section and say to call the undeprecated ones. Something like:\n\n\u003e WARNING: This function does not check bounds on `out`, and correctly sizing the output buffer is difficult. Use `EVP_EncryptUpdate_ex` instead.\n\nAlso to avoid repetition, sometimes we\u0027ll say things like\n\n\u003e `EVP_EncryptUpdate` behaves like `EVP_EncryptUpdate_ex` except blah blah blah\n\nAlthough these functions are subtle enough that maybe it\u0027s worth spelling it out. I dunno.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cc3ee1_b125a274",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "\"which should be\" suggests that you *need* to give that much room. But if you happen to know that this call won\u0027t actually output the full `in_len + block_size - 1` (e.g. because you sized to the actual total output), no reason to ask for more.\n\nI\u0027d suggest structuring the docs to say:\n* We won\u0027t output more than `max_out`\n* How much you need to size the buffer depends on the cipher, but here is some general guidance\n\nPerhaps:\n\n\u003e `EVP_EncryptUpdate_ex` encrypts `in_len` bytes from `in` and writes up to `max_out` bytes of ciphertext to `out`. On success, it sets `*out_len` to the number of output bytes and returns one. Otherwise, it returns zero.\n\u003e\n\u003e If `max_out` is not large enough for the output, the function will return zero. The size of output buffer needed depends on the cipher and the number of bytes encrypted by `ctx` thus far. In ciphers whose block size is not 1, such as CBC, individual calls to `EVP_EncryptUpdate_ex` may output more or less than `in_len` bytes. A single call to `EVP_EncryptUpdate_ex` may output at most `in_len + block_size - 1` bytes. Additionally, the total output across all `EVP_EncryptUpdate_ex` and `EVP_EncryptFinal_ex2` calls will be at most the total input, rounded up to a multiple of the block size.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 45
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4597797_04cf31f0",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "The `out \u003d\u003d NULL` special case is kind horrible.\n\nSuppose you wrote a wrapper class like this. This seems... correct.\n\n```\nclass EncryptContext {\n  void UpdateAAD(std::span\u003cconst uint8_t\u003e aad) {\n     CHECK(EVP_EncryptUpdate_ex(\n         ctx_, nullptr, nullptr, 0, aad.data(), aad.size()));\n  }\n\n  // Returns number of bytes of output.\n  size_t Update(std::span\u003cconst uint8_t\u003e in, std::span\u003cuint8_t\u003e out) {\n    size_t out_len;\n    CHECK(EVP_EncryptUpdate_ex(\n        ctx_, out.data(), \u0026out_len, out.size(), in.data(), in.size());\n    return out_len;      \n  }\n};\n```\n\nBut now some caller writes code like this:\n\n```\nEncryptContext enc \u003d ...;\n// I don\u0027t believe I\u0027m going to get any output, so\n// I\u0027ll just pass in an empty span.\nenc.Update(\"input\", std::span\u003cuint8_t\u003e{});\n```\n\nOther than the caller being wrong about the amount of output, this is... also fine code. It should pass in the corresponding bounds, and either `CHECK` fail if the caller was wrong, or work.\n\nBut `{NULL, 0}` is the empty span, so this will suddenly trip the `out \u003d\u003d NULL` case and do something else altogether!\n\nSo I think the right way to do this is to have a separate `EVP_CipherUpdateAAD` function for that case. (Which we could either add for completeness, or skip because, for BoringSSL, we think you should be using `EVP_AEAD` instead of `EVP_CIPHER` for AEADs anyway.)\n\nI see from https://github.com/openssl/openssl/issues/22628, this point is slightly controversial on the OpenSSL side, but OpenSSL is wrong here and I think we should just implement the right one. :-) If they dig in and insist on the more dangerous API, we can have that debate with them.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a45d00_a0579560",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "Elsewhere we\u0027ve been calling this `max_out` or `max_out_len`, to capture that we\u0027re not requesting that many bytes. That\u0027s just the upper bound on how many that will be written.",
+      "range": {
+        "startLine": 166,
+        "startChar": 64,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1320c0ad_0fa33e43",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "Similar as above, perhaps something like:\n\n\u003e `EVP_EncryptFinal_ex2` finishes an encryption operation. On success, it returns writes up to `max_out` bytes of output to `out`. On success, it sets `*out_len` to the number of bytes written and returns one. Otherwise, it returns zero.\n\u003e\n\u003e If `max_out` is not large enough for the output, the function will return zero. The size of output buffer needed depends on the cipher and number of bytes encrypted. If the block size is 1, there will be no final output. Otherwise, `EVP_EncryptFinal_ex2` will output at most a block of ciphertext.\n\u003e\n\u003e If padding is [...]\n\u003e\n\u003e If `ctx` is an AEAD cipher, e.g. |EVP_aes_128_gcm|, this output will not include the tag. Callers must use `EVP_CTRL_AEAD_GET_TAG` to extract the tag.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3637f5e9_ef7b0ddd",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "Ditto re `max_out` or `max_out_len`.",
+      "range": {
+        "startLine": 186,
+        "startChar": 64,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe55910b_4b4b3ede",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "(Similar comments for the decrypt functions below.)",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccbdfb4_4c9f324d",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T21:53:01Z",
+      "side": 1,
+      "message": "I think we can punt this one. `EVP_Cipher` is a completely bizarre API that just exposed internals, badly. New code should just be using the other APIs you added.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
