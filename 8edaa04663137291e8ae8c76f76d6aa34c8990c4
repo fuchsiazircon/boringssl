@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "574c74de_0dcc1528",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T04:36:19Z",
+      "side": 1,
+      "message": "Ah sure, yeah, I was thinking about the caller\u0027s allocation.\n\nYeah, the specific elements is mildly annoying. I would probably write a helper function in the test file to concatenate things and assert equality of that. *shrug*",
+      "parentUuid": "c3971528_951955d2",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ad8ea0f_ac3316c7",
         "filename": "pki/merkle_tree.cc",
         "patchSetId": 4
@@ -213,6 +231,30 @@
       "side": 1,
       "message": "I added some test coverage as part of the UINT64_MAX coverage, and the existing ValidProofs test covers subtrees on the right edge (and every other position).\n\nThis condition is correct. It allows for subtree.end equal to n, and only rejects if subtree.end is larger than n.\n\n(The draft says to check that `end \u003c\u003d n`, and if that\u0027s not true, reject. Negating that is `end \u003e n`, or flipping the sides, `n \u003c end`, which is what\u0027s here. The `if` statement here is the statement to reject, while `end \u003c\u003d n` from the draft is a prerequisite.)",
       "parentUuid": "5ad8ea0f_ac3316c7",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54efc20a_db6c46e8",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T04:36:19Z",
+      "side": 1,
+      "message": "Derp. I can\u0027t read. Ignore me, sorry.",
+      "parentUuid": "bd80c891_b662be28",
       "range": {
         "startLine": 52,
         "startChar": 28,
