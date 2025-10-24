@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aeee004_0b3a2656",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-24T06:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8e1be5_966c2621",
+      "range": {
+        "startLine": 154,
+        "startChar": 60,
+        "endLine": 154,
+        "endChar": 65
+      },
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da87d3c_1a977192",
@@ -65,6 +89,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57aad057_7b77647a",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-24T06:28:06Z",
+      "side": 1,
+      "message": "Worked this in.",
+      "parentUuid": "0da87d3c_1a977192",
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "624ff7e7_1d1f4282",
@@ -78,6 +120,30 @@
       "writtenOn": "2025-10-23T20:24:28Z",
       "side": 1,
       "message": "This is also slightly sloppy about block size \u003d 1. If block size is 1, it won\u0027t output anything, right? Ditto with `EVP_EncryptFinal_ex`.",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 59
+      },
+      "revId": "3f795752e6a343f09df9fc21a43e3476dd546ea1",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004e96c0_edf93f51",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-24T06:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624ff7e7_1d1f4282",
       "range": {
         "startLine": 166,
         "startChar": 30,
