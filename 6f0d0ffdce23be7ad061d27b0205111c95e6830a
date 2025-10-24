@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8b960d_13f68d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:23:40Z",
+      "side": 1,
+      "message": "(Looks right, but I\u0027ll wait for Adam to give this a second set of eyes.)",
+      "revId": "6f0d0ffdce23be7ad061d27b0205111c95e6830a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93960af_dee85bac",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:23:40Z",
+      "side": 1,
+      "message": "Nit: newline",
+      "revId": "6f0d0ffdce23be7ad061d27b0205111c95e6830a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef39553b_83e9ca3e",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:23:40Z",
+      "side": 1,
+      "message": "I don\u0027t believe you need the template parameters here. They should be inferred. Ditto for the others.",
+      "range": {
+        "startLine": 2440,
+        "startChar": 54,
+        "endLine": 2440,
+        "endChar": 60
+      },
+      "revId": "6f0d0ffdce23be7ad061d27b0205111c95e6830a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
