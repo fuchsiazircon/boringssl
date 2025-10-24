@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce0f01d_6a48b2f4",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc118ce_629aa5cf",
+      "range": {
+        "startLine": 1608,
+        "startChar": 53,
+        "endLine": 1608,
+        "endChar": 70
+      },
+      "revId": "e7b1ecc1f9ab835492ff6cd688c56790c2b964b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c36992_e4a65138",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-22T21:06:39Z",
       "side": 1,
       "message": "Can you leave a comment about why it\u0027s ok to do steps 3 and 4 out of order? (Based on the unintelligible math symbols in FIPS 204 being different, I assume these steps are independent, but could use spelling out.)",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1677,
+        "endChar": 0
+      },
+      "revId": "e7b1ecc1f9ab835492ff6cd688c56790c2b964b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a065f0_ef581b09",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c36992_e4a65138",
       "range": {
         "startLine": 1675,
         "startChar": 0,
@@ -255,6 +303,54 @@
           ]
         }
       ],
+      "revId": "e7b1ecc1f9ab835492ff6cd688c56790c2b964b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8af578_fb596ea9",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T02:23:22Z",
+      "side": 1,
+      "message": "I suspect this\u0027ll get kinda messy. :-/ Let\u0027s maybe leave it for now and see if we even still need this before the next time we change this struct.",
+      "parentUuid": "1177c214_150e7c87",
+      "range": {
+        "startLine": 44,
+        "startChar": 49,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "e7b1ecc1f9ab835492ff6cd688c56790c2b964b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d195df_310c878d",
+        "filename": "include/openssl/mldsa.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T02:23:22Z",
+      "side": 1,
+      "message": "Hmm. I somewhat worry making it a constant will tempt people into actually trying to use that constant. I hope we can eventually just make this a proper opaque type and then this will just be moot.",
+      "parentUuid": "a1b1eccb_47998ecb",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 40
+      },
       "revId": "e7b1ecc1f9ab835492ff6cd688c56790c2b964b0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
