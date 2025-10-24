@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83776309_e31c527f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:13:52Z",
+      "side": 1,
+      "message": "Oh yeah, that would definitely be something that should be set in top-level application, so that\u0027s fine. Bazel and `-fvisibility\u003dhidden` don\u0027t get along because of how their tests work.",
+      "revId": "822a1f02db5d7b08ee6c8c96f94ff3a1f937e886",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c91e6c5_390c02a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:13:52Z",
+      "side": 1,
+      "message": "I guess we\u0027ve moved `-Werror` to `.bazelrc`, so this is probably fine now? Bazel is very weird about where warnings are meant to be set, so this is probably technically wrong, but we\u0027re also already doing this for other warnings anyway.",
+      "revId": "822a1f02db5d7b08ee6c8c96f94ff3a1f937e886",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
