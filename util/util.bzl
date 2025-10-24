@@ -23,16 +23,20 @@ gcc_copts = [
     # This list of warnings should match those in the top-level CMakeLists.txt.
     "-Wall",
     "-Wformat=2",
-    "-Wsign-compare",
     "-Wmissing-field-initializers",
-    "-Wwrite-strings",
     "-Wshadow",
+    "-Wsign-compare",
+    "-Wtype-limits",
+    "-Wvla",
+    "-Wwrite-strings",
     "-fno-common",
     "-fno-strict-aliasing",
+    # See `INCORPORATING.md` for whether you want this: "-fvisibility=hidden",
 ]
 
 gcc_copts_cxx = [
     "-Wmissing-declarations",
+    "-Wnon-virtual-dtor",
 ]
 
 gcc_copts_c = [
