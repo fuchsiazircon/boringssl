@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa93ab22_6d9bf6af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:19:18Z",
+      "side": 1,
+      "message": "Thanks! This indeed looks like a bug.",
+      "revId": "29e064d891305949f7756dccb8e4fb55770e8322",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc4dcdc_6a315f17",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:19:18Z",
+      "side": 1,
+      "message": "Nit: indentation (there\u0027s a tab in here)",
+      "revId": "29e064d891305949f7756dccb8e4fb55770e8322",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e783958_73695619",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T22:19:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "29e064d891305949f7756dccb8e4fb55770e8322",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
