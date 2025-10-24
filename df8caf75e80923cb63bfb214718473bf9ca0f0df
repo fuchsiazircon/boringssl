@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fe8d1b0_12e101af",
+        "filename": "crypto/curve25519/x25519_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T10:37:56Z",
+      "side": 1,
+      "message": "That was a good read!\n\nAlthough I found this inclusion surprising. I must have let clangd to include this header, but I had no intention to. I am removing it.",
+      "parentUuid": "e90978ec_6427d02a",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f02eb3ae_cfc79b18",
         "filename": "third_party/wycheproof_testvectors/mlkem_768_test.json",
         "patchSetId": 2
