@@ -244,6 +244,24 @@
       "parentUuid": "3bc71302_2950dcfe",
       "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a5f3a6_abe82047",
+        "filename": "util/convert_wycheproof/convert_wycheproof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "Ah great. Yeah, the seed vs expanded key thing is... a whole drama in itself. We actually have generally settled on the seed side of the fence, but the low-level code tests the expanded key path.",
+      "parentUuid": "29cd40bb_3bb802b9",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

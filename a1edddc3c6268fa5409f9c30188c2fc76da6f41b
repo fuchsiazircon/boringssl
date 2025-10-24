@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b6eea1_64d40217",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Hmm, the lack of comment strings on this one is quite irritating, but I agree these seem to all be there.",
+      "parentUuid": "0ac1a732_18aecf1a",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67619df8_7606076d",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-24T15:43:47Z",
       "side": 0,
       "message": "We have coverage here in `rsa_pkcs1_1024_sig_gen_test`.",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d2d5c_975aa2d7",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Hmm. Those are testing signature generation, while this is suite is testing signature verify. We actually could run the signature verify over the signature generation tests, but don\u0027t currently.\n\nSpecifically, it seems this is testing a signature that happens to have lots of leading zeros.\n\nNot only that, it seems the old test vectors had \"short signature\" tests in files like `rsa_signature_2048_sha512_test` too, but the new ones lost them. What a mess. I\u0027ll file a bug with Wycheproof and see about restoring the missing tests.",
+      "parentUuid": "67619df8_7606076d",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d5a445_4c15fabc",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3511,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Ditto re short signature",
+      "parentUuid": "8df169fa_1b5cbda1",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5812e312_8efa0a68",
         "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-24T15:43:47Z",
       "side": 0,
       "message": "We have coverage",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f3ce23_13f4389c",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Ditto re short signature",
+      "parentUuid": "5812e312_8efa0a68",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5cbf3f3_dded948a",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Ditto re short signature",
+      "parentUuid": "ccbc5628_3055f32a",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf3917c6_f7a9d61a",
         "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
         "patchSetId": 4
@@ -99,6 +189,24 @@
       "writtenOn": "2025-10-24T15:43:47Z",
       "side": 0,
       "message": "We have coverage",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf71241_2900474f",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 3627,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "This indeed seems to still be there.",
+      "parentUuid": "bf3917c6_f7a9d61a",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -116,6 +224,24 @@
       "writtenOn": "2025-10-24T10:37:56Z",
       "side": 0,
       "message": "So I am very sure that these test vectors are lost in translation or refactoring. I think we need to restore these tests in the upstream.",
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b0b399_6b73f911",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 0,
+      "message": "Hmm, verifying signatures over zero-length messages you mean? They seem to still be there. E.g. see the first test of `rsa_signature_2048_sha256_test.txt`.\n\nIt\u0027s okay if it\u0027s not the exact same test vector. As long as the thing it\u0027s trying to test is still covered.",
+      "parentUuid": "d9dc0bf4_14f178a6",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

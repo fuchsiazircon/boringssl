@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dab757_6e89539a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "Comparing against what happens when I do this import, it looks like there are three stray files to be deleted.\n\n```\n\tdeleted:    dsa_test.txt\n\tdeleted:    eddsa_test.txt\n\tdeleted:    kw_test.txt\n```",
+      "revId": "6f41ad083a26260945708789118db91d00b4421d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5aee7e8_882ac3e8",
+        "filename": "crypto/evp/evp_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "Eh, I doubt we will ever support Ed448. :-)\n\n```suggestion\nTEST(EVPTest, WycheproofEd25519) {\n```",
+      "range": {
+        "startLine": 929,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 51
+      },
+      "revId": "6f41ad083a26260945708789118db91d00b4421d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f118112_1e1ad87f",
+        "filename": "crypto/evp/evp_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "We usually just write this as.\n\n```suggestion\n}  // namespace\n```\n\nI think clang-format actually puts it in.",
+      "revId": "6f41ad083a26260945708789118db91d00b4421d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be48752_a239184f",
+        "filename": "crypto/fipsmodule/aes/aes_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "```suggestion\n}  // namespace\n```",
+      "revId": "6f41ad083a26260945708789118db91d00b4421d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17d6f2f_e3441918",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-24T17:15:45Z",
+      "side": 1,
+      "message": "Hehehe, soon I\u0027ll be able to incorporate this. 😄",
+      "revId": "6f41ad083a26260945708789118db91d00b4421d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
