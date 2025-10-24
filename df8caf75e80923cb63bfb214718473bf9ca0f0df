@@ -136,6 +136,24 @@
       "message": "`testvectors_v1` ended up rearranging some tests into different files. For example, this file is now gone, but instead it\u0027s split into `ed25519_test.json` (we want that one) and `ed448_test.json` (we don\u0027t implement that one).\n\nI think the thing to do is to start from a directory with `*.json` and `*.txt` removed (leaving just LICENSE and METADATA), then copy over the new files, then run the conversion.\n\nI expect you\u0027ll find a handful of missing files, where you\u0027ll need to find where they put the new ones instead and update some tests. I.e. it *should* be the case that you don\u0027t have to update any existing tests because they\u0027ll all exist, in some form, in the new test vectors.\n\nAlso, as a heads-up, you will bump into one small mess here: The `mldsa_*_standard_*_test` tests were... never actually in upstream Wycheproof. They were dropped in here, but this was probably a mistake. They now exist as differently-named files in Wycheproof.\n\nIf it\u0027s easy to switch our tests to the new ones, let\u0027s just do that. If not, feel free to leave those files in there and we\u0027ll just fix that as a separate change.",
       "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cd40bb_3bb802b9",
+        "filename": "util/convert_wycheproof/convert_wycheproof.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:29:11Z",
+      "side": 1,
+      "message": "Yes it is quite straight-forward for `mldsa`s. At least we have the non-seed tests covered. We can extend to tests with seed in the next CL.",
+      "parentUuid": "3bc71302_2950dcfe",
+      "revId": "df8caf75e80923cb63bfb214718473bf9ca0f0df",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

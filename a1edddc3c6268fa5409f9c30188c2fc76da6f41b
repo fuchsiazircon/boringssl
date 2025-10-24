@@ -16,6 +16,29 @@
       "message": "So I am very sure that these test vectors are lost in translation or refactoring. I think we need to restore these tests in the upstream.",
       "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2987dfd1_1d5c7129",
+        "filename": "third_party/wycheproof_testvectors/rsa_signature_test.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-24T15:29:11Z",
+      "side": 0,
+      "message": "o",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 518
+      },
+      "revId": "a1edddc3c6268fa5409f9c30188c2fc76da6f41b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
