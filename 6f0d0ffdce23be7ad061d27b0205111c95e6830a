@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fb69c_28ad1bf0",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 13281
+      },
+      "writtenOn": "2025-10-24T23:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93960af_dee85bac",
+      "revId": "6f0d0ffdce23be7ad061d27b0205111c95e6830a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef39553b_83e9ca3e",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-24T22:23:40Z",
       "side": 1,
       "message": "I don\u0027t believe you need the template parameters here. They should be inferred. Ditto for the others.",
+      "range": {
+        "startLine": 2440,
+        "startChar": 54,
+        "endLine": 2440,
+        "endChar": 60
+      },
+      "revId": "6f0d0ffdce23be7ad061d27b0205111c95e6830a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c838114_438edebd",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 13281
+      },
+      "writtenOn": "2025-10-24T23:59:36Z",
+      "side": 1,
+      "message": "It can\u0027t infer the L (second) parameter if I omit them. The public key is only parameterized over K whereas the private key is over K and L so a little extra help is needed (as was the case in the existing verification path too).",
+      "parentUuid": "ef39553b_83e9ca3e",
       "range": {
         "startLine": 2440,
         "startChar": 54,
