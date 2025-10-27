@@ -46,6 +46,30 @@
       },
       "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35415959_b418801d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:24:25Z",
+      "side": 1,
+      "message": "The issue seems to be in car::CryptoStm32h5Fake::AesDinWriteCallback which I can\u0027t find on code search (probably is in a silo). Any chance someone in our team has access to that? If not, we\u0027ll probably have to preserve this use case, which is... nasty.",
+      "parentUuid": "f2c593c1_8d91110d",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

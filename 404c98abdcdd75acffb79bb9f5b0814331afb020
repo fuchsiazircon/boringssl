@@ -112,6 +112,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f01ffed8_613941fb",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:24:25Z",
+      "side": 1,
+      "message": "What IMHO speaks against adding an extra AEAD API here is that we already have an AEAD API.\n\nWill we even need this once the \"iovec\" style AEAD API has been implemented? Or should we maybe instead simply deprecate AEAD use of EVP_Cipher afterwards?\n\nI also left comments regarding this on your iovec style API doc. The only thing the iovec style API can\u0027t do that the EVP_Cipher one can do is streaming encryption/decryption with AEAD, i.e. without keeping the entire data in RAM. Which for encryption may be sound, but for decryption is highly problematic anyway as the AEAD cannot be verified until the end of the process, and until it\u0027s been verified, decrypted data should generally not be used.\n\nSo, I\u0027m tempted to leave this as is for now, but declare cleanup of this situation to be a goal to be done later, likely after the iovec style API project.",
+      "parentUuid": "e4597797_04cf31f0",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a45d00_a0579560",
         "filename": "include/openssl/cipher.h",
         "patchSetId": 43
@@ -203,6 +221,24 @@
       "writtenOn": "2025-10-24T21:53:01Z",
       "side": 1,
       "message": "I think we can punt this one. `EVP_Cipher` is a completely bizarre API that just exposed internals, badly. New code should just be using the other APIs you added.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895ec184_42993d4b",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccbdfb4_4c9f324d",
       "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
