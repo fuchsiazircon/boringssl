@@ -70,6 +70,30 @@
       },
       "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76313cd_6a9d5ea9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T09:13:16Z",
+      "side": 1,
+      "message": "Got access to the silo; looking into whether I can fix it.",
+      "parentUuid": "35415959_b418801d",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
