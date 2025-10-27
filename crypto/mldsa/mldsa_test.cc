@@ -14,6 +14,8 @@
 
 #include <openssl/mldsa.h>
 
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -488,6 +490,80 @@ TEST(MLDSATest, WycheproofSignTests44) {
       MLDSAWycheproofSignTest<
           MLDSA44_private_key, BCM_mldsa44_parse_private_key,
           MLDSA44_SIGNATURE_BYTES, BCM_mldsa44_sign_internal>);
+}
+
+template <typename PrivateKey,
+          bcm_status_t (*PrivateKeyFromSeed)(PrivateKey *,
+                                             const uint8_t[MLDSA_SEED_BYTES]),
+          size_t SignatureBytes,
+          bcm_status_t (*SignInternal)(uint8_t *, const PrivateKey *,
+                                       const uint8_t *, size_t, const uint8_t *,
+                                       size_t, const uint8_t *, size_t,
+                                       const uint8_t *)>
+void MLDSASigGenFromSeedTest(FileTest *t) {
+  std::vector<uint8_t> private_seed_bytes, msg, expected_signature, context;
+  ASSERT_TRUE(t->GetInstructionBytes(&private_seed_bytes, "privateSeed"));
+  ASSERT_TRUE(t->GetBytes(&msg, "msg"));
+  ASSERT_TRUE(t->GetBytes(&expected_signature, "sig"));
+  EXPECT_EQ(private_seed_bytes.size(), static_cast<size_t>(MLDSA_SEED_BYTES));
+  if (t->HasAttribute("ctx")) {
+    t->GetBytes(&context, "ctx");
+  }
+  std::string result;
+  ASSERT_TRUE(t->GetAttribute(&result, "result"));
+  t->IgnoreInstruction("privateKeyPkcs8");
+  t->IgnoreAttribute("flags");
+
+  auto priv = std::make_unique<PrivateKey>();
+  const int priv_ok =
+      bcm_success(PrivateKeyFromSeed(priv.get(), private_seed_bytes.data()));
+
+  if (!priv_ok) {
+    ASSERT_TRUE(result != "valid");
+    return;
+  }
+
+  // Unfortunately we need to reimplement the context length check here because
+  // we are using the internal function in order to pass in an all-zero
+  // randomizer.
+  if (context.size() > 255) {
+    ASSERT_TRUE(result != "valid");
+    return;
+  }
+
+  const uint8_t zero_randomizer[BCM_MLDSA_SIGNATURE_RANDOMIZER_BYTES] = {0};
+  std::vector<uint8_t> signature(SignatureBytes);
+  const uint8_t context_prefix[2] = {0, static_cast<uint8_t>(context.size())};
+  EXPECT_TRUE(bcm_success(SignInternal(signature.data(), priv.get(), msg.data(),
+                                       msg.size(), context_prefix,
+                                       sizeof(context_prefix), context.data(),
+                                       context.size(), zero_randomizer)));
+
+  EXPECT_EQ(Bytes(signature), Bytes(expected_signature));
+}
+
+TEST(MLDSATest, WycheproofSignWithSeedTests44) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_44_sign_seed_test.txt",
+      MLDSASigGenFromSeedTest<
+          MLDSA44_private_key, BCM_mldsa44_private_key_from_seed,
+          MLDSA44_SIGNATURE_BYTES, BCM_mldsa44_sign_internal>);
+}
+
+TEST(MLDSATest, WycheproofSignWithSeedTests65) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_65_sign_seed_test.txt",
+      MLDSASigGenFromSeedTest<
+          MLDSA65_private_key, BCM_mldsa65_private_key_from_seed,
+          MLDSA65_SIGNATURE_BYTES, BCM_mldsa65_sign_internal>);
+}
+
+TEST(MLDSATest, WycheproofSignWithSeedTests87) {
+  FileTestGTest(
+      "third_party/wycheproof_testvectors/mldsa_87_sign_seed_test.txt",
+      MLDSASigGenFromSeedTest<
+          MLDSA87_private_key, BCM_mldsa87_private_key_from_seed,
+          MLDSA87_SIGNATURE_BYTES, BCM_mldsa87_sign_internal>);
 }
 
 template <typename PublicKey, size_t SignatureLength,
