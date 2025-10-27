@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762e9e56_c195289d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 47
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T10:10:07Z",
+      "side": 1,
+      "message": "Do you know a better way to implement this? intmax_t isn\u0027t in nanolibc yet, and I really only need \"any type that can handle both A\u0027s and B\u0027s values\".\n\nIn the concrete code I could in theory always also use size_t and ssize_t as we already require them to be \u003e\u003d int in size and scope anyway.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "84c134fdcd3eb51ee8e76e8910e7017563dd409f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
