@@ -118,6 +118,30 @@
       },
       "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d26e34_1c248d4c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T11:06:02Z",
+      "side": 1,
+      "message": "All compiles and works now except nanolibc missing features (std::numeric_limits and intmax_t): https://fusion2.corp.google.com/presubmit/822990523/OCL:822990523:BASE:824432796:1761559476772:20d61b1c;groups\u003dPossiblyNewlyFailing/targets",
+      "parentUuid": "7ff07491_927418af",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
