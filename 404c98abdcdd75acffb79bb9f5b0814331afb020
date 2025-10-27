@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14443a9c_dc1f5af4",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T11:17:56Z",
+      "side": 1,
+      "message": "There\u0027s also another issue: std::span with nullptr is _technically_ broken, as span.end() - span.begin() would be undefined behavior.\n\nNevertheless, for now put a comment to advise against this use and to prefer the AEAD API instead; we probably should track fully deprecating this AEAD mode separately (and find out if we need it at all once we have the iovec type API).",
+      "parentUuid": "f01ffed8_613941fb",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a45d00_a0579560",
         "filename": "include/openssl/cipher.h",
         "patchSetId": 43
