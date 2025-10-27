@@ -142,6 +142,30 @@
       },
       "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127a8407_203ce5b6",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 38
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T15:35:15Z",
+      "side": 1,
+      "message": "All fixed: https://fusion2.corp.google.com/presubmit/822990523/OCL:822990523:BASE:824527200:1761578364186:4305db0f/targets",
+      "parentUuid": "70d26e34_1c248d4c",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "9c5598013dccf8d55b6c49b05bee34faa3fd67d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

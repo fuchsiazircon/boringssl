@@ -46,6 +46,30 @@
       },
       "revId": "84c134fdcd3eb51ee8e76e8910e7017563dd409f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e1c60c_79a0259e",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 47
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T15:35:15Z",
+      "side": 1,
+      "message": "Replaced by a CompilerTest for size_t \u003e\u003d int, and manually inlined checks.",
+      "parentUuid": "bbf09d35_a971e2f0",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "84c134fdcd3eb51ee8e76e8910e7017563dd409f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
