@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f60978d_ac25b0c4",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-27T16:56:03Z",
+      "side": 1,
+      "message": "nit: trailing space here. Hopefully not load-bearing? If not: remove. If so: comment.",
+      "range": {
+        "startLine": 122,
+        "startChar": 147,
+        "endLine": 122,
+        "endChar": 148
+      },
+      "revId": "9421c95819016631d4976dfe0100d52e64220705",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
