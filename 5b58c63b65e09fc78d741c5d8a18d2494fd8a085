@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30af6f3e_e791b3a2",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:11:45Z",
+      "side": 1,
+      "message": "Seems fine to me, but I\u0027m not American. Could specify further by adding \"across all calls to this pair of functions for this context\", but it\u0027s kinda obvious.\n\nAnyway, we\u0027re gonna rephrase in the next change anyway.",
+      "parentUuid": "40aedce3_37c0a64f",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 63
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb34d7a5_6d545024",
         "filename": "include/openssl/cipher.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-24T21:39:22Z",
       "side": 1,
       "message": "Something else I missed: s/whose the block size/whose block size/",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389df523_3bff8692",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:11:45Z",
+      "side": 1,
+      "message": "Oops. Will fix in subsequent change.",
+      "parentUuid": "fb34d7a5_6d545024",
       "range": {
         "startLine": 138,
         "startChar": 11,
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-24T21:39:22Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c1f930_080e41b9",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:11:45Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "d6a999b2_3ab28761",
       "range": {
         "startLine": 167,
         "startChar": 11,
