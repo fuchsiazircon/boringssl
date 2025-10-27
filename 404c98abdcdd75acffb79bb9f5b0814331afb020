@@ -70,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a240ed8_48192826",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838337cc_fccd1918",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08cc3ee1_b125a274",
@@ -151,6 +169,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8ebe2c_d722fead",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05a45d00_a0579560",
+      "range": {
+        "startLine": 166,
+        "startChar": 64,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1320c0ad_0fa33e43",
@@ -191,6 +233,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "020cc1e3_41969a60",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3637f5e9_ef7b0ddd",
+      "range": {
+        "startLine": 186,
+        "startChar": 64,
+        "endLine": 186,
+        "endChar": 72
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe55910b_4b4b3ede",
@@ -204,6 +270,24 @@
       "writtenOn": "2025-10-24T21:53:01Z",
       "side": 1,
       "message": "(Similar comments for the decrypt functions below.)",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2414f6_16d8784e",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe55910b_4b4b3ede",
       "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
