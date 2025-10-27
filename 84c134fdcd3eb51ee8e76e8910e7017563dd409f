@@ -22,6 +22,30 @@
       },
       "revId": "84c134fdcd3eb51ee8e76e8910e7017563dd409f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf09d35_a971e2f0",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 47
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T13:31:22Z",
+      "side": 1,
+      "message": "(BTW generated code isn\u0027t super bad: https://godbolt.org/z/G1Per4ajo)",
+      "parentUuid": "762e9e56_c195289d",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "84c134fdcd3eb51ee8e76e8910e7017563dd409f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
