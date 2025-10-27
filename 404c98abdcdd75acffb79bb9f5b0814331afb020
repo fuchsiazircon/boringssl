@@ -111,6 +111,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba14249d_3672b6b3",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cc3ee1_b125a274",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 45
+      },
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4597797_04cf31f0",
@@ -206,6 +230,24 @@
       "writtenOn": "2025-10-24T21:53:01Z",
       "side": 1,
       "message": "Similar as above, perhaps something like:\n\n\u003e `EVP_EncryptFinal_ex2` finishes an encryption operation. On success, it returns writes up to `max_out` bytes of output to `out`. On success, it sets `*out_len` to the number of bytes written and returns one. Otherwise, it returns zero.\n\u003e\n\u003e If `max_out` is not large enough for the output, the function will return zero. The size of output buffer needed depends on the cipher and number of bytes encrypted. If the block size is 1, there will be no final output. Otherwise, `EVP_EncryptFinal_ex2` will output at most a block of ciphertext.\n\u003e\n\u003e If padding is [...]\n\u003e\n\u003e If `ctx` is an AEAD cipher, e.g. |EVP_aes_128_gcm|, this output will not include the tag. Callers must use `EVP_CTRL_AEAD_GET_TAG` to extract the tag.",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cca9c34_b506c46a",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T08:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1320c0ad_0fa33e43",
       "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
