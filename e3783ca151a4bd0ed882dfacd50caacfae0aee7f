@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560eb506_0c55c712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-27T16:46:48Z",
+      "side": 1,
+      "message": "(Note: can\u0027t click submit due to merge conflict.)",
+      "revId": "e3783ca151a4bd0ed882dfacd50caacfae0aee7f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
