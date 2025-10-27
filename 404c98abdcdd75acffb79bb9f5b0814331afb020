@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffeda4a5_c8c47c40",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "\u003e What IMHO speaks against adding an extra AEAD API here is that we already have an AEAD API.\n\u003e\n\u003e Will we even need this once the \"iovec\" style AEAD API has been implemented? Or should we maybe instead simply deprecate AEAD use of EVP_Cipher afterwards?\n\nDefinitely should not deprecate the AEAD API! We *really* don\u0027t like that the cipher one allows streaming.\n\nThe main reason for fixing this API is that non-AEAD `EVP_CIPHER`s still exist, like AES-CBC and AES-CTR. These are mostly legacy algorithms, but we\u0027re stuck with them.\n\nThe other reason for fixing this is that upstream OpenSSL doesn\u0027t have an `EVP_AEAD` API, and we\u0027re more likely to get them to fix their `EVP_CIPHER` than to design an `EVP_AEAD`. Something bounds-safe for those users would be good. (E.g. anyone using rust-openssl goes through `EVP_CIPHER`.) After we land this, my plan is to tell OpenSSL what we\u0027ve done.\n\nFor the first one, this special case is mostly moot, but I think things are user for folks if they don\u0027t have to think about it and if the special case weren\u0027t there.\n\nFor the second one, I think we should nudge OpenSSL towards the separate function, because it\u0027s a better API. `EVP_AEAD` is a better API still, but *if* you\u0027re going to have AES-GCM exposed through `EVP_CIPHER`, it is better to have two functions.\n\n\u003e There\u0027s also another issue: std::span with nullptr is technically broken, as span.end() - span.begin() would be undefined behavior.\n\nA default-constructed `std::span()` is, in fact, *defined* to return `(nullptr, 0)`. :-P I\u0027m not sure if a default-constructed `std:vector()` is also defined to do this, but in practice it always does because it\u0027s not allowed to throw, and no one wants that ctor to allocate.\n\nThis is fine because `(T*)nullptr - (T*)nullptr` is defined to zero in C++.\n\nIt *was* undefined in C, but this is IMO a language bug. The committee agreed and C2y is fixing this.\n\nhttps://davidben.net/2024/01/15/empty-slices.html\nhttps://developers.redhat.com/articles/2024/12/11/making-memcpynull-null-0-well-defined",
+      "parentUuid": "14443a9c_dc1f5af4",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a45d00_a0579560",
         "filename": "include/openssl/cipher.h",
         "patchSetId": 43

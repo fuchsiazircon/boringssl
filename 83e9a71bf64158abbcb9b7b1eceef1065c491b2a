@@ -1,0 +1,682 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedef314_4cd47775",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "`static_cast\u003csize_t\u003e(in_len)` and also move this up to line 221 so that we don\u0027t have to write `static_cast\u003csize_t\u003e(in_len)` as much. (The `_size_t` suffix is pretty long. I actually couldn\u0027t find what we usually call this. `_sz` maybe?)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27efd9e_7745486f",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Nit: We usually call this `ret`",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 12
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c247b15_30ebdaa0",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Better yet, what if we just passed `std::min(max_out_len, INT_MAX)` as the output bound. Then we\u0027ll know the output fit in an `int`! 😄",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b63dc1_3860ed41",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s stick a `static_cast\u003cint\u003e` here, so we\u0027re one step closer to being `-Wconversion`-clean. (I started that and then forgot to finish it.)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87eafd1_af1f19b3",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 263,
+        "startChar": 14,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36d1e15_786a4f3d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Sigh. And this is why I hate APIs with magic `nullptr` behavior. If we end up having to keep this, let\u0027s limit it to just the legacy `EVP_EncryptUpdate` and `EVP_DecryptUpdate` APIs. We can keep the new APIs clean.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031f2edd_f6e16148",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "If we removed this, then `EVP_CIPH_FLAG_CUSTOM_CIPHER` won\u0027t matter for the core `EncrytUpdate_ex` function. ;-)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd512628_ab9c69d1",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 290,
+        "startChar": 32,
+        "endLine": 290,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7a322e_7e4047ff",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "A thought: would it make sense to just preemptively set `*out_len \u003d 0` at the start of the function so we don\u0027t have to remember it in every error path?",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2a204a_84f14eeb",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "No-op? (Also odd to update that without also updating `out`)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3397f79_60b72cab",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 317,
+        "startChar": 34,
+        "endLine": 317,
+        "endChar": 48
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76efa827_ef04e7cd",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Optional: if we make `Span(in, in_len)` and `Span(out, max_out_len)` right at the start off the function, we could tighten  up some of the `+\u003d` / `-\u003d` pairs.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a73286_81714c3c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 339,
+        "startChar": 32,
+        "endLine": 339,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbe09f5_7210dd16",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Optional / existing issue, but I noticed this block is really the same code as the `if (ctx-\u003ebuf_len \u003d\u003d 0 \u0026\u0026 block_remainder(ctx, in_len) \u003d\u003d 0) {` case at the top. Seems we could write this function as:\n\n```\n// Handle any buffered partial block.\nassert(bl \u003c\u003d sizeof(ctx-\u003ebuf));\nif (ctx-\u003ebuf_len !\u003d 0) {\n  if (bl - ctx-\u003ebuf_len \u003e in_len) {\n    // copy all of input into buffer\n    return 1;\n  }\n  // copy prefix of input into buffer\n  // encrypt buffer to output\n  // shift in/out forward\n}\n\nsize_t remainder \u003d block_remainder(ctx, in_len);\nin_len -\u003d remainder;\nif (in_len \u003e 0) {\n  // encrypt in_len to out\n  // shift in/out forward\n}\n\n// copy remainder to buffer\n```",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e0db51_6250a1b3",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Nit: Usually we\u0027ve called this `ret`.",
+      "range": {
+        "startLine": 361,
+        "startChar": 6,
+        "endLine": 361,
+        "endChar": 12
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce9151b_4c640118",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Similar comment as above, you could just pass `std::min(ctx-\u003ecipher-\u003eblock_size, size_t{INT_MAX})` here and then it\u0027ll definitely be fine.\n\nBut also it\u0027ll definitely be fine. Could also just replace with with\n```\nstatic_assert(EVP_MAX_BLOCK_LENGTH \u003c\u003d INT_MAX);\n*out_len \u003d static_cast\u003cint\u003e(out_len_size_t);\n```",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2aa3a5_0643e212",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "static_cast\u003cint\u003e",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ce5f66_2bda6e29",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Nit: Old code doesn\u0027t do this, but we like to define variables close to where they\u0027re first used, a la C++. So `size_t bl \u003d ctx-\u003ecipher-\u003eblock_size` etc.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45157a9_f60c51c1",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "DItto about maybe just setting this up top.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ced7913_aff4170c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Optional: This works, but we could also avoid caring about this flag by structuring this like:\n\n```\n// This merges this block and line 390-395.\nif (block_size \u003d\u003d 1) {\n  if (ctx-\u003ecipher-\u003ecipher_final !\u003d nullptr \u0026\u0026\n      !ctx-\u003ecipher-\u003ecipher_final(ctx)) {\n    return 0;\n  }\n  *out_len \u003d 0;\n  goto out;\n}\n\nassert(ctx-\u003ecipher-\u003ecipher_final \u003d\u003d nullptr);\nif (ctx-\u003eflags \u0026 EVP_CIPH_NO_PADDING) {\n  // etc\n```\n\nI think that makes a little more sense with how things work internally. *shrug*",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e19cb0_150ef1d9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Existing issue, but given that this function thinks `bl` means `buf_len` and the other thinks `bl` means `block_size`... maybe we should just give these longer variable names like... `buf_len` and `block_size`. 😂 Likewise `n` can be `padding`.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e9878d_438e0fce",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "(Incidentally, this padding scheme only works because block size is at most 256.)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd6c2e1_60585f1a",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 413,
+        "startChar": 30,
+        "endLine": 413,
+        "endChar": 44
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8f7654_2d0c557a",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Similar comments as in `EVP_EncryptUpdate`.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62360e14_ad48b8bf",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Are we still ensuring that here? Seems we aren\u0027t (which is fine, that should be the `int`fected function\u0027s problem)",
+      "range": {
+        "startLine": 466,
+        "startChar": 33,
+        "endLine": 466,
+        "endChar": 61
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9172c0_d209c8fb",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Similar comment as above",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4545dc88_6050d6a7",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Optional: if you feel inspired, feel free to change this to `bool fix_len \u003d false` and `fix_len \u003d true` below. :-)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d493eb0e_b8aee9f2",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 503,
+        "startChar": 32,
+        "endLine": 503,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192db14d_2cbcb4c3",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Oh this is kinda fascinating w.r.t. buffer sizing. We actually require slightly more `max_out` space than it is possible to output. Ah well.\n\nYet more reasons why knowing the size of the output buffer is so darn difficult.\n\nAlso, huh, I think this means this function cannot actually *output* `in_len + block_size` bytes, but it may require `in_len + block_size` bytes of space. If `in_len` is not a multiple of block size, it\u0027ll get rounded down. If it is, that final block gets rewound. Ewww.\n\n(Definitely not for this CL, but I suspect we can fix this behavior by replacing `final` with a slightly more complicated version of `ctx-\u003ebuf` where, on decrypt, we are okay leaving a full block of ciphertext in the buffer and only decrypt it once we\u0027re on the next one. On encrypt, we only leave up to `block_size - 1` right now.)",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9651ae_d382f8f8",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Similar comments as above.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f39be2f_3def44ef",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n    OPENSSL_memcpy(out, ctx-\u003efinal, n);\n```",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 5
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667e84f5_d95d02a9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Hmm. I\u0027m not sure this (and the various bounds and overflow checks) are right. I think `EVP_Cipher` just always straightforwardly outputs `in_len` bytes (when it outputs anything). So I think it\u0027s sufficient to just reject `in_len \u003e INT_MAX`",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ed19bf_b4641638",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 628,
+        "startChar": 12,
+        "endLine": 628,
+        "endChar": 16
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6caa7a66_db3526c0",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "I think this case needs to be gated on `EVP_CIPH_FLAG_CUSTOM_CIPHER` or something. Otherwise just passing `in \u003d nullptr` on CBC will crash.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296408c1_7eb446c2",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Hmm. Not for this CL, but we should rearrange this because this service indicator crap should not be at the `EVP_CIPHER` level and this API is cursed anyway. That requires refactoring of the BCM \u003c-\u003e EVP_CIPHER boundary.\n\nMight be a good follow-up project since you\u0027ll probably bump into it anyway with iovec stuff. I can talk to you about that mess, probably after IETF.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4529d197_c3c47a80",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Some things to do:\n\n* Migrate calls within the library to the new API (probably in a separate CL)\n* Test the new API (we should do this in the same CL I think)\n\nIn particular, we should test that operations fail when `max_out` is too small. Happily, the simplified calling convention puts all the bounds checks in generic code.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

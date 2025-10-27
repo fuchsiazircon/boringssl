@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9cb8d2_80801ee8",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Existing, but since we\u0027re now replicating it 3x, let\u0027s make this a bit tighter.\n\n```suggestion\n  if (!gctx-\u003ekey_set || !gctx-\u003eiv_set) {\n    return 0;\n  }\n```",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 3
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48e7c5b_2c738dd2",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "This can be removed now I think.",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62650759_b9c4b890",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n  if (ctx-\u003eencrypt) {\n    return CRYPTO_gcm128_encrypt(\u0026gctx-\u003ekey, \u0026gctx-\u003egcm, in, out, len);\n  } else {\n    return CRYPTO_gcm128_decrypt(\u0026gctx-\u003ekey, \u0026gctx-\u003egcm, in, out, len);\n  }\n}\n```",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 0
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2b75a3_37791932",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Ditto.\n\n```suggestion\n  if (!gctx-\u003ekey_set || !gctx-\u003eiv_set) {\n    return 0;\n  }\n```",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 0
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8486ae2_b7f1634e",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Ditto.\n\n```suggestion\n  if (!gctx-\u003ekey_set || !gctx-\u003eiv_set) {\n    return 0;\n  }\n```",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 3
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0fcede_a89f634b",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Ditto re removing this now.",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27beeb13_72296933",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n  return CRYPTO_gcm128_aad(\u0026gctx-\u003ekey, \u0026gctx-\u003egcm, in, len);\n```",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 11
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7ab59a_c8d6687e",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Very nitpicky nitpick: I\u0027d maybe call this `update_aad`, just because `add` and `aad` look the same and elsewhere we decided \"update\" was the verb for adding to things.",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 12
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9caea0_025c35be",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Oops, sorry, bad suggestion on my part. If padding is on, and your input is already a multiple of the block size, we add a full block of padding, otherwise it\u0027s ambiguous.\n\nPerhaps we just say \"total input plus block size\" and if the caller happens to know even more about the cipher, they can size it better.",
+      "range": {
+        "startLine": 143,
+        "startChar": 64,
+        "endLine": 144,
+        "endChar": 30
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fecbfd2_af14e752",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n// call to |EVP_DecryptUpdate_ex| may output at most |in_len + block_size|\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 11,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae3ea10_e097f0af",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n// EVP_DecryptFinal_ex2 finishes an decryption operation and writes up to\n```",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d26acd2_af8a34f6",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Let\u0027s lump this into deprecated section with the others.",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94454e31_e287a354",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Having a hard time parsing this, but I think we can just omit this sentence and let the caller read the corresponding function.",
+      "range": {
+        "startLine": 232,
+        "startChar": 30,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a358a1ec_040bce2b",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Ditto about tossing into the deprecated section.",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd39346_bfe3ea6a",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "Ditto about redundant sentence.",
+      "range": {
+        "startLine": 248,
+        "startChar": 64,
+        "endLine": 251,
+        "endChar": 11
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808d12f1_4ea2e97a",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-27T16:29:05Z",
+      "side": 1,
+      "message": "```suggestion\n// WARNING: This function does not check bounds on |out|, and correctly sizing\n```\n\nDitto for the other functions.",
+      "range": {
+        "startLine": 453,
+        "startChar": 51,
+        "endLine": 453,
+        "endChar": 54
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
