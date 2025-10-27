@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2cc3ebba_59ec7435",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-27T07:04:46Z",
+      "side": 1,
+      "message": "Thanks!\n\nAlso, checked out the other flags for whether they can cause ODR violations, as per your comment in the other thread. Only -fno-strict-aliasing technically can, but in that case it\u0027s probably a good thing nevertheless.\n\nAlso, as long as all external BoringSSL APIs are C APIs (i.e. no C++ inline functions), ODR violations from compile flags changes aren\u0027t a big issue there anyway.",
+      "parentUuid": "83776309_e31c527f",
+      "revId": "822a1f02db5d7b08ee6c8c96f94ff3a1f937e886",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c91e6c5_390c02a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
