@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb27e64c_1c980d22",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T07:59:09Z",
+      "side": 1,
+      "message": "I meant: do we want to eventually deprecate the AEAD use of EVP_Cipher and force callers to use EVP_AEAD?\n\nIf so, I don\u0027t see much point in adding an explicit EVP_Cipher AEAD API function, given it\u0027d be deprecated from the start.",
+      "parentUuid": "ffeda4a5_c8c47c40",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a45d00_a0579560",
         "filename": "include/openssl/cipher.h",
         "patchSetId": 43
