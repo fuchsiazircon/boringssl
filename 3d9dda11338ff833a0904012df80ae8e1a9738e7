@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8775f3_84422de1",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-28T15:52:49Z",
+      "side": 1,
+      "message": "nit: variables are generally declared as close to their use as possible.",
+      "revId": "3d9dda11338ff833a0904012df80ae8e1a9738e7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2808db_37a5a56c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-28T15:52:49Z",
+      "side": 1,
+      "message": "(and here.)",
+      "revId": "3d9dda11338ff833a0904012df80ae8e1a9738e7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a832dd_fcb80bc1",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-10-28T15:52:49Z",
+      "side": 1,
+      "message": "(and here)",
+      "revId": "3d9dda11338ff833a0904012df80ae8e1a9738e7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
