@@ -153,6 +153,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d67efe_6ed1ca9c",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2b75a3_37791932",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 0
+      },
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8486ae2_b7f1634e",
@@ -213,6 +237,24 @@
       "writtenOn": "2025-10-27T16:29:05Z",
       "side": 1,
       "message": "Ditto re removing this now.",
+      "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfcf478_775f16ae",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 49
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0fcede_a89f634b",
       "revId": "065174fa1c2e63372ce9d59e6fd9be84bb200827",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

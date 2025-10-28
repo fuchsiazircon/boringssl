@@ -293,6 +293,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6a8d6a_bc2de74a",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd512628_ab9c69d1",
+      "range": {
+        "startLine": 290,
+        "startChar": 32,
+        "endLine": 290,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef7a322e_7e4047ff",
@@ -324,6 +348,24 @@
       "side": 1,
       "message": "I\u0027d like to, but wanted to keep logic changes in this CL to a minimum (but wanted to defer that for later). Just like adding the -\u003epoisoned logic to the decrypt path too.",
       "parentUuid": "ef7a322e_7e4047ff",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39cc968_ef0da557",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "But actually this change was simple enough, did it across the board.",
+      "parentUuid": "570911c9_6236fa4c",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -386,6 +428,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5385e2e_b94c633e",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3397f79_60b72cab",
+      "range": {
+        "startLine": 317,
+        "startChar": 34,
+        "endLine": 317,
+        "endChar": 48
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76efa827_ef04e7cd",
@@ -434,6 +500,30 @@
       "writtenOn": "2025-10-27T16:29:05Z",
       "side": 1,
       "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 339,
+        "startChar": 32,
+        "endLine": 339,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5808b6ed_5472df87",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a73286_81714c3c",
       "range": {
         "startLine": 339,
         "startChar": 32,
@@ -543,6 +633,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c67a3ac_d283b2ac",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce9151b_4c640118",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2aa3a5_0643e212",
@@ -626,6 +734,24 @@
       "writtenOn": "2025-10-27T16:29:05Z",
       "side": 1,
       "message": "DItto about maybe just setting this up top.",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9b531e_336f1dac",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45157a9_f60c51c1",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -730,6 +856,30 @@
       "writtenOn": "2025-10-27T16:29:05Z",
       "side": 1,
       "message": "CIPHER_R_BUFFER_TOO_SMALL",
+      "range": {
+        "startLine": 413,
+        "startChar": 30,
+        "endLine": 413,
+        "endChar": 44
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90a7d4a_7a9b9b6c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd6c2e1_60585f1a",
       "range": {
         "startLine": 413,
         "startChar": 30,
@@ -915,6 +1065,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a4560b_d5b31487",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d493eb0e_b8aee9f2",
+      "range": {
+        "startLine": 503,
+        "startChar": 32,
+        "endLine": 503,
+        "endChar": 46
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192db14d_2cbcb4c3",
@@ -998,6 +1172,30 @@
       "writtenOn": "2025-10-27T16:29:05Z",
       "side": 1,
       "message": "```suggestion\n    OPENSSL_memcpy(out, ctx-\u003efinal, n);\n```",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 5
+      },
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81beb6ae_3a5e59c8",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f39be2f_3def44ef",
       "range": {
         "startLine": 601,
         "startChar": 0,
