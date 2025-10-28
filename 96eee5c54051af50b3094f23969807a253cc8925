@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f5cc71_700319c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T17:22:54Z",
+      "side": 1,
+      "message": "(Sorry, only just noticed this.)",
+      "revId": "96eee5c54051af50b3094f23969807a253cc8925",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39d01ee_e5f15035",
+        "filename": "util/util.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T17:22:54Z",
+      "side": 1,
+      "message": "I think we can just delete this. Don\u0027t think we need to call it out or anything.\n\n```suggestion\n    \"-fno-strict-aliasing\",\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "96eee5c54051af50b3094f23969807a253cc8925",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
