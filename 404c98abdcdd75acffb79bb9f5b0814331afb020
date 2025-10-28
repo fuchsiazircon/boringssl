@@ -224,6 +224,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "350ec8ec_aa4e0132",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T09:55:43Z",
+      "side": 1,
+      "message": "Went with this: added UpdateAAD entry points, but didn\u0027t _deprecate_ them, yet marked in comments that callers should consider the EVP_AEAD API instead.",
+      "parentUuid": "bb27e64c_1c980d22",
+      "revId": "404c98abdcdd75acffb79bb9f5b0814331afb020",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05a45d00_a0579560",

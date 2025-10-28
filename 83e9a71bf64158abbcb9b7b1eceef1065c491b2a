@@ -235,6 +235,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "464c05e6_f0ab8f79",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T09:55:43Z",
+      "side": 1,
+      "message": "CLs sent, with you in CC. Also, lifted this into the callers.",
+      "parentUuid": "a6ae7222_07361545",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031f2edd_f6e16148",
@@ -266,6 +284,24 @@
       "side": 1,
       "message": "In fact, we could _technically_ already remove the flag check and perform the if blocks unconditionally. But still.",
       "parentUuid": "031f2edd_f6e16148",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87649af_4a09b339",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T09:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5021e63b_aeff4177",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -717,6 +753,24 @@
       "side": 1,
       "message": "This function has to because it\u0027s full of goto. Also a thing I\u0027d like to fix later.",
       "parentUuid": "84ce5f66_2bda6e29",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e4e616_a8174b7a",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T09:55:43Z",
+      "side": 1,
+      "message": "Actually, just \"inlining\" the gotos made it shorter - so, done that.",
+      "parentUuid": "e1892144_ec164f04",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
