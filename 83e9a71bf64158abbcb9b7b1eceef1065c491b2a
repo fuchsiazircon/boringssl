@@ -523,6 +523,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ec89b1_e629faca",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T13:45:39Z",
+      "side": 1,
+      "message": "Created https://boringssl-review.googlesource.com/c/boringssl/+/83347 for this. Will want to validate that change separately using IDA+Diaphora and/or Ghidriff after this change is in.",
+      "parentUuid": "e1361b1c_3936844c",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a73286_81714c3c",
