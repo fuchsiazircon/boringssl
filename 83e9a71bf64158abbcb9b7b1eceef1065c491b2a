@@ -1481,6 +1481,24 @@
       "message": "Some things to do:\n\n* Migrate calls within the library to the new API (probably in a separate CL)\n* Test the new API (we should do this in the same CL I think)\n\nIn particular, we should test that operations fail when `max_out` is too small. Happily, the simplified calling convention puts all the bounds checks in generic code.",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc130faf_fecf2869",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T16:11:30Z",
+      "side": 1,
+      "message": "Current status: \"happy path\" tests done, \"abuse\" tests still to be added.\n\nCall migration indeed should be a separate CL.",
+      "parentUuid": "4529d197_c3c47a80",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
