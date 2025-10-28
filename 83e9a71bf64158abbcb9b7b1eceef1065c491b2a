@@ -605,6 +605,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee71ed8_427efd8d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T12:14:02Z",
+      "side": 1,
+      "message": "Actually, that particular block doesn\u0027t even do anything - if I just remove it, in that same situation the block further down will do everything it did. So, killed it.",
+      "parentUuid": "863f107b_c35d0824",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e0db51_6250a1b3",
@@ -841,6 +859,24 @@
       "side": 1,
       "message": "I wanted to keep the structure as close as possible to how it worked before in this change, and refactor internals later (then w/o changing API).",
       "parentUuid": "6ced7913_aff4170c",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e98e87_2a22a5f4",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T12:14:02Z",
+      "side": 1,
+      "message": "Let\u0027s go with \"do the trivial part of this right now, consider replacing flag use by nullptr check later\".",
+      "parentUuid": "12d3be4f_ff711495",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -1174,6 +1210,24 @@
       "side": 1,
       "message": "Yeah, indeed. I\u0027d also like this to be fixed later.",
       "parentUuid": "192db14d_2cbcb4c3",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f8f262_b91320fd",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-28T12:14:02Z",
+      "side": 1,
+      "message": "Found a quick fix, which also should be more efficient (no more redundant memcpy of the final block, but instead call EncryptUpdate twice).",
+      "parentUuid": "47808232_46ebdf8b",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
