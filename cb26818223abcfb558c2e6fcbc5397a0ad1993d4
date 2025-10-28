@@ -88,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1845fa16_99efba7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:19:47Z",
+      "side": 1,
+      "message": "Okay, Filippo said yes. Can you add something like \"Thanks to Filippo Valsorda for reporting this.\"",
+      "parentUuid": "94e11c64_ef64990b",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2951738b_0c2c0359",
