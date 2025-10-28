@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce1a3a5_84a16d44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 17161
+      },
+      "writtenOn": "2025-10-28T15:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc73a111_c823790b",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4896538_fe6c0c29",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-28T15:08:42Z",
       "side": 1,
       "message": "We should add a note thanking the bug reporter, but I\u0027ll wait to get a confirmation from them that they\u0027d like to be mentioned.",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a93f9a_4dfe9198",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 17161
+      },
+      "writtenOn": "2025-10-28T15:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4896538_fe6c0c29",
       "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
