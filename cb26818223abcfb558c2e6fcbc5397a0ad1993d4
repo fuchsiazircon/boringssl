@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc73a111_c823790b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:08:42Z",
+      "side": 1,
+      "message": "Some analysis we can include:\n\n\u003e It appears that Clang, GCC, and MSVC will all replace constant divisions with such a construction with optimizations on, so this is unlikely to have caused a leak in practice. However, Clang and MSVC will emit division instructions with optimizations off.",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4896538_fe6c0c29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:08:42Z",
+      "side": 1,
+      "message": "`Bug: 455829614` to associate it with the bug",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e11c64_ef64990b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:08:42Z",
+      "side": 1,
+      "message": "We should add a note thanking the bug reporter, but I\u0027ll wait to get a confirmation from them that they\u0027d like to be mentioned.",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2951738b_0c2c0359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:08:42Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f347349_f4f258b7",
+        "filename": "crypto/fipsmodule/mldsa/mldsa.cc.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-28T15:08:42Z",
+      "side": 1,
+      "message": "Checked all nibbles from 0 to 14 and confirmed this gives the right value.",
+      "revId": "cb26818223abcfb558c2e6fcbc5397a0ad1993d4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
