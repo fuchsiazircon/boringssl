@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926d110f_6546d90b",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 0,
+      "message": "Old OpenSSL code is always such a crapshoot w.r.t. what integer types they use. crypto/pem has seen very little work and badly needs it.",
+      "range": {
+        "startLine": 335,
+        "startChar": 18,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "6cbd46058f8ab808d9ce40d8a8cfb0955fe61b80",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1322008_6bf0a234",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "This also removes some `size_t`-to-`int` conversions!",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d1ffbe_ebb1a405",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Did you mean to put this with the previous CL?",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fa67db_40aa8c8e",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Not needed anymore I think.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef16e780_75348301",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Now unnecessary cast.",
+      "range": {
+        "startLine": 203,
+        "startChar": 35,
+        "endLine": 203,
+        "endChar": 40
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e7bc33_ce486ac6",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Now unnecessary cast",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58f5d04_f83d1018",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Unnecessary now",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e67239_7aedc630",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Ah hmm. Not for this CL, but I think all the non-CBC codepaths in this file are finally dead. I filed crbug.com/456196818 as some minor cleanup",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454178d8_34dee89a",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Unnecessary now",
+      "range": {
+        "startLine": 298,
+        "startChar": 27,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e4eedc_d8b4ab7f",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "In the other one, you don\u0027t check against `LONG_MAX`. I think it\u0027s OK to omit the check because `PEM_do_header` cannot possibly make the buffer larger than it was on input. (It has no opportunity to because it isn\u0027t able to reallocate the buffer.)",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfc41c2_807e7525",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "OMG this code...",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b8b7be_dc3da99a",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Think we can remove this now.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837dbda5_59c88265",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Also remove this cast.",
+      "range": {
+        "startLine": 363,
+        "startChar": 61,
+        "endLine": 363,
+        "endChar": 66
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5b69cd_87b722a2",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "I would remove this variable and just inline `cslice_buf_mut.len()` into both `EVP_EncryptUpdate_ex` calls. It\u0027s the same size, the compiler will inline it, and this makes it more obvious that the ptr/len tuples match.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33549ca9_bce77401",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "// Safety: The input and output buffer bounds are passed into `EVP_EncryptUpdate_ex`",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52063f5a_34714023",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "We... should maybe fix the calculation here. It\u0027s way more space than we need. Just `buffer.len() + block_size - 1` is enough I think?",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0b8919_9527aa62",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Ditto about just inlining these two variables, now that we don\u0027t need to deal with `int`.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e27fba_f1ef4b6f",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Ditto about inlining.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48fdef80_84523af6",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Similarly, this is way more size than we need. I think we don\u0027t need `block_size` at all and can simply use `in_buffer.len()` and move on.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bef8c02_5d1c7f8e",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Ditto about inlining variables.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7306ca39_07a3ec8c",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6945d30d_3ffb224f",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:45:12Z",
+      "side": 1,
+      "message": "Pretty sure this does not compile. `size_t`. :-P",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
