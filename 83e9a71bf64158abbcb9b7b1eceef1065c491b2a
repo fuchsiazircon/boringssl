@@ -1499,6 +1499,24 @@
       "parentUuid": "4529d197_c3c47a80",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47bbf30_2d8e9d8b",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-29T10:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc130faf_fecf2869",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
