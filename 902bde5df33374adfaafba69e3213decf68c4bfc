@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c2afc7_b66da617",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T15:27:57Z",
+      "side": 1,
+      "message": "Not a comment for this CL, but I think this traits pattern is a better way to do this. After this lands, we should maybe clean that up.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/boringssl/src/crypto/evp/p_mldsa.cc;drc\u003d945f4a5d8fd6abf0c7471242151c727e02e889a2;l\u003d37",
+      "revId": "902bde5df33374adfaafba69e3213decf68c4bfc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c464a4cc_8fe4305d",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T15:27:57Z",
+      "side": 1,
+      "message": "Ah hmm, the test you patterned this after also got this wrong, but Wycheproof tests should use `GetWycheproofResult`. That\u0027ll both avoid the strings (`result !\u003d \"valid\"`) and also pick up the `flags` field.",
+      "revId": "902bde5df33374adfaafba69e3213decf68c4bfc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
