@@ -39,6 +39,30 @@
       },
       "revId": "96eee5c54051af50b3094f23969807a253cc8925",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08139f90_af4940d4",
+        "filename": "util/util.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-29T06:52:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d39d01ee_e5f15035",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "96eee5c54051af50b3094f23969807a253cc8925",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
