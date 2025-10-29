@@ -17,7 +17,7 @@ extern crate alloc;
 use crate::{CSlice, CSliceMut};
 use alloc::{vec, vec::Vec};
 use bssl_sys::EVP_CIPHER;
-use core::{ffi::c_int, marker::PhantomData};
+use core::{ffi::bssl_sys::size_t, marker::PhantomData};
 
 /// AES-CTR stream cipher operations.
 pub mod aes_ctr;
@@ -192,17 +192,18 @@ impl<C: EvpCipherType> Cipher<C> {
         let mut cslice_buf_mut = CSliceMut::from(buffer);
         let mut out_len = 0;
 
-        let buff_len_int = c_int::try_from(cslice_buf_mut.len()).map_err(|_| CipherError)?;
+        let buff_len_sz = bssl_sys::size_t::try_from(cslice_buf_mut.len()).map_err(|_| CipherError)?;
 
         // Safety:
         // - The output buffer provided is always large enough for an in-place operation.
         let result = unsafe {
-            bssl_sys::EVP_EncryptUpdate(
+            bssl_sys::EVP_EncryptUpdate_ex(
                 self.ctx,
                 cslice_buf_mut.as_mut_ptr(),
                 &mut out_len,
+                buff_len_sz,
                 cslice_buf_mut.as_mut_ptr(),
-                buff_len_int,
+                buff_len_sz,
             )
         };
         if result == 1 {
@@ -232,19 +233,21 @@ impl<C: EvpCipherType> Cipher<C> {
             let mut update_out_len = 0;
 
             let cslice_in_buf = CSlice::from(buffer);
-            let in_buff_len_int = c_int::try_from(cslice_in_buf.len()).map_err(|_| CipherError)?;
+            let in_buff_len_sz = bssl_sys::size_t::try_from(cslice_in_buf.len()).map_err(|_| CipherError)?;
+            let out_buff_len_sz = bssl_sys::size_t::try_from(cslice_out_buf_mut.len()).map_err(|_| CipherError)?;
 
             // Safety:
             // - `EVP_EncryptUpdate` requires that "The number of output bytes may be up to `in_len`
             //   plus the block length minus one and `out` must have sufficient space". This is the
             //   `max_encrypt_update_output_size` part of the output_vec's capacity.
             let update_result = unsafe {
-                bssl_sys::EVP_EncryptUpdate(
+                bssl_sys::EVP_EncryptUpdate_ex(
                     self.ctx,
                     cslice_out_buf_mut.as_mut_ptr(),
                     &mut update_out_len,
+                    out_buff_len_sz,
                     cslice_in_buf.as_ptr(),
-                    in_buff_len_int,
+                    in_buff_len_sz,
                 )
             };
             if update_result != 1 {
@@ -263,11 +266,13 @@ impl<C: EvpCipherType> Cipher<C> {
             let mut cslice_finalize_buf_mut =
                 CSliceMut::from(&mut output_vec[update_out_len_usize..]);
             let mut final_out_len = 0;
+            let finalize_buff_len_sz = bssl_sys::size_t::try_from(cslice_finalize_buf_mut.len()).map_err(|_| CipherError)?;
             let final_result = unsafe {
-                bssl_sys::EVP_EncryptFinal_ex(
+                bssl_sys::EVP_EncryptFinal_ex2(
                     self.ctx,
                     cslice_finalize_buf_mut.as_mut_ptr(),
                     &mut final_out_len,
+                    finalize_buff_len_sz,
                 )
             };
             let final_put_len_usize =
@@ -301,19 +306,21 @@ impl<C: EvpCipherType> Cipher<C> {
             let mut update_out_len = 0;
 
             let cslice_in_buf = CSlice::from(in_buffer);
-            let in_buff_len_int = c_int::try_from(cslice_in_buf.len()).map_err(|_| CipherError)?;
+            let in_buff_len_sz = bssl_sys::size_t::try_from(cslice_in_buf.len()).map_err(|_| CipherError)?;
+            let out_buff_len_sz = bssl_sys::size_t::try_from(cslice_out_buf_mut.len()).map_err(|_| CipherError)?;
 
             // Safety:
             // - `EVP_DecryptUpdate` requires that "The number of output bytes may be up to `in_len`
             //   plus the block length minus one and `out` must have sufficient space". This is the
             //   `max_decrypt_update_output_size` part of the output_vec's capacity.
             let update_result = unsafe {
-                bssl_sys::EVP_DecryptUpdate(
+                bssl_sys::EVP_DecryptUpdate_ex(
                     self.ctx,
                     cslice_out_buf_mut.as_mut_ptr(),
                     &mut update_out_len,
+                    out_buff_len_sz,
                     cslice_in_buf.as_ptr(),
-                    in_buff_len_int,
+                    in_buff_len_sz,
                 )
             };
             if update_result != 1 {
@@ -330,12 +337,14 @@ impl<C: EvpCipherType> Cipher<C> {
             // what `DecryptUpdate` will write.
             #[allow(clippy::indexing_slicing)]
             let mut cslice_final_buf_mut = CSliceMut::from(&mut output_vec[update_out_len_usize..]);
+            let final_buff_len_sz = bssl_sys::size_t::try_from(cslice_final_buf_mut.len()).map_err(|_| CipherError)?;
             let mut final_out_len = 0;
             let final_result = unsafe {
-                bssl_sys::EVP_DecryptFinal_ex(
+                bssl_sys::EVP_DecryptFinal_ex2(
                     self.ctx,
                     cslice_final_buf_mut.as_mut_ptr(),
                     &mut final_out_len,
+                    final_buff_len_sz,
                 )
             };
             let final_put_len_usize =
