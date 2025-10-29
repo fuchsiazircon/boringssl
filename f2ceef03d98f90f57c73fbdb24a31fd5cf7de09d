@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cd734f_5954393d",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed2b322_30e9e5e7",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4805d4d_034795b3",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "It\u0027s kinda unfortunate that the typedef loses `const`-correctness.\n\nPerhaps `TreeHashConstSpan`, or perhaps we just write 32 and not bother with the constant?",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adb3e91_852c98a2",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4805d4d_034795b3",
       "range": {
         "startLine": 28,
         "startChar": 14,
@@ -58,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc64e469_30705f12",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3716c254_3ad948f3",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aae8138_9d0e3200",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "This also has the typedef issue. This says the function can\u0027t modify the list of spans, but it might still modify the underlying bytes.\n\n(Or if we make it a single concatenated buffer, it won\u0027t matter. ;-) )",
+      "range": {
+        "startLine": 39,
+        "startChar": 45,
+        "endLine": 39,
+        "endChar": 63
+      },
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b676d087_226eb997",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "It\u0027s a single concatenated buffer now.",
+      "parentUuid": "9aae8138_9d0e3200",
       "range": {
         "startLine": 39,
         "startChar": 45,
@@ -104,6 +188,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383d2dfd_214b39e3",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174b65b9_7872c4b4",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2397f1_de71a677",
@@ -117,6 +225,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "Extremely extremely extremely nitpicky nitpick: sometimes you write \"Step blah\" with parens and sometimes without parens.",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e4aadb_6baf4b66",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Most had parens, so added where they were missing. There was also a mix of \"step\" and \"Step\"; now they are all \"Step\".",
+      "parentUuid": "2a2397f1_de71a677",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -155,6 +281,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b303b0e_e5b40fd6",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb69ef9_fab71fdd",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7f76f9f_ddd2e2f6",
@@ -172,6 +316,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a811c3c_e68e2568",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f76f9f_ddd2e2f6",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13282445_4481cc9e",
@@ -185,6 +347,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "Unused it seems",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ecdb55_83da7a4f",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13282445_4481cc9e",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -212,6 +392,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082de123_3ca486c9",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done.\n\n(Sigh, this is what happens when I let vscode add #includes.)",
+      "parentUuid": "4cc6f2fd_9414e89a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148b5d9e_c0c7b41d",
@@ -225,6 +429,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "explicit",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c49c826_466a0a1f",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148b5d9e_c0c7b41d",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -246,6 +468,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1fa3b4_b2f31a92",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e68e0064_52954cb3",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f5c0af4_134fa8ca",
@@ -259,6 +499,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "```suggestion\n      // One element in the list: return a leaf hash.\n```",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23543d68_e43afea6",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5c0af4_134fa8ca",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -280,6 +538,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b341f5_7cda3f69",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18acf8f_130e18b0",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4051137d_f3918760",
@@ -293,6 +569,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "You already have a helper function for this, right? Ditto in a few more places.",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6786c28c_6344d1d6",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "I have a helper for an internal node (i.e. one that takes left and right). This one is a leaf node.",
+      "parentUuid": "4051137d_f3918760",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -314,6 +608,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87958c67_92af02d9",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec4cb58_033efa1b",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ddbc39_b67f78e4",
@@ -331,6 +643,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e915e12_9f2d6b8c",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "I guess it\u0027s showing that I\u0027ve been writing more Go than C++ lately. Given the simplicity of these checks, I agree that the code is more succinct when just writing these out.\n\n(Preemptive note: I ran into a compiler error when changing these tests, and was given this advice: `note: parentheses are required around macro argument containing braced initializer list`. There are parens around `Subtree{n, m}` in the `EXPECT_*` macros to resolve this.)",
+      "parentUuid": "b8ddbc39_b67f78e4",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b2f15a_78eaa19d",
@@ -344,6 +674,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "This is just testing the test infrastructure itself at this point. Dunno if we still need this.",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756492f5_99132751",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Fair point, removed.",
+      "parentUuid": "b9b2f15a_78eaa19d",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -371,6 +719,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a5c458_49df0982",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Yup, looks like I\u0027m writing C++ in the style of Go again.",
+      "parentUuid": "b72050c6_1f81a881",
+      "range": {
+        "startLine": 365,
+        "startChar": 10,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb682058_fd64d0f2",
@@ -384,6 +756,24 @@
       "writtenOn": "2025-10-24T04:36:19Z",
       "side": 1,
       "message": "I suspect this would be faster if we weren\u0027t doing B-tree lookups all the time. :-P\n\nI took a stab at it here. It\u0027s not even compile-tested, but I think this should work?\nhttps://paste.googleplex.com/4732291708485632\n\n(I opted to just make it check-fail on error because it\u0027s not a production implementation anyway. Might be a little simpler there. *shrug*)",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e560d2c9_29664217",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "It is faster if we do array lookups instead of B-tree lookups, but not that much faster.",
+      "parentUuid": "eb682058_fd64d0f2",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

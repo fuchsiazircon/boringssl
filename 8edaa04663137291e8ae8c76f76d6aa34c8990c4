@@ -194,6 +194,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf46ba2_5765c0b5",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-10-29T23:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "574c74de_0dcc1528",
+      "revId": "8edaa04663137291e8ae8c76f76d6aa34c8990c4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad8ea0f_ac3316c7",
