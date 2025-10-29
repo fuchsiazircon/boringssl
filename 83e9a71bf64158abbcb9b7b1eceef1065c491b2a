@@ -1517,6 +1517,24 @@
       "parentUuid": "bc130faf_fecf2869",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6215476e_002c36d1",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-29T10:22:14Z",
+      "side": 1,
+      "message": "Now all done; added a note about call migration to the bug, not gonna declare success before.",
+      "parentUuid": "bc130faf_fecf2869",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
