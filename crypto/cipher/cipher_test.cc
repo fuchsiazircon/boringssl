@@ -536,60 +536,49 @@ static void TestSizedAPIRangeChecks(const EVP_CIPHER *cipher, Operation op,
       size_t update2_size = update_size - update1_size;
       bssl::Span<const uint8_t> in2 = in.subspan(len_to_split);
       size_t final_size = expected.size() - update1_size - update2_size;
-      std::vector<uint8_t> buf(
-          std::max({update1_size, update2_size, final_size}) + 1);
 
       // Now, finally, the cipher is ready to be abused.
       size_t len;
       if (fail_case == SizedAPIFailCase::kUpdate1 && update1_size > 0) {
-        buf[update1_size - 1] = 17;
+        std::vector<uint8_t> buf(update1_size - 1);
         EXPECT_FALSE(EVP_CipherUpdate_ex(thisctx.get(), buf.data(), &len,
-                                         update1_size - 1, in1.data(),
-                                         in1.size()));
+                                         buf.size(), in1.data(), in1.size()));
         EXPECT_EQ(len, size_t{0});
-        EXPECT_EQ(buf[update1_size - 1], 17);
         continue;
       } else {
-        buf[update1_size] = 17;
+        std::vector<uint8_t> buf(update1_size);
         EXPECT_TRUE(EVP_CipherUpdate_ex(thisctx.get(), buf.data(), &len,
-                                        update1_size, in1.data(), in1.size()));
+                                        buf.size(), in1.data(), in1.size()));
         EXPECT_EQ(len, update1_size);
-        EXPECT_EQ(Bytes(expected.first(update1_size)),
-                  Bytes(bssl::Span(buf).first(update1_size)));
-        EXPECT_EQ(buf[update1_size], 17);
+        EXPECT_EQ(Bytes(expected.first(update1_size)), Bytes(buf));
       }
       if (fail_case == SizedAPIFailCase::kUpdate2 && update2_size > 0) {
-        buf[update2_size - 1] = 17;
+        std::vector<uint8_t> buf(update2_size - 1);
         EXPECT_FALSE(EVP_CipherUpdate_ex(thisctx.get(), buf.data(), &len,
-                                         update2_size - 1, in2.data(),
-                                         in2.size()));
+                                         buf.size(), in2.data(), in2.size()));
         EXPECT_EQ(len, size_t{0});
-        EXPECT_EQ(buf[update2_size - 1], 17);
         continue;
       } else {
-        buf[update2_size] = 17;
+        std::vector<uint8_t> buf(update2_size);
         EXPECT_TRUE(EVP_CipherUpdate_ex(thisctx.get(), buf.data(), &len,
-                                        update2_size, in2.data(), in2.size()));
+                                        buf.size(), in2.data(), in2.size()));
         EXPECT_EQ(len, update2_size);
         EXPECT_EQ(Bytes(expected.subspan(update1_size, update2_size)),
-                  Bytes(bssl::Span(buf).first(update2_size)));
-        EXPECT_EQ(buf[update2_size], 17);
+                  Bytes(buf));
       }
       if (fail_case == SizedAPIFailCase::kFinal && final_size > 0) {
-        buf[final_size - 1] = 17;
-        EXPECT_FALSE(EVP_CipherFinal_ex2(thisctx.get(), buf.data(), &len,
-                                         final_size - 1));
+        std::vector<uint8_t> buf(final_size - 1);
+        EXPECT_FALSE(
+            EVP_CipherFinal_ex2(thisctx.get(), buf.data(), &len, buf.size()));
         EXPECT_EQ(len, size_t{0});
-        EXPECT_EQ(buf[final_size - 1], 17);
         continue;
       } else {
-        buf[final_size] = 17;
+        std::vector<uint8_t> buf(final_size);
         EXPECT_TRUE(
-            EVP_CipherFinal_ex2(thisctx.get(), buf.data(), &len, final_size));
+            EVP_CipherFinal_ex2(thisctx.get(), buf.data(), &len, buf.size()));
         EXPECT_EQ(len, final_size);
         EXPECT_EQ(Bytes(expected.subspan(update1_size + update2_size)),
-                  Bytes(bssl::Span(buf).first(final_size)));
-        EXPECT_EQ(buf[final_size], 17);
+                  Bytes(buf));
       }
       if (encrypt && is_aead) {
         uint8_t rtag[16];
