@@ -1,0 +1,284 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee43cfe_a88ea230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Last round of comments I think! Thanks!",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab83e741_a8f74a8f",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Do we still want the `in !\u003d nullptr` check after the `cipher_final` case below is removed?",
+      "range": {
+        "startLine": 224,
+        "startChar": 24,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7360765b_df5aa23a",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Assuming this whole block is destined to be removed. (Leaving a comment open so we don\u0027t forget.)",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c24951_037ecfab",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "I... think this is impossible because we know that `in_len_sz \u003c INT_MAX` and the block size will not be `SIZE_MAX - INT_MAX`. Think it\u0027s okay to just omit this check. (Also, if it wraps around, `INT_MAX` will become the operative limit.)",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d6f210_aadc904c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f915fcf4_2820e194",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Ditto that this cannot actually overflow.",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6706ca5_9ab6a3a3",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Optional: I do wonder if we should just be passing in `INT_MAX` or just some very loose upper bound like `in_len_sz + ctx-\u003ecipher-\u003eblock_size` in here.\n\nWe\u0027re not *actually* computing the true output size, so we already might overshoot the true bounds of `out`, since the caller might have sized `out` more accurately than this wrapper did. We\u0027re just setting some halfway plausible upper bound.\n\n(Huh. This has some implications for spanifying it because making a span whose size is too big is potentially UB if the span ever internally computes `data() + size()`. I will pretend I didn\u0027t think of this because this is all silly.)",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabe1b58_0fb0cab2",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "I wasn\u0027t quite able to parse this. Is this comment accurate?\n\n\u003e Decryption would end on a block boundary. In this case, although we can decrypt up to the block boundary, we cannot output the final plaintext block yet. It may be the final block, with padding to remove.\n\u003e\n\u003e Instead, output all but the final block\u0027s decryption, then decrypt the final block into `ctx-\u003efinal`, to be processed later.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 12
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da396c67_873417d9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Nit: We like to be a little clever with `\u0026\u0026` sometimes. It\u0027s slightly tighter.\n\n```suggestion\n    if (head \u003e 0 \u0026\u0026\n        !EVP_EncryptUpdate_ex(ctx, out, out_len, max_out_len, in, head)) {\n      return 0;\n    }\n```",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9fb1237_5be8ed43",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "```suggestion\n    assert(block_size \u003d\u003d 1 || ctx-\u003ebuf_len !\u003d 0);\n```",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 5
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17daff62_7e44815d",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "```suggestion\n  if (!ctx-\u003ecipher-\u003eupdate_aad(ctx, in, in_len)) {\n    ctx-\u003epoisoned \u003d 1;\n    return 0;\n  }\n```",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 20
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab77ce65_dbca7f96",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Nit: 80 chars",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f4692e_d147ba4e",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t really tell you when it behaves like `EVP_EncryptUpdateAAD`. Perhaps:\n\n\u003e ...does the same as |EVP_EncryptUpdate_ex|, except that no output size ...\n\u003e\n\u003e Additionally, if |ctx| is an AEAD cipher, e.g. |EVP_aes_128_gcm|, and |out| is NULL, this function instead behaves like |EVP_EncryptUpdateAAD|.\n\nAnd then I guess \"Use |EVP_EncryptUpdate_ex| instead\" should be \"Use |EVP_EncryptUpdate_ex| or |EVP_EncryptUpdateAAD| instead.\"",
+      "range": {
+        "startLine": 443,
+        "startChar": 21,
+        "endLine": 445,
+        "endChar": 32
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf0f674_b8a3d8af",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 24
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

@@ -1250,6 +1250,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c94142_292ce878",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "It\u0027s... not obvious which is more efficient. You avoid the memcpy, but having two separate calls puts a bubble in the CPU pipeline.\n\nMeh.",
+      "parentUuid": "87f8f262_b91320fd",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f9651ae_d382f8f8",
@@ -1363,6 +1381,24 @@
       "side": 1,
       "message": "Did the same std::min thing as for the others, which should suffice.",
       "parentUuid": "667e84f5_d95d02a9",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc146403_5216c779",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T18:22:52Z",
+      "side": 1,
+      "message": "Oh, my comment here was something else. I don\u0027t think `in_len + block_size`, etc., was relevant to this function anyway. It never actually calls `EVP_EncryptUpdate_ex` and friends. It simply calls `cipher_update`, whose API contract is \"I will output `len` bytes\", not this block size business.\n\nThat is, the correct `max_out_len` is:\n```\nsize_t max_out_len \u003d std::min(in_len, size_t{INT_MAX});\n```\n\nAlso we don\u0027t pass `max_out_len` into a function which can do the comparison for free. We only use `max_out_len` to check:\n\n```\nif (max_out_len \u003c in_len) {\n```\n\nSo this is really is just `in_len \u003e INT_MAX`. Also note that the `update_aad` path actually needs this check too. Even though it doesn\u0027t *write* that many bytes, it needs to be able to return that it did so.\n\nSo I think it\u0027s simplest here to just remove `max_out_len` altogether and at the start do something like:\n```\n// This function sometimes returns |in_len| on success, but it cannot\n// express more than |INT_MAX| of output.\nif ((ctx-\u003ecipher-\u003eflags \u0026 EVP_CIPH_FLAG_CUSTOM_CIPHER) \u0026\u0026\n    in_len \u003e INT_MAX) {\n  return -1;\n}\n```",
+      "parentUuid": "ca0870d3_8cb73474",
       "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
