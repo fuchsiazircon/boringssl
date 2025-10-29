@@ -16,6 +16,24 @@
       "message": "Hi BoringSSL team,\n\nI\u0027d like to submit a patch that leverages the implementation_deps capability of cc_library to hide internal headers.\n\nCurrently, internal headers are sometimes exposed more widely than necessary, which leads to two main issues:\n\nIn general scenarios, changes to internal headers can trigger unnecessary downstream recompilations, increasing build propagation.\n\nIn my specific use case, when relying on public headers for Kotlin Native cinterop bindings, the exposure of numerous internal headers requires complex #define configurations to handle them, which ultimately causes binding failures.\n\nBy using implementation_deps, we can restrict internal headers to only be visible within their implementing libraries, rather than propagating them to dependents. This should mitigate the build propagation issue by limiting the scope of internal header changes. Additionally, it will clean up the public header surface, eliminating the need for convoluted #define workarounds in cinterop scenarios and making bindings more reliable.\n\nLet me know if you\u0027d like further details or adjustments to the approach.\nThanks",
       "revId": "9b91ab8a5764a94012f6cd1810126729709f8b82",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e737fe6_48ff95de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-29T15:22:31Z",
+      "side": 1,
+      "message": "Thanks! I hadn\u0027t seen `implementation_deps` before. Can you say a bit more about what this does (not a Bazel expert). I thought the Bazel include checker already prevented you from including headers that are part of transitive packages. Is this about keeping them out of the Bazel sandbox too? Why does this result in `#define`s? Is the issue that Kotlin Native naively tries to bind every header in the dependency tree, or something else?",
+      "parentUuid": "e89a2c28_162f99e6",
+      "revId": "9b91ab8a5764a94012f6cd1810126729709f8b82",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
