@@ -238,6 +238,24 @@
       "parentUuid": "494353cf_57d5648a",
       "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d838e678_530aea91",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T20:53:34Z",
+      "side": 1,
+      "message": "That\u0027s fair, EncryptUpdate/DecryptUpdate have different bounds. But it also is less crucial with the new fields, and if you mismatch them, it\u0027s not like it really works.\n\nBut CipherUpdateAAD is the same operation in both cases, so I think having one function is more straightforward.",
+      "parentUuid": "a3019720_75646cb6",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
