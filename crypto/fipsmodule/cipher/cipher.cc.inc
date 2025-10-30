@@ -415,6 +415,10 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
   }
+  // If the first call to |cipher| succeeds and the second fails, |ctx| may be
+  // left in an indeterminate state. We set a poison flag on failure to ensure
+  // callers do not continue to use the object in that case.
+  ctx->poisoned = 1;
 
   // Ciphers that use blocks may write up to |block_size| extra bytes. Ensure
   // the output does not overflow |*out_len|.
@@ -426,14 +430,19 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
   }
 
   if (in_span.empty()) {
+    ctx->poisoned = 0;
     return 1;
   }
 
   bssl::Span<uint8_t> out_span(out, max_out_len);
   if (ctx->flags & EVP_CIPH_NO_PADDING) {
     // Use the shared block handling logic from encryption.
-    return EVP_EncryptUpdate_ex(ctx, out_span.data(), out_len, out_span.size(),
-                                in_span.data(), in_span.size());
+    ctx->poisoned = 0;  // Re-poisoning in EVP_EncryptUpdate_ex!
+    if (!EVP_EncryptUpdate_ex(ctx, out_span.data(), out_len, out_span.size(),
+                              in_span.data(), in_span.size())) {
+      return 0;
+    }
+    return 1;
   }
 
   assert(block_size <= sizeof(ctx->final));
@@ -490,6 +499,7 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
   }
 
   *out_len = max_out_len - out_span.size();
+  ctx->poisoned = 0;
   return 1;
 }
 
@@ -514,6 +524,7 @@ int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
     OPENSSL_PUT_ERROR(CIPHER, ERR_R_SHOULD_NOT_HAVE_BEEN_CALLED);
     return 0;
   }
+  ctx->poisoned = 1;
 
   size_t block_size = ctx->cipher->block_size;
   assert(block_size <= sizeof(ctx->buf));
@@ -523,6 +534,7 @@ int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
         return 0;
       }
     }
+    ctx->poisoned = 0;
     EVP_Cipher_verify_service_indicator(ctx);
     return 1;
   }
@@ -533,6 +545,7 @@ int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
       OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_DATA_NOT_MULTIPLE_OF_BLOCK_LENGTH);
       return 0;
     }
+    ctx->poisoned = 0;
     EVP_Cipher_verify_service_indicator(ctx);
     return 1;
   }
@@ -568,6 +581,7 @@ int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
   out_span = out_span.subspan(payload);
 
   *out_len = max_out_len - out_span.size();
+  ctx->poisoned = 0;
   EVP_Cipher_verify_service_indicator(ctx);
   return 1;
 }
