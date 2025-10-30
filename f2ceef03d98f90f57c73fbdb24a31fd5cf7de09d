@@ -776,6 +776,24 @@
       "parentUuid": "eb682058_fd64d0f2",
       "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f36bcc_f68932fe",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T21:36:05Z",
+      "side": 1,
+      "message": "Huh. I guess it takes over a second because it\u0027s an unoptimized build. An optimized build does pretty well. I can get it about 20% faster by fixing my implementation, but meh.\n\nI might upload that after this lands. It\u0027s a little shorter and avoids filling things in in a somewhat arbitrary order lazily. *shrug*",
+      "parentUuid": "e560d2c9_29664217",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
