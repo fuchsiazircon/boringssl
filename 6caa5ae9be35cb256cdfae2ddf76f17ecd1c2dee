@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06374fc_d76733d9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T21:51:50Z",
+      "side": 1,
+      "message": "Now that it\u0027s spans, this is probably a little cleaner written as:\n\n```suggestion\n  size_t whole_blocks \u003d in_span.size() - block_remainder(ctx, in_span.size());\n  if (whole_blocks \u003e 0) {\n    if (out_span.size() \u003c whole_blocks) {\n      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);\n      return 0;\n    }\n    if (!ctx-\u003ecipher-\u003ecipher_update(ctx, out_span.data(), in_span.data(),\n                                    whole_blocks)) {\n      return 0;\n    }\n    in_span \u003d in_span.subspan(whole_blocks);\n    out_span \u003d out_span.subspan(whole_blocks);\n  }\n\n  assert(in_span.size() \u003c block_size);\n  OPENSSL_memcpy(ctx-\u003ebuf, in_span.data(), in_span.size());\n  ctx-\u003ebuf_len \u003d in_span.size();\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 27
+      },
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f79830_6e45b610",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T21:51:50Z",
+      "side": 1,
+      "message": "Unconvinced the spans are doing anything here. :-P\n\n(Maybe if `cipher_update` were spanny.)",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 43
+      },
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7522ba37_4874544e",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T21:51:50Z",
+      "side": 1,
+      "message": "Also unconvinced the spans are doing anything here. (Though if we had a span version of memcpy...)",
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
