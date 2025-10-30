@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5f77b9_df76966e",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T07:44:14Z",
+      "side": 1,
+      "message": "Oops, yes, applied.",
+      "parentUuid": "d5d1ffbe_ebb1a405",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fa67db_40aa8c8e",
