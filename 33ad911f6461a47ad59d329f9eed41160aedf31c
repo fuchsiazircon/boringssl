@@ -16,6 +16,24 @@
       "message": "To debug the CQ failure:\n\nbazel test --test_output\u003dall --test_arg\u003d--gtest_filter\u003d\u0027All/PerAEADTest.TestVectorScatterGather/DES_EDE3_CBC_SHA1_TLS\u0027 :crypto_test\n\nOnly fails on the cloudtop, not on the macbook.",
       "revId": "33ad911f6461a47ad59d329f9eed41160aedf31c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a48b37_802b513e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T13:51:12Z",
+      "side": 1,
+      "message": "Found it:\n\n```\n  // Encrypt the input.\n  int len;\n  if (!EVP_EncryptUpdate(\u0026tls_ctx-\u003ecipher_ctx, out, \u0026len, in, (int)in_len)) {\n    return 0;\n  }\n```\n\nWhen `in` is an empty buffer and `out` is `NULL`, this hit the AEAD path. Fixed.",
+      "parentUuid": "316e0a2c_07b3582b",
+      "revId": "33ad911f6461a47ad59d329f9eed41160aedf31c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
