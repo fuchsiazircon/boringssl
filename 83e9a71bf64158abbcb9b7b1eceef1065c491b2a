@@ -1403,6 +1403,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f505d4_7b003c23",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 50
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Right, given we\u0027re intentionally breaking EVP_Cipher() for \"custom ciphers with non-1 block size\", we can indeed remove that.",
+      "parentUuid": "fc146403_5216c779",
+      "revId": "83e9a71bf64158abbcb9b7b1eceef1065c491b2a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ed19bf_b4641638",

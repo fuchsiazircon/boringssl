@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ae60e28_dd163c90",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 61
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12cb9583_3c6d9a45",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe21b9a5_56272e8a",
         "filename": "crypto/cipher/cipher_test.cc",
         "patchSetId": 61
@@ -52,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f739cc8f_54792642",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 61
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bf00c8e_32b0420c",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1b0ddaa_ea4d15c2",
@@ -69,6 +105,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed4af28_b9937ad5",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 61
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done (just was in the wrong change).",
+      "parentUuid": "f1b0ddaa_ea4d15c2",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc33e7b0_205671aa",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "Nit: stray change",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0772415d_1c850344",
+        "filename": "crypto/cipher/cipher_test.cc",
+        "patchSetId": 61
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc33e7b0_205671aa",
       "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -109,6 +181,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0cfc73_d60f7ceb",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Right. I forgot that the padding block has payload too.\n\nUpdated to the correct expression.",
+      "parentUuid": "ed2fa644_2e595c41",
+      "range": {
+        "startLine": 143,
+        "startChar": 37,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494353cf_57d5648a",
@@ -122,6 +218,24 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "I don\u0027t think we need both `EVP_EncryptUpdateAAD` and `EVP_DecryptUpdateAAD`. Just `EVP_CipherUpdateAAD` is plenty.\n\n(In an alternate universe, we probably wouldn\u0027t have had separate encrypt/decrypt update/final functions and just made a single `EVP_CipherUpdate` function, but meh.)",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3019720_75646cb6",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Hm... OK... I actually thought the exact opposite, that EVP_Cipher* is the bad legacy thing and that EVP_Encrypt* and EVP_Decrypt* is what one should use (and be it just for code readability). Which is why I added this.\n\nSo, I can remove the E/D variants, but if so, shouldn\u0027t we then mark the separate E/D API deprecated?\n\nIn fact, I\u0027d personally prefer if the EVP_Cipher* variants be deprecated eventually, as for formal verification (also regarding buffer sizes) it\u0027s crucial to know which one is calling. I know we\u0027re quite far from being able to formally verify the buffer sizes - but we want to get there. And even in the status quo, when using -fIPO, it\u0027s _more likely_ the compiler will optimize out range checks of EVP_EncryptUpdate than of EVP_CipherUpdate, given it\u0027s a lot more likely to get inlined.",
+      "parentUuid": "494353cf_57d5648a",
       "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }

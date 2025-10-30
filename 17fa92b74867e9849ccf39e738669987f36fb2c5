@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc5436f_3f710731",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Now that https://critique.corp.google.com/cl/824923411 is submitted, I removed this. Let it just crash if someone passes nullptr with non-zero size; passing nullptr with a zero size is likely a NOP now, which is fine.",
+      "parentUuid": "ab83e741_a8f74a8f",
+      "range": {
+        "startLine": 224,
+        "startChar": 24,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7360765b_df5aa23a",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "Assuming this whole block is destined to be removed. (Leaving a comment open so we don\u0027t forget.)",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67da3f19_a6cbd9c2",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Block removed now, given the existing user of this is gone.",
+      "parentUuid": "7360765b_df5aa23a",
       "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -75,6 +117,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8847a4_77308be0",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Yeah, it is. Replaced check by comment as that\u0027s what you prefer.",
+      "parentUuid": "72c24951_037ecfab",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24d6f210_aadc904c",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa714e3_61f8d627",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d6f210_aadc904c",
       "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -109,6 +187,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42774dcb_122eb06c",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f915fcf4_2820e194",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6706ca5_9ab6a3a3",
@@ -126,6 +222,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fe61c5_6b1828b9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Yeah; actually good point. Can\u0027t really have a boundary-crossing span, or we have to suddenly be _very_ careful about ever using its end() method.",
+      "parentUuid": "f6706ca5_9ab6a3a3",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dabe1b58_0fb0cab2",
@@ -139,6 +253,30 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "I wasn\u0027t quite able to parse this. Is this comment accurate?\n\n\u003e Decryption would end on a block boundary. In this case, although we can decrypt up to the block boundary, we cannot output the final plaintext block yet. It may be the final block, with padding to remove.\n\u003e\n\u003e Instead, output all but the final block\u0027s decryption, then decrypt the final block into `ctx-\u003efinal`, to be processed later.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 12
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca59d2ff_2f88d4b0",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done. Left the NOTE as it explains the split point. I could just as well use head \u003d in_span.size() - 1 - it\u0027d just hit more buffer management internally.",
+      "parentUuid": "dabe1b58_0fb0cab2",
       "range": {
         "startLine": 481,
         "startChar": 0,
@@ -172,6 +310,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d9ef36_f37ae7ce",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done; can even remove the head \u003e 0 check entirely, as the function is safe for zero-length spans now.",
+      "parentUuid": "da396c67_873417d9",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 5
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9fb1237_5be8ed43",
@@ -185,6 +347,30 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "```suggestion\n    assert(block_size \u003d\u003d 1 || ctx-\u003ebuf_len !\u003d 0);\n```",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 5
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bea3acc_38f717b2",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fb1237_5be8ed43",
       "range": {
         "startLine": 506,
         "startChar": 0,
@@ -218,6 +404,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a05e373_32b5abad",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "I agree this is more concise, but I want the poisoning logic to look the same in all cases, even here (and want to later add the poisoning to the decrypt path too).\n\nI did add newlines though to make this clearer.",
+      "parentUuid": "17daff62_7e44815d",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 20
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab77ce65_dbca7f96",
@@ -231,6 +441,24 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "Nit: 80 chars",
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbc7653_d884828a",
+        "filename": "crypto/fipsmodule/cipher/e_aes.cc.inc",
+        "patchSetId": 62
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab77ce65_dbca7f96",
       "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -258,6 +486,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48871ab1_93012c36",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f4692e_d147ba4e",
+      "range": {
+        "startLine": 443,
+        "startChar": 21,
+        "endLine": 445,
+        "endChar": 32
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf0f674_b8a3d8af",
@@ -271,6 +523,30 @@
       "writtenOn": "2025-10-29T18:22:52Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 454,
+        "startChar": 4,
+        "endLine": 454,
+        "endChar": 24
+      },
+      "revId": "17fa92b74867e9849ccf39e738669987f36fb2c5",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37704b2a_56ab8b23",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 62
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf0f674_b8a3d8af",
       "range": {
         "startLine": 454,
         "startChar": 4,
