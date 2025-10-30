@@ -97,7 +97,7 @@ FileTest::ReadResult FileTest::ReadNext() {
 
   ClearTest();
 
-  static const size_t kBufLen = 8192 * 4;
+  static const size_t kBufLen = 8192 * 14;
   auto buf = std::make_unique<char[]>(kBufLen);
 
   bool in_instruction_block = false;
