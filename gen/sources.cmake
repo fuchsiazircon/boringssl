@@ -936,10 +936,13 @@ set(
   crypto/rsa/test/rsa8193.pem
   crypto/rsa/test/rsa8193pub.pem
   crypto/siphash/siphash_tests.txt
-  crypto/slhdsa/slhdsa_keygen.txt
   crypto/slhdsa/slhdsa_prehash.txt
-  crypto/slhdsa/slhdsa_siggen.txt
-  crypto/slhdsa/slhdsa_sigver.txt
+  crypto/slhdsa/slhdsa_sha2_128s_keygen.txt
+  crypto/slhdsa/slhdsa_sha2_128s_siggen.txt
+  crypto/slhdsa/slhdsa_sha2_128s_sigver.txt
+  crypto/slhdsa/slhdsa_shake_256f_keygen.txt
+  crypto/slhdsa/slhdsa_shake_256f_siggen.txt
+  crypto/slhdsa/slhdsa_shake_256f_sigver.txt
   crypto/x509/test/basic_constraints_ca.pem
   crypto/x509/test/basic_constraints_ca_pathlen_0.pem
   crypto/x509/test/basic_constraints_ca_pathlen_1.pem
@@ -1265,6 +1268,7 @@ set(
   pki/general_names.cc
   pki/input.cc
   pki/ip_util.cc
+  pki/merkle_tree.cc
   pki/name_constraints.cc
   pki/ocsp.cc
   pki/parse_certificate.cc
@@ -1315,6 +1319,7 @@ set(
   pki/general_names.h
   pki/input.h
   pki/ip_util.h
+  pki/merkle_tree.h
   pki/mock_signature_verify_cache.h
   pki/name_constraints.h
   pki/nist_pkits_unittest.h
@@ -1354,6 +1359,7 @@ set(
   pki/general_names_unittest.cc
   pki/input_unittest.cc
   pki/ip_util_unittest.cc
+  pki/merkle_tree_unittest.cc
   pki/mock_signature_verify_cache.cc
   pki/name_constraints_unittest.cc
   pki/nist_pkits_unittest.cc
