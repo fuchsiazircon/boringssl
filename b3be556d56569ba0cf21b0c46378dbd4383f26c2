@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da52f323_0b9be30f",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "This will end up doing an actual variable-size division, because the compiler can\u0027t tell that `block_size` is a power-of-two.\n\nI dunno, it really seems easier to just write `buffer.len() + block_size` and not think about it very hard. 😊\n\nThe really silly thing is this code *does* statically know the cipher. This is in an `impl\u003cC: EvpCipherType\u003e`. But `C` doesn\u0027t have enough information in the cipher to size things correctly. (We could fix that though...)\n\nBut really we can just add and not think about this very hard.",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbccb95_e4fa9cfb",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "```suggestion\n        // Allocate an output vec that is large enough for the result.\n```\n\nOr maybe just delete it? I don\u0027t know if this comment is pulling its weight, now that we don\u0027t have to be so concerned about the size.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4107d3d_fe9e5824",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "```suggestion\n            // Safety: the input and output buffer bounds are passed into `EVP_EncryptUpdate_ex`.\n```",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbbc943_caea6843",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "```suggestion\n            // Safety: the output buffer bounds are passed into `EVP_EncryptFinal_ex2`.\n```",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c204e06_5cde3918",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "```suggestion\n        // Allocate an output vec that is large enough for the result.\n        let mut output_vec \u003d vec![0_u8; in_buffer.len()];\n```",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 54
+      },
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

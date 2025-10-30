@@ -746,6 +746,24 @@
       "parentUuid": "6945d30d_3ffb224f",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81744939_abc7b68c",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-10-30T22:20:13Z",
+      "side": 1,
+      "message": "It\u0027s only built in the FIPS builds. I usually hit \"Commit-Queue +1\" when uploading CLs or adding reviewers, which will test it on more configurations.",
+      "parentUuid": "b08405a9_54876713",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
