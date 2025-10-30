@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114bd6ce_d0efafd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1322008_6bf0a234",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d1ffbe_ebb1a405",
@@ -70,6 +88,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4965343a_c46b7974",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01fa67db_40aa8c8e",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef16e780_75348301",
@@ -83,6 +119,30 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Now unnecessary cast.",
+      "range": {
+        "startLine": 203,
+        "startChar": 35,
+        "endLine": 203,
+        "endChar": 40
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e928c2_e7e96cb1",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t notice. Would be nice if the compiler noticed... :)",
+      "parentUuid": "ef16e780_75348301",
       "range": {
         "startLine": 203,
         "startChar": 35,
@@ -116,6 +176,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c2de6d_a0a060c5",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e7bc33_ce486ac6",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 35
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f58f5d04_f83d1018",
@@ -129,6 +213,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Unnecessary now",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fadf6e_206f6d3c",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58f5d04_f83d1018",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -173,6 +275,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0221ddf9_0efa1943",
+        "filename": "crypto/cipher/e_tls.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454178d8_34dee89a",
+      "range": {
+        "startLine": 298,
+        "startChar": 27,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54e4eedc_d8b4ab7f",
@@ -186,6 +312,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "In the other one, you don\u0027t check against `LONG_MAX`. I think it\u0027s OK to omit the check because `PEM_do_header` cannot possibly make the buffer larger than it was on input. (It has no opportunity to because it isn\u0027t able to reallocate the buffer.)",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f855f0bb_2b78dc45",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Indeed, thanks.",
+      "parentUuid": "54e4eedc_d8b4ab7f",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -224,6 +368,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1151ce7a_1fb70bc4",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b8b7be_dc3da99a",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "837dbda5_59c88265",
@@ -237,6 +399,30 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Also remove this cast.",
+      "range": {
+        "startLine": 363,
+        "startChar": 61,
+        "endLine": 363,
+        "endChar": 66
+      },
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37223d7e_b780e583",
+        "filename": "crypto/pkcs8/pkcs8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837dbda5_59c88265",
       "range": {
         "startLine": 363,
         "startChar": 61,
@@ -396,6 +582,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Pretty sure this does not compile. `size_t`. :-P",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08405a9_54876713",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T08:35:19Z",
+      "side": 1,
+      "message": "Damn. Given the build worked for me... probably this file isn\u0027t always included?",
+      "parentUuid": "6945d30d_3ffb224f",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
