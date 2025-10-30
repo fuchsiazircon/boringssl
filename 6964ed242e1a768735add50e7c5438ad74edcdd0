@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675f1723_291e0895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-10-30T14:03:50Z",
+      "side": 1,
+      "message": "This can still be viewed as draft. Let\u0027s vibe check it.",
+      "revId": "6964ed242e1a768735add50e7c5438ad74edcdd0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
