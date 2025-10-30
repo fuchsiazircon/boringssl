@@ -450,6 +450,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfde8b2_5477cefd",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5b69cd_87b722a2",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33549ca9_bce77401",
@@ -463,6 +481,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "// Safety: The input and output buffer bounds are passed into `EVP_EncryptUpdate_ex`",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c6a6a9_e860f619",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33549ca9_bce77401",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -484,6 +520,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1663db06_a8bc839d",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "In fact, to make it consistent with the comment, I just round up buffer.len()+1 to whole blocks, and use one bound for both operations.",
+      "parentUuid": "52063f5a_34714023",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0b8919_9527aa62",
@@ -497,6 +551,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Ditto about just inlining these two variables, now that we don\u0027t need to deal with `int`.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e237e4_6d4c152e",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0b8919_9527aa62",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -518,6 +590,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b74877b_c47f7f1a",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e27fba_f1ef4b6f",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48fdef80_84523af6",
@@ -531,6 +621,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Similarly, this is way more size than we need. I think we don\u0027t need `block_size` at all and can simply use `in_buffer.len()` and move on.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d2d54b_783457da",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Indeed. If there\u0027s padding, it could be reduced by _one_, but that doesn\u0027t seem worth the effort of checking the padding flag.",
+      "parentUuid": "48fdef80_84523af6",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -552,6 +660,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f3910f_64c62937",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bef8c02_5d1c7f8e",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7306ca39_07a3ec8c",
@@ -565,6 +691,24 @@
       "writtenOn": "2025-10-29T18:45:12Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd94754_2df75837",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-30T09:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7306ca39_07a3ec8c",
       "revId": "2e36323270bbf500ad4811e3bf44e1f7e611bf89",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
