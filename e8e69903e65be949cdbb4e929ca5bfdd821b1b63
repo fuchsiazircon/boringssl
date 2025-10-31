@@ -256,6 +256,24 @@
       "parentUuid": "a3019720_75646cb6",
       "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ea50b5_dbfae44a",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:59:59Z",
+      "side": 1,
+      "message": "Done it (under slight protest). At least the UpdateAAD operations take place _before_ the EncryptUpdate/EncryptFinal loop, so it\u0027s kinda out of the way and could be seen more as cipher initialization than data processing.",
+      "parentUuid": "d838e678_530aea91",
+      "revId": "e8e69903e65be949cdbb4e929ca5bfdd821b1b63",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

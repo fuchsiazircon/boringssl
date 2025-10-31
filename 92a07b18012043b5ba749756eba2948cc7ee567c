@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef695f3_ae245484",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 66
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:59:59Z",
+      "side": 1,
+      "message": "Good, done.",
+      "parentUuid": "bc338816_64991ecd",
+      "revId": "92a07b18012043b5ba749756eba2948cc7ee567c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989d5bcf_aa32d8c2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-30T21:42:40Z",
       "side": 1,
       "message": "This one is a bit more subtle. Similar to the comment above, it is still true that we don\u0027t care about overflowing `*out_len`. `max_out_len` is actually the limiting factor. So the comment isn\u0027t right.\n\nHowever, we *do* add `ctx-\u003ebuf_len + in_len` and that *might* overflow. Except:\n1. It can\u0027t overflow because of the `PTRDIFF_MAX` rule.\n2. Even if it did overflow, it wouldn\u0027t matter! `block_remainer` only cares about the answer modulo `block_size`, so the overflow is still what we want.\n\nSo... I think we can just delete this check too. 😊",
+      "revId": "92a07b18012043b5ba749756eba2948cc7ee567c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3773e9_b7fee696",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 66
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989d5bcf_aa32d8c2",
       "revId": "92a07b18012043b5ba749756eba2948cc7ee567c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
