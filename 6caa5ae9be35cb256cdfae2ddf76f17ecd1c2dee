@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04dd84a_14ced762",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:44:23Z",
+      "side": 1,
+      "message": "Thanks! Also, that makes this another OPENSSL_memcpy that could later become std::ranges::copy.",
+      "parentUuid": "f06374fc_d76733d9",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 27
+      },
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f79830_6e45b610",
@@ -47,6 +71,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0164afd0_56435a6e",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:44:23Z",
+      "side": 1,
+      "message": "All they do is abort() if for some reason the logic regarding block size were broken here. Which indeed statically can\u0027t happen.\n\nI\u0027d still like to keep it this way as a convention, and to facilitate future changes.",
+      "parentUuid": "a0f79830_6e45b610",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 43
+      },
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7522ba37_4874544e",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-10-30T21:51:50Z",
       "side": 1,
       "message": "Also unconvinced the spans are doing anything here. (Though if we had a span version of memcpy...)",
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6b6240_013d49c6",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:44:23Z",
+      "side": 1,
+      "message": "All they do is abort() if for some reason the logic regarding block size were broken here. Which indeed statically can\u0027t happen.\n\nI\u0027d still like to keep it this way as a convention, and to facilitate future changes.\n\nRegarding a spanny memcpy - I do think we want one. C++20 gives us std::ranges::copy, which should support spans as is and will be the right thing to use here. If you want, I can add an equivalent to this particular use case of std::ranges::copy to BoringSSL right now, so we can already use it and change it to std::ranges::copy later. WDYT?",
+      "parentUuid": "7522ba37_4874544e",
       "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
