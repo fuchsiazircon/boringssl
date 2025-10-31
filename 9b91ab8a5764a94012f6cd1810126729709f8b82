@@ -34,6 +34,24 @@
       "parentUuid": "e89a2c28_162f99e6",
       "revId": "9b91ab8a5764a94012f6cd1810126729709f8b82",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631c87d2_6c8880b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4442873
+      },
+      "writtenOn": "2025-10-31T06:02:21Z",
+      "side": 1,
+      "message": "\u003e implementation_deps\n\nThe role of implementation_deps is to break the transitive dependency between modules. For example, in the dependency chain A-\u003eB-\u003eC, if they depend via implementation_deps, then during compilation time, A will no longer have access to any of C’s header files. However, during linking time, A, B, and C will still be linked together. If you are familiar with Gradle, its semantics are exactly equivalent to bazel.deps \u003d gradle.api and bazel.implementation_deps \u003d gradle.implementation.\n\n\u003e Bazel Include Checker\n\nAlthough it can prevent the transitivity of transitive headers, its working logic is to define the scope of dependent headers via .d files — this is a form of post-processing. In contrast, implementation_deps is a form of pre-processing, which enables more thorough isolation based on this difference.\n\nRules for other languages (e.g., kotlin-native) do not have a corresponding mechanism. Since this mechanism is implemented within Bazel, we need implementation_deps to break transitive dependencies.\n\n\u003e Is this about keeping them out of the Bazel sandbox too? \n\nSure.\n\n\u003e Why does this result in issues with #defines? Is the problem that Kotlin Native naively attempts to bind every header file in the dependency tree, or is there another reason?\n\nFor Kotlin-Native’s cinterop tool(https://kotlinlang.org/docs/native-definition-file.html), many internal headers (such as those in boringssl) depend on compiler-predefined #defines — for example, ARM-related flags. To fully restore the corresponding bindings, we need to refer to internal code and manually define these #defines in the cinterop parameters(https://kotlinlang.org/docs/native-definition-file.html#pass-compiler-and-linker-options). However, such bindings serve no purpose; we only need to, and should only, bind public headers.",
+      "parentUuid": "0e737fe6_48ff95de",
+      "revId": "9b91ab8a5764a94012f6cd1810126729709f8b82",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
