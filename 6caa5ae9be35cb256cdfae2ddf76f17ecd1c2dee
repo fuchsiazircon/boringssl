@@ -146,6 +146,24 @@
       "parentUuid": "ed6b6240_013d49c6",
       "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadecfde_73e2f581",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T08:32:37Z",
+      "side": 1,
+      "message": "Added a CopySpan function for now that is exactly std::ranges::copy but for spans.\n\nAlthough I\u0027d be quite tempted to have it return the \"remaining\" output subspan (which std::ranges::copy does not)...",
+      "parentUuid": "73d83f15_15187d9f",
+      "revId": "6caa5ae9be35cb256cdfae2ddf76f17ecd1c2dee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
