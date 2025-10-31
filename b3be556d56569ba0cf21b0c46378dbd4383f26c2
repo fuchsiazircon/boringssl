@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25831189_91e34c15",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da52f323_0b9be30f",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbccb95_e4fa9cfb",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-30T22:20:13Z",
       "side": 1,
       "message": "```suggestion\n        // Allocate an output vec that is large enough for the result.\n```\n\nOr maybe just delete it? I don\u0027t know if this comment is pulling its weight, now that we don\u0027t have to be so concerned about the size.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa60420a_cb643e78",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbccb95_e4fa9cfb",
       "range": {
         "startLine": 225,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba18bab_24a6d041",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4107d3d_fe9e5824",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbbc943_caea6843",
@@ -75,6 +135,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0bba4c_3846229a",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbbc943_caea6843",
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c204e06_5cde3918",
@@ -88,6 +166,30 @@
       "writtenOn": "2025-10-30T22:20:13Z",
       "side": 1,
       "message": "```suggestion\n        // Allocate an output vec that is large enough for the result.\n        let mut output_vec \u003d vec![0_u8; in_buffer.len()];\n```",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 54
+      },
+      "revId": "b3be556d56569ba0cf21b0c46378dbd4383f26c2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c44789_c8ffb4f7",
+        "filename": "rust/bssl-crypto/src/cipher/mod.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-10-31T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c204e06_5cde3918",
       "range": {
         "startLine": 283,
         "startChar": 0,
