@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014f11b7_3d011dd5",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "I don\u0027t understand that template code, but I copy/pasted it and it works. I filed a bug and added a TODO for it.",
+      "parentUuid": "7526934e_f27a63b5",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 56
+      },
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6c7cd8_c267eed9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-30T21:36:05Z",
       "side": 1,
       "message": "Based on https://en.cppreference.com/w/cpp/container/span/deduction_guides.html\n\n```suggestion\ntemplate \u003ctypename T, size_t size\u003e\nSpan(T (\u0026array)[size]) -\u003e Span\u003cT, size\u003e;\ntemplate \u003ctypename T, size_t size\u003e\nSpan(std::array\u003cT, size\u003e \u0026array) -\u003e Span\u003cT, size\u003e;\ntemplate \u003ctypename T, size_t size\u003e\nSpan(const std::array\u003cT, size\u003e \u0026array) -\u003e Span\u003cconst T, size\u003e;\n```\n\nThis\u0027ll get CTAD to work right, so `MakeConstSpan(foo)` can just be `Span(foo)`. (But also we don\u0027t even need that here.)",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 40
+      },
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e85046_227a9dc3",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "After copy/pasting your suggested edit above and removing my added MakeConstSpan, everything works, so I don\u0027t think anything new is added here? (But again, this is past my C++ knowledge.)",
+      "parentUuid": "cc6c7cd8_c267eed9",
       "range": {
         "startLine": 317,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377fea1c_ea661037",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f98f5163_c297ab2c",
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf7d3110_197635f6",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-10-30T21:36:05Z",
       "side": 1,
       "message": "After the changes in span.h, I don\u0027t think you need any of these MakeConstSpans.",
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c31d82e_898391dd",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7d3110_197635f6",
       "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -98,6 +182,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba19e419_793786a1",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518103b9_7a47a7d7",
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6560431e_f3a164cb",
@@ -115,6 +217,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74afa8a_ec3ef215",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6560431e_f3a164cb",
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed724059_9d73c62d",
@@ -128,6 +248,24 @@
       "writtenOn": "2025-10-30T21:36:05Z",
       "side": 1,
       "message": "(Also can remove this anonymous namespace if the whole thing is wrapped.)",
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6534e630_b27b61a0",
+        "filename": "pki/merkle_tree_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed724059_9d73c62d",
       "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
