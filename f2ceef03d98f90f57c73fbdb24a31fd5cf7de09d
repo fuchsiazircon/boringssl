@@ -264,6 +264,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a0e1fa_7939486d",
+        "filename": "pki/merkle_tree.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-03T15:53:45Z",
+      "side": 1,
+      "message": "(Resolving)",
+      "parentUuid": "92bddb61_4f160b59",
+      "revId": "f2ceef03d98f90f57c73fbdb24a31fd5cf7de09d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eb69ef9_fab71fdd",

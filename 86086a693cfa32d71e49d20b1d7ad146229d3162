@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8ea129_deec780b",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-03T15:53:45Z",
+      "side": 1,
+      "message": "Hehehe. Happy to babble about it if you like. Mostly I adapted from the spec. 😊",
+      "parentUuid": "014f11b7_3d011dd5",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 56
+      },
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6c7cd8_c267eed9",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "After copy/pasting your suggested edit above and removing my added MakeConstSpan, everything works, so I don\u0027t think anything new is added here? (But again, this is past my C++ knowledge.)",
       "parentUuid": "cc6c7cd8_c267eed9",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 40
+      },
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3233d559_74e2293c",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-03T15:53:45Z",
+      "side": 1,
+      "message": "This is useful so that you can write `Span(foo)` instead of `Span\u003cWhatever\u003e(foo)` in cases where you need that. But yeah it\u0027s not needed here because we can get the implicit conversion to work. There are other goofier cases where you end up needing to say `Span(foo)` because C++ can\u0027t figure it out.\n\nIf you feel curious, the thing to look up is \"CTAD\" and \"deduction guide\".",
+      "parentUuid": "72e85046_227a9dc3",
       "range": {
         "startLine": 317,
         "startChar": 0,
