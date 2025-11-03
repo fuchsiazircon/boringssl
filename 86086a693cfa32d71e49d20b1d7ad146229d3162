@@ -143,6 +143,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8580a4f_ad095247",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-03T16:13:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3233d559_74e2293c",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 40
+      },
+      "revId": "86086a693cfa32d71e49d20b1d7ad146229d3162",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f98f5163_c297ab2c",
