@@ -303,7 +303,7 @@ struct x509_store_st {
   X509_VERIFY_PARAM *param;
 
   // Callbacks for various operations
-  X509_STORE_CTX_verify_cb verify_cb;       // error callback
+  X509_STORE_CTX_verify_cb verify_cb;  // error callback
 
   CRYPTO_refcount_t references;
 } /* X509_STORE */;
@@ -311,7 +311,7 @@ struct x509_store_st {
 // This is the functions plus an instance of the local variables.
 struct x509_lookup_st {
   const X509_LOOKUP_METHOD *method;  // the functions
-  void *method_data;           // method data
+  void *method_data;                 // method data
 
   X509_STORE *store_ctx;  // who owns us
 } /* X509_LOOKUP */;
@@ -334,7 +334,7 @@ struct x509_store_ctx_st {
   STACK_OF(X509) *trusted_stack;
 
   // Callbacks for various operations
-  X509_STORE_CTX_verify_cb verify_cb;       // error callback
+  X509_STORE_CTX_verify_cb verify_cb;  // error callback
 
   // The following is built up
   int last_untrusted;     // index of last untrusted cert
@@ -415,7 +415,8 @@ int x509_sign_to_bit_string(EVP_MD_CTX *ctx, ASN1_BIT_STRING *out,
 // chain, it sets |*out_current_cert| to NULL.
 int X509_policy_check(const STACK_OF(X509) *certs,
                       const STACK_OF(ASN1_OBJECT) *user_policies,
-                      unsigned long flags, X509 **out_current_cert);
+                      unsigned long flags, X509 **out_current_cert,
+                      size_t *out_error_depth);
 
 // x509_check_issued_with_callback calls |X509_check_issued|, but allows the
 // verify callback to override the result. It returns one on success and zero on

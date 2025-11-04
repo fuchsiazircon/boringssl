@@ -12,15 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <openssl/x509.h>
 
 #include <assert.h>
 
 #include <openssl/mem.h>
 #include <openssl/obj.h>
 #include <openssl/stack.h>
+#include <openssl/x509.h>
 
-#include "../internal.h"
 #include "internal.h"
 
 
@@ -661,13 +660,15 @@ static int asn1_object_cmp(const ASN1_OBJECT *const *a,
 
 int X509_policy_check(const STACK_OF(X509) *certs,
                       const STACK_OF(ASN1_OBJECT) *user_policies,
-                      unsigned long flags, X509 **out_current_cert) {
+                      unsigned long flags, X509 **out_current_cert,
+                      size_t *out_error_depth) {
   *out_current_cert = nullptr;
+  *out_error_depth = 0;
   int ret = X509_V_ERR_OUT_OF_MEM;
   X509_POLICY_LEVEL *level = nullptr;
   STACK_OF(X509_POLICY_LEVEL) *levels = nullptr;
   STACK_OF(ASN1_OBJECT) *user_policies_sorted = nullptr;
-  size_t num_certs = sk_X509_num(certs);
+  const size_t num_certs = sk_X509_num(certs);
 
   // Skip policy checking if the chain is just the trust anchor.
   if (num_certs <= 1) {
@@ -709,6 +710,7 @@ int X509_policy_check(const STACK_OF(X509) *certs,
     if (!process_certificate_policies(cert, level, any_policy_allowed)) {
       ret = X509_V_ERR_INVALID_POLICY_EXTENSION;
       *out_current_cert = cert;
+      *out_error_depth = i;
       goto err;
     }
 
@@ -733,6 +735,7 @@ int X509_policy_check(const STACK_OF(X509) *certs,
       if (level == nullptr) {
         ret = X509_V_ERR_INVALID_POLICY_EXTENSION;
         *out_current_cert = cert;
+        *out_error_depth = i;
         goto err;
       }
     }
@@ -756,6 +759,7 @@ int X509_policy_check(const STACK_OF(X509) *certs,
                                     &inhibit_any_policy)) {
       ret = X509_V_ERR_INVALID_POLICY_EXTENSION;
       *out_current_cert = cert;
+      *out_error_depth = i;
       goto err;
     }
   }

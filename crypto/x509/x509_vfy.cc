@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <ctype.h>
 #include <limits.h>
 #include <string.h>
 #include <time.h>
@@ -67,7 +66,8 @@ static int check_revocation(X509_STORE_CTX *ctx);
 static int check_cert(X509_STORE_CTX *ctx);
 static int check_policy(X509_STORE_CTX *ctx);
 
-static X509 *get_trusted_issuer(X509_STORE_CTX *ctx, X509 *x);
+static X509 *get_trusted_issuer(X509_STORE_CTX *ctx, X509 *x,
+                                size_t cert_depth);
 static int get_crl_score(X509_STORE_CTX *ctx, X509 **pissuer, X509_CRL *crl,
                          X509 *x);
 static int get_crl(X509_STORE_CTX *ctx, X509_CRL **pcrl, X509 *x);
@@ -204,7 +204,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
       }
       // If asked see if we can find issuer in trusted store first
       if (ctx->param->flags & X509_V_FLAG_TRUSTED_FIRST) {
-        X509 *issuer = get_trusted_issuer(ctx, x);
+        X509 *issuer = get_trusted_issuer(ctx, x, num);
         if (issuer != nullptr) {
           // Free the certificate. It will be picked up again later.
           X509_free(issuer);
@@ -255,7 +255,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
           // We have a single self signed certificate: see if we can
           // find it in the store. We must have an exact match to avoid
           // possible impersonation.
-          X509 *issuer = get_trusted_issuer(ctx, x);
+          X509 *issuer = get_trusted_issuer(ctx, x, 1);
           if (issuer == nullptr || X509_cmp(x, issuer) != 0) {
             X509_free(issuer);
             ctx->error = X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT;
@@ -298,7 +298,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
         if (is_self_signed) {
           break;
         }
-        X509 *issuer = get_trusted_issuer(ctx, x);
+        X509 *issuer = get_trusted_issuer(ctx, x, num);
         if (issuer == nullptr) {
           break;
         }
@@ -328,7 +328,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
           !(ctx->param->flags & X509_V_FLAG_NO_ALT_CHAINS)) {
         while (j-- > 1) {
           X509 *issuer =
-              get_trusted_issuer(ctx, sk_X509_value(ctx->chain, j - 1));
+              get_trusted_issuer(ctx, sk_X509_value(ctx->chain, j - 1), j - 1);
           // Check if we found an alternate chain
           if (issuer != nullptr) {
             // Free up the found cert we'll add it again later
@@ -352,6 +352,8 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
     // self signed certificate in which case we've indicated an error already
     // and set bad_chain == 1
     if (trust != X509_TRUST_TRUSTED && !bad_chain) {
+      ctx->error_depth = num - 1;
+      ctx->current_cert = x;
       if (chain_ss == nullptr ||
           !x509_check_issued_with_callback(ctx, x, chain_ss)) {
         if (ctx->last_untrusted >= num) {
@@ -359,7 +361,6 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
         } else {
           ctx->error = X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT;
         }
-        ctx->current_cert = x;
       } else {
         if (!sk_X509_push(ctx->chain, chain_ss)) {
           ctx->error = X509_V_ERR_OUT_OF_MEM;
@@ -372,7 +373,6 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
         chain_ss = nullptr;
       }
 
-      ctx->error_depth = num - 1;
       bad_chain = 1;
       if (!call_verify_cb(0, ctx)) {
         goto end;
@@ -440,7 +440,8 @@ int x509_check_issued_with_callback(X509_STORE_CTX *ctx, const X509 *x,
   return call_verify_cb(0, ctx);
 }
 
-static X509 *get_trusted_issuer(X509_STORE_CTX *ctx, X509 *x) {
+static X509 *get_trusted_issuer(X509_STORE_CTX *ctx, X509 *x,
+                                size_t cert_depth) {
   X509 *issuer;
   if (ctx->trusted_stack != nullptr) {
     // Ignore the store and use the configured stack instead.
@@ -451,6 +452,12 @@ static X509 *get_trusted_issuer(X509_STORE_CTX *ctx, X509 *x) {
     return issuer;
   }
 
+  if (ctx->param->flags & X509_V_FLAG_CB_ISSUER_CHECK) {
+    // We are in the |X509_verify_cert| context but |X509_STORE_CTX_get1_issuer|
+    // does not transmit the depth of the chain that is currently checked.
+    // Therefore, we pre-emptively set this error information here.
+    ctx->error_depth = cert_depth;
+  }
   if (!X509_STORE_CTX_get1_issuer(&issuer, ctx, x)) {
     return nullptr;
   }
@@ -1049,7 +1056,7 @@ static int crl_crldp_check(X509 *x, X509_CRL *crl, int crl_score) {
     // the certificate issuer (and set CRL_SCORE_ISSUER_NAME);
 
     // RFC 5280 Section 6.3.3 step b.2
-    if (!crl->idp || idp_check_dp(dp->distpoint, crl->idp->distpoint)){
+    if (!crl->idp || idp_check_dp(dp->distpoint, crl->idp->distpoint)) {
       return 1;
     }
   }
@@ -1196,11 +1203,13 @@ static int cert_crl(X509_STORE_CTX *ctx, X509_CRL *crl, X509 *x) {
 
 static int check_policy(X509_STORE_CTX *ctx) {
   X509 *current_cert = nullptr;
+  size_t error_depth = 0;
   int ret = X509_policy_check(ctx->chain, ctx->param->policies,
-                              ctx->param->flags, &current_cert);
+                              ctx->param->flags, &current_cert, &error_depth);
   if (ret != X509_V_OK) {
     ctx->current_cert = current_cert;
     ctx->error = ret;
+    ctx->error_depth = error_depth;
     if (ret == X509_V_ERR_OUT_OF_MEM) {
       return 0;
     }
