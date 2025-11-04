@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd9932a_1ea26bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-04T14:52:29Z",
+      "side": 1,
+      "message": "Even though `verify_cb` is very much discouraged these days, we probably still want to make sure that error context information is properly propagated. As mentioned in the commit description, we probably have an issue with hardening the wrapper because wiring through the context possibly involves modification of existing public API. We could make an internal version of it that allows us to do so, but some initial reviews could be useful already at this moment.",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
