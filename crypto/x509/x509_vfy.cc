@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <ctype.h>
 #include <limits.h>
 #include <string.h>
 #include <time.h>
@@ -204,6 +203,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
       }
       // If asked see if we can find issuer in trusted store first
       if (ctx->param->flags & X509_V_FLAG_TRUSTED_FIRST) {
+        ctx->error_depth = num;
         X509 *issuer = get_trusted_issuer(ctx, x);
         if (issuer != nullptr) {
           // Free the certificate. It will be picked up again later.
@@ -352,6 +352,8 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
     // self signed certificate in which case we've indicated an error already
     // and set bad_chain == 1
     if (trust != X509_TRUST_TRUSTED && !bad_chain) {
+      ctx->error_depth = num - 1;
+      ctx->current_cert = x;
       if (chain_ss == nullptr ||
           !x509_check_issued_with_callback(ctx, x, chain_ss)) {
         if (ctx->last_untrusted >= num) {
@@ -359,7 +361,6 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
         } else {
           ctx->error = X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT;
         }
-        ctx->current_cert = x;
       } else {
         if (!sk_X509_push(ctx->chain, chain_ss)) {
           ctx->error = X509_V_ERR_OUT_OF_MEM;
@@ -372,7 +373,6 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
         chain_ss = nullptr;
       }
 
-      ctx->error_depth = num - 1;
       bad_chain = 1;
       if (!call_verify_cb(0, ctx)) {
         goto end;
@@ -380,6 +380,7 @@ int X509_verify_cert(X509_STORE_CTX *ctx) {
     }
 
     // We have the chain complete: now we need to check its purpose
+    ctx->error_depth = num;
     if (!check_chain_extensions(ctx) ||  //
         !check_id(ctx) ||
         // We check revocation status after copying parameters because they may
@@ -1049,7 +1050,7 @@ static int crl_crldp_check(X509 *x, X509_CRL *crl, int crl_score) {
     // the certificate issuer (and set CRL_SCORE_ISSUER_NAME);
 
     // RFC 5280 Section 6.3.3 step b.2
-    if (!crl->idp || idp_check_dp(dp->distpoint, crl->idp->distpoint)){
+    if (!crl->idp || idp_check_dp(dp->distpoint, crl->idp->distpoint)) {
       return 1;
     }
   }
