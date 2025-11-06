@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86b32cf_1aa80ec1",
+        "filename": "crypto/slhdsa/slhdsa_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-06T22:29:03Z",
+      "side": 1,
+      "message": "nit: \"SHA2\" and \"SHAKE\" in the text names throughout.",
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8797075a_eacda5a0",
+        "filename": "tool/speed.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-06T22:29:03Z",
+      "side": 1,
+      "message": "trailing whitespace. Probably needs `clang-format` run on it.",
+      "range": {
+        "startLine": 1333,
+        "startChar": 49,
+        "endLine": 1333,
+        "endChar": 50
+      },
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4b41c9_671e305a",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-06T22:29:03Z",
+      "side": 1,
+      "message": "`clang-format` probably needed here too.",
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
