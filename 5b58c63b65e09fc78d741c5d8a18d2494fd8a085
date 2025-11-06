@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2431f9_e34b4a62",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-06T07:34:05Z",
+      "side": 1,
+      "message": "Which is happening in https://boringssl-review.googlesource.com/c/boringssl/+/83007 - so closing this comment.",
+      "parentUuid": "30af6f3e_e791b3a2",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 63
+      },
+      "revId": "5b58c63b65e09fc78d741c5d8a18d2494fd8a085",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb34d7a5_6d545024",
