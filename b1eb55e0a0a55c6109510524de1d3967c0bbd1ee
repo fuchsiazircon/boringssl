@@ -16,6 +16,40 @@
       "message": "Even though `verify_cb` is very much discouraged these days, we probably still want to make sure that error context information is properly propagated. As mentioned in the commit description, we probably have an issue with hardening the wrapper because wiring through the context possibly involves modification of existing public API. We could make an internal version of it that allows us to do so, but some initial reviews could be useful already at this moment.",
       "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceeb59d9_2349f430",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T17:23:08Z",
+      "side": 1,
+      "message": "Hmm. How horrible would it be if we passed `num` into `get_trusted_issuer` instead? My hope was that we could make the `call_verify_cb` wrapper function would be passed `num` or so. That way we don\u0027t accidentally forget to set `error_depth`, and never make `current_cert` inconsistent with `error_depth`.\n\n(I do remember `X509_V_FLAG_CB_ISSUER_CHECK` being a bit of a mess, though I forget the details. Would be nice if we could just get rid of that, though that may be hairy.)\n\nEdit: Ah I see you mentioned in the CL description what the problem was with `X509_STORE_CTX_get1_issuer`. We might be able to change that? If you call `X509_STORE_CTX_get1_issuer`, outside the context of a certificate verification, we probably should not be calling the verify callback.\n\nIn particular, as long as no one is both calling `X509_STORE_CTX_get1_issuer` and setting `X509_V_FLAG_CB_ISSUER_CHECK` at the same time, so I think we can skip the callback in that case, and only use the callback when called via the verifier.\n\nInterestingly, OpenSSL has removed that flag altogether. We... should consider doing the same, but may need to chase down some things in google3 first and maybe give them less horrible ways to do what they\u0027re doing:\nhttps://github.com/openssl/openssl/commit/d33def662443c4b534c6b261a3b01f3960339c78\n\nI rather suspect that deprecation was motivated by the same thing. 😊",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763928e7_90153136",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T17:23:08Z",
+      "side": 1,
+      "message": "Hmm. What\u0027s this for? The individual functions below should be setting the error as needed.",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
