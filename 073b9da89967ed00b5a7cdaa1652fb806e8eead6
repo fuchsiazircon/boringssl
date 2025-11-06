@@ -16,6 +16,24 @@
       "message": "Do we need to check for underflow here? Or overflow of `index + 1`? I *think* `index + 1` overflow is fine because `{index, index + 1}` will fail as a valid subtree.\n\nI suspect `index - subtree.start` underflow vs `subtree.end - subtreee.start` is also fine? Maybe? Though, relatedly, there\u0027s whether `subtree.IsValid()` on input to this function.\n\nNot sure how many of these checks are redundant, but we should probably either check, or comment why they\u0027re not needed.",
       "revId": "073b9da89967ed00b5a7cdaa1652fb806e8eead6",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c8fb17_c02785b4",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-06T21:44:30Z",
+      "side": 1,
+      "message": "I added some precondition checks. The `subtree.Contains(index)` check will ensure that `index - subtree.start` doesn\u0027t underflow and `index + 1` doesn\u0027t overflow. The precondition checks might not strictly be needed, but I don\u0027t see any harm in adding them.",
+      "parentUuid": "6c4bc2ce_e2b0bbce",
+      "revId": "073b9da89967ed00b5a7cdaa1652fb806e8eead6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
