@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a99ea5_319c57db",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 69
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T17:06:45Z",
+      "side": 1,
+      "message": "One last typo.\n\n```suggestion\n// EVP_CipherUpdateAAD adds |in_len| bytes from |in| to the AAD. The AAD must be\n// fully specified in this way before any plaintext or ciphertext is supplied to\n// the other functions. Please consider moving to the |EVP_AEAD| APIs instead.\n```",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 50
+      },
+      "revId": "9b7e7f1f65577464c484294aeaebc9b857514cb0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
