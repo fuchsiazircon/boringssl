@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5c8a99_239d46c9",
+        "filename": "pki/trust_store_in_memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "do we actually need this separately? Can we just stick the MTC anchor cert and trust in a regular Entry and have it just work without adding MTC specific API changes here?  (assuming you do the other change of having CertificateTrust hold a shared_ptr to the MTCAnchor)",
+      "revId": "4f7d8c1dea33a40039bcf034ab6432e4bea2779c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

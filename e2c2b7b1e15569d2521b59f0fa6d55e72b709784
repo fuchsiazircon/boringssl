@@ -233,6 +233,30 @@
       },
       "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252bc4b7_44019c22",
+        "filename": "pki/verify.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "I think it will fall through to the `*shortcircuit_chain_validation \u003d true;` case then and hit a BSSL_CHECK failure since nothing has added an error.",
+      "parentUuid": "a0af5c10_ad63e43b",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 46
+      },
+      "revId": "e2c2b7b1e15569d2521b59f0fa6d55e72b709784",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

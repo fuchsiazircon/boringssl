@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6f0d6e_9b5e6b54",
+        "filename": "pki/path_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "nit: naming is a possibly confusing, perhaps something like `MaybeAddMTCIssuer`?",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704fd09f_8f4fe97f",
+        "filename": "pki/path_builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "nit: use more descriptive variable name",
+      "range": {
+        "startLine": 337,
+        "startChar": 43,
+        "endLine": 337,
+        "endChar": 44
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d73276f_73ab0a7b",
+        "filename": "pki/trust_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "note in the comment that this is the temporary OID for experimentation",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e487375_f381cd79",
+        "filename": "pki/trust_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "Add a comment about using the string encoding of the log id in the subject being for the initial experiment and that it may be the DER encoded in the final version",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404edbb0_7d37146a",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "holding a raw pointer here feels iffy. The CertificateTrust gets returned as part of the path building results and currently is self-contained. Although it might be weird for the caller to hold on to it longer than it keeps the TrustStore alive, there is nothing preventing it. Should probably make this a shared_ptr as well to avoid the possibility",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca10386_e8ed6eb2",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "does this need OPENSSL_EXPORT?",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b418be_60e63a71",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "Although the initial experiment uses the textual log_id in the subject, the draft is that it would use the binary encoding in the actual deployment. And the binary version is already what we are using in other places in the chrome side, so I think it would make sense to take the binary version instead and then convert it to text internally rather than doing the conversion in chrome before calling this.\n\nOtherwise we\u0027ll potentially end up in the future with chrome converting from binary to text to pass in here and then internally converting from text back to binary. (Or having to do a 3-sided change to change the API later to take the binary encoding.)",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c0a316_c1f2923f",
+        "filename": "pki/trust_store_in_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "use `std::shared_ptr\u003cconst MTCAnchor\u003e\u003e`, and elsewhere (we expect them to be immutable once they are added)",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d7c071_1563a01e",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "Clarify `trust` naming. (without being more specific I would think this is the trust of `cert`)",
+      "range": {
+        "startLine": 1120,
+        "startChar": 59,
+        "endLine": 1120,
+        "endChar": 64
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d98cf09_46436def",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-06T20:31:14Z",
+      "side": 1,
+      "message": "More generally though, passing the last_cert_trust here feels a bit odd for the non-mtc cases and the non-length-1 chain cases.\n\nFirst passing in the trust feels a bit odd when we only actually need the MTCAnchor, maybe it should only pass that?\n\nSecondly passing it as a param doesn\u0027t quite fit in with the existing design... although we don\u0027t plan to support different length chains, I feel like it might be cleaner to mirror the existing design and have a `working_mtc_anchor_`that gets set in ProcessRootCertificate?\n\nAnd it could be cleared in PrepareForNextCertificate, or could have PrepareForNextCertificate bet the place where the \"only length 1 chains\" check could be done by adding an error if working_mtc_anchor_ is set there since PrepareForNextCertificate won\u0027t be called if the cert is the target cert in the chain.",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
