@@ -58,6 +58,47 @@
 #include "intrin.h"
 #endif
 
+#ifdef OPENSSL_ASAN
+#define HAS_SANITIZER
+extern "C" {
+void __asan_poison_memory_region(const volatile void *addr, size_t size);
+void __asan_unpoison_memory_region(const volatile void *addr, size_t size);
+void *__asan_region_is_poisoned(void *beg, size_t size);
+}
+#else
+static inline void __asan_poison_memory_region(const void *addr, size_t size) {}
+static inline void __asan_unpoison_memory_region(const void *addr,
+                                                 size_t size) {}
+static inline void *__asan_region_is_poisoned(void *beg, size_t size) {
+  return nullptr;
+}
+#endif
+
+#ifdef OPENSSL_MSAN
+#define HAS_SANITIZER
+extern "C" {
+void __msan_check_mem_is_initialized(const volatile void *x, size_t size);
+void __msan_unpoison(const volatile void *a, size_t size);
+}
+#else
+static inline void __msan_check_mem_is_initialized(const volatile void *x,
+                                                   size_t size) {}
+static inline void __msan_unpoison(const volatile void *a, size_t size) {}
+#endif
+
+#ifdef OPENSSL_TSAN
+#define HAS_SANITIZER
+extern "C" {
+void __tsan_external_read(void *addr, void *caller_pc, void *tag);
+void __tsan_external_write(void *addr, void *caller_pc, void *tag);
+}
+#else
+static inline void __tsan_external_read(void *addr, void *caller_pc,
+                                        void *tag) {}
+static inline void __tsan_external_write(void *addr, void *caller_pc,
+                                         void *tag) {}
+#endif
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
