@@ -39,16 +39,6 @@
 #define OPENSSL_MALLOC_PREFIX 8
 static_assert(OPENSSL_MALLOC_PREFIX >= sizeof(size_t), "size_t too large");
 
-#if defined(OPENSSL_ASAN)
-extern "C" {
-void __asan_poison_memory_region(const volatile void *addr, size_t size);
-void __asan_unpoison_memory_region(const volatile void *addr, size_t size);
-}
-#else
-static void __asan_poison_memory_region(const void *addr, size_t size) {}
-static void __asan_unpoison_memory_region(const void *addr, size_t size) {}
-#endif
-
 // Windows doesn't really support weak symbols as of May 2019, and Clang on
 // Windows will emit strong symbols instead. See
 // https://bugs.llvm.org/show_bug.cgi?id=37598

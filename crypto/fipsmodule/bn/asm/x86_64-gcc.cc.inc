@@ -64,6 +64,7 @@
  */
 
 #include <openssl/bn.h>
+#include "openssl/span.h"
 
 // TODO(davidben): Get this file working on MSVC x64.
 #if !defined(OPENSSL_NO_ASM) && defined(OPENSSL_X86_64) && \
@@ -71,6 +72,7 @@
 
 #include "../internal.h"
 
+#include "../../../asm_internal.h"
 
 #undef mul
 #undef mul_add
@@ -79,6 +81,13 @@
 #define mul_add(r, a, word, carry)                                         \
   do {                                                                     \
     BN_ULONG high, low;                                                    \
+    bssl::AssemblyCall asmcall;                                            \
+    asmcall.MayRead(bssl::Span(&word, 1));                                 \
+    asmcall.MayRead(bssl::Span(&a, 1));                                    \
+    asmcall.MayWrite(bssl::Span(&low, 1));                                 \
+    asmcall.MayWrite(bssl::Span(&high, 1));                                \
+    asmcall.MayWrite(bssl::Span(&carry, 1));                               \
+    asmcall.MayWrite(bssl::Span(&r, 1));                                   \
     __asm__("mulq %3" : "=a"(low), "=d"(high) : "a"(word), "m"(a) : "cc"); \
     __asm__("addq %2,%0; adcq $0,%1"                                       \
             : "+r"(carry), "+d"(high)                                      \
@@ -88,17 +97,31 @@
             : "+m"(r), "+d"(high)                                          \
             : "r"(carry)                                                   \
             : "cc");                                                       \
+    asmcall.DidWrite(bssl::Span(&low, 1));                                 \
+    asmcall.DidWrite(bssl::Span(&high, 1));                                \
+    asmcall.DidWrite(bssl::Span(&carry, 1));                               \
+    asmcall.DidWrite(bssl::Span(&r, 1));                                   \
     (carry) = high;                                                        \
   } while (0)
 
 #define mul(r, a, word, carry)                                             \
   do {                                                                     \
     BN_ULONG high, low;                                                    \
+    bssl::AssemblyCall asmcall;                                            \
+    asmcall.MayRead(bssl::Span(&word, 1));                                 \
+    asmcall.MayRead(bssl::Span(&a, 1));                                    \
+    asmcall.MayWrite(bssl::Span(&low, 1));                                 \
+    asmcall.MayWrite(bssl::Span(&high, 1));                                \
+    asmcall.MayWrite(bssl::Span(&carry, 1));                               \
+    asmcall.MayWrite(bssl::Span(&r, 1));                                   \
     __asm__("mulq %3" : "=a"(low), "=d"(high) : "a"(word), "g"(a) : "cc"); \
     __asm__("addq %2,%0; adcq $0,%1"                                       \
             : "+r"(carry), "+d"(high)                                      \
             : "a"(low)                                                     \
             : "cc");                                                       \
+    asmcall.DidWrite(bssl::Span(&low, 1));                                 \
+    asmcall.DidWrite(bssl::Span(&high, 1));                                \
+    asmcall.DidWrite(bssl::Span(&carry, 1));                               \
     (r) = (carry);                                                         \
     (carry) = high;                                                        \
   } while (0)
@@ -107,6 +130,12 @@
 #define sqr_add(r0, r1, a, carry)                               \
   do {                                                          \
     BN_ULONG high, low;                                         \
+    bssl::AssemblyCall asmcall;                                 \
+    asmcall.MayRead(bssl::Span(&a, 1));                         \
+    asmcall.MayWrite(bssl::Span(&low, 1));                      \
+    asmcall.MayWrite(bssl::Span(&high, 1));                     \
+    asmcall.MayWrite(bssl::Span(&carry, 1));                    \
+    asmcall.MayWrite(bssl::Span(&r, 1));                        \
     /* lo:hi = a^2 */                                           \
     __asm__("mulq %2" : "=a"(low), "=d"(high) : "a"(a) : "cc"); \
     /* carry:hi = lo:hi + carry:0 = a^2 + carry */              \
@@ -119,6 +148,11 @@
             : "+m"(r0), "+m"(r1), "+r"(carry)                   \
             : "d"(high)                                         \
             : "cc");                                            \
+    asmcall.DidWrite(bssl::Span(&low, 1));                      \
+    asmcall.DidWrite(bssl::Span(&high, 1));                     \
+    asmcall.DidWrite(bssl::Span(&carry, 1));                    \
+    asmcall.DidWrite(bssl::Span(&r0, 1));                       \
+    asmcall.DidWrite(bssl::Span(&r1, 1));                       \
   } while (0)
 
 BN_ULONG bn_mul_add_words(BN_ULONG *rp, const BN_ULONG *ap, size_t num,
@@ -222,6 +256,13 @@ BN_ULONG bn_add_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
     return 0;
   }
 
+  bssl::AssemblyCall asmcall;
+  asmcall.MayRead(bssl::Span(rp, 1));
+  asmcall.MayRead(bssl::Span(ap, 1));
+  asmcall.MayRead(bssl::Span(bp, 1));
+  asmcall.MayWrite(bssl::Span(&ret, 1));
+  asmcall.MayWrite(bssl::Span(&n, 1));
+  asmcall.MayWrite(bssl::Span(&i, 1));
   __asm__ volatile(
       "	subq	%0,%0		\n"  // clear carry
       "	jmp	1f		\n"
@@ -237,6 +278,9 @@ BN_ULONG bn_add_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
       : "=&r"(ret), "+&c"(n), "+&r"(i)
       : "r"(rp), "r"(ap), "r"(bp)
       : "cc", "memory");
+  asmcall.MayWrite(bssl::Span(&ret, 1));
+  asmcall.MayWrite(bssl::Span(&n, 1));
+  asmcall.MayWrite(bssl::Span(&i, 1));
 
   return ret & 1;
 }
@@ -250,6 +294,13 @@ BN_ULONG bn_sub_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
     return 0;
   }
 
+  bssl::AssemblyCall asmcall;
+  asmcall.MayRead(bssl::Span(rp, 1));
+  asmcall.MayRead(bssl::Span(ap, 1));
+  asmcall.MayRead(bssl::Span(bp, 1));
+  asmcall.MayWrite(bssl::Span(&ret, 1));
+  asmcall.MayWrite(bssl::Span(&n, 1));
+  asmcall.MayWrite(bssl::Span(&i, 1));
   __asm__ volatile(
       "	subq	%0,%0		\n"  // clear borrow
       "	jmp	1f		\n"
@@ -265,6 +316,9 @@ BN_ULONG bn_sub_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
       : "=&r"(ret), "+&c"(n), "+&r"(i)
       : "r"(rp), "r"(ap), "r"(bp)
       : "cc", "memory");
+  asmcall.MayWrite(bssl::Span(&ret, 1));
+  asmcall.MayWrite(bssl::Span(&n, 1));
+  asmcall.MayWrite(bssl::Span(&i, 1));
 
   return ret & 1;
 }
@@ -279,26 +333,55 @@ BN_ULONG bn_sub_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
 #define mul_add_c(a, b, c0, c1, c2)                                  \
   do {                                                               \
     BN_ULONG t1, t2;                                                 \
+    bssl::AssemblyCall asmcall;                                      \
+    asmcall.MayRead(bssl::Span(&a, 1));                              \
+    asmcall.MayRead(bssl::Span(&b, 1));                              \
+    asmcall.MayWrite(bssl::Span(&t1, 1));                            \
+    asmcall.MayWrite(bssl::Span(&t2, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c0, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c1, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c2, 1));                            \
     __asm__("mulq %3" : "=a"(t1), "=d"(t2) : "a"(a), "m"(b) : "cc"); \
     __asm__("addq %3,%0; adcq %4,%1; adcq $0,%2"                     \
             : "+&r"(c0), "+r"(c1), "+r"(c2)                          \
             : "r"(t1), "r"(t2)                                       \
             : "cc");                                                 \
+    asmcall.DidWrite(bssl::Span(&c0, 1));                            \
+    asmcall.DidWrite(bssl::Span(&c1, 1));                            \
+    asmcall.DidWrite(bssl::Span(&c2, 1));                            \
   } while (0)
 
 #define sqr_add_c(a, i, c0, c1, c2)                               \
   do {                                                            \
     BN_ULONG t1, t2;                                              \
+    bssl::AssemblyCall asmcall;                                   \
+    asmcall.MayRead(bssl::Span(&(a)[i], 1));                      \
+    asmcall.MayWrite(bssl::Span(&t1, 1));                         \
+    asmcall.MayWrite(bssl::Span(&t2, 1));                         \
+    asmcall.MayWrite(bssl::Span(&c0, 1));                         \
+    asmcall.MayWrite(bssl::Span(&c1, 1));                         \
+    asmcall.MayWrite(bssl::Span(&c2, 1));                         \
     __asm__("mulq %2" : "=a"(t1), "=d"(t2) : "a"((a)[i]) : "cc"); \
     __asm__("addq %3,%0; adcq %4,%1; adcq $0,%2"                  \
             : "+&r"(c0), "+r"(c1), "+r"(c2)                       \
             : "r"(t1), "r"(t2)                                    \
             : "cc");                                              \
+    asmcall.DidWrite(bssl::Span(&c0, 1));                         \
+    asmcall.DidWrite(bssl::Span(&c1, 1));                         \
+    asmcall.DidWrite(bssl::Span(&c2, 1));                         \
   } while (0)
 
 #define mul_add_c2(a, b, c0, c1, c2)                                 \
   do {                                                               \
     BN_ULONG t1, t2;                                                 \
+    bssl::AssemblyCall asmcall;                                      \
+    asmcall.MayRead(bssl::Span(&a, 1));                              \
+    asmcall.MayRead(bssl::Span(&b, 1));                              \
+    asmcall.MayWrite(bssl::Span(&t1, 1));                            \
+    asmcall.MayWrite(bssl::Span(&t2, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c0, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c1, 1));                            \
+    asmcall.MayWrite(bssl::Span(&c2, 1));                            \
     __asm__("mulq %3" : "=a"(t1), "=d"(t2) : "a"(a), "m"(b) : "cc"); \
     __asm__("addq %3,%0; adcq %4,%1; adcq $0,%2"                     \
             : "+&r"(c0), "+r"(c1), "+r"(c2)                          \
@@ -308,6 +391,9 @@ BN_ULONG bn_sub_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
             : "+&r"(c0), "+r"(c1), "+r"(c2)                          \
             : "r"(t1), "r"(t2)                                       \
             : "cc");                                                 \
+    asmcall.DidWrite(bssl::Span(&c0, 1));                            \
+    asmcall.DidWrite(bssl::Span(&c1, 1));                            \
+    asmcall.DidWrite(bssl::Span(&c2, 1));                            \
   } while (0)
 
 #define sqr_add_c2(a, i, j, c0, c1, c2) mul_add_c2((a)[i], (a)[j], c0, c1, c2)
