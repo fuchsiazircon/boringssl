@@ -2240,11 +2240,9 @@ static bool SLHDSAKeyGen(const Span<const uint8_t> args[],
 }
 
 template <size_t N, size_t PrivateKeyBytes, size_t SignatureBytes,
-          bcm_infallible (*SignInternal)(uint8_t *, const uint8_t *,
-                                         const uint8_t *,
-                                         const uint8_t *, size_t,
-                                         const uint8_t *, size_t,
-                                         const uint8_t *)>
+          bcm_infallible (*SignInternal)(
+              uint8_t *, const uint8_t *, const uint8_t *, const uint8_t *,
+              size_t, const uint8_t *, size_t, const uint8_t *)>
 static bool SLHDSASigGen(const Span<const uint8_t> args[],
                          ReplyCallback write_reply) {
   const Span<const uint8_t> private_key = args[0];
@@ -2275,9 +2273,9 @@ static bool SLHDSASigGen(const Span<const uint8_t> args[],
 }
 
 template <size_t PublicKeyBytes, size_t SignatureBytes,
-          bcm_status (*VerifyInternal)(const uint8_t *, size_t,
-                                       const uint8_t *, const uint8_t *, const uint8_t*,
-                                       size_t, const uint8_t *, size_t)>
+          bcm_status (*VerifyInternal)(const uint8_t *, size_t, const uint8_t *,
+                                       const uint8_t *, const uint8_t *, size_t,
+                                       const uint8_t *, size_t)>
 static bool SLHDSASigVer(const Span<const uint8_t> args[],
                          ReplyCallback write_reply) {
   const Span<const uint8_t> public_key = args[0];
@@ -2289,10 +2287,9 @@ static bool SLHDSASigVer(const Span<const uint8_t> args[],
     return false;
   }
 
-  const int ok = bcm_success(VerifyInternal(signature.data(),
-                                            signature.size(), public_key.data(),
-                                            nullptr, nullptr, 0, msg.data(),
-                                            msg.size()));
+  const int ok = bcm_success(VerifyInternal(signature.data(), signature.size(),
+                                            public_key.data(), nullptr, nullptr,
+                                            0, msg.data(), msg.size()));
 
   const uint8_t ok_byte = ok ? 1 : 0;
   return write_reply({Span<const uint8_t>(&ok_byte, 1)});
@@ -2448,7 +2445,8 @@ static constexpr struct {
                   BCM_SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES,
                   BCM_slhdsa_sha2_128s_generate_key_from_seed>},
     {"SLH-DSA-SHA2-128s/sigGen", 3,
-     SLHDSASigGen<BCM_SLHDSA_SHA2_128S_N, BCM_SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES,
+     SLHDSASigGen<BCM_SLHDSA_SHA2_128S_N,
+                  BCM_SLHDSA_SHA2_128S_PRIVATE_KEY_BYTES,
                   BCM_SLHDSA_SHA2_128S_SIGNATURE_BYTES,
                   BCM_slhdsa_sha2_128s_sign_internal>},
     {"SLH-DSA-SHA2-128s/sigVer", 3,
@@ -2456,7 +2454,8 @@ static constexpr struct {
                   BCM_SLHDSA_SHA2_128S_SIGNATURE_BYTES,
                   BCM_slhdsa_sha2_128s_verify_internal>},
     {"SLH-DSA-SHAKE-256f/keyGen", 1,
-     SLHDSAKeyGen<BCM_SLHDSA_SHAKE_256F_N, BCM_SLHDSA_SHAKE_256F_PUBLIC_KEY_BYTES,
+     SLHDSAKeyGen<BCM_SLHDSA_SHAKE_256F_N,
+                  BCM_SLHDSA_SHAKE_256F_PUBLIC_KEY_BYTES,
                   BCM_SLHDSA_SHAKE_256F_PRIVATE_KEY_BYTES,
                   BCM_slhdsa_shake_256f_generate_key_from_seed>},
     {"SLH-DSA-SHAKE-256f/sigGen", 3,
