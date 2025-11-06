@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4bc2ce_e2b0bbce",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T21:30:35Z",
+      "side": 1,
+      "message": "Do we need to check for underflow here? Or overflow of `index + 1`? I *think* `index + 1` overflow is fine because `{index, index + 1}` will fail as a valid subtree.\n\nI suspect `index - subtree.start` underflow vs `subtree.end - subtreee.start` is also fine? Maybe? Though, relatedly, there\u0027s whether `subtree.IsValid()` on input to this function.\n\nNot sure how many of these checks are redundant, but we should probably either check, or comment why they\u0027re not needed.",
+      "revId": "073b9da89967ed00b5a7cdaa1652fb806e8eead6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
