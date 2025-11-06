@@ -54,12 +54,6 @@
 
 #if defined(USE_NR_getrandom)
 
-#if defined(OPENSSL_MSAN)
-extern "C" {
-void __msan_unpoison(void *, size_t);
-}
-#endif
-
 static ssize_t boringssl_getrandom(void *buf, size_t buf_len, unsigned flags) {
   ssize_t ret;
   do {
