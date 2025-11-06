@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0ea6c5_33d6ee1b",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T22:28:51Z",
+      "side": 1,
+      "message": "Mind adding a couple tests that cover these cases?",
+      "revId": "c18a3b5546fa2f62344662a5223c94fc81c3cb66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb7da6d_41387756",
+        "filename": "pki/merkle_tree.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-06T22:28:51Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n  // Re-root |index| inside of |subtree|.\n```",
+      "revId": "c18a3b5546fa2f62344662a5223c94fc81c3cb66",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
