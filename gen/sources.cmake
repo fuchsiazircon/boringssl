@@ -615,6 +615,7 @@ set(
 set(
   CRYPTO_INTERNAL_HEADERS
 
+  crypto/asm_internal.h
   crypto/asn1/internal.h
   crypto/bcm_support.h
   crypto/bio/internal.h
