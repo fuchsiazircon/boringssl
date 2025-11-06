@@ -264,7 +264,7 @@ std::vector<uint8_t> ConcatProof(const std::vector<TreeHash> &proof) {
   return out;
 }
 
-TEST(MerkleTreeTest, VerifySubtreeConsistencyProof) {
+TEST(MerkleTreeTest, VerifySubtreeInclusionProof) {
   ConcatData tree_data(StringAsBytes("label"));
   MerkleTree tree(&tree_data);
 
@@ -272,9 +272,33 @@ TEST(MerkleTreeTest, VerifySubtreeConsistencyProof) {
   auto node_hash = tree.MTH({index, index + 1});
   Subtree subtree{0, 16};
   auto proof = tree.InclusionProof(index, subtree);
+  auto concat_proof = ConcatProof(*proof);
   ASSERT_TRUE(proof.has_value());
   auto root_hash = EvaluateMerkleSubtreeConsistencyProof(
-      subtree.end, {index, index + 1}, ConcatProof(*proof), *node_hash);
+      subtree.end, {index, index + 1}, concat_proof, *node_hash);
+  ASSERT_TRUE(root_hash.has_value());
+  EXPECT_EQ(root_hash, tree.MTH(subtree));
+  // Check again with EvaluateMerkleSubtreeInclusionProof
+  root_hash = EvaluateMerkleSubtreeInclusionProof(concat_proof, index,
+                                                  *node_hash, subtree);
+  ASSERT_TRUE(root_hash.has_value());
+  EXPECT_EQ(root_hash, tree.MTH(subtree));
+
+  // Build and verify a proof from a subtree with start != 0
+  index = 845;
+  node_hash = tree.MTH({index, index + 1});
+  subtree = {840, 847};
+  proof = tree.InclusionProof(index, subtree);
+  concat_proof = ConcatProof(*proof);
+  ASSERT_TRUE(proof.has_value());
+  root_hash = EvaluateMerkleSubtreeConsistencyProof(
+      subtree.Size(), {index - subtree.start, index - subtree.start + 1},
+      concat_proof, *node_hash);
+  ASSERT_TRUE(root_hash.has_value());
+  EXPECT_EQ(root_hash, tree.MTH(subtree));
+  // Check again with EvaluateMerkleSubtreeInclusionProof
+  root_hash = EvaluateMerkleSubtreeInclusionProof(concat_proof, index,
+                                                  *node_hash, subtree);
   ASSERT_TRUE(root_hash.has_value());
   EXPECT_EQ(root_hash, tree.MTH(subtree));
 }
