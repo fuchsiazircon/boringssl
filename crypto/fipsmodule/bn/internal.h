@@ -24,6 +24,9 @@
 #endif
 
 #include "../../internal.h"
+#if defined(HAS_SANITIZER)
+#include "../../asm_internal.h"
+#endif  // HAS_SANITIZER
 
 #if defined(__cplusplus)
 extern "C" {
@@ -99,11 +102,9 @@ extern "C" {
 #define MOD_EXP_CTIME_STORAGE_LEN \
   (((320u * 3u) + (32u * 9u * 16u)) / sizeof(BN_ULONG))
 
-#define STATIC_BIGNUM(x)                                    \
-  {                                                         \
-    (BN_ULONG *)(x), sizeof(x) / sizeof(BN_ULONG),          \
-        sizeof(x) / sizeof(BN_ULONG), 0, BN_FLG_STATIC_DATA \
-  }
+#define STATIC_BIGNUM(x)                          \
+  {(BN_ULONG *)(x), sizeof(x) / sizeof(BN_ULONG), \
+   sizeof(x) / sizeof(BN_ULONG), 0, BN_FLG_STATIC_DATA}
 
 // bn_minimal_width returns the minimal number of words needed to represent
 // |bn|.
@@ -305,6 +306,7 @@ void bn_mul_mont_words(BN_ULONG *rp, const BN_ULONG *ap, const BN_ULONG *bp,
                        const BN_ULONG *np,
                        const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS], size_t num);
 
+
 #if defined(OPENSSL_X86_64)
 inline int bn_mulx_adx_capable(void) {
   // MULX is in BMI2.
@@ -331,6 +333,7 @@ inline int bn_sqr8x_mont_capable(size_t num) {
 void bn_sqr8x_mont(BN_ULONG *rp, const BN_ULONG *ap, BN_ULONG mulx_adx_capable,
                    const BN_ULONG *np, const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS],
                    size_t num);
+
 #elif defined(OPENSSL_ARM)
 inline int bn_mul8x_mont_neon_capable(size_t num) {
   return (num & 7) == 0 && CRYPTO_is_NEON_capable();
@@ -663,7 +666,7 @@ int BN_MONT_CTX_set_locked(BN_MONT_CTX **pmont, CRYPTO_MUTEX *lock,
 // bn_mul_small sets |r| to |a|*|b|. |num_r| must be |num_a| + |num_b|. |r| may
 // not alias with |a| or |b|.
 void bn_mul_small(BN_ULONG *r, size_t num_r, const BN_ULONG *a, size_t num_a,
-                 const BN_ULONG *b, size_t num_b);
+                  const BN_ULONG *b, size_t num_b);
 
 // bn_sqr_small sets |r| to |a|^2. |num_r| must be |num_a|*2. |r| and |a| may
 // not alias.
@@ -742,5 +745,123 @@ void bn_words_to_big_endian(uint8_t *out, size_t out_len, const BN_ULONG *in,
 #if defined(__cplusplus)
 }  // extern C
 #endif
+
+// ==== Sanitizer only prototypes ====
+#if defined(HAS_SANITIZER)
+namespace {
+
+#define BN_POWER5_PROTOTYPE(func_name)                                         \
+  inline void func_name##_sanitized(BN_ULONG *rp, const BN_ULONG *ap,          \
+                                    const BN_ULONG *table, const BN_ULONG *np, \
+                                    const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS],   \
+                                    int num, int power) {                      \
+    bssl::AssemblyCall asmcall;                                                \
+    asmcall.MayAlignedRead(bssl::Span(table, num * 32), 16);                   \
+    asmcall.MayRead(bssl::Span(ap, num));                                      \
+    asmcall.MayRead(bssl::Span(np, num));                                      \
+    asmcall.MayRead(bssl::Span(n0, BN_MONT_CTX_N0_LIMBS));                     \
+    asmcall.MayWrite(bssl::Span(rp, num));                                     \
+    func_name(rp, ap, table, np, n0, num, power);                              \
+    asmcall.DidWrite(bssl::Span(rp, num));                                     \
+  }
+BN_POWER5_PROTOTYPE(bn_power5_nohw)
+BN_POWER5_PROTOTYPE(bn_powerx5)
+
+#define bn_power5_nohw(rp, ap, table, np, n0, num, power) \
+  bn_power5_nohw_sanitized(rp, ap, table, np, n0, num, power)
+#define bn_powerx5(rp, ap, table, np, n0, num, power) \
+  bn_powerx5_sanitized(rp, ap, table, np, n0, num, power)
+
+#define BN_MUL_MONT_GATHER5_PROTOTYPE(func_name)                               \
+  inline void func_name##_sanitized(BN_ULONG *rp, const BN_ULONG *ap,          \
+                                    const BN_ULONG *table, const BN_ULONG *np, \
+                                    const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS],   \
+                                    int num, int power) {                      \
+    bssl::AssemblyCall asmcall;                                                \
+    asmcall.MayRead(bssl::Span(ap, num));                                      \
+    asmcall.MayRead(bssl::Span(table, num * 32));                              \
+    asmcall.MayRead(bssl::Span(np, num));                                      \
+    asmcall.MayRead(bssl::Span(n0, BN_MONT_CTX_N0_LIMBS));                     \
+    asmcall.MayWrite(bssl::Span(rp, num));                                     \
+    func_name(rp, ap, table, np, n0, num, power);                              \
+    asmcall.DidWrite(bssl::Span(rp, num));                                     \
+  }
+BN_MUL_MONT_GATHER5_PROTOTYPE(bn_mul4x_mont_gather5)
+BN_MUL_MONT_GATHER5_PROTOTYPE(bn_mulx4x_mont_gather5)
+BN_MUL_MONT_GATHER5_PROTOTYPE(bn_mul_mont_gather5_nohw)
+
+#define bn_mul4x_mont_gather5 bn_mul4x_mont_gather5_sanitized
+#define bn_mulx4x_mont_gather5 bn_mulx4x_mont_gather5_sanitized
+#define bn_mul_mont_gather5_nohw bn_mul_mont_gather5_nohw_sanitized
+
+#define BN_MUL_MONT_PROTOTYPE(fn_name)                                     \
+  inline void fn_name##_sanitized(BN_ULONG *rp, const BN_ULONG *ap,        \
+                                  const BN_ULONG *bp, const BN_ULONG *np,  \
+                                  const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS], \
+                                  size_t num) {                            \
+    bssl::AssemblyCall asmcall;                                            \
+    asmcall.MayRead(bssl::Span(ap, num));                                  \
+    asmcall.MayRead(bssl::Span(bp, num));                                  \
+    asmcall.MayRead(bssl::Span(np, num));                                  \
+    asmcall.MayRead(bssl::Span(n0, BN_MONT_CTX_N0_LIMBS));                 \
+    asmcall.MayWrite(bssl::Span(rp, num));                                 \
+    fn_name(rp, ap, bp, np, n0, num);                                      \
+    asmcall.DidWrite(bssl::Span(rp, num));                                 \
+  }
+#if defined(OPENSSL_X86_64)
+
+BN_MUL_MONT_PROTOTYPE(bn_mul_mont_nohw)
+BN_MUL_MONT_PROTOTYPE(bn_mul4x_mont)
+BN_MUL_MONT_PROTOTYPE(bn_mulx4x_mont)
+#define bn_mul_mont_nohw bn_mul_mont_nohw_sanitized
+#define bn_mul4x_mont bn_mul4x_mont_sanitized
+#define bn_mulx4x_mont bn_mulx4x_mont_sanitized
+
+inline void bn_sqr8x_mont_sanitized(BN_ULONG *rp, const BN_ULONG *ap,
+                                    BN_ULONG mulx_adx_capable,
+                                    const BN_ULONG *np,
+                                    const BN_ULONG n0[BN_MONT_CTX_N0_LIMBS],
+                                    size_t num) {
+  bssl::AssemblyCall asmcall;
+  asmcall.MayRead(bssl::Span(ap, num));
+  asmcall.MayRead(bssl::Span(np, num));
+  asmcall.MayRead(bssl::Span(n0, BN_MONT_CTX_N0_LIMBS));
+  asmcall.MayWrite(bssl::Span(rp, num));
+  bn_sqr8x_mont(rp, ap, mulx_adx_capable, np, n0, num);
+  asmcall.DidWrite(bssl::Span(rp, num));
+}
+#define bn_sqr8x_mont bn_sqr8x_mont_sanitized
+
+#elif defined(OPENSSL_ARM)
+
+BN_MUL_MONT_PROTOTYPE(bn_mul8x_mont_neon)
+BN_MUL_MONT_PROTOTYPE(bn_mul_mont_nohw)
+#define bn_mul8x_mont_neon bn_mul8x_mont_neon_sanitized
+#define bn_mul_mont_nohw bn_mul_mont_nohw_sanitized
+
+#endif
+
+inline void bn_gather5_sanitized(BN_ULONG *out, size_t num,
+                                 const BN_ULONG *table, size_t power) {
+  bssl::AssemblyCall asmcall;
+  asmcall.MayAlignedRead(bssl::Span(table, num * 32), 16);
+  asmcall.MayWrite(bssl::Span(out, num));
+  bn_gather5(out, num, table, power);
+  asmcall.DidWrite(bssl::Span(out, num));
+}
+#define bn_gather5 bn_gather5_sanitized
+
+inline void bn_scatter5_sanitized(const BN_ULONG *inp, size_t num,
+                                  BN_ULONG *table, size_t power) {
+  bssl::AssemblyCall asmcall;
+  asmcall.MayRead(bssl::Span(inp, num));
+  asmcall.MayAlignedReadWrite(bssl::Span(table, num * 32), 16);
+  bn_scatter5(inp, num, table, power);
+  asmcall.DidWrite(bssl::Span(table, num * 32));
+}
+#define bn_scatter5 bn_scatter5_sanitized
+
+}  // namespace
+#endif  // HAS_SANITIZER
 
 #endif  // OPENSSL_HEADER_CRYPTO_FIPSMODULE_BN_INTERNAL_H

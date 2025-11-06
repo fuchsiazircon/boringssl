@@ -589,6 +589,7 @@ boringssl_crypto_headers := \
   include/openssl/xwing.h
 
 boringssl_crypto_internal_headers := \
+  crypto/asm_internal.h \
   crypto/asn1/internal.h \
   crypto/bcm_support.h \
   crypto/bio/internal.h \
