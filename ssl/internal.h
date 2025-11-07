@@ -127,7 +127,9 @@ inline size_t GetAllNames(const char **out, size_t max_out,
     span[0] = fixed_names[i];
     span = span.subspan(1);
   }
-  span = span.subspan(0, /* up to */ objects.size());
+  if (span.size() > objects.size()) {
+    span = span.first(objects.size());
+  }
   for (size_t i = 0; i < span.size(); i++) {
     span[i] = objects[i].*name;
   }
