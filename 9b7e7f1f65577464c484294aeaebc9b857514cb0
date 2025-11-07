@@ -22,6 +22,30 @@
       },
       "revId": "9b7e7f1f65577464c484294aeaebc9b857514cb0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453bbe19_73b9b315",
+        "filename": "include/openssl/cipher.h",
+        "patchSetId": 69
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-07T07:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8a99ea5_319c57db",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 50
+      },
+      "revId": "9b7e7f1f65577464c484294aeaebc9b857514cb0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
