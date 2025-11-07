@@ -16,6 +16,24 @@
       "message": "It\u0027s fine when err is nil: Printf will display it as nil, but this is fine too.",
       "revId": "d83319fc5ea38bf7b2205928260432d1a75f3337",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1dba1c5_2c2a8332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-07T15:17:48Z",
+      "side": 1,
+      "message": "Sure. Mostly it\u0027s confusing. 😊",
+      "parentUuid": "f240a617_254afca5",
+      "revId": "d83319fc5ea38bf7b2205928260432d1a75f3337",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
