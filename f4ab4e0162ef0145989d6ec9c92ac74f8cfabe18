@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e9d47e_5d1545a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-11-07T19:27:31Z",
+      "side": 1,
+      "message": "👋 Hi again,\n\nHere\u0027s a quick update to the acvptool\u0027s ML-DSA subprocess integration to support a couple more capability options. I used this branch with [these capabilities](https://gist.github.com/cpu/6433eb7a5c2c7d345c240d3cfd83e226) to successfully test a WIP module wrapper using [go/717781](https://go-review.googlesource.com/c/go/+/717781) w/ the demo ACVP server.",
+      "revId": "f4ab4e0162ef0145989d6ec9c92ac74f8cfabe18",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
