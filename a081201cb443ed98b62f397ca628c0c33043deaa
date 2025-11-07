@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054a7ff7_38e7cbc2",
+        "filename": "crypto/slhdsa/slhdsa_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-11-07T15:00:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86b32cf_1aa80ec1",
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8797075a_eacda5a0",
@@ -41,6 +59,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bb3efa_7645a342",
+        "filename": "tool/speed.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-11-07T15:00:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8797075a_eacda5a0",
+      "range": {
+        "startLine": 1333,
+        "startChar": 49,
+        "endLine": 1333,
+        "endChar": 50
+      },
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4b41c9_671e305a",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-11-06T22:29:03Z",
       "side": 1,
       "message": "`clang-format` probably needed here too.",
+      "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d880fa_f30f68ff",
+        "filename": "util/fipstools/acvp/modulewrapper/modulewrapper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-11-07T15:00:10Z",
+      "side": 1,
+      "message": "I ran it but it produced no diffs.",
+      "parentUuid": "7e4b41c9_671e305a",
       "revId": "a081201cb443ed98b62f397ca628c0c33043deaa",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
