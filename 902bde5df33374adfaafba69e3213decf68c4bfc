@@ -33,6 +33,24 @@
       "message": "Ah hmm, the test you patterned this after also got this wrong, but Wycheproof tests should use `GetWycheproofResult`. That\u0027ll both avoid the strings (`result !\u003d \"valid\"`) and also pick up the `flags` field.",
       "revId": "902bde5df33374adfaafba69e3213decf68c4bfc",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b562710d_b6f87475",
+        "filename": "crypto/mldsa/mldsa_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-07T10:23:15Z",
+      "side": 1,
+      "message": "Right, I am switching over to use `WycheproofResult`.",
+      "parentUuid": "c464a4cc_8fe4305d",
+      "revId": "902bde5df33374adfaafba69e3213decf68c4bfc",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
