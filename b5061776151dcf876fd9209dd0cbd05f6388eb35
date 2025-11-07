@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec9bc7f_9e61c28e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-07T14:53:03Z",
+      "side": 1,
+      "message": "FYI decrypt handle poisoning seems to fail in some existing code - it\u0027s still full of flakes but at least some seem genuine. Will deflake further then take care of it next week. See current TGP run on cl/822990523.",
+      "revId": "b5061776151dcf876fd9209dd0cbd05f6388eb35",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
