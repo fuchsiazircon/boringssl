@@ -1,0 +1,8 @@
+{
+        "ACVPServer": "https://demo.acvts.nist.gov/",
+        "CertPEMFile": "/home/daniel/Code/Go/go-acvp/cert.pem",
+        "PrivateKeyFile": "/home/daniel/Code/Go/go-acvp/key.pem",
+        "TOTPSecret": "oH+6qTYduysGL2HY/3BeUcDweI8oyB+b/hoTEoAQGttyUW0CMTqpQWOuFC1ETZMr",
+        "SessionTokensCache": "~/.cache/acvp-session-tokens",
+        "LogFile": "log"
+}

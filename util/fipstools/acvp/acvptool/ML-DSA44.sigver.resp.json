@@ -1,0 +1,142 @@
+[{
+    "url": "acvp/v1/testSessions/667783",
+    "vectorSetUrls": [
+        "/acvp/v1/testSessions/667783/vectorSets/3496062"
+    ],
+    "time": "2025-11-07T13:52:48-05:00"
+},{
+    "algorithm": "ML-DSA",
+    "testGroups": [
+        {
+            "tgId": 1,
+            "tests": [
+                {
+                    "tcId": 1,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 2,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 3,
+                    "testPassed": true
+                },
+                {
+                    "tcId": 4,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 5,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 6,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 7,
+                    "testPassed": true
+                },
+                {
+                    "tcId": 8,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 9,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 10,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 11,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 12,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 13,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 14,
+                    "testPassed": true
+                },
+                {
+                    "tcId": 15,
+                    "testPassed": false
+                }
+            ]
+        },
+        {
+            "tgId": 2,
+            "tests": [
+                {
+                    "tcId": 16,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 17,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 18,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 19,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 20,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 21,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 22,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 23,
+                    "testPassed": true
+                },
+                {
+                    "tcId": 24,
+                    "testPassed": true
+                },
+                {
+                    "tcId": 25,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 26,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 27,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 28,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 29,
+                    "testPassed": false
+                },
+                {
+                    "tcId": 30,
+                    "testPassed": true
+                }
+            ]
+        }
+    ],
+    "vsId": 3496062
+}]
