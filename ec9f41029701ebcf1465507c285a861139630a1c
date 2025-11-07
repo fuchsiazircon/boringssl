@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d501b21d_ab0c4e1e",
+        "filename": "pki/parse_certificate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-07T23:57:58Z",
+      "side": 1,
+      "message": "nit: naming could be improved\n\n\n(Also I suppose it\u0027s not entirely required to record this since spki_tlv is a pointer into the cert data you could calculate pointer to the data after the SPKI from that and get a span from that to the end of the cert data? Although that would be a bit messy pointer math so maybe it\u0027s preferable to do it this more obvious / safe way?)",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e56384_c2321d8f",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-07T23:57:58Z",
+      "side": 1,
+      "message": "note that this is combining steps 4 \u0026 5?",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6eb6db9_c7655651",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-07T23:57:58Z",
+      "side": 1,
+      "message": "need to check the result expected_subtree_hash didn\u0027t get a return of nullopt?",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c454cd9f_9f21c7e1",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-07T23:57:58Z",
+      "side": 1,
+      "message": "maybe require the TrustedSubtrees to be sorted, and do a binary search?",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c089989_c67473b6",
+        "filename": "pki/verify_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-07T23:57:58Z",
+      "side": 1,
+      "message": "(I assume more tests of the verification will be added as the CL progresses)",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
