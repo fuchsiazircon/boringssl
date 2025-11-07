@@ -33,6 +33,24 @@
       "message": "generally this would also have updates to modulewrapper.cc, including regcap, and probably to the tests. That\u0027s all a bit obscure and, if you don\u0027t have access to the NIST server, difficult to do. Do you want me to take that on?",
       "revId": "f4ab4e0162ef0145989d6ec9c92ac74f8cfabe18",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e8445d_515e89ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3678038
+      },
+      "writtenOn": "2025-11-07T19:36:53Z",
+      "side": 1,
+      "message": "If you\u0027d be willing to handle those updates I\u0027d be grateful. I have access to the demo server but my familiarity with C++ and the BoringSSL APIs for ML-DSA are pretty low and I suspect you can get things the way you want faster than I could.\n\nWe can\u0027t do it in `testmodulewrapper.go` anytime soon because AIUI we\u0027re only going to land MLDSA internal to the FIPS module in std crypto for now.",
+      "parentUuid": "d0cc7f36_2fec3bd1",
+      "revId": "f4ab4e0162ef0145989d6ec9c92ac74f8cfabe18",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
