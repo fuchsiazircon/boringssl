@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e66ddb_4f7b75e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4464776
+      },
+      "writtenOn": "2025-11-07T21:29:35Z",
+      "side": 1,
+      "message": "The truncation was removed from Process, but the m.TransactAsync does not pass the expected macLen value for the subprocess to truncate the response. Are you planning to add it? Otherwise wrappers won\u0027t be able to process variable macLen vectors. thx",
+      "revId": "99bd1df99b2ada05877f36f85ff2f7f37e176fd6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
