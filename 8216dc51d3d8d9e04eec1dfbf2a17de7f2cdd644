@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc99d727_d80da6c2",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3946597
+      },
+      "writtenOn": "2025-11-08T18:17:15Z",
+      "side": 1,
+      "message": "Keeping thread open to prevent submitting unless we revert all the dependencies too",
+      "revId": "8216dc51d3d8d9e04eec1dfbf2a17de7f2cdd644",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
