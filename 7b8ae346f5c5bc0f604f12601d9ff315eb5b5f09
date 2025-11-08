@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f01901_0ef008df",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3946597
+      },
+      "writtenOn": "2025-11-08T18:12:53Z",
+      "side": 1,
+      "message": "Keeping this thread open to prevent submission until all CLs are ready",
+      "revId": "7b8ae346f5c5bc0f604f12601d9ff315eb5b5f09",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
