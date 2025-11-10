@@ -16,6 +16,24 @@
       "message": "Keeping this thread open to prevent submission until all CLs are ready",
       "revId": "7b8ae346f5c5bc0f604f12601d9ff315eb5b5f09",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4c41c9_9e4b95b3",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T16:43:58Z",
+      "side": 1,
+      "message": "Not sure if you have bits to submit, but, if not, let me know when you\u0027re ready to submit!",
+      "parentUuid": "14f01901_0ef008df",
+      "revId": "7b8ae346f5c5bc0f604f12601d9ff315eb5b5f09",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
