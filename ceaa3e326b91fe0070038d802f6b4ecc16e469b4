@@ -22,6 +22,30 @@
       },
       "revId": "ceaa3e326b91fe0070038d802f6b4ecc16e469b4",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e6a4c8_00c59d70",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-10T21:09:42Z",
+      "side": 1,
+      "message": "Mm yeah that\u0027s true, but hopefully we can assume the generated files are already formatted correctly? I don\u0027t feel strongly about this; we can change it if we run into issues with generated bzl files in the future.",
+      "parentUuid": "c8be9e14_6637ee55",
+      "range": {
+        "startLine": 92,
+        "startChar": 45,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "ceaa3e326b91fe0070038d802f6b4ecc16e469b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
