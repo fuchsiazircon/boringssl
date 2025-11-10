@@ -16,6 +16,24 @@
       "message": "FYI decrypt handle poisoning seems to fail in some existing code - it\u0027s still full of flakes but at least some seem genuine. Will deflake further then take care of it next week. See current TGP run on cl/822990523.",
       "revId": "b5061776151dcf876fd9209dd0cbd05f6388eb35",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2ab925_ac120a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-10T14:20:28Z",
+      "side": 1,
+      "message": "Fixed on https://fusion2.corp.google.com/presubmit/822990523/OCL:822990523:BASE:830408367:1762784205321:7dd4bba3;groups\u003dPassing,PossiblyNewlyFailing/targets\n\nAll changes that had to be done to make it pass fixed genuine bugs that handle poisoning detected.",
+      "parentUuid": "8ec9bc7f_9e61c28e",
+      "revId": "b5061776151dcf876fd9209dd0cbd05f6388eb35",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
