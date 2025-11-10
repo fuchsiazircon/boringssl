@@ -22,6 +22,30 @@
       },
       "revId": "641b7b44601635b8b2555d38595e0bcf8c008122",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0042d8_667542df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T19:34:05Z",
+      "side": 1,
+      "message": "Looks like this is now resolved! https://github.com/envoyproxy/envoy/pull/41209",
+      "parentUuid": "b6c90135_0fb0d2a7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 5
+      },
+      "revId": "641b7b44601635b8b2555d38595e0bcf8c008122",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
