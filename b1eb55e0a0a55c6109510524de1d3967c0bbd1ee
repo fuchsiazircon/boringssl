@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707dade2_a16d51af",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-10T14:45:00Z",
+      "side": 1,
+      "message": "Right, it sounds quite compelling.\n\nMy plan is to fix up the callback invocation like you suggested, and remove the `X509_V_FLAG_CB_ISSUER_CHECK` flag later for sanity. I have seen [this comment](https://boringssl.googlesource.com/boringssl/+/refs/heads/main/crypto/x509/internal.h#424) and we probably should clean this up eventually.",
+      "parentUuid": "ceeb59d9_2349f430",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "763928e7_90153136",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-11-06T17:23:08Z",
       "side": 1,
       "message": "Hmm. What\u0027s this for? The individual functions below should be setting the error as needed.",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bfd350_00c11077",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-10T14:45:00Z",
+      "side": 1,
+      "message": "Yeah it looks like `check_policy` can also call out to the `verify_cb` [down the line via `check_policy`](https://boringssl.googlesource.com/boringssl/+/refs/heads/main/crypto/x509/x509_vfy.cc#1207). Unfortunately `check_policy` does not set the error depth, nor does `X509_policy_check`. I suppose that `X509_policy_check` is the best place to determine the exact error depth: it would require another parameter like `size_t *out_error_depth` and it would be possible since `X509_policy_check` is an internal API.\n\nSo what do you think about this approach?",
+      "parentUuid": "763928e7_90153136",
       "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
