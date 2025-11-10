@@ -16,6 +16,24 @@
       "message": "Sorry, this is hitting a merge conflict. Could you rebase + reupload then we can submit?",
       "revId": "f734b95e6f4cfdaa3058a9d077b637d27e2c568f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5307536_ee8d1799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11500
+      },
+      "writtenOn": "2025-11-10T14:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6109811_e7b5bcdf",
+      "revId": "f734b95e6f4cfdaa3058a9d077b637d27e2c568f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
