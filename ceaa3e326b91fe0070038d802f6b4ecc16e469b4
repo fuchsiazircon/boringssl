@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8be9e14_6637ee55",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T20:45:18Z",
+      "side": 1,
+      "message": "Ideally these would also pass. I think google3 gets mad about that on import.",
+      "range": {
+        "startLine": 92,
+        "startChar": 45,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "ceaa3e326b91fe0070038d802f6b4ecc16e469b4",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
