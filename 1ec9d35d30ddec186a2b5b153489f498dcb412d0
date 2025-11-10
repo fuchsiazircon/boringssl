@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204515a0_f61dcecb",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T23:28:49Z",
+      "side": 1,
+      "message": "Chromium\u0027s version of this actually asserts that `from` and `to` are the same size, not just a prefix. The stricter version can be nice so that callers know that the destination will be fully filled in.\n\nAt a glance, I think all the current `CopySpan` callers have the tighter precondition? Which makes sense because they probably need to know exactly how many bytes were copied.\n\nThinking aloud, Go also has a `copy` function which copies the min of the two lengths, but it also returns the length it copied for you. That might be make the clamping behavior, in one direction or the other, more useful? Over in Chromium, we\u0027ve discussed a bit having `copy_to_prefix` and `copy_from_prefix` functions for when one or the other is allowed to clamp.\n\nWDYT?",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf95aaf0_cd5c42d3",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T23:28:49Z",
+      "side": 1,
+      "message": "`TODO(crbug.com/404286922)` can capture the C++20 stuff. Although `std::ranges::copy` doesn\u0027t *quite* do this because it doesn\u0027t bounds-check the destination.\n\n(When we get far enough, we probably want to move this to `crypto/internal.h` and make it use `std::copy` so it works for any `T`, but we can sort that out later.)",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525cd13e_fbaf08b7",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T23:28:49Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s a style question to figure out. So we generally say outputs before inputs, because that\u0027s how our public APIs work, which in turn is probably derived from `memcpy`.\n\nMeanwhile, Google C++ style guide says inputs before outputs. And that is what `std::copy` does. So what should our C++ internals do...",
+      "range": {
+        "startLine": 210,
+        "startChar": 47,
+        "endLine": 210,
+        "endChar": 51
+      },
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ea47ef_014707e9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-10T23:28:49Z",
+      "side": 1,
+      "message": "`in_span.empty()`",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
