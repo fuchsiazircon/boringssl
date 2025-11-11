@@ -203,13 +203,31 @@ int EVP_DecryptInit_ex(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
   return EVP_CipherInit_ex(ctx, cipher, impl, key, iv, 0);
 }
 
-// CopySpan copies a span of bytes from |from| into |to|. It aborts if there is
-// not enough space.
+template <typename T>
+static void AdvanceSpanBy(size_t s, T &t) {
+  t += s;
+}
+
+template <typename T>
+static void AdvanceSpanBy(size_t s, bssl::Span<T> &sp) {
+  sp = sp.subspan(s);
+}
+
+template <typename... Args>
+static void AdvanceSpansBy(size_t s, Args &...args) {
+  (AdvanceSpanBy(s, args), ...);
+}
+
+// CopySpanAndAdvance copies a range from |from| into |to|. It aborts if there
+// is not enough space.
 //
 // TODO(crbug.com/404286922): Can we simplify this in a C++20 world (e.g.
 // std::ranges::copy)? Must preserve range checking on the destination span.
-static void CopySpan(bssl::Span<const uint8_t> from, bssl::Span<uint8_t> to) {
-  OPENSSL_memcpy(to.first(from.size()).data(), from.data(), from.size());
+template <typename F, typename T, typename... Args>
+static void CopySpanAndAdvance(const F &from, const T &to, Args &...advance) {
+  BSSL_CHECK(to.size() >= from.size());
+  std::copy(from.begin(), from.end(), to.begin());
+  AdvanceSpansBy(from.size(), advance...);
 }
 
 // block_remainder returns the number of bytes to remove from |len| to get a
@@ -275,13 +293,13 @@ int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
   bssl::Span<uint8_t> out_span(out, max_out_len);
   if (buf_len != 0) {
     if (block_size - buf_len > in_span.size()) {
-      CopySpan(in_span, bssl::Span(ctx->buf).subspan(buf_len));
-      ctx->buf_len += in_span.size();
+      CopySpanAndAdvance(in_span, bssl::Span(ctx->buf).subspan(buf_len),
+                         ctx->buf_len);
       ctx->poisoned = 0;
       return 1;
     } else {
-      size_t j = block_size - buf_len;
-      CopySpan(in_span.first(j), bssl::Span(ctx->buf).subspan(buf_len));
+      CopySpanAndAdvance(in_span.first(block_size - buf_len),
+                         bssl::Span(ctx->buf).subspan(buf_len), in_span);
       if (out_span.size() < block_size) {
         OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
         return 0;
@@ -290,8 +308,8 @@ int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
                                       block_size)) {
         return 0;
       }
-      in_span = in_span.subspan(j);
-      out_span = out_span.subspan(block_size);
+      AdvanceSpanBy(block_size, out_span);
+      ctx->buf_len = 0;  // Buffer fully consumed.
     }
   }
 
@@ -305,13 +323,11 @@ int EVP_EncryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
                                     whole_blocks)) {
       return 0;
     }
-    in_span = in_span.subspan(whole_blocks);
-    out_span = out_span.subspan(whole_blocks);
+    AdvanceSpansBy(whole_blocks, in_span, out_span);
   }
 
   assert(in_span.size() < block_size);
-  CopySpan(in_span, ctx->buf);
-  ctx->buf_len = in_span.size();
+  CopySpanAndAdvance(in_span, bssl::Span(ctx->buf), ctx->buf_len);
   ctx->poisoned = 0;
 
   *out_len = max_out_len - out_span.size();
@@ -370,7 +386,7 @@ int EVP_EncryptFinal_ex2(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
   if (!ctx->cipher->cipher_update(ctx, out_span.data(), ctx->buf, block_size)) {
     return 0;
   }
-  out_span = out_span.subspan(block_size);
+  AdvanceSpanBy(block_size, out_span);
 
   *out_len = max_out_len - out_span.size();
   EVP_Cipher_verify_service_indicator(ctx);
@@ -435,9 +451,8 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
       OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
       return 0;
     }
-    CopySpan(bssl::Span(ctx->final).first(block_size), out_span);
+    CopySpanAndAdvance(bssl::Span(ctx->final).first(block_size), out_span, out_span);
     ctx->final_used = 0;
-    out_span = out_span.subspan(block_size);
   }
 
   // Use the shared block handling logic from encryption.
@@ -460,8 +475,8 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
                                 out_span.size(), in_span.data(), head)) {
       return 0;
     }
-    in_span = in_span.subspan(head);
-    out_span = out_span.subspan(head_out_len);
+    AdvanceSpanBy(head, in_span);
+    AdvanceSpanBy(head_out_len, out_span);
     size_t final_size;
     if (!EVP_EncryptUpdate_ex(ctx, ctx->final, &final_size, sizeof(ctx->final),
                               in_span.data(), in_span.size())) {
@@ -479,7 +494,7 @@ int EVP_DecryptUpdate_ex(EVP_CIPHER_CTX *ctx, uint8_t *out, size_t *out_len,
       return 0;
     }
     assert(block_size == 1 || ctx->buf_len != 0);
-    out_span = out_span.subspan(written_out_len);
+    AdvanceSpanBy(written_out_len, out_span);
   }
 
   *out_len = max_out_len - out_span.size();
@@ -552,8 +567,7 @@ int EVP_DecryptFinal_ex2(EVP_CIPHER_CTX *ctx, unsigned char *out,
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
     return 0;
   }
-  CopySpan(bssl::Span(ctx->final).first( payload), out_span);
-  out_span = out_span.subspan(payload);
+  CopySpanAndAdvance(bssl::Span(ctx->final).first(payload), out_span, out_span);
 
   *out_len = max_out_len - out_span.size();
   EVP_Cipher_verify_service_indicator(ctx);
