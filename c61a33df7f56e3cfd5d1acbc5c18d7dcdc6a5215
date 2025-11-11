@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2991fa24_cf376b84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Haven\u0027t looked carefully at each benchmark, but did an initial skim over some files and the common bits.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bece8ee1_7a2958cb",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Hmm. Does google benchmark have a flag like `--gtest_filter`? If so, I was thinking we\u0027d just link them all into one binary and not worry too much about it.\n\nI hadn\u0027t thought too hard about making them a separate binary or part of `bssl`. I guess separate binary avoids the mess with `BENCHMARK_MAIN`.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3293b9_1369b893",
+        "filename": "bench/aead.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Apparently there\u0027s a `state.SkipWithError` we could use. Worthwhile? I guess that lets it continue running the others?\n\nOr we could just `BSSL_CHECK` because these should never *actually* fail.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d85b821_cf879e3b",
+        "filename": "bench/base64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Looking at google/benchmark\u0027s internals at least, it seems this tends to be `#include \u003cbenchmark/benchmark.h\u003e`? Although I don\u0027t really understand the logic behind why people use one or the other.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076ff452_5f7ac402",
+        "filename": "bench/const.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Now that this is in a header, and we\u0027re C++17, probably these should be `inline constexpr`",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ac59dd_52b2d913",
+        "filename": "bench/const.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "If it\u0027s in a header, I don\u0027t think we need this because the caller can just write `sizeof(...)` or `std::size(...)`. Ditto for the others.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc1513f_42421427",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Putting file-local things in a header is generally an ODR-violation. Rather, it should be `inline` as needed, etc. (go/totw/168)",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755836c4_c6e243b4",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Hmm. In `bssl speed`, I\u0027ve found it useful to be able to control the lengths on the command-line. Is there a corresponding thing in google/benchmark?",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05db0546_8e4fde11",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Is this still needed with google/benchmark? *Surely* it has its own machine-readable output + comparison tool?",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36cc285_d9452a3a",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Since this is all just C++, let\u0027s use Google C++ style and write `KeyInfo`, etc.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c49169d_35bf9198",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Existing code and all, but this may as well be `bssl::Span\u003cconst uint8_t\u003e key` now.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3719334_30ec1f83",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "No need to say `struct` in C++.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3fa506_7c4e4edf",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "Is this needed? I thought C++ was magic enough to not need this.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db8482d_5779f007",
+        "filename": "bench/x509.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T22:18:03Z",
+      "side": 1,
+      "message": "There\u0027s actually quite a lot of tests where threadedness would be useful. I originally added that for the PRNG and crypto operations, because people generally expected no thread contention, but we had just enough globals to get in the way.\n\nWhat\u0027s google/benchmark\u0027s story here? Is it possible to let the user pass in different thread changes and such? Or do we have to make it ahead of time?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
