@@ -86,6 +86,24 @@
       "parentUuid": "763928e7_90153136",
       "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4d65be_3d24ada6",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s great. I left a comment with a random thought.",
+      "parentUuid": "62bfd350_00c11077",
+      "revId": "b1eb55e0a0a55c6109510524de1d3967c0bbd1ee",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }

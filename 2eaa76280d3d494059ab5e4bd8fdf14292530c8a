@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df18cec5_cae85c62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "(Can drop the `[RFC]`. 😊)",
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd73354d_0aeb140c",
+        "filename": "crypto/x509/policy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "It is mildly annoying that we have both current_cert and error_depth outputs when one is *ALMOST* entirely determined from the other. I see almost because `(nullptr, 0)` and `(leaf_cert, 0)` are both possible. We don\u0027t call the verify cb on `X509_V_ERR_OUT_OF_MEM`, so I guess that case doesn\u0027t matter.\n\nThe other case I see is `X509_V_ERR_NO_EXPLICIT_POLICY`. In upstream, it seems that wasn\u0027t associated with any particular position in the chain, so I probably just preserved that when I rewrote this. (See [RFC 9618](https://www.rfc-editor.org/rfc/rfc9618.html) for some of the gory details.)\n\n*If* we *always* surfaced a cert, we could make the depth be the only parameter. That would mean picking a cert to surface here. It is... somewhat ill-defined which certificate to surface `X509_V_ERR_NO_EXPLICIT_POLICY` at, but I guess the leaf is as good as anyway. So we could maybe consider doing that?\n\nBut I don\u0027t know if that\u0027s worth it... how do the other callback paths work? Do they always surface some certificate, or does `(nullptr, 0)` exist elsewhere too?\n\nAnyway, definitely an improvement over where we were previously as-is. Just thinking aloud and wondering if there\u0027s an obvious thing we can do here.",
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badf06d6_b05f82f3",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Should this be `num - 1`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 50,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae410a2_b1b9880e",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Also seems like this should be `i - 1` or `num - 1` or `0` or something, but I have to admit, I\u0027m really not following this horrible loop right now.  (It\u0027s largely unchanged from when we forked and is pretty bad.)",
+      "range": {
+        "startLine": 258,
+        "startChar": 51,
+        "endLine": 258,
+        "endChar": 53
+      },
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af3ad13_3a63bfa6",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Ditto... I think?",
+      "range": {
+        "startLine": 301,
+        "startChar": 50,
+        "endLine": 301,
+        "endChar": 53
+      },
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388dd716_bd962663",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Hmm. What\u0027s this change for? It seems to introduce a subtle mismatch here:\n\nBefore, the `X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT[_LOCALLY]` path would report `(num - 1, x)`, while the `X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN` path would report `(num, chain_ss)` due to the `num++` line.\n\nBy moving this up, we now return `(num - 1, chain_ss)`, which isn\u0027t self-consistent.\n\nThough this code is super super confusing, which is why ideally `call_verify_cb` would just only be passed `error_depth` or something and figure it out.\n\n(Should we make `call_verify_cb` run some `assert`s that `error_depth` and `current_cert` are consistent? Between this and the stuff above, it\u0027s very hard to tell if these are right.)",
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a039a2_f37316cd",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T00:17:49Z",
+      "side": 1,
+      "message": "Mind adding something like:\n\n\u003e TODO(crbug.com/42290549): Pass the error depth more explicitly, either by calling a helper function instead of |X509_STORE_CTX_get1_issuer| or, matching upstream, make |X509_V_FLAG_CB_ISSUER_CHECK| into a no-op.\n\nFWIW, I think we can remove it. There are three internal callers here, really copies of the same code, which use it to suppress the `X509_V_ERR_KEYUSAGE_NO_CERTSIGN` check, as well as the `X509_V_ERR_AKID_SKID_MISMATCH` check:\n\n* go/keyusage-no-certsign-1\n* go/keyusage-no-certsign-2\n* go/keyusage-no-certsign-3\n\nWe can add a `X509_V_FLAG_...` options to turn these checks off instead. Then we can remove this. In general, anything which uses this horrible callback could instead by done with options to just configure what you want ahead of time. The callback is... pretty horrific, as it makes the exact order of checks public API, so we\u0027d much prefer the `X509_V_FLAG_...` approach.\n\n(TBH, `X509_V_ERR_AKID_SKID_MISMATCH` is just a bug in this verifier. It should only be used as a heuristic in path-building. But this verifier is not a real path-building verifier, and making it one will take quite a lot of work, so I think we just have the flag for now. In fact, the existence of this callback is the main reason why we can\u0027t make a real path-building verifier.)",
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
