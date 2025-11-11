@@ -122,7 +122,6 @@ STACK_OF(X509_INFO) *PEM_X509_INFO_read_bio(BIO *bp, STACK_OF(X509_INFO) *sk,
   X509_INFO *info = nullptr;
   char *name = nullptr, *header = nullptr;
   unsigned char *data = nullptr;
-  long len;
   int ok = 0;
   STACK_OF(X509_INFO) *ret = nullptr;
 
@@ -142,7 +141,8 @@ STACK_OF(X509_INFO) *PEM_X509_INFO_read_bio(BIO *bp, STACK_OF(X509_INFO) *sk,
   }
 
   for (;;) {
-    if (!PEM_read_bio(bp, &name, &header, &data, &len)) {
+    long len;
+    if (!PEM_read_bio(bp, &name, &header, &data, &len) || len < 0) {
       if (ERR_equals(ERR_peek_last_error(), ERR_LIB_PEM, PEM_R_NO_START_LINE)) {
         ERR_clear_error();
         break;
@@ -194,13 +194,13 @@ STACK_OF(X509_INFO) *PEM_X509_INFO_read_bio(BIO *bp, STACK_OF(X509_INFO) *sk,
       data = nullptr;
     } else if (parse_function != nullptr) {
       EVP_CIPHER_INFO cipher;
-      size_t len_sz = static_cast<size_t>(len);
+      // Safety: |len| is checked to be non-negative
+      size_t ulen = static_cast<size_t>(len);
       if (!PEM_get_EVP_CIPHER_INFO(header, &cipher) ||
-          !PEM_do_header(&cipher, data, &len_sz, cb, u)) {
+          !PEM_do_header(&cipher, data, &ulen, cb, u)) {
         goto err;
       }
-      len = static_cast<long>(len_sz);
-      enum parse_result_t result = parse_function(info, data, len, key_type);
+      enum parse_result_t result = parse_function(info, data, ulen, key_type);
       if (result == parse_new_entry) {
         if (!sk_X509_INFO_push(ret, info)) {
           goto err;
@@ -209,7 +209,7 @@ STACK_OF(X509_INFO) *PEM_X509_INFO_read_bio(BIO *bp, STACK_OF(X509_INFO) *sk,
         if (info == nullptr) {
           goto err;
         }
-        result = parse_function(info, data, len, key_type);
+        result = parse_function(info, data, ulen, key_type);
       }
       if (result != parse_ok) {
         OPENSSL_PUT_ERROR(PEM, ERR_R_ASN1_LIB);

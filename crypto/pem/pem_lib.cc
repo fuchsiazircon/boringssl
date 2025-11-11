@@ -13,7 +13,7 @@
 // limitations under the License.
 
 #include <assert.h>
-#include <ctype.h>
+#include <limits.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -180,11 +180,11 @@ int PEM_bytes_read_bio(unsigned char **pdata, long *plen, char **pnm,
   char *nm = nullptr, *header = nullptr;
   unsigned char *data = nullptr;
   long len;
-  size_t len_sz;
+  size_t ulen = 0;
   int ret = 0;
 
   for (;;) {
-    if (!PEM_read_bio(bp, &nm, &header, &data, &len)) {
+    if (!PEM_read_bio(bp, &nm, &header, &data, &len) || len < 0) {
       if (ERR_equals(ERR_peek_error(), ERR_LIB_PEM, PEM_R_NO_START_LINE)) {
         ERR_add_error_data(2, "Expecting: ", name);
       }
@@ -200,13 +200,15 @@ int PEM_bytes_read_bio(unsigned char **pdata, long *plen, char **pnm,
   if (!PEM_get_EVP_CIPHER_INFO(header, &cipher)) {
     goto err;
   }
-  len_sz = static_cast<size_t>(len);
-  if (!PEM_do_header(&cipher, data, &len_sz, cb, u)) {
+  // Safety: |len| has been bound checked
+  ulen = static_cast<size_t>(len);
+  if (!PEM_do_header(&cipher, data, &ulen, cb, u) || ulen >= LONG_MAX) {
     goto err;
   }
 
   *pdata = data;
-  *plen = static_cast<long>(len_sz);
+  // Safety: |ulen| has been bound checked
+  *plen = static_cast<long>(ulen);
 
   if (pnm) {
     *pnm = nm;
@@ -338,14 +340,12 @@ err:
 }
 
 int PEM_do_header(const EVP_CIPHER_INFO *cipher, unsigned char *data,
-                  size_t *plen, pem_password_cb *callback, void *u) {
+                  size_t *len, pem_password_cb *callback, void *u) {
   int o, pass_len;
-  size_t i = 0, j, len;
   bssl::ScopedEVP_CIPHER_CTX ctx;
   unsigned char key[EVP_MAX_KEY_LENGTH];
   char buf[PEM_BUFSIZE];
-
-  len = *plen;
+  const size_t in_len = *len;
 
   if (cipher->cipher == nullptr) {
     return 1;
@@ -366,13 +366,15 @@ int PEM_do_header(const EVP_CIPHER_INFO *cipher, unsigned char *data,
     return 0;
   }
 
-  j = len;
+  // Safety: we have checked |*len| before narrowing so that |EVP_DecryptUpdate|
+  // can safely work with it.
+  size_t i, j = (int)*len;
   o = EVP_DecryptInit_ex(ctx.get(), cipher->cipher, nullptr, key, cipher->iv);
   if (o) {
-    o = EVP_DecryptUpdate_ex(ctx.get(), data, &i, len, data, j);
+    o = EVP_DecryptUpdate_ex(ctx.get(), data, &i, in_len, data, in_len);
   }
   if (o) {
-    o = EVP_DecryptFinal_ex2(ctx.get(), &(data[i]), &j, len - i);
+    o = EVP_DecryptFinal_ex2(ctx.get(), &(data[i]), &j, in_len - i);
   }
   OPENSSL_cleanse((char *)buf, sizeof(buf));
   OPENSSL_cleanse((char *)key, sizeof(key));
@@ -380,8 +382,7 @@ int PEM_do_header(const EVP_CIPHER_INFO *cipher, unsigned char *data,
     OPENSSL_PUT_ERROR(PEM, PEM_R_BAD_DECRYPT);
     return 0;
   }
-  j += i;
-  *plen = j;
+  *len = i + j;
   return 1;
 }
 
