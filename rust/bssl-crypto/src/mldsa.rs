@@ -36,8 +36,8 @@
 
 use crate::{
     as_cbs, cbb_to_vec, initialized_boxed_struct, initialized_boxed_struct_fallible,
-    initialized_struct, with_output_vec, with_output_vec_fallible, FfiMutSlice, FfiSlice,
-    InvalidSignatureError,
+    initialized_struct, with_output_vec, with_output_vec_fallible, AllocationFailure, FfiMutSlice,
+    FfiSlice, InvalidSignatureError,
 };
 use alloc::{boxed::Box, vec::Vec};
 use core::mem::MaybeUninit;
@@ -105,6 +105,41 @@ impl PrivateKey65 {
         }
     }
 
+    /// Generates a random public/private key pair returning a serialized public
+    /// key, a private key, and a private seed value that can be used to
+    /// regenerate the same private key in the future.  Results `Err` on allocation
+    /// failure.
+    pub fn try_generate() -> Result<(Vec<u8>, Self, [u8; SEED_BYTES]), AllocationFailure> {
+        let mut public_key_bytes = Box::new_uninit_slice(PUBLIC_KEY_BYTES_65);
+        let mut seed = MaybeUninit::<[u8; SEED_BYTES]>::uninit();
+
+        let result = unsafe {
+            // Safety: the buffers are the sizes that the FFI code requires.
+            initialized_boxed_struct_fallible(|priv_key| {
+                let ok = bssl_sys::MLDSA65_generate_key(
+                    public_key_bytes.as_mut_ptr() as *mut u8,
+                    seed.as_mut_ptr() as *mut u8,
+                    priv_key,
+                );
+                ok == 1
+            })
+        };
+        let Some(private_key) = result else {
+            // This function can only fail if out of memory.
+            return Err(AllocationFailure);
+        };
+
+        unsafe {
+            Ok((
+                // Safety: the buffers are always fully initialized by
+                // `MLDSA65_generate_key`.
+                public_key_bytes.assume_init().into(),
+                Self(private_key),
+                seed.assume_init(),
+            ))
+        }
+    }
+
     /// Regenerates a private key from a seed value.
     pub fn from_seed(seed: &[u8; SEED_BYTES]) -> Self {
         Self(unsafe {
@@ -121,6 +156,28 @@ impl PrivateKey65 {
                 assert_eq!(ok, 1);
             })
         })
+    }
+
+    /// Regenerates a private key from a seed value, coping with allocation failures.
+    pub fn try_from_seed(seed: &[u8; SEED_BYTES]) -> Result<Self, AllocationFailure> {
+        let result = unsafe {
+            // Safety: `priv_key` is the correct size via the type system and
+            // is always fully written.
+            initialized_boxed_struct_fallible(|priv_key| {
+                let ok = bssl_sys::MLDSA65_private_key_from_seed(
+                    priv_key,
+                    seed.as_ffi_ptr(),
+                    seed.len(),
+                );
+                ok == 1
+            })
+        };
+        if let Some(priv_key) = result {
+            Ok(Self(priv_key))
+        } else {
+            // This function can only fail if out of memory.
+            Err(AllocationFailure)
+        }
     }
 
     /// Derives the public key corresponding to this private key.
@@ -154,6 +211,31 @@ impl PrivateKey65 {
                 SIGNATURE_BYTES_65
             })
         }
+    }
+
+    /// Signs a message using this private key, coping with allocation failures.
+    pub fn try_sign(&self, msg: &[u8]) -> Result<Vec<u8>, AllocationFailure> {
+        unsafe {
+            // Safety: `signature` is the correct size via the type system and
+            // is always fully written.
+            with_output_vec_fallible(SIGNATURE_BYTES_65, |signature| {
+                let ok = bssl_sys::MLDSA65_sign(
+                    signature,
+                    &*self.0,
+                    msg.as_ffi_ptr(),
+                    msg.len(),
+                    core::ptr::null(),
+                    0,
+                );
+                if ok == 1 {
+                    Some(SIGNATURE_BYTES_65)
+                } else {
+                    // This function can only fail if out of memory.
+                    None
+                }
+            })
+        }
+        .ok_or(AllocationFailure)
     }
 
     /// Signs a message using this private key and the given context.
@@ -200,6 +282,30 @@ impl PrivateKey65 {
                 SIGNATURE_BYTES_65
             })
         }
+    }
+
+    /// Sign pre-hashed data, coping with allocation failures.
+    pub fn try_sign_prehashed(&self, prehash: Prehash65) -> Result<Vec<u8>, AllocationFailure> {
+        let representative = prehash.finalize();
+        unsafe {
+            // Safety: `signature` is the correct size via the type system and
+            // is always fully written; `representative` is an array of the
+            // correct size.
+            with_output_vec_fallible(SIGNATURE_BYTES_65, |signature| {
+                let ok = bssl_sys::MLDSA65_sign_message_representative(
+                    signature,
+                    &*self.0,
+                    representative.as_ffi_ptr(),
+                );
+                if ok == 1 {
+                    Some(SIGNATURE_BYTES_65)
+                } else {
+                    // This function can only fail if out of memory.
+                    None
+                }
+            })
+        }
+        .ok_or(AllocationFailure)
     }
 }
 
@@ -386,6 +492,41 @@ impl PrivateKey87 {
         }
     }
 
+    /// Generates a random public/private key pair returning a serialized public
+    /// key, a private key, and a private seed value that can be used to
+    /// regenerate the same private key in the future.  Results `Err` on allocation
+    /// failure.
+    pub fn try_generate() -> Result<(Vec<u8>, Self, [u8; SEED_BYTES]), AllocationFailure> {
+        let mut public_key_bytes = Box::new_uninit_slice(PUBLIC_KEY_BYTES_87);
+        let mut seed = MaybeUninit::<[u8; SEED_BYTES]>::uninit();
+
+        let result = unsafe {
+            // Safety: the buffers are the sizes that the FFI code requires.
+            initialized_boxed_struct_fallible(|priv_key| {
+                let ok = bssl_sys::MLDSA87_generate_key(
+                    public_key_bytes.as_mut_ptr() as *mut u8,
+                    seed.as_mut_ptr() as *mut u8,
+                    priv_key,
+                );
+                ok == 1
+            })
+        };
+        let Some(private_key) = result else {
+            // This function can only fail if out of memory.
+            return Err(AllocationFailure);
+        };
+
+        unsafe {
+            Ok((
+                // Safety: the buffers are always fully initialized by
+                // `MLDSA87_generate_key`.
+                public_key_bytes.assume_init().into(),
+                Self(private_key),
+                seed.assume_init(),
+            ))
+        }
+    }
+
     /// Regenerates a private key from a seed value.
     pub fn from_seed(seed: &[u8; SEED_BYTES]) -> Self {
         Self(unsafe {
@@ -402,6 +543,28 @@ impl PrivateKey87 {
                 assert_eq!(ok, 1);
             })
         })
+    }
+
+    /// Regenerates a private key from a seed value, coping with allocation failures.
+    pub fn try_from_seed(seed: &[u8; SEED_BYTES]) -> Result<Self, AllocationFailure> {
+        let result = unsafe {
+            // Safety: `priv_key` is the correct size via the type system and
+            // is always fully written.
+            initialized_boxed_struct_fallible(|priv_key| {
+                let ok = bssl_sys::MLDSA87_private_key_from_seed(
+                    priv_key,
+                    seed.as_ffi_ptr(),
+                    seed.len(),
+                );
+                ok == 1
+            })
+        };
+        if let Some(priv_key) = result {
+            Ok(Self(priv_key))
+        } else {
+            // This function can only fail if out of memory.
+            Err(AllocationFailure)
+        }
     }
 
     /// Derives the public key corresponding to this private key.
@@ -435,6 +598,31 @@ impl PrivateKey87 {
                 SIGNATURE_BYTES_87
             })
         }
+    }
+
+    /// Signs a message using this private key, coping with allocation failures.
+    pub fn try_sign(&self, msg: &[u8]) -> Result<Vec<u8>, AllocationFailure> {
+        unsafe {
+            // Safety: `signature` is the correct size via the type system and
+            // is always fully written.
+            with_output_vec_fallible(SIGNATURE_BYTES_87, |signature| {
+                let ok = bssl_sys::MLDSA87_sign(
+                    signature,
+                    &*self.0,
+                    msg.as_ffi_ptr(),
+                    msg.len(),
+                    core::ptr::null(),
+                    0,
+                );
+                if ok == 1 {
+                    Some(SIGNATURE_BYTES_87)
+                } else {
+                    // This function can only fail if out of memory.
+                    None
+                }
+            })
+        }
+        .ok_or(AllocationFailure)
     }
 
     /// Signs a message using this private key and the given context.
@@ -481,6 +669,30 @@ impl PrivateKey87 {
                 SIGNATURE_BYTES_87
             })
         }
+    }
+
+    /// Sign pre-hashed data, coping with allocation failures.
+    pub fn try_sign_prehashed(&self, prehash: Prehash87) -> Result<Vec<u8>, AllocationFailure> {
+        let representative = prehash.finalize();
+        unsafe {
+            // Safety: `signature` is the correct size via the type system and
+            // is always fully written; `representative` is an array of the
+            // correct size.
+            with_output_vec_fallible(SIGNATURE_BYTES_87, |signature| {
+                let ok = bssl_sys::MLDSA87_sign_message_representative(
+                    signature,
+                    &*self.0,
+                    representative.as_ffi_ptr(),
+                );
+                if ok == 1 {
+                    Some(SIGNATURE_BYTES_87)
+                } else {
+                    // This function can only fail if out of memory.
+                    None
+                }
+            })
+        }
+        .ok_or(AllocationFailure)
     }
 }
 
@@ -645,7 +857,7 @@ mod test {
         let message = &[0u8, 1, 2, 3];
         let signature = private_key.sign(message);
         let private_key2 = PrivateKey65::from_seed(&private_seed);
-        let mut signature2 = private_key2.sign(message);
+        let mut signature2 = private_key2.try_sign(message).unwrap();
         assert!(public_key.verify(message, &signature).is_ok());
         assert!(public_key.verify(message, &signature2).is_ok());
 
@@ -662,7 +874,8 @@ mod test {
 
     #[test]
     fn sign_prehashed65() {
-        let (serialized_public_key, private_key, _private_seed) = PrivateKey65::generate();
+        let (serialized_public_key, private_key, _private_seed) =
+            PrivateKey65::try_generate().unwrap();
         let public_key = PublicKey65::parse(&serialized_public_key).unwrap();
         let message = &[0u8, 1, 2, 3, 4, 5, 6];
 
@@ -690,7 +903,7 @@ mod test {
         prehash.write(&message[2..4]).unwrap();
         prehash.write(&message[4..]).unwrap();
         prehash.flush().unwrap();
-        let mut signature = private_key.sign_prehashed(prehash);
+        let mut signature = private_key.try_sign_prehashed(prehash).unwrap();
 
         assert!(public_key.verify(message, &signature).is_ok());
         signature[5] ^= 1;
@@ -776,7 +989,8 @@ mod test {
 
     #[test]
     fn sign_prehashed87() {
-        let (serialized_public_key, private_key, _private_seed) = PrivateKey87::generate();
+        let (serialized_public_key, private_key, _private_seed) =
+            PrivateKey87::try_generate().unwrap();
         let public_key = PublicKey87::parse(&serialized_public_key).unwrap();
         let message = &[0u8, 1, 2, 3, 4, 5, 6];
 
@@ -804,7 +1018,7 @@ mod test {
         prehash.write(&message[2..4]).unwrap();
         prehash.write(&message[4..]).unwrap();
         prehash.flush().unwrap();
-        let mut signature = private_key.sign_prehashed(prehash);
+        let mut signature = private_key.try_sign_prehashed(prehash).unwrap();
 
         assert!(public_key.verify(message, &signature).is_ok());
         signature[5] ^= 1;

@@ -8,7 +8,7 @@ Then to run all tests:
 cd rust/bssl-crypto && cargo clippy && cargo deny check && cargo test
 ```
 
-Unlike BoringSSL itself, this crate does not attempt to handle allocation failures. If an allocation fails, functions in this crate will panic.
+Unlike BoringSSL itself, this crate generally does not attempt to handle allocation failures. If an allocation fails, most functions in this crate will panic.  Entrypoints that do handle allocation failure (indicated by an `Err(AllocationFailed)` return value) have names that begin with `try_`.
 
 Like BoringSSL's API, the crate's API is not strictly stable. We may iterate on it as necessary to meet the needs of our consumers. See [this discussion](../../BREAKING-CHANGES.md) for general notes on how BoringSSL approaches breaking changes.
 
