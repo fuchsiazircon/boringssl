@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bb8990_5db6f879",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "Nit: copyright header (see CONTRIBUTING.md)",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbaf6823_85628bed",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "BSSL_NAMESPACE_BEGIN",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbebfbdf_09d1089a",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "I think this can just be a `static_cast`.",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec1d90a_735751d4",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "I... suspect `__builtin_return_address` will not work on all compilers. We could just wrap this in `#if defined(OPENSSL_TSAN)` so we don\u0027t have to worry about this.",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18caf43f_2e8ae73a",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "BSSL_NAMESPACE_END",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7448006_8c4207ba",
+        "filename": "crypto/asm_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "Style nit: \n```suggestion\n#endif  // OPENSSL_HEADER_CRYPTO_ASM_INTERNAL_H\n```",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f68ade_1e9682f3",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "`HAS_SANITIZER` gets defined by `internal.h` but we haven\u0027t included `internal.h` yet. It might be easier if we instead just included it unconditionally. More below.\n\n(Also a style nit: we tend to write `#if defined(...)` instead of `#ifdef`. Not sure why... I just copied what AGL did. I guess that generalizes to more complex expressions better?)",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccf51c9_6d8afd5a",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "Hmm. So I suspect this will cause some havoc with the ABI tests, which really want to call the assembly function directly. I was also hoping we\u0027d end up with a slightly less macro- and ifdef-heavy pattern for assembly functions in general.\n\nAnd so my thinking was maybe we just always wrap the assembly functions, make AssemblyCall a no-op in release builds, and uniformly prefix the asm functions themselves. Hence the notes in https://crbug.com/456079216.\n\nBut those notes were just an off-the-cuff thought, so I\u0027m not attached to them. WDYT?",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e405cf48_bcd9c31b",
+        "filename": "crypto/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T20:56:18Z",
+      "side": 1,
+      "message": "Hmm. So, if this appears in a header and is used by inline callers, `static inline` is technically an ODR violation, though in ways that very much don\u0027t matter, which means this really should be `inline`. But then we\u0027re squatting on the global namespace, so we probably should instead make BoringSSL-named wrapper functions.\n\nBut at the point that we\u0027re doing all that... maybe we should just put this in the `AssemblyCall` class under ifdef.\n\nEdit: Oh, I see. It\u0027s because lots of other files use these too. Fun. I don\u0027t feel very strongly whether we add `bssl`-namespaced wrappers, or continue to `ifdef` it everywhere we need it.",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
