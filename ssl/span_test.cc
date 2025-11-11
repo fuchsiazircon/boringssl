@@ -176,8 +176,10 @@ TEST(SpanTest, Accessor) {
     EXPECT_EQ(s[i], v[i]);
     EXPECT_EQ(s.at(i), v.at(i));
   }
-  EXPECT_EQ(s.begin(), v.data());
-  EXPECT_EQ(s.end(), v.data() + v.size());
+  EXPECT_EQ(&*s.begin(), v.data());
+  EXPECT_EQ(&*(s.end() - 1), v.data() + v.size() - 1);
+  EXPECT_EQ(&*s.cbegin(), v.data());
+  EXPECT_EQ(&*(s.cend() - 1), v.data() + v.size() - 1);
 }
 
 TEST(SpanTest, AccessorCompiletime) {
@@ -187,8 +189,10 @@ TEST(SpanTest, AccessorCompiletime) {
     EXPECT_EQ(s[i], v[i]);
     EXPECT_EQ(s.at(i), v.at(i));
   }
-  EXPECT_EQ(s.begin(), v.data());
-  EXPECT_EQ(s.end(), v.data() + v.size());
+  EXPECT_EQ(&*s.begin(), v.data());
+  EXPECT_EQ(&*(s.end() - 1), v.data() + v.size() - 1);
+  EXPECT_EQ(&*s.cbegin(), v.data());
+  EXPECT_EQ(&*(s.cend() - 1), v.data() + v.size() - 1);
 }
 
 TEST(SpanTest, ConstExpr) {
