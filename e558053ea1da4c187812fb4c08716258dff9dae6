@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18ba74f_20480aba",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-11T17:48:53Z",
+      "side": 1,
+      "message": "All this is way too much magic for my taste. 😊 It also seems to lose the core invariant, which is that you\u0027re likely to advance specifically the spans you copied. So I think we\u0027re not actually getting any real benefit for tying the two together.\n\nI\u0027m guessing this is partly because `buf` is tricky. But, given that, I think a lighter weight abstraction is better, like maybe just a simple `CopySpan` that expects `from` and `to` to be the same size.\n\nI could *maybe* see a version that takes `from` and `to` as pointers and copies + advances at the same time, but given that this is just a small helper for *one* object, I think we should stick to simple, boring things.",
+      "revId": "e558053ea1da4c187812fb4c08716258dff9dae6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
