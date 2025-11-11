@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a179dc1_77bf59d5",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-11-11T20:55:04Z",
+      "side": 1,
+      "message": "Deferring to @agl@google.com who understands the crypto more :)",
+      "parentUuid": "830025d8_95044da0",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "c5b06938fd3fa82a37a09094e159788a61897757",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c6d8860_de5b616c",
         "filename": "util/all_tests.json",
         "patchSetId": 18
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-11T20:41:31Z",
       "side": 1,
       "message": "nit: is this intentional that this doesn\u0027t match any tests?",
+      "range": {
+        "startLine": 10,
+        "startChar": 120,
+        "endLine": 10,
+        "endChar": 147
+      },
+      "revId": "c5b06938fd3fa82a37a09094e159788a61897757",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f708698e_f1f98079",
+        "filename": "util/all_tests.json",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4363160
+      },
+      "writtenOn": "2025-11-11T20:55:04Z",
+      "side": 1,
+      "message": "Thanks for catching this!",
+      "parentUuid": "3c6d8860_de5b616c",
       "range": {
         "startLine": 10,
         "startChar": 120,
