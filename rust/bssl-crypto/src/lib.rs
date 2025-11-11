@@ -74,6 +74,10 @@ pub use rand::{rand_array, rand_bytes};
 #[derive(Debug)]
 pub struct InvalidSignatureError;
 
+/// Error type for when an allocation fails.
+#[derive(Debug)]
+pub struct AllocationFailure;
+
 /// FfiSlice exists to provide `as_ffi_ptr` on slices. Calling `as_ptr` on an
 /// empty Rust slice may return the alignment of the type, rather than NULL, as
 /// the pointer. When passing pointers into C/C++ code, that is not a valid
