@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b630865_ece3b3e9",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-11T08:49:01Z",
+      "side": 1,
+      "message": "std::ranges::copy returns an object that indicates how much was copied in form of an iterator. I was very tempted to use that, only to find it doesn\u0027t actually help much at all - I\u0027d always have to do something like\n\n```\nsize_t copied \u003d CopySpan(from, to).in - from.begin();\nto \u003d to.subspan(copied);\n```\n\nIt\u0027d be nicer if `CopySpan` returned the \"remaining span\" of the output, but alas, that\u0027s not what C++20 has, so I\u0027d rather keep it this way for readability. Plus, many cases need the byte count _too_.\n\nBTW, this version (and std\u0027s) assert that `to` is at least as long as `from`. If `to` is smaller, it won\u0027t silently clip `from`. As such, it\u0027s rather safe, as we always know that `from`\u0027s size is what was copied.\n\nI am tempted to add a variadic helper like `CopySpanAndAdvance` that, as extra argument, takes ranges, sizes etc. to advance. This would still be easy to implement using std::ranges::span. I\u0027ll show this as a separate change, as I\u0027m not sure if having our own thing brings much benefit given how close std::ranges::copy already is.\n\nPTAL at https://boringssl-review.googlesource.com/c/boringssl/+/83987/5 to see if you prefer that - if yes, I\u0027ll squash that into this commit.",
+      "parentUuid": "204515a0_f61dcecb",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf95aaf0_cd5c42d3",
         "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
         "patchSetId": 19
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-10T23:28:49Z",
       "side": 1,
       "message": "`TODO(crbug.com/404286922)` can capture the C++20 stuff. Although `std::ranges::copy` doesn\u0027t *quite* do this because it doesn\u0027t bounds-check the destination.\n\n(When we get far enough, we probably want to move this to `crypto/internal.h` and make it use `std::copy` so it works for any `T`, but we can sort that out later.)",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0083a7_4834caff",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-11T08:49:01Z",
+      "side": 1,
+      "message": "Good TODO. As for std::ranges::copy, it indeed doesn\u0027t seem to be clever enough to actually check to\u0027s range. Kinda sad... so we seem to need a wrapper anyway.\n\nSo... meh. Don\u0027t really like either solution there. If we make the iterator types nontrivial and check ranges, it\u0027d become memory safe, but then quite surely std::copy can\u0027t get optimized into memcpy.",
+      "parentUuid": "cf95aaf0_cd5c42d3",
       "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +94,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679aca97_9b6b5e77",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-11T08:49:01Z",
+      "side": 1,
+      "message": "Yeah, I intended to fully clone std::ranges::copy, thus this argument order. The intent is that this function goes away entirely once we have std::ranges::copy available.",
+      "parentUuid": "525cd13e_fbaf08b7",
+      "range": {
+        "startLine": 210,
+        "startChar": 47,
+        "endLine": 210,
+        "endChar": 51
+      },
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48ea47ef_014707e9",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-11-10T23:28:49Z",
       "side": 1,
       "message": "`in_span.empty()`",
+      "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90b3c0a_f6d8c0b7",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-11T08:49:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ea47ef_014707e9",
       "revId": "1ec9d35d30ddec186a2b5b153489f498dcb412d0",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
