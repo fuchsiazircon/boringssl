@@ -109,6 +109,113 @@ using EnableIfContainer = std::enable_if_t<
 // constructors - by giving one this as a second default argument, and one not.
 struct AllowRedeclaringConstructor {};
 
+template <typename S>
+class SpanIterator {
+ public:
+  using value_type = typename S::value_type;
+  using difference_type = typename S::difference_type;
+  using reference = typename S::reference;
+  using pointer = typename S::pointer;
+  using iterator_category = std::random_access_iterator_tag;
+
+  constexpr SpanIterator(const S &span, ptrdiff_t pos)
+      : span_(span), pos_(pos) {
+    BSSL_CHECK(pos >= 0);
+  }
+  constexpr SpanIterator(const SpanIterator &from) = default;
+  constexpr SpanIterator(SpanIterator &&from) = default;
+  constexpr SpanIterator &operator=(const SpanIterator &from) = default;
+  constexpr SpanIterator &operator=(SpanIterator &&from) = default;
+
+  // Converting (e.g. from non-const to const).
+  template <typename T>
+  operator SpanIterator<T>() const {
+    return SpanIterator<T>(span_, pos_);
+  }
+
+  // LegacyIterator.
+  constexpr typename S::element_type &operator*() const { return span_[pos_]; }
+  constexpr SpanIterator &operator++() { return (*this += 1); }
+
+  // EqualityComparable.
+  friend constexpr bool operator==(SpanIterator a, SpanIterator b) {
+    BSSL_CHECK(a.span_.data() == b.span_.data());
+    return a.pos_ == b.pos_;
+  }
+
+  // LegacyInputIterator.
+  friend constexpr bool operator!=(SpanIterator a, SpanIterator b) {
+    return !(a == b);
+  }
+  constexpr typename S::element_type *operator->() const {
+    return &span_[pos_];
+  }
+  constexpr SpanIterator operator++(int) {
+    SpanIterator copy = *this;
+    ++(*this);
+    return copy;
+  }
+
+  // LegacyBidirectionalIterator.
+  constexpr SpanIterator &operator--() { return (*this -= 1); }
+  constexpr SpanIterator operator--(int) {
+    SpanIterator copy = *this;
+    --(*this);
+    return copy;
+  }
+
+  // LegacyRandomAccessIterator.
+  constexpr SpanIterator &operator+=(ptrdiff_t n) {
+    if (n > 0) {
+      BSSL_CHECK(n <= PTRDIFF_MAX - pos_);
+    } else {
+      BSSL_CHECK(n >= -pos_);
+    }
+    pos_ += n;
+    return *this;
+  }
+  friend constexpr SpanIterator operator+(SpanIterator a, ptrdiff_t n) {
+    return (a += n);
+  }
+  friend constexpr SpanIterator operator+(ptrdiff_t n, SpanIterator a) {
+    return (a += n);
+  }
+  constexpr SpanIterator &operator-=(ptrdiff_t n) { return (*this += -n); }
+  friend constexpr SpanIterator operator-(SpanIterator a, ptrdiff_t n) {
+    return (a -= n);
+  }
+  friend constexpr SpanIterator operator-(ptrdiff_t n, SpanIterator a) {
+    return (a -= n);
+  }
+  friend constexpr ptrdiff_t operator-(SpanIterator a, SpanIterator b) {
+    if (a < b) {
+      return -(b - a);
+    }
+    BSSL_CHECK(a.span_.data() == b.span_.data());
+    return a.pos_ - b.pos_;
+  }
+  constexpr typename S::element_type &operator[](ptrdiff_t i) const {
+    return span_[pos_ + i];
+  }
+  friend constexpr bool operator<(SpanIterator a, SpanIterator b) {
+    BSSL_CHECK(a.span_.data() == b.span_.data());
+    return a.pos_ < b.pos_;
+  }
+  friend constexpr bool operator>(SpanIterator a, SpanIterator b) {
+    return b < a;
+  }
+  friend constexpr bool operator>=(SpanIterator a, SpanIterator b) {
+    return !(a < b);
+  }
+  friend constexpr bool operator<=(SpanIterator a, SpanIterator b) {
+    return !(a > b);
+  }
+
+ private:
+  const S span_;
+  ptrdiff_t pos_;  // Also never negative.
+};
+
 }  // namespace internal
 
 // A Span<T> is a non-owning reference to a contiguous array of objects of type
@@ -153,8 +260,8 @@ class Span : public internal::SpanStorage<T, N> {
   using const_pointer = const T *;
   using reference = T &;
   using const_reference = const T &;
-  using iterator = T *;
-  using const_iterator = const T *;
+  using iterator = internal::SpanIterator<Span<T, N>>;
+  using const_iterator = internal::SpanIterator<Span<const T, N>>;
 
   template <typename U = T,
             typename = std::enable_if_t<N == 0 || N == dynamic_extent, U>>
@@ -219,9 +326,9 @@ class Span : public internal::SpanStorage<T, N> {
   using internal::SpanStorage<T, N>::size;
   constexpr bool empty() const { return size() == 0; }
 
-  constexpr iterator begin() const { return data(); }
-  constexpr const_iterator cbegin() const { return data(); }
-  constexpr iterator end() const { return data() + size(); }
+  constexpr iterator begin() const { return iterator(*this, 0); }
+  constexpr const_iterator cbegin() const { return begin(); }
+  constexpr iterator end() const { return iterator(*this, size()); }
   constexpr const_iterator cend() const { return end(); }
 
   constexpr T &front() const {
