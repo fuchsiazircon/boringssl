@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b23176_57b11a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4473317
+      },
+      "writtenOn": "2025-11-12T07:30:09Z",
+      "side": 1,
+      "message": "There used to be a call to cleanup int he original code, and from my (very scarcely informed) look into the code of CBB_init/cleanup it seems like it would be needed",
+      "revId": "06296a8d063967d452a34d06320236cc68bef7ed",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d032cc0d_038ae0a6",
+        "filename": "crypto/asn1/a_object.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4473317
+      },
+      "writtenOn": "2025-11-12T07:30:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we CBB_cleanup in this case?",
+      "revId": "06296a8d063967d452a34d06320236cc68bef7ed",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
