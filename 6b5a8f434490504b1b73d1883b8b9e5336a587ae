@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c95c704b_8f79f064",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-12T16:44:43Z",
+      "side": 1,
+      "message": "I had a concern about how to do it right given that the asm functions are in `extern \"C\"` linkage. These functions, `bn_mul_mont_nohw`, `bn_mul4x_mont`, `bn_mulx4x_mont` have the same signature. Maybe we can make an exception for these three functions, given that we would need to repeat the function signature a few times?",
+      "parentUuid": "cccf51c9_6d8afd5a",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e405cf48_bcd9c31b",
         "filename": "crypto/internal.h",
         "patchSetId": 4
