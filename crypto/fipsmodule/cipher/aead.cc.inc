@@ -24,6 +24,7 @@
 #include "../../internal.h"
 #include "internal.h"
 
+#define DO_NOT_SUBMIT_EMULATEV
 
 size_t EVP_AEAD_key_length(const EVP_AEAD *aead) { return aead->key_len; }
 
@@ -133,6 +134,25 @@ int EVP_AEAD_CTX_seal(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
     goto error;
   }
 
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  {
+    CRYPTO_IOVEC iovec[1];
+    iovec[0].in = in;
+    iovec[0].out = out;
+    iovec[0].len = in_len;
+    CRYPTO_IVEC aadvec[1];
+    aadvec[0].in = ad;
+    aadvec[0].len = ad_len;
+    if (!EVP_AEAD_CTX_sealv(ctx, iovec, 1, out + in_len, out_len,
+                            max_out_len - in_len, nonce, nonce_len, aadvec,
+                            1)) {
+      *out_len = 0;
+      return 0;
+    }
+    *out_len -= in_len;
+    return 1;
+  }
+#else
   if (!check_alias(in, in_len, out, max_out_len)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
     goto error;
@@ -145,6 +165,7 @@ int EVP_AEAD_CTX_seal(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
     *out_len = in_len + out_tag_len;
     return 1;
   }
+#endif
 
 error:
   // In the event of an error, clear the output buffer so that a caller
@@ -161,6 +182,26 @@ int EVP_AEAD_CTX_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
                               size_t in_len, const uint8_t *extra_in,
                               size_t extra_in_len, const uint8_t *ad,
                               size_t ad_len) {
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  CRYPTO_IOVEC iovec[2];
+  iovec[0].in = in;
+  iovec[0].out = out;
+  iovec[0].len = in_len;
+  iovec[1].in = extra_in;
+  iovec[1].out = out_tag;
+  iovec[1].len = extra_in_len;
+  CRYPTO_IVEC aadvec[1];
+  aadvec[0].in = ad;
+  aadvec[0].len = ad_len;
+  if (!EVP_AEAD_CTX_sealv(
+          ctx, iovec, extra_in_len ? 2 : 1, out_tag + extra_in_len, out_tag_len,
+          max_out_tag_len - extra_in_len, nonce, nonce_len, aadvec, 1)) {
+    *out_tag_len = 0;
+    return 0;
+  }
+  *out_tag_len += extra_in_len;
+  return 1;
+#else
   // |in| and |out| may alias exactly, |out_tag| may not alias.
   if (!check_alias(in, in_len, out, in_len) ||
       buffers_alias(out, in_len, out_tag, max_out_tag_len) ||
@@ -187,13 +228,182 @@ error:
   OPENSSL_memset(out_tag, 0, max_out_tag_len);
   *out_tag_len = 0;
   return 0;
+#endif
+}
+
+static int check_iovec_alias(const CRYPTO_IOVEC *iovec, size_t iovec_len,
+                             const CRYPTO_IVEC *ivec, size_t ivec_len,
+                             const uint8_t *a, size_t a_len, const uint8_t *b,
+                             size_t b_len) {
+  size_t n = 2 * iovec_len + ivec_len + 2;
+  auto get_buf = [&](size_t i) -> std::tuple<const uint8_t *, size_t, size_t> {
+    size_t p = 0;
+    auto consume = [i, &p](size_t k) -> std::optional<size_t> {
+      if (i - p < k) {
+        return i - p;
+      }
+      p += k;
+      return std::nullopt;
+    };
+    if (auto k = consume(iovec_len)) {
+      return {iovec[*k].in, iovec[*k].len,
+              i + iovec_len};  // The matching |out|.
+    }
+    if (auto k = consume(iovec_len)) {
+      return {iovec[*k].out, iovec[*k].len, 0};
+    }
+    if (auto k = consume(ivec_len)) {
+      return {ivec[*k].in, ivec[*k].len, 0};
+    }
+    if (auto k = consume(1)) {
+      return {a, a_len, 0};
+    }
+    if (auto k = consume(1)) {
+      return {b, b_len, 0};
+    }
+    abort();
+  };
+  for (size_t i = 0; i < n - 1; ++i) {
+    auto [ibuf, ibuf_len, may_alias_with] = get_buf(i);
+    for (size_t j = i + 1; j < n; ++j) {
+      auto [jbuf, jbuf_len, _] = get_buf(j);
+      if (!buffers_alias(ibuf, ibuf_len, jbuf, jbuf_len)) {
+        continue;
+      }
+      if (j == may_alias_with && ibuf == jbuf) {
+        continue;
+      }
+      return 0;
+    }
+  }
+  return 1;
+}
+
+static void clear_iovec(const CRYPTO_IOVEC *iovec, size_t iovec_len) {
+  for (size_t i = 0; i < iovec_len; ++i) {
+    OPENSSL_memset(iovec[i].out, 0, iovec[i].len);
+  }
+}
+
+template <class IOVEC>
+static int flatten_iovec(const IOVEC *iovec, size_t iovec_len, uint8_t **outbuf,
+                         size_t *outbuf_len) {
+  *outbuf_len = 0;
+  for (size_t i = 0; i < iovec_len; ++i) {
+    *outbuf_len += iovec[i].len;
+  }
+  uint8_t *p = *outbuf =
+      reinterpret_cast<uint8_t *>(OPENSSL_malloc(*outbuf_len));
+  if (p == nullptr) {
+    return 0;
+  }
+  for (size_t i = 0; i < iovec_len; ++i) {
+    OPENSSL_memcpy(p, iovec[i].in, iovec[i].len);
+    p += iovec[i].len;
+  }
+  return 1;
+}
+
+static void separate_into_iovec(const CRYPTO_IOVEC *iovec, size_t iovec_len,
+                                uint8_t *out) {
+  for (size_t i = 0; i < iovec_len; ++i) {
+    OPENSSL_memcpy(iovec[i].out, out, iovec[i].len);
+    out += iovec[i].len;
+  }
+}
+
+int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t iovec_len, uint8_t *out_tag, size_t *out_tag_len,
+                       size_t max_out_tag_len, const uint8_t *nonce,
+                       size_t nonce_len, const CRYPTO_IVEC *aadvec,
+                       size_t aadvec_len) {
+  // |in| and |out| may alias exactly, |out_tag| and |nonce| may not alias.
+  if (!check_iovec_alias(iovec, iovec_len, aadvec, aadvec_len, out_tag,
+                         max_out_tag_len, nonce, nonce_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
+    goto error;
+  }
+
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  if (!ctx->aead->sealv) {
+    uint8_t *in;
+    size_t in_len;
+    if (!flatten_iovec(iovec, iovec_len, &in, &in_len)) {
+      goto error;
+    }
+    uint8_t *aad;
+    size_t aad_len;
+    if (!flatten_iovec(aadvec, aadvec_len, &aad, &aad_len)) {
+      OPENSSL_free(in);
+      goto error;
+    }
+    uint8_t *out = reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len));
+    int ret = ctx->aead->seal_scatter(ctx, out, out_tag, out_tag_len,
+                                      max_out_tag_len, nonce, nonce_len, in,
+                                      in_len, nullptr, 0, aad, aad_len);
+    OPENSSL_free(aad);
+    OPENSSL_free(in);
+    if (ret) {
+      separate_into_iovec(iovec, iovec_len, out);
+      OPENSSL_free(out);
+      return 1;
+    }
+    OPENSSL_free(out);
+    goto error;
+  }
+#endif
+
+  if (!ctx->aead->sealv) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_CTRL_NOT_IMPLEMENTED);
+    goto error;
+  }
+
+  if (ctx->aead->sealv(ctx, iovec, iovec_len, out_tag, out_tag_len,
+                       max_out_tag_len, nonce, nonce_len, aadvec, aadvec_len)) {
+    return 1;
+  }
+
+error:
+  // In the event of an error, clear the output buffer so that a caller
+  // that doesn't check the return value doesn't send raw data.
+  clear_iovec(iovec, iovec_len);
+  OPENSSL_memset(out_tag, 0, max_out_tag_len);
+  *out_tag_len = 0;
+  return 0;
 }
 
 int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
                       size_t max_out_len, const uint8_t *nonce,
                       size_t nonce_len, const uint8_t *in, size_t in_len,
                       const uint8_t *ad, size_t ad_len) {
-  size_t plaintext_len;
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  // NOTE: open can only be implemented using openv if the overhead (i.e. the
+  // tag length) is constant.
+  if (!ctx->aead->tag_len) {
+    assert(ctx->tag_len);
+    if (in_len < ctx->tag_len) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
+      goto error;
+    }
+    size_t plaintext_len = in_len - ctx->tag_len;
+    if (max_out_len < plaintext_len) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+      goto error;
+    }
+
+    CRYPTO_IOVEC iovec[1];
+    iovec[0].in = in;
+    iovec[0].out = out;
+    iovec[0].len = plaintext_len;
+    CRYPTO_IVEC aadvec[1];
+    aadvec[0].in = ad;
+    aadvec[0].len = ad_len;
+    return EVP_AEAD_CTX_openv(ctx, iovec, 1, nonce, nonce_len,
+                              in + plaintext_len, ctx->aead->overhead, aadvec,
+                              1);
+  }
+#endif
+
   if (!check_alias(in, in_len, out, max_out_len)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
     goto error;
@@ -216,15 +426,18 @@ int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
     goto error;
   }
 
-  plaintext_len = in_len - ctx->tag_len;
-  if (max_out_len < plaintext_len) {
-    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
-    goto error;
-  }
-  if (EVP_AEAD_CTX_open_gather(ctx, out, nonce, nonce_len, in, plaintext_len,
-                               in + plaintext_len, ctx->tag_len, ad, ad_len)) {
-    *out_len = plaintext_len;
-    return 1;
+  {
+    size_t plaintext_len = in_len - ctx->tag_len;
+    if (max_out_len < plaintext_len) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+      goto error;
+    }
+    if (EVP_AEAD_CTX_open_gather(ctx, out, nonce, nonce_len, in, plaintext_len,
+                                 in + plaintext_len, ctx->tag_len, ad,
+                                 ad_len)) {
+      *out_len = plaintext_len;
+      return 1;
+    }
   }
 
 error:
@@ -241,6 +454,17 @@ int EVP_AEAD_CTX_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
                              const uint8_t *in, size_t in_len,
                              const uint8_t *in_tag, size_t in_tag_len,
                              const uint8_t *ad, size_t ad_len) {
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  CRYPTO_IOVEC iovec[1];
+  iovec[0].in = in;
+  iovec[0].out = out;
+  iovec[0].len = in_len;
+  CRYPTO_IVEC aadvec[1];
+  aadvec[0].in = ad;
+  aadvec[0].len = ad_len;
+  return EVP_AEAD_CTX_openv(ctx, iovec, 1, nonce, nonce_len, in_tag, in_tag_len,
+                            aadvec, 1);
+#else
   if (!check_alias(in, in_len, out, in_len)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
     goto error;
@@ -261,6 +485,64 @@ error:
   // that doesn't check the return value doesn't try and process bad
   // data.
   OPENSSL_memset(out, 0, in_len);
+  return 0;
+#endif
+}
+
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t iovec_len, const uint8_t *nonce, size_t nonce_len,
+                       const uint8_t *in_tag, size_t in_tag_len,
+                       const CRYPTO_IVEC *aadvec, size_t aadvec_len) {
+  // |in| and |out| may alias exactly, |in_tag| and |nonce| may not alias.
+  if (!check_iovec_alias(iovec, iovec_len, aadvec, aadvec_len, nonce, nonce_len,
+                         in_tag, in_tag_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
+    goto error;
+  }
+
+#ifdef DO_NOT_SUBMIT_EMULATEV
+  if (!ctx->aead->openv) {
+    uint8_t *in;
+    size_t in_len;
+    if (!flatten_iovec(iovec, iovec_len, &in, &in_len)) {
+      goto error;
+    }
+    uint8_t *aad;
+    size_t aad_len;
+    if (!flatten_iovec(aadvec, aadvec_len, &aad, &aad_len)) {
+      OPENSSL_free(in);
+      goto error;
+    }
+    uint8_t *out = reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len));
+    int ret = ctx->aead->open_gather(ctx, out, nonce, nonce_len, in, in_len,
+                                     in_tag, in_tag_len, aad, aad_len);
+    OPENSSL_free(aad);
+    OPENSSL_free(in);
+    if (ret) {
+      separate_into_iovec(iovec, iovec_len, out);
+      OPENSSL_free(out);
+      return 1;
+    }
+    OPENSSL_free(out);
+    goto error;
+  }
+#endif
+
+  if (!ctx->aead->openv) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_CTRL_NOT_IMPLEMENTED);
+    goto error;
+  }
+
+  if (ctx->aead->openv(ctx, iovec, iovec_len, nonce, nonce_len, in_tag,
+                       in_tag_len, aadvec, aadvec_len)) {
+    return 1;
+  }
+
+error:
+  // In the event of an error, clear the output buffer so that a caller
+  // that doesn't check the return value doesn't try and process bad
+  // data.
+  clear_iovec(iovec, iovec_len);
   return 0;
 }
 
