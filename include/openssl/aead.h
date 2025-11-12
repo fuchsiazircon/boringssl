@@ -246,6 +246,12 @@ struct evp_aead_ctx_st {
 // defined in this header.
 #define EVP_AEAD_MAX_OVERHEAD 64
 
+// EVP_AEAD_MAX_OPEN_REMOVED_OVERHEAD contains the maximum overhead that any
+// AEAD defined in this header can remove - even if no AEAD actually generates
+// that much, as non-canonical paddings exist (such as in TLS which allows 256
+// bytes padding + 64 bytes MAC).
+#define EVP_AEAD_MAX_OPEN_OVERHEAD 320
+
 // EVP_AEAD_DEFAULT_TAG_LENGTH is a magic value that can be passed to
 // EVP_AEAD_CTX_init to indicate that the default tag length for an AEAD should
 // be used.
@@ -390,6 +396,44 @@ OPENSSL_EXPORT int EVP_AEAD_CTX_open_gather(
     const EVP_AEAD_CTX *ctx, uint8_t *out, const uint8_t *nonce,
     size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *in_tag,
     size_t in_tag_len, const uint8_t *ad, size_t ad_len);
+
+// DO NOT SUBMIT comment.
+struct crypto_ivec_st {
+  const uint8_t *in;
+  size_t len;
+};
+
+// DO NOT SUBMIT comment.
+struct crypto_iovec_st {
+  // out and in must be disjoint or equal
+  uint8_t *out;
+  const uint8_t *in;
+  size_t len;
+};
+
+// Maximum number of entries in an |CRYPTO_IOVEC| or |CRYPTO_IVEC| parameter.
+#define CRYPTO_IOVEC_MAX 16
+
+// DO NOT SUBMIT comment.
+int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
+                       size_t max_out_tag_len, const uint8_t *nonce,
+                       size_t nonce_len, const CRYPTO_IVEC *aadvec,
+                       size_t num_aadvec);
+
+// DO NOT SUBMIT comment.
+// Mutates the |iovec| to shorten it to the size of the plaintext. May only
+// remove bytes from the end and only change the |len| fields.
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+                       const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
+// DO NOT SUBMIT comment.
+int EVP_AEAD_CTX_openv_detached(const EVP_AEAD_CTX *ctx,
+                                const CRYPTO_IOVEC *iovec, size_t num_iovec,
+                                const uint8_t *nonce, size_t nonce_len,
+                                const uint8_t *in_tag, size_t in_tag_len,
+                                const CRYPTO_IVEC *aadvec, size_t num_aadvec);
 
 // EVP_AEAD_CTX_aead returns the underlying AEAD for |ctx|, or NULL if one has
 // not been set.

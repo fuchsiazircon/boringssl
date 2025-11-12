@@ -24,6 +24,11 @@
 #include "../aes/internal.h"
 
 #if defined(__cplusplus)
+#include <algorithm>
+#include <functional>
+
+#include <openssl/span.h>
+
 extern "C" {
 #endif
 
@@ -62,6 +67,21 @@ struct evp_aead_st {
                      const uint8_t *nonce, size_t nonce_len, const uint8_t *in,
                      size_t in_len, const uint8_t *in_tag, size_t in_tag_len,
                      const uint8_t *ad, size_t ad_len);
+
+  int (*openv)(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC *iovec, size_t num_iovec,
+               const uint8_t *nonce, size_t nonce_len,
+               const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
+  int (*sealv)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+               size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
+               size_t max_out_tag_len, const uint8_t *nonce, size_t nonce_len,
+               const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
+  int (*openv_detached)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                        size_t num_iovec, const uint8_t *nonce,
+                        size_t nonce_len, const uint8_t *in_tag,
+                        size_t in_tag_len, const CRYPTO_IVEC *aadvec,
+                        size_t num_aadvec);
 
   int (*get_iv)(const EVP_AEAD_CTX *ctx, const uint8_t **out_iv,
                 size_t *out_len);
@@ -132,6 +152,272 @@ struct evp_cipher_st {
 
 #if defined(__cplusplus)
 }  // extern C
+#endif
+
+#if defined(__cplusplus)
+BSSL_NAMESPACE_BEGIN
+
+// CopyToPrefix copies a span of bytes from |from| into |to|. It aborts
+// if there is not enough space.
+//
+// TODO(crbug.com/404286922): Can we simplify this in a C++20 world (e.g.
+// std::ranges::copy)? Must preserve range checking on the destination span.
+inline void CopyToPrefix(bssl::Span<const uint8_t> from,
+                         bssl::Span<uint8_t> to) {
+  OPENSSL_memcpy(to.first(from.size()).data(), from.data(), from.size());
+}
+
+template <class IOVEC>
+inline bool IOVEC_IsValid(const IOVEC *iovec, size_t num_iovec) {
+  if (num_iovec > CRYPTO_IOVEC_MAX) {
+    return false;
+  }
+  size_t allowed = SIZE_MAX;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t len = iovec[i].len;
+    if (len > allowed) {
+      return false;
+    }
+    allowed -= len;
+  }
+  return true;
+}
+
+template <class IOVEC>
+inline size_t IOVEC_Length(const IOVEC *iovec, size_t num_iovec) {
+  size_t total = 0;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    total += iovec[i].len;
+  }
+  return total;
+}
+
+template <class IOVEC>
+inline bool IOVEC_Shrink(IOVEC *iovec, size_t num_iovec, size_t new_length) {
+  size_t remaining = new_length;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t len = iovec[i].len;
+    size_t new_len = std::min(len, remaining);
+    iovec[i].len = new_len;
+
+    remaining -= new_len;
+  }
+  return remaining == 0;
+}
+
+template <class IOVEC>
+inline Span<const uint8_t> IOVEC_CopyToOrGet(const IOVEC *iovec,
+                                             size_t num_iovec, size_t start,
+                                             Span<uint8_t> out) {
+  size_t pos = 0;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t len = iovec[i].len;
+    size_t startpos_here = pos > start ? 0 : start - pos;
+    size_t startpos_out = pos > start ? pos - start : 0;
+    if (startpos_here >= len) {
+      // It's not in this chunk yet.
+      pos += len;
+      continue;
+    }
+    size_t can_copy_from_here = len - startpos_here;
+    size_t still_fits_in_out = out.size() - startpos_out;
+    if (still_fits_in_out <= can_copy_from_here) {
+      if (startpos_out == 0) {
+        // This is both the first and the last chunk! No need to copy then.
+        return Span(iovec[i].in + startpos_here, still_fits_in_out);
+      }
+      OPENSSL_memcpy(out.data() + startpos_out, iovec[i].in + startpos_here,
+                     still_fits_in_out);
+      return out;  // Thus still_fits_in_out will never be negative.
+    }
+    OPENSSL_memcpy(out.data() + startpos_out, iovec[i].in + startpos_here,
+                   can_copy_from_here);
+    pos += len;
+  }
+  // Can only get here if the requested area is out of range.
+  abort();
+}
+
+// Helpers for implementing AEAD using block ciphers. Runs |f| on each section
+// of whole blocks, potentially assembling data together before calling and
+// splitting back up afterwards. The last call to |f| can be partial.
+template <
+    size_t BlockSize, bool ZeroPad = false, bool ReadIn = true,
+    bool ReadOut = false, bool WriteOut = true,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */ FWhole,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */
+    FPartialFinal>
+inline int IOVEC_ForEachBlockRange(const CRYPTO_IOVEC *iovec, size_t num_iovec,
+                                   FWhole f_whole,
+                                   FPartialFinal f_partial_final) {
+  alignas(std::min(BlockSize, alignof(std::max_align_t)))
+      uint8_t assemblebuf[BlockSize];
+  bssl::Span<uint8_t> assemblespan(assemblebuf);
+  alignas(std::min(BlockSize, alignof(std::max_align_t)))
+      uint8_t dissectbuf[BlockSize];
+  bssl::Span<uint8_t> dissectspan(dissectbuf);
+  for (size_t i = 0; i < num_iovec; ++i) {
+    bssl::Span ispan(iovec[i].in, iovec[i].len);
+    bssl::Span ospan(iovec[i].out, iovec[i].len);
+    if (assemblespan.size() != BlockSize) {
+      // Try filling the assemble buffer.
+      size_t fill = std::min(assemblespan.size(), ispan.size());
+      if (ReadIn) {
+        CopyToPrefix(ispan.first(fill), assemblespan);
+      }
+      if (ReadOut) {
+        CopyToPrefix(ospan.first(fill), dissectspan);
+      }
+      ispan = ispan.subspan(fill);
+      ospan = ospan.subspan(fill);
+      assemblespan = assemblespan.subspan(fill);
+      dissectspan = dissectspan.subspan(fill);
+      // Got a whole block? Process it and clear.
+      if (assemblespan.empty()) {
+        if (!f_whole(ReadIn ? assemblebuf : nullptr,
+                     (ReadOut || WriteOut) ? dissectbuf : nullptr, BlockSize)) {
+          return 0;
+        }
+        if (WriteOut) {
+          // Distribute data from dissectbuf!
+          // For this we have to walk _backwards_ from (i, fill) by BlockSize
+          // bytes...
+          bssl::Span<uint8_t> outspan(dissectbuf);
+          size_t j = i;
+          bssl::Span<uint8_t> jspan(iovec[j].out, fill);
+          for (;;) {
+            size_t to_copy = std::min(outspan.size(), jspan.size());
+            CopyToPrefix(outspan.last(to_copy), jspan.last(to_copy));
+            outspan = outspan.first(outspan.size() - to_copy);
+            if (outspan.empty()) {
+              break;
+            }
+            // Otherwise jspan has been fully emptied.
+            --j;
+            jspan = bssl::Span(iovec[j].out, iovec[j].len);
+          }
+        }
+        assemblespan = assemblebuf;
+        dissectspan = dissectbuf;
+      } else {
+        // Otherwise, continue as we did not have enough data for a whole block.
+        continue;
+      }
+    }
+    // Process whole blocks.
+    size_t partial_block_bytes = ispan.size() % BlockSize;
+    size_t whole_block_bytes = ispan.size() - partial_block_bytes;
+    if (whole_block_bytes != 0) {
+      if (!f_whole(ReadIn ? ispan.data() : nullptr,
+                   (ReadOut || WriteOut) ? ospan.data() : nullptr,
+                   whole_block_bytes)) {
+        return 0;
+      }
+      ispan = ispan.subspan(whole_block_bytes);
+      ospan = ospan.subspan(whole_block_bytes);
+    }
+    // Fill the assemble buffer.
+    if (ReadIn) {
+      CopyToPrefix(ispan, assemblespan);
+    }
+    assemblespan = assemblespan.subspan(partial_block_bytes);
+    if (ReadOut) {
+      CopyToPrefix(ospan, dissectspan);
+    }
+    dissectspan = dissectspan.subspan(partial_block_bytes);
+  }
+  // Handle final block.
+  if (assemblespan.size() != BlockSize) {
+    size_t partial_block_bytes = BlockSize - assemblespan.size();
+    if (ZeroPad && ReadIn) {
+      OPENSSL_memset(assemblespan.data(), 0, assemblespan.size());
+    }
+    if (ZeroPad && ReadOut) {
+      OPENSSL_memset(dissectspan.data(), 0, dissectspan.size());
+    }
+    if (!f_partial_final(ReadIn ? assemblebuf : nullptr,
+                         (ReadOut || WriteOut) ? dissectbuf : nullptr,
+                         partial_block_bytes)) {
+      return 0;
+    }
+    if (WriteOut) {
+      // Distribute data from dissectbuf!
+      // For this we have to walk _backwards_ from (n-1, len) by
+      // partial_block_bytes...
+      bssl::Span outspan(dissectbuf, partial_block_bytes);
+      size_t j = num_iovec - 1;
+      bssl::Span jspan(bssl::Span(iovec[j].out, iovec[j].len));
+      for (;;) {
+        size_t to_copy = std::min(outspan.size(), jspan.size());
+        CopyToPrefix(outspan.last(to_copy), jspan.last(to_copy));
+        outspan = outspan.first(outspan.size() - to_copy);
+        if (outspan.empty()) {
+          break;
+        }
+        // Otherwise jspan has been fully emptied.
+        --j;
+        jspan = bssl::Span(iovec[j].out, iovec[j].len);
+      }
+    }
+  }
+  return 1;
+}
+
+template <size_t BlockSize, bool ZeroPad = false,
+          typename /* int(const uint8_t *in, size_t len) */ FWhole,
+          typename /* int(const uint8_t *in, size_t len) */ FPartialFinal>
+inline int IVEC_ForEachBlockRange(const CRYPTO_IVEC *ivec, size_t num_ivec,
+                                  FWhole f_whole,
+                                  FPartialFinal f_partial_final) {
+  alignas(std::min(BlockSize, alignof(std::max_align_t)))
+      uint8_t assemblebuf[BlockSize];
+  bssl::Span<uint8_t> assemblespan(assemblebuf);
+  for (size_t i = 0; i < num_ivec; ++i) {
+    bssl::Span ispan(ivec[i].in, ivec[i].len);
+    if (assemblespan.size() != BlockSize) {
+      // Try filling the assemble buffer.
+      size_t fill = std::min(assemblespan.size(), ispan.size());
+      CopyToPrefix(ispan.first(fill), assemblespan);
+      ispan = ispan.subspan(fill);
+      assemblespan = assemblespan.subspan(fill);
+      // Got a whole block? Process it and clear.
+      if (assemblespan.empty()) {
+        if (!f_whole(assemblebuf, BlockSize)) {
+          return 0;
+        }
+        assemblespan = assemblebuf;
+      } else {
+        // Otherwise, continue as we did not have enough data for a whole block.
+        continue;
+      }
+    }
+    // Process whole blocks.
+    size_t partial_block_bytes = ispan.size() % BlockSize;
+    size_t whole_block_bytes = ispan.size() - partial_block_bytes;
+    if (whole_block_bytes != 0) {
+      if (!f_whole(ispan.data(), whole_block_bytes)) {
+        return 0;
+      }
+      ispan = ispan.subspan(whole_block_bytes);
+    }
+    // Fill the assemble buffer.
+    CopyToPrefix(ispan, assemblespan);
+    assemblespan = assemblespan.subspan(partial_block_bytes);
+  }
+  // Handle final block.
+  if (assemblespan.size() != BlockSize) {
+    size_t partial_block_bytes = BlockSize - assemblespan.size();
+    if (ZeroPad) {
+      OPENSSL_memset(assemblespan.data(), 0, assemblespan.size());
+    }
+    if (!f_partial_final(assemblebuf, partial_block_bytes)) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+BSSL_NAMESPACE_END
 #endif
 
 #endif  // OPENSSL_HEADER_CRYPTO_FIPSMODULE_CIPHER_INTERNAL_H
