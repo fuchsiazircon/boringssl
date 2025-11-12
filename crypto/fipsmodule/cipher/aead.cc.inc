@@ -189,6 +189,93 @@ error:
   return 0;
 }
 
+int check_alias(const CRYPTO_IOVEC *iovec, size_t iovec_len,
+                const CRYPTO_IVEC *ivec, size_t ivec_len, const uint8_t *a,
+                size_t a_len, const uint8_t *b, size_t b_len) {
+  size_t n = 2 * iovec_len + ivec_len + 2;
+  for (size_t i = 0; i < n - 1; ++i) {
+    const uint8_t *ibuf;
+    size_t ibuf_len;
+    size_t allowed_partner = 0;
+    if (i == 0) {
+      ibuf = a;
+      ibuf_len = a_len;
+    } else if (i == 1) {
+      ibuf = b;
+      ibuf_len = b_len;
+    } else if (i < 2 + iovec_len) {
+      ibuf = iovec[i - 2].in;
+      ibuflen = iovec[i - 2].len;
+      allowed_partner = i + iovec_len;  // The matching |out|.
+    } else if (i < 2 + 2 * iovec_len) {
+      ibuf = iovec[i - (2 + iovec_len)].out;
+      ibuflen = iovec[i - (2 + iovec_len)].len;
+    } else if (i < 2 + 2 * iovec_len + ivec_len) {
+      ibuf = ivec[i - (2 + 2 * iovec_len)].in;
+      ibuflen = ivec[i - (2 + 2 * iovec_len)].len;
+    }
+    for (size_t j = i + 1; j < n; ++j) {
+      const uint8_t *jbuf;
+      size_t jbuf_len;
+      if (j == 0) {
+        jbuf = a;
+        jbuf_len = a_len;
+      } else if (j == 1) {
+        jbuf = b;
+        jbuf_len = b_len;
+      } else if (j < 2 + iovec_len) {
+        jbuf = iovec[j - 2].jn;
+        jbuflen = iovec[j - 2].len;
+      } else if (j < 2 + 2 * iovec_len) {
+        jbuf = iovec[j - (2 + iovec_len)].out;
+        jbuflen = iovec[j - (2 + iovec_len)].len;
+      } else if (j < 2 + 2 * iovec_len + ivec_len) {
+        jbuf = ivec[j - (2 + 2 * iovec_len)].jn;
+        jbuflen = ivec[j - (2 + 2 * iovec_len)].len;
+      }
+      if (!buffers_alias(in, in_len, out, out_len)) {
+        continue;
+      }
+      if (j == allowed_partner && ibuf == jbuf) {
+        continue;
+      }
+      return 0;
+    }
+  }
+  return 1;
+}
+
+int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       uint8_t *out_tag, size_t *out_tag_len,
+                       size_t max_out_tag_len, const uint8_t *nonce,
+                       size_t nonce_len, const CRYPTO_IVEC *aadvec,
+                       size_t aadvec_len) {
+  // |in| and |out| may alias exactly, |out_tag| and |nonce| may not alias.
+  if (!check_alias(iovec, iovec_len, aadvec, aadvec_len, out_tag, out_tag_len,
+                   nonce, nonce_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
+    goto error;
+  }
+
+  if (!ctx->aead->sealv) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_INVALID_OPERATION);
+    goto error;
+  }
+
+  if (ctx->aead->sealv(ctx, iovec, out_tag, out_tag_len, max_out_tag_len, nonce,
+                       nonce_len, aadvec, aadvec_len)) {
+    return 1;
+  }
+
+error:
+  // In the event of an error, clear the output buffer so that a caller
+  // that doesn't check the return value doesn't send raw data.
+  clear_iovec(iovec, iovec_len);
+  OPENSSL_memset(out_tag, 0, max_out_tag_len);
+  *out_tag_len = 0;
+  return 0;
+}
+
 int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
                       size_t max_out_len, const uint8_t *nonce,
                       size_t nonce_len, const uint8_t *in, size_t in_len,
@@ -261,6 +348,35 @@ error:
   // that doesn't check the return value doesn't try and process bad
   // data.
   OPENSSL_memset(out, 0, in_len);
+  return 0;
+}
+
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC *iovec,
+                       size_t iovec_len, const uint8_t *nonce, size_t nonce_len,
+                       const uint8_t *in_tag, size_t in_tag_len,
+                       CRYPTO_IVEC *aadvec, size_t aadvec_len) {
+  // |in| and |out| may alias exactly, |in_tag| and |nonce| may not alias.
+  if (!check_alias(iovec, iovec_len, aadvec, aadvec_len, nonce, nonce_len,
+                   in_tag, in_tag_len)) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
+    goto error;
+  }
+
+  if (!ctx->aead->openv) {
+    OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_CTRL_NOT_IMPLEMENTED);
+    goto error;
+  }
+
+  if (ctx->aead->openv(ctx, iovec, iovec_len, nonce, nonce_len, in_tag,
+                       in_tag_len, aadvec, aadvec_len)) {
+    return 1;
+  }
+
+error:
+  // In the event of an error, clear the output buffer so that a caller
+  // that doesn't check the return value doesn't try and process bad
+  // data.
+  clear_iovec(iovec, iovec_len);
   return 0;
 }
 
