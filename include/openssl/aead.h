@@ -246,6 +246,12 @@ struct evp_aead_ctx_st {
 // defined in this header.
 #define EVP_AEAD_MAX_OVERHEAD 64
 
+// EVP_AEAD_MAX_OPEN_REMOVED_OVERHEAD contains the maximum overhead that any
+// AEAD defined in this header can remove - even if no AEAD actually generates
+// that much, as non-canonical paddings exist (such as in TLS which allows 256
+// bytes padding + 64 bytes MAC).
+#define EVP_AEAD_MAX_OPEN_OVERHEAD 320
+
 // EVP_AEAD_DEFAULT_TAG_LENGTH is a magic value that can be passed to
 // EVP_AEAD_CTX_init to indicate that the default tag length for an AEAD should
 // be used.
@@ -390,6 +396,119 @@ OPENSSL_EXPORT int EVP_AEAD_CTX_open_gather(
     const EVP_AEAD_CTX *ctx, uint8_t *out, const uint8_t *nonce,
     size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *in_tag,
     size_t in_tag_len, const uint8_t *ad, size_t ad_len);
+
+// DO NOT SUBMIT comment.
+struct crypto_ivec_st {
+  const uint8_t *in;
+  size_t len;
+};
+
+// DO NOT SUBMIT comment.
+struct crypto_iovec_st {
+  // out and in must be disjoint or equal
+  uint8_t *out;
+  const uint8_t *in;
+  size_t len;
+};
+
+// Maximum number of entries in an |CRYPTO_IOVEC| or |CRYPTO_IVEC| parameter.
+#define CRYPTO_IOVEC_MAX 16
+
+// EVP_AEAD_CTX_sealv encrypts and authenticates the |in| bytes from |iovec|
+// and authenticates the |aadvec| bytes. It writes the same amount of
+// ciphertext to the |out| pointers in |iovec| and the authentication tag to
+// |out_tag|. It returns one on success and zero otherwise.
+//
+// When opening this so sealed data, the |out_tag| can either be provided
+// separately to |EVP_AEAD_CTX_openv_detached|, or at the end of the input
+// stream in the |iovec| passed to |EVP_AEAD_CTX_openv|.
+//
+// This function may be called concurrently with itself or any other seal/open
+// function on the same |EVP_AEAD_CTX|.
+//
+// Exactly |len| bytes are written to each |out| member of the |iovec|, and up
+// to |EVP_AEAD_max_overhead+extra_in_len| bytes to |out_tag|. On successful
+// return, |*out_tag_len| is set to the actual number of bytes written to
+// |out_tag|.
+//
+// The length of |nonce|, |nonce_len|, must be equal to the result of
+// |EVP_AEAD_nonce_length| for this AEAD.
+//
+// |EVP_AEAD_CTX_sealv| never results in a partial output. If |max_out_tag_len|
+// is insufficient, zero will be returned. If any error occurs, the |out|
+// members of the |iovec| and |out_tag| will be filled with zero bytes and
+// |*out_tag_len| set to zero.
+//
+// No output pointer may alias any other pointer passed to this function either
+// directly or via |iovec| and |aadvec|, with the one exception that it is
+// permitted for the same |iovec| member's |in| and |out| members to be equal
+// (in-place operation).
+//
+// |num_iovec| and |num_aadvec| must be <= |CRYPTO_IOVEC_MAX|.
+int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
+                       size_t max_out_tag_len, const uint8_t *nonce,
+                       size_t nonce_len, const CRYPTO_IVEC *aadvec,
+                       size_t num_aadvec);
+
+// EVP_AEAD_CTX_openv authenticates the |in| bytes from |iovec| and |aadvec|,
+// and decrypts the |in| bytes to the |out| pointers in |iovec|. It returns one
+// on success and zero otherwise.
+//
+// If |EVP_AEAD_CTX_sealv| has been used to create the data to be opened, its
+// |out_tag| result should be provided at the end of the data pointed to by the
+// |iovec| this function receives.
+//
+// This function may be called concurrently with itself or any other seal/open
+// function on the same |EVP_AEAD_CTX|.
+//
+// At most |len| bytes are written to each |out| member of the |iovec|; the
+// |iovec| will be shortened as necessary by reducing |len| members starting
+// from the end.
+//
+// The length of |nonce|, |nonce_len|, must be equal to the result of
+// |EVP_AEAD_nonce_length| for this AEAD.
+//
+// |EVP_AEAD_CTX_openv| never results in a partial output. If any error occurs,
+// |out| will be filled with zero bytes and |*out_len| set to zero.
+//
+// No output pointer may alias any other pointer passed to this function either
+// directly or via |iovec| and |aadvec|, with the one exception that it is
+// permitted for the same |iovec| member's |in| and |out| members to be equal
+// (in-place operation).
+//
+// |num_iovec| and |num_aadvec| must be <= |CRYPTO_IOVEC_MAX|.
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+                       const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
+// EVP_AEAD_CTX_openv_detached authenticates the |in| bytes from |iovec| using
+// |in_tag_len| bytes of authentication tag from |in_tag|. If successful, it
+// writes the plaintext of the |in| bytes to the |out| pointers in |iovec|. It
+// returns one on success and zero otherwise.
+//
+// The |in_tag| should be the one returned by |EVP_AEAD_CTX_sealv|.
+//
+// This function may be called concurrently with itself or any other seal/open
+// function on the same |EVP_AEAD_CTX|.
+//
+// The length of |nonce|, |nonce_len|, must be equal to the result of
+// |EVP_AEAD_nonce_length| for this AEAD.
+//
+// |EVP_AEAD_CTX_openv_detached| never results in a partial output. If any
+// error occurs, |out| will be filled with zero bytes.
+//
+// No output pointer may alias any other pointer passed to this function either
+// directly or via |iovec| and |aadvec|, with the one exception that it is
+// permitted for the same |iovec| member's |in| and |out| members to be equal
+// (in-place operation).
+//
+// |num_iovec| and |num_aadvec| must be <= |CRYPTO_IOVEC_MAX|.
+int EVP_AEAD_CTX_openv_detached(const EVP_AEAD_CTX *ctx,
+                                const CRYPTO_IOVEC *iovec, size_t num_iovec,
+                                const uint8_t *nonce, size_t nonce_len,
+                                const uint8_t *in_tag, size_t in_tag_len,
+                                const CRYPTO_IVEC *aadvec, size_t num_aadvec);
 
 // EVP_AEAD_CTX_aead returns the underlying AEAD for |ctx|, or NULL if one has
 // not been set.
