@@ -446,6 +446,346 @@ TEST_P(PerAEADTest, TestVectorScatterGather) {
   });
 }
 
+TEST_P(PerAEADTest, TestVectorIOVEC) {
+  std::string test_vectors = "crypto/cipher/test/";
+  const KnownAEAD &aead_config = GetParam();
+  test_vectors += aead_config.test_vectors;
+  FileTestGTest(test_vectors.c_str(), [&](FileTest *t) {
+    std::vector<uint8_t> key, nonce, in, ad, ct, tag;
+    ASSERT_TRUE(t->GetBytes(&key, "KEY"));
+    ASSERT_TRUE(t->GetBytes(&nonce, "NONCE"));
+    ASSERT_TRUE(t->GetBytes(&in, "IN"));
+    ASSERT_TRUE(t->GetBytes(&ad, "AD"));
+    ASSERT_TRUE(t->GetBytes(&ct, "CT"));
+    ASSERT_TRUE(t->GetBytes(&tag, "TAG"));
+    size_t tag_len = tag.size();
+    if (t->HasAttribute("TAG_LEN")) {
+      // Legacy AEADs are MAC-then-encrypt and may include padding in the TAG
+      // field. TAG_LEN contains the actual size of the digest in that case.
+      std::string tag_len_str;
+      ASSERT_TRUE(t->GetAttribute(&tag_len_str, "TAG_LEN"));
+      tag_len = strtoul(tag_len_str.c_str(), nullptr, 10);
+      ASSERT_TRUE(tag_len);
+    }
+
+    size_t adsplit1 = rand() % (ad.size() + 1);
+    size_t adsplit2 = rand() % (ad.size() + 1);
+    if (adsplit1 > adsplit2) {
+      std::swap(adsplit1, adsplit2);
+    }
+
+    std::vector<uint8_t> advec0(ad.begin(), ad.begin() + adsplit1);
+    std::vector<uint8_t> advec1(ad.begin() + adsplit1, ad.begin() + adsplit2);
+    std::vector<uint8_t> advec2(ad.begin() + adsplit2, ad.end());
+
+    CRYPTO_IVEC advec[3];
+    advec[0].in = advec0.data();
+    advec[0].len = advec0.size();
+    advec[1].in = advec1.data();
+    advec[1].len = advec1.size();
+    advec[2].in = advec2.data();
+    advec[2].len = advec2.size();
+
+    bssl::ScopedEVP_AEAD_CTX ctx;
+    ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+        ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_seal));
+
+    std::vector<uint8_t> out(in.size());
+    std::vector<uint8_t> out_tag(EVP_AEAD_max_overhead(aead()));
+    if (!t->HasAttribute("NO_SEAL") &&
+        !(aead_config.flags & kNondeterministic)) {
+      size_t iosplit1 = rand() % (in.size() + 1);
+      size_t iosplit2 = rand() % (in.size() + 1);
+      if (iosplit1 > iosplit2) {
+        std::swap(iosplit1, iosplit2);
+      }
+
+      std::vector<uint8_t> iovec0_in(in.begin(), in.begin() + iosplit1);
+      std::vector<uint8_t> iovec1_in(in.begin() + iosplit1,
+                                     in.begin() + iosplit2);
+      std::vector<uint8_t> iovec2_in(in.begin() + iosplit2, in.end());
+
+      std::vector<uint8_t> iovec0_out(iovec0_in.size());
+      std::vector<uint8_t> iovec1_out(iovec1_in.size());
+      std::vector<uint8_t> iovec2_out(iovec2_in.size());
+
+      CRYPTO_IOVEC iovec[3];
+      iovec[0].in = iovec0_in.data();
+      iovec[0].out = iovec0_out.data();
+      iovec[0].len = iovec0_in.size();
+      iovec[1].in = iovec1_in.data();
+      iovec[1].out = iovec1_out.data();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].in = iovec2_in.data();
+      iovec[2].out = iovec2_out.data();
+      iovec[2].len = iovec2_in.size();
+
+      size_t out_tag_len;
+      out_tag.resize(tag.size());
+      int ret = EVP_AEAD_CTX_sealv(ctx.get(), iovec, 3, out_tag.data(),
+                                   &out_tag_len, out_tag.size(), nonce.data(),
+                                   nonce.size(), advec, 3);
+
+      // Skip encryption for AEADs that don't implement sealv().
+      // TODO(crbug.com/383343306): Remove this check once all AEADs do.
+      if (!ret && ERR_equals(ERR_peek_error(), ERR_LIB_CIPHER,
+                             CIPHER_R_CTRL_NOT_IMPLEMENTED)) {
+        t->SkipCurrent();
+        return;
+      }
+
+      ASSERT_TRUE(ret);
+
+      out_tag.resize(out_tag_len);
+
+      std::copy(iovec0_out.begin(), iovec0_out.end(), out.begin());
+      std::copy(iovec1_out.begin(), iovec1_out.end(), out.begin() + iosplit1);
+      std::copy(iovec2_out.begin(), iovec2_out.end(), out.begin() + iosplit2);
+
+      ASSERT_EQ(out_tag.size(), tag.size());
+      EXPECT_EQ(Bytes(ct), Bytes(out.data(), ct.size()));
+      EXPECT_EQ(Bytes(tag), Bytes(out_tag.data(), tag.size()));
+    } else {
+      out.resize(ct.size());
+      out_tag.resize(tag.size());
+      OPENSSL_memcpy(out.data(), ct.data(), ct.size());
+      OPENSSL_memcpy(out_tag.data(), tag.data(), tag.size());
+    }
+
+    bool allow_skip = false;
+    do {
+      // Test the openv_detached API.
+      size_t iosplit1 = rand() % (out.size() + 1);
+      size_t iosplit2 = rand() % (out.size() + 1);
+      if (iosplit1 > iosplit2) {
+        std::swap(iosplit1, iosplit2);
+      }
+
+      std::vector<uint8_t> iovec0_in(out.begin(), out.begin() + iosplit1);
+      std::vector<uint8_t> iovec1_in(out.begin() + iosplit1,
+                                     out.begin() + iosplit2);
+      std::vector<uint8_t> iovec2_in(out.begin() + iosplit2, out.end());
+
+      std::vector<uint8_t> iovec0_out(iovec0_in.size());
+      std::vector<uint8_t> iovec1_out(iovec1_in.size());
+      std::vector<uint8_t> iovec2_out(iovec2_in.size());
+
+      CRYPTO_IOVEC iovec[3];
+      iovec[0].in = iovec0_in.data();
+      iovec[0].out = iovec0_out.data();
+      iovec[0].len = iovec0_in.size();
+      iovec[1].in = iovec1_in.data();
+      iovec[1].out = iovec1_out.data();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].in = iovec2_in.data();
+      iovec[2].out = iovec2_out.data();
+      iovec[2].len = iovec2_in.size();
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      int ret = EVP_AEAD_CTX_openv_detached(ctx.get(), iovec, 3, nonce.data(),
+                                            nonce.size(), out_tag.data(),
+                                            out_tag.size(), advec, 3);
+
+      // Skip decryption for AEADs that don't implement open_detached().
+      if (!ret && ERR_equals(ERR_peek_error(), ERR_LIB_CIPHER,
+                             CIPHER_R_CTRL_NOT_IMPLEMENTED)) {
+        allow_skip = true;
+        break;
+      }
+
+      if (t->HasAttribute("FAILS")) {
+        ASSERT_FALSE(ret) << "Decrypted bad data";
+        ERR_clear_error();
+        break;
+      }
+
+      ASSERT_TRUE(ret) << "Failed to decrypt: "
+                       << ERR_reason_error_string(ERR_get_error());
+      std::vector<uint8_t> out2(out.size());
+      std::copy(iovec0_out.begin(), iovec0_out.end(), out2.begin());
+      std::copy(iovec1_out.begin(), iovec1_out.end(), out2.begin() + iosplit1);
+      std::copy(iovec2_out.begin(), iovec2_out.end(), out2.begin() + iosplit2);
+      EXPECT_EQ(Bytes(in), Bytes(out2));
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Garbage at the end isn't ignored.
+      out_tag.push_back(0);
+      ASSERT_EQ(out2.size(), out.size());
+      EXPECT_FALSE(EVP_AEAD_CTX_openv_detached(
+          ctx.get(), iovec, 3, nonce.data(), nonce.size(), out_tag.data(),
+          out_tag.size(), advec, 3))
+          << "Decrypted bad data with trailing garbage.";
+      ERR_clear_error();
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Verify integrity is checked.
+      out_tag[0] ^= 0x80;
+      out_tag.resize(out_tag.size() - 1);
+      ASSERT_EQ(out2.size(), out.size());
+      EXPECT_FALSE(EVP_AEAD_CTX_openv_detached(
+          ctx.get(), iovec, 3, nonce.data(), nonce.size(), out_tag.data(),
+          out_tag.size(), advec, 3))
+          << "Decrypted bad data with corrupted byte.";
+      ERR_clear_error();
+      out_tag[0] ^= 0x80;
+
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Check edge case for tag length.
+      EXPECT_FALSE(EVP_AEAD_CTX_openv_detached(ctx.get(), iovec, 3,
+                                               nonce.data(), nonce.size(),
+                                               out_tag.data(), 0, advec, 3))
+          << "Decrypted bad data with corrupted byte.";
+      ERR_clear_error();
+    } while (false);  // So we can bail out.
+
+    {
+      // Test the openv API. Make sure even the tag can be split.
+      std::vector<uint8_t> combined(out);
+      combined.insert(combined.end(), out_tag.begin(), out_tag.end());
+      size_t iosplit1 = rand() % (combined.size() + 1);
+      size_t iosplit2 = rand() % (combined.size() + 1);
+      if (iosplit1 > iosplit2) {
+        std::swap(iosplit1, iosplit2);
+      }
+
+      std::vector<uint8_t> iovec0_in(combined.begin(),
+                                     combined.begin() + iosplit1);
+      std::vector<uint8_t> iovec1_in(combined.begin() + iosplit1,
+                                     combined.begin() + iosplit2);
+      std::vector<uint8_t> iovec2_in(combined.begin() + iosplit2,
+                                     combined.end());
+
+      std::vector<uint8_t> iovec0_out(iovec0_in.size());
+      std::vector<uint8_t> iovec1_out(iovec1_in.size());
+      std::vector<uint8_t> iovec2_out(iovec2_in.size());
+
+      CRYPTO_IOVEC iovec[4];
+      iovec[0].in = iovec0_in.data();
+      iovec[0].out = iovec0_out.data();
+      iovec[0].len = iovec0_in.size();
+      iovec[1].in = iovec1_in.data();
+      iovec[1].out = iovec1_out.data();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].in = iovec2_in.data();
+      iovec[2].out = iovec2_out.data();
+      iovec[2].len = iovec2_in.size();
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      int ret = EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
+                                   nonce.size(), advec, 3);
+      size_t plaintext_len = bssl::IVEC_Length(iovec, 3);
+      // Restore lengths.
+      iovec[0].len = iovec0_in.size();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].len = iovec2_in.size();
+
+      // Skip decryption for AEADs that don't implement openv().
+      if (!ret && ERR_equals(ERR_peek_error(), ERR_LIB_CIPHER,
+                             CIPHER_R_CTRL_NOT_IMPLEMENTED)) {
+        if (allow_skip) {
+          t->SkipCurrent();
+        }
+        return;
+      }
+
+      if (t->HasAttribute("FAILS")) {
+        ASSERT_FALSE(ret) << "Decrypted bad data";
+        ERR_clear_error();
+        return;
+      }
+
+      ASSERT_TRUE(ret) << "Failed to decrypt: "
+                       << ERR_reason_error_string(ERR_get_error());
+      std::vector<uint8_t> out2(combined.size());
+      std::copy(iovec0_out.begin(), iovec0_out.end(), out2.begin());
+      std::copy(iovec1_out.begin(), iovec1_out.end(), out2.begin() + iosplit1);
+      std::copy(iovec2_out.begin(), iovec2_out.end(), out2.begin() + iosplit2);
+      out2.resize(plaintext_len);
+      EXPECT_EQ(Bytes(in), Bytes(out2));
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Garbage at the end isn't ignored.
+      ASSERT_EQ(out2.size(), out.size());
+      uint8_t garbage[1] = {0};
+      iovec[3].in = garbage;
+      iovec[3].out = garbage;
+      iovec[3].len = 1;
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 4, nonce.data(),
+                                      nonce.size(), advec, 3))
+          << "Decrypted bad data with trailing garbage.";
+      ERR_clear_error();
+      // Restore lengths.
+      iovec[0].len = iovec0_in.size();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].len = iovec2_in.size();
+
+      // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
+      // reset after each operation.
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Verify integrity is checked by changing the last byte.
+      (!iovec2_in.empty()   ? iovec2_in
+       : !iovec1_in.empty() ? iovec1_in
+                            : iovec0_in)
+          .back() ^= 0x80;
+      ASSERT_EQ(out2.size(), out.size());
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
+                                      nonce.size(), advec, 3))
+          << "Decrypted bad data with corrupted byte.";
+      ERR_clear_error();
+      (!iovec2_in.empty()   ? iovec2_in
+       : !iovec1_in.empty() ? iovec1_in
+                            : iovec0_in)
+          .back() ^= 0x80;
+      // Restore lengths.
+      iovec[0].len = iovec0_in.size();
+      iovec[1].len = iovec1_in.size();
+      iovec[2].len = iovec2_in.size();
+
+      ctx.Reset();
+      ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
+          ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
+
+      // Check edge case for tag length.
+      bssl::IVEC_Shrink(iovec, 3, in.size());
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
+                                      nonce.size(), advec, 3))
+          << "Decrypted bad data with corrupted byte.";
+      ERR_clear_error();
+    }
+  });
+}
+
 TEST_P(PerAEADTest, CleanupAfterInitFailure) {
   uint8_t key[EVP_AEAD_MAX_KEY_LENGTH];
   OPENSSL_memset(key, 0, sizeof(key));
