@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75499b8e_a9cc4844",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-12T06:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37573701_b172dc00",
+      "revId": "fd7482b2652646b103daad60d465ed1555936cf2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73fc2ce_86133a67",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-11T00:34:21Z",
       "side": 1,
       "message": "```suggestion\nBug: 42290361\n```\n\nThe small bug numbers are because we used to be on an older bugtracker called Monorail. That one had per-project bug namespaces, so the counters are all small.\n\nWe\u0027ve since migrated to Buganizer, with one great big bug namespace. Some of the old TODOs still reference Monorail numbers, but if you go to https://crbug.com/boringssl/494, you\u0027ll see it\u0027s actually just 42290361 now.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "fd7482b2652646b103daad60d465ed1555936cf2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68141a7_bcea88db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-12T06:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73fc2ce_86133a67",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8160c801_61abf600",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 21
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-12T06:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ace3b7b_5eb90564",
+      "revId": "fd7482b2652646b103daad60d465ed1555936cf2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84472e86_f79d55ce",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-11-11T00:34:21Z",
       "side": 1,
       "message": "Existing, but FWIW I think we can just delete this comment. Not sure if it carries much weight. There are a lot of common encrypt/decrypt functions. 😊",
+      "revId": "fd7482b2652646b103daad60d465ed1555936cf2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7701d8e_12206e86",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 21
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-12T06:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84472e86_f79d55ce",
       "revId": "fd7482b2652646b103daad60d465ed1555936cf2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
