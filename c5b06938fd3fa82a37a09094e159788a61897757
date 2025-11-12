@@ -48,6 +48,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50b6090_a56f133b",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 18
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T01:19:31Z",
+      "side": 1,
+      "message": "Yep, thanks! This function only cares about \u003c 32 due to the shifts, but SLHDSA_MAX_FORS_HEIGHT is a tighter bound.",
+      "parentUuid": "2a179dc1_77bf59d5",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "c5b06938fd3fa82a37a09094e159788a61897757",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c6d8860_de5b616c",
