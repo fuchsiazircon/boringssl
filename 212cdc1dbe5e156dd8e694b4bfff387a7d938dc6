@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe11be7c_5472a71e",
+        "filename": "crypto/fipsmodule/cipher/cipher.cc.inc",
+        "patchSetId": 24
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T20:17:06Z",
+      "side": 1,
+      "message": "Ah okay. I think what happened was I focused on this particular call and assumed everything wanted `CopyExact`, but you\u0027re right that almost everything wants `CopyToPrefix`. Sorry about the runaround!",
+      "revId": "212cdc1dbe5e156dd8e694b4bfff387a7d938dc6",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
