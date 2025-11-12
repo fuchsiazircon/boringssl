@@ -24,6 +24,11 @@
 #include "../aes/internal.h"
 
 #if defined(__cplusplus)
+#include <algorithm>
+#include <functional>
+
+#include <openssl/span.h>
+
 extern "C" {
 #endif
 
@@ -62,6 +67,16 @@ struct evp_aead_st {
                      const uint8_t *nonce, size_t nonce_len, const uint8_t *in,
                      size_t in_len, const uint8_t *in_tag, size_t in_tag_len,
                      const uint8_t *ad, size_t ad_len);
+
+  int (*sealv)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+               size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
+               size_t max_out_tag_len, const uint8_t *nonce, size_t nonce_len,
+               const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
+  int (*openv)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+               size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+               const uint8_t *in_tag, size_t in_tag_len,
+               const CRYPTO_IVEC *aadvec, size_t num_aadvec);
 
   int (*get_iv)(const EVP_AEAD_CTX *ctx, const uint8_t **out_iv,
                 size_t *out_len);
@@ -132,6 +147,36 @@ struct evp_cipher_st {
 
 #if defined(__cplusplus)
 }  // extern C
+#endif
+
+#if defined(__cplusplus)
+// Helpers for implementing AEAD using block ciphers. Runs |f| on each section
+// of whole blocks, potentially assembling data together before calling and
+// splitting back up afterwards. The last call to |f| can be partial.
+int CRYPTO_IOVEC_ForEachBlockRange(
+    const CRYPTO_IOVEC *iovec, size_t num_iovec, size_t blocksize,
+    std::function<int(const uint8_t *in, uint8_t *out, size_t len)> f);
+int CRYPTO_IVEC_ForEachBlockRange(
+    const CRYPTO_IVEC *ivec, size_t num_ivec, size_t blocksize,
+    std::function<int(const uint8_t *in, size_t len)> f);
+template <class IOVEC>
+inline size_t CRYPTO_IOVEC_Length(const IOVEC *iovec, size_t num_iovec) {
+  size_t total = 0;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    total += iovec[i].len;
+  }
+  return total;
+}
+
+// CRYPTO_CopyToPrefix copies a span of bytes from |from| into |to|. It aborts
+// if there is not enough space.
+//
+// TODO(crbug.com/404286922): Can we simplify this in a C++20 world (e.g.
+// std::ranges::copy)? Must preserve range checking on the destination span.
+inline void CRYPTO_CopyToPrefix(bssl::Span<const uint8_t> from,
+                                bssl::Span<uint8_t> to) {
+  OPENSSL_memcpy(to.first(from.size()).data(), from.data(), from.size());
+}
 #endif
 
 #endif  // OPENSSL_HEADER_CRYPTO_FIPSMODULE_CIPHER_INTERNAL_H
