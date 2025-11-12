@@ -86,6 +86,24 @@
       "parentUuid": "d032cc0d_038ae0a6",
       "revId": "06296a8d063967d452a34d06320236cc68bef7ed",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006505a0_cc5984e5",
+        "filename": "crypto/asn1/a_object.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T15:58:02Z",
+      "side": 1,
+      "message": "No, `bssl::ScopedCBB` cleans things up.",
+      "parentUuid": "6ad6db81_a598bad0",
+      "revId": "06296a8d063967d452a34d06320236cc68bef7ed",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
