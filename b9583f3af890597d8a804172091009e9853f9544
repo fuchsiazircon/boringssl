@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e10a49e_31a794a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Still lgtm % a few nits about the max constants.",
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc71a1e2_b2dd4a98",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Should this check SLHDSA_MAX_FORS_HEIGHT as well?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57252a61_874c1738",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Should this check SLHDSA_MAX_FORS_HEIGHT as well?",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e8758f_e4dd766b",
+        "filename": "crypto/fipsmodule/slhdsa/merkle.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Should this check SLHDSA_MAX_TREE_HEIGHT?",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdae8bda_799d672c",
+        "filename": "crypto/fipsmodule/slhdsa/merkle.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Should this check SLHDSA_MAX_TREE_HEIGHT?",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6a3487_49bf6694",
+        "filename": "crypto/fipsmodule/slhdsa/params.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-12T03:42:41Z",
+      "side": 1,
+      "message": "Suggest adding a static_assert to make sure this is \u003c 32.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
