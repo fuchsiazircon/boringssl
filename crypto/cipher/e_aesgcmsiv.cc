@@ -509,6 +509,8 @@ const EVP_AEAD aead_aes_128_gcm_siv_asm = {
     nullptr /* open */,
     aead_aes_gcm_siv_asm_seal_scatter,
     aead_aes_gcm_siv_asm_open_gather,
+    nullptr /*sealv*/,
+    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -526,6 +528,8 @@ const EVP_AEAD aead_aes_256_gcm_siv_asm = {
     nullptr /* open */,
     aead_aes_gcm_siv_asm_seal_scatter,
     aead_aes_gcm_siv_asm_open_gather,
+    nullptr /*sealv*/,
+    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -875,6 +879,8 @@ const EVP_AEAD aead_aes_128_gcm_siv = {
     nullptr /* open */,
     aead_aes_gcm_siv_seal_scatter,
     aead_aes_gcm_siv_open_gather,
+    nullptr /*sealv*/,
+    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -892,6 +898,8 @@ const EVP_AEAD aead_aes_256_gcm_siv = {
     nullptr /* open */,
     aead_aes_gcm_siv_seal_scatter,
     aead_aes_gcm_siv_open_gather,
+    nullptr /*sealv*/,
+    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
