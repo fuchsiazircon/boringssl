@@ -391,6 +391,33 @@ OPENSSL_EXPORT int EVP_AEAD_CTX_open_gather(
     size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *in_tag,
     size_t in_tag_len, const uint8_t *ad, size_t ad_len);
 
+// DO NOT SUBMIT comment.
+struct crypto_ivec_st {
+  const uint8_t *in;
+  size_t len;
+};
+
+// DO NOT SUBMIT comment.
+struct crypto_iovec_st {
+  // out and in must be disjoint or equal
+  uint8_t *out;
+  const uint8_t *in;
+  size_t len;
+};
+
+// DO NOT SUBMIT comment.
+int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
+                       size_t max_out_tag_len, const uint8_t *nonce,
+                       size_t nonce_len, const CRYPTO_IVEC *aadvec,
+                       size_t num_aadvec);
+
+// DO NOT SUBMIT comment.
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                       size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+                       const uint8_t *in_tag, size_t in_tag_len,
+                       const CRYPTO_IVEC *aadvec, size_t num_aadvec);
+
 // EVP_AEAD_CTX_aead returns the underlying AEAD for |ctx|, or NULL if one has
 // not been set.
 OPENSSL_EXPORT const EVP_AEAD *EVP_AEAD_CTX_aead(const EVP_AEAD_CTX *ctx);
