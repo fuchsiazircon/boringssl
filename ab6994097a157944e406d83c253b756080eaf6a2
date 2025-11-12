@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30843928_1c88c0b9",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T21:06:02Z",
+      "side": 0,
+      "message": "...oh. This is fun. So the parse function does indeed take a `size_t`, but actually it calls functions that only work with `long`, because we haven\u0027t fixed the mess that is all the `d2i` functions yet. I guess we should probably check those in the `parse` functions.",
+      "revId": "ab6994097a157944e406d83c253b756080eaf6a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

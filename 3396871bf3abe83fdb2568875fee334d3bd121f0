@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3eb7bce_45716e29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T21:06:02Z",
+      "side": 1,
+      "message": "Ah yeah Rudolf already did that and `PEM_do_header`, but it was atop other CLs and didn\u0027t land yet. Coordination mishap. :-( Guessing you saw that with a rebase.\n\n(I filed crbug.com/456196820 while reviewing Rudolf\u0027s CL because I realized how badly `int`fected this directory was.)",
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce80db29_62c8f5c1",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T21:06:02Z",
+      "side": 1,
+      "message": "Oh, this function can never return a negative value. The type system sadly doesn\u0027t capture this, but given how core this function is, this probably warrants just making an internal version of this function.\n\nThe internal version can not only be `size_t`-based, but also just `bssl::Array` and `bssl::UniquePtr` out-params so we don\u0027t have to deal with freeing stuff.",
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67c2c2a_5fabeb80",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-12T21:06:02Z",
+      "side": 1,
+      "message": "Don\u0027t think this cast is needed. But also I think both `i` and `j` don\u0027t need to be initialized to anything because they\u0027re always written to. (If we do want to initialize them, 0 is probably better.) But I might write all this as:\n\n```\n  size_t out_len1, out_len2;\n  bool ok \u003d\n      EVP_DecryptInit_ex(ctx.get(), cipher-\u003ecipher, nullptr, key, cipher-\u003eiv) \u0026\u0026\n      EVP_DecryptUpdate_ex(ctx.get(), data, \u0026out_len1, in_len, data, in_len) \u0026\u0026\n      EVP_DecryptFinal_ex2(ctx.get(), data + out_len1, \u0026out_len2,\n                           in_len - out_len1);\n  OPENSSL_cleanse(buf, sizeof(buf));\n  OPENSSL_cleanse(key, sizeof(key));\n  if (!ok) {\n    OPENSSL_PUT_ERROR(PEM, PEM_R_BAD_DECRYPT);\n    return 0\n  }\n  *len \u003d out_len1 + out_len2;\n```\n\nOr we could remove the cleanse calls because cleansing secrets on the stack doesn\u0027t really do much (the compiler will happily spill stuff) and we\u0027ve largely stopped bothering. Then this can just all be in an `if`.",
+      "range": {
+        "startLine": 371,
+        "startChar": 20,
+        "endLine": 371,
+        "endChar": 29
+      },
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
