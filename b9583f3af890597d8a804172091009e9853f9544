@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd8a265_3c395128",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc71a1e2_b2dd4a98",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57252a61_874c1738",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-11-12T03:42:41Z",
       "side": 1,
       "message": "Should this check SLHDSA_MAX_FORS_HEIGHT as well?",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061b1003_37d34dc5",
+        "filename": "crypto/fipsmodule/slhdsa/fors.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57252a61_874c1738",
       "range": {
         "startLine": 130,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595182ea_09d18d9a",
+        "filename": "crypto/fipsmodule/slhdsa/merkle.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e8758f_e4dd766b",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdae8bda_799d672c",
@@ -110,6 +182,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1628b7_55d79e51",
+        "filename": "crypto/fipsmodule/slhdsa/merkle.cc.inc",
+        "patchSetId": 22
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdae8bda_799d672c",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 37
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d6a3487_49bf6694",
@@ -123,6 +219,30 @@
       "writtenOn": "2025-11-12T03:42:41Z",
       "side": 1,
       "message": "Suggest adding a static_assert to make sure this is \u003c 32.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "b9583f3af890597d8a804172091009e9853f9544",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715fcc9a_879bfbe6",
+        "filename": "crypto/fipsmodule/slhdsa/params.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-12T17:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d6a3487_49bf6694",
       "range": {
         "startLine": 39,
         "startChar": 8,
