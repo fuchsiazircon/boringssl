@@ -509,8 +509,6 @@ const EVP_AEAD aead_aes_128_gcm_siv_asm = {
     nullptr /* open */,
     aead_aes_gcm_siv_asm_seal_scatter,
     aead_aes_gcm_siv_asm_open_gather,
-    nullptr /*sealv*/,
-    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -528,8 +526,6 @@ const EVP_AEAD aead_aes_256_gcm_siv_asm = {
     nullptr /* open */,
     aead_aes_gcm_siv_asm_seal_scatter,
     aead_aes_gcm_siv_asm_open_gather,
-    nullptr /*sealv*/,
-    nullptr /*openv*/,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -584,14 +580,14 @@ int aead_aes_gcm_siv_init(EVP_AEAD_CTX *ctx, const uint8_t *key, size_t key_len,
 
 void aead_aes_gcm_siv_cleanup(EVP_AEAD_CTX *ctx) {}
 
-// gcm_siv_crypt encrypts (or decrypts—it's the same thing) |in_len| bytes from
-// |in| to |out|, using the block function |enc_block| with |key| in counter
-// mode, starting at |initial_counter|. This differs from the traditional
-// counter mode code in that the counter is handled little-endian, only the
-// first four bytes are used and the GCM-SIV tweak to the final byte is
-// applied. The |in| and |out| pointers may be equal but otherwise must not
+// gcm_siv_crypt encrypts (or decrypts—it's the same thing) bytes from |in| to
+// |out| in the |iovec|, using the block function |enc_block| with |key| in
+// counter mode, starting at |initial_counter|. This differs from the
+// traditional counter mode code in that the counter is handled little-endian,
+// only the first four bytes are used and the GCM-SIV tweak to the final byte
+// is applied. The |in| and |out| pointers may be equal but otherwise must not
 // alias.
-void gcm_siv_crypt(uint8_t *out, const uint8_t *in, size_t in_len,
+void gcm_siv_crypt(const CRYPTO_IOVEC *iovec, size_t num_iovec,
                    const uint8_t initial_counter[AES_BLOCK_SIZE],
                    block128_f enc_block, const AES_KEY *key) {
   uint8_t counter[16];
@@ -599,22 +595,27 @@ void gcm_siv_crypt(uint8_t *out, const uint8_t *in, size_t in_len,
   OPENSSL_memcpy(counter, initial_counter, AES_BLOCK_SIZE);
   counter[15] |= 0x80;
 
-  for (size_t done = 0; done < in_len;) {
-    uint8_t keystream[AES_BLOCK_SIZE];
-    enc_block(counter, keystream, key);
-    CRYPTO_store_u32_le(counter, CRYPTO_load_u32_le(counter) + 1);
+  CRYPTO_IOVEC_ForEachBlockRange(
+      iovec, num_iovec, AES_BLOCK_SIZE,
+      [&](const uint8_t *in, uint8_t *out, size_t len) -> int {
+        for (size_t done = 0; done < len;) {
+          uint8_t keystream[AES_BLOCK_SIZE];
+          enc_block(counter, keystream, key);
+          CRYPTO_store_u32_le(counter, CRYPTO_load_u32_le(counter) + 1);
 
-    size_t todo = AES_BLOCK_SIZE;
-    if (in_len - done < todo) {
-      todo = in_len - done;
-    }
+          size_t todo = AES_BLOCK_SIZE;
+          if (len - done < todo) {
+            todo = len - done;
+          }
 
-    for (size_t i = 0; i < todo; i++) {
-      out[done + i] = keystream[i] ^ in[done + i];
-    }
+          for (size_t i = 0; i < todo; i++) {
+            out[done + i] = keystream[i] ^ in[done + i];
+          }
 
-    done += todo;
-  }
+          done += todo;
+        }
+        return 1;
+      });
 }
 
 
@@ -700,32 +701,33 @@ void crypto_polyval_finish(const struct polyval_ctx *ctx, uint8_t out[16]) {
 
 // gcm_siv_polyval evaluates POLYVAL at |auth_key| on the given plaintext and
 // AD. The result is written to |out_tag|.
-void gcm_siv_polyval(uint8_t out_tag[16], const uint8_t *in, size_t in_len,
-                     const uint8_t *ad, size_t ad_len,
-                     const uint8_t auth_key[16],
+void gcm_siv_polyval(uint8_t out_tag[16], const CRYPTO_IOVEC *iovec,
+                     size_t num_iovec, bool encrypt, const CRYPTO_IVEC *aadvec,
+                     size_t num_aadvec, const uint8_t auth_key[16],
                      const uint8_t nonce[EVP_AEAD_AES_GCM_SIV_NONCE_LEN]) {
   struct polyval_ctx polyval_ctx;
   crypto_polyval_init(&polyval_ctx, auth_key);
 
-  crypto_polyval_update_blocks(&polyval_ctx, ad, ad_len & ~15);
+  CRYPTO_IVEC_ForEachBlockRange(
+      aadvec, num_aadvec, 16, [&](const uint8_t *in, size_t len) -> int {
+        crypto_polyval_update_blocks(&polyval_ctx, in,
+                                     std::max(len, size_t{16}));
+        return 1;
+      });
 
-  uint8_t scratch[16];
-  if (ad_len & 15) {
-    OPENSSL_memset(scratch, 0, sizeof(scratch));
-    OPENSSL_memcpy(scratch, &ad[ad_len & ~15], ad_len & 15);
-    crypto_polyval_update_blocks(&polyval_ctx, scratch, sizeof(scratch));
-  }
-
-  crypto_polyval_update_blocks(&polyval_ctx, in, in_len & ~15);
-  if (in_len & 15) {
-    OPENSSL_memset(scratch, 0, sizeof(scratch));
-    OPENSSL_memcpy(scratch, &in[in_len & ~15], in_len & 15);
-    crypto_polyval_update_blocks(&polyval_ctx, scratch, sizeof(scratch));
-  }
+  CRYPTO_IOVEC_ForEachBlockRange(
+      iovec, num_iovec, 16,
+      [&](const uint8_t *in, uint8_t *out, size_t len) -> int {
+        crypto_polyval_update_blocks(&polyval_ctx, encrypt ? in : out,
+                                     std::max(len, size_t{16}));
+        return 1;
+      });
 
   uint8_t length_block[16];
-  CRYPTO_store_u64_le(length_block, ((uint64_t)ad_len) * 8);
-  CRYPTO_store_u64_le(length_block + 8, ((uint64_t)in_len) * 8);
+  CRYPTO_store_u64_le(length_block,
+                      ((uint64_t)CRYPTO_IOVEC_Length(aadvec, num_aadvec)) * 8);
+  CRYPTO_store_u64_le(length_block + 8,
+                      ((uint64_t)CRYPTO_IOVEC_Length(iovec, num_iovec)) * 8);
   crypto_polyval_update_blocks(&polyval_ctx, length_block,
                                sizeof(length_block));
 
@@ -780,15 +782,15 @@ void gcm_siv_keys(const struct aead_aes_gcm_siv_ctx *gcm_siv_ctx,
                   key_material + 16, gcm_siv_ctx->is_256 ? 32 : 16);
 }
 
-int aead_aes_gcm_siv_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
-                                  uint8_t *out_tag, size_t *out_tag_len,
-                                  size_t max_out_tag_len, const uint8_t *nonce,
-                                  size_t nonce_len, const uint8_t *in,
-                                  size_t in_len, const uint8_t *extra_in,
-                                  size_t extra_in_len, const uint8_t *ad,
-                                  size_t ad_len) {
+int aead_aes_gcm_siv_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                           size_t num_iovec, uint8_t *out_tag,
+                           size_t *out_tag_len, size_t max_out_tag_len,
+                           const uint8_t *nonce, size_t nonce_len,
+                           const CRYPTO_IVEC *aadvec, size_t num_aadvec) {
   const struct aead_aes_gcm_siv_ctx *gcm_siv_ctx =
       (struct aead_aes_gcm_siv_ctx *)&ctx->state;
+  size_t in_len = CRYPTO_IOVEC_Length(iovec, num_iovec);
+  size_t ad_len = CRYPTO_IOVEC_Length(aadvec, num_aadvec);
   const uint64_t in_len_64 = in_len;
   const uint64_t ad_len_64 = ad_len;
 
@@ -812,10 +814,11 @@ int aead_aes_gcm_siv_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
   gcm_siv_keys(gcm_siv_ctx, &keys, nonce);
 
   uint8_t tag[16];
-  gcm_siv_polyval(tag, in, in_len, ad, ad_len, keys.auth_key, nonce);
+  gcm_siv_polyval(tag, iovec, num_iovec, true, aadvec, num_aadvec,
+                  keys.auth_key, nonce);
   keys.enc_block(tag, tag, &keys.enc_key.ks);
 
-  gcm_siv_crypt(out, in, in_len, tag, keys.enc_block, &keys.enc_key.ks);
+  gcm_siv_crypt(iovec, num_iovec, tag, keys.enc_block, &keys.enc_key.ks);
 
   OPENSSL_memcpy(out_tag, tag, EVP_AEAD_AES_GCM_SIV_TAG_LEN);
   *out_tag_len = EVP_AEAD_AES_GCM_SIV_TAG_LEN;
@@ -823,18 +826,18 @@ int aead_aes_gcm_siv_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
   return 1;
 }
 
-int aead_aes_gcm_siv_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
-                                 const uint8_t *nonce, size_t nonce_len,
-                                 const uint8_t *in, size_t in_len,
-                                 const uint8_t *in_tag, size_t in_tag_len,
-                                 const uint8_t *ad, size_t ad_len) {
-  const uint64_t ad_len_64 = ad_len;
+int aead_aes_gcm_siv_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC *iovec,
+                           size_t num_iovec, const uint8_t *nonce,
+                           size_t nonce_len, const uint8_t *in_tag,
+                           size_t in_tag_len, const CRYPTO_IVEC *aadvec,
+                           size_t num_aadvec) {
+  const uint64_t ad_len_64 = CRYPTO_IOVEC_Length(aadvec, num_aadvec);
   if (ad_len_64 >= (UINT64_C(1) << 61)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
 
-  const uint64_t in_len_64 = in_len;
+  const uint64_t in_len_64 = CRYPTO_IOVEC_Length(iovec, num_iovec);
   if (in_tag_len != EVP_AEAD_AES_GCM_SIV_TAG_LEN ||
       in_len_64 > (UINT64_C(1) << 36) + AES_BLOCK_SIZE) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
@@ -852,10 +855,11 @@ int aead_aes_gcm_siv_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
   struct gcm_siv_record_keys keys;
   gcm_siv_keys(gcm_siv_ctx, &keys, nonce);
 
-  gcm_siv_crypt(out, in, in_len, in_tag, keys.enc_block, &keys.enc_key.ks);
+  gcm_siv_crypt(iovec, num_iovec, in_tag, keys.enc_block, &keys.enc_key.ks);
 
   uint8_t expected_tag[EVP_AEAD_AES_GCM_SIV_TAG_LEN];
-  gcm_siv_polyval(expected_tag, out, in_len, ad, ad_len, keys.auth_key, nonce);
+  gcm_siv_polyval(expected_tag, iovec, num_iovec, false, aadvec, num_aadvec,
+                  keys.auth_key, nonce);
   keys.enc_block(expected_tag, expected_tag, &keys.enc_key.ks);
 
   if (CRYPTO_memcmp(expected_tag, in_tag, sizeof(expected_tag)) != 0) {
@@ -877,10 +881,10 @@ const EVP_AEAD aead_aes_128_gcm_siv = {
     nullptr /* init_with_direction */,
     aead_aes_gcm_siv_cleanup,
     nullptr /* open */,
-    aead_aes_gcm_siv_seal_scatter,
-    aead_aes_gcm_siv_open_gather,
-    nullptr /*sealv*/,
-    nullptr /*openv*/,
+    nullptr /* seal_scatter */,
+    nullptr /* open_gather */,
+    aead_aes_gcm_siv_sealv,
+    aead_aes_gcm_siv_openv,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -896,10 +900,10 @@ const EVP_AEAD aead_aes_256_gcm_siv = {
     nullptr /* init_with_direction */,
     aead_aes_gcm_siv_cleanup,
     nullptr /* open */,
-    aead_aes_gcm_siv_seal_scatter,
-    aead_aes_gcm_siv_open_gather,
-    nullptr /*sealv*/,
-    nullptr /*openv*/,
+    nullptr /* seal_scatter */,
+    nullptr /* open_gather */,
+    aead_aes_gcm_siv_sealv,
+    aead_aes_gcm_siv_openv,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
