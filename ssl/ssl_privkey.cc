@@ -456,11 +456,11 @@ void SSL_CTX_set_private_key_method(SSL_CTX *ctx,
       ctx->cert->legacy_credential.get(), key_method));
 }
 
-static constexpr size_t kMaxSignatureAlgorithmNameLen = 24;
+static constexpr size_t kMaxSignatureAlgorithmNameLen2 = 24;
 
 struct SignatureAlgorithmName {
   uint16_t signature_algorithm;
-  const char name[kMaxSignatureAlgorithmNameLen];
+  const char name[kMaxSignatureAlgorithmNameLen2];
 };
 
 // This was "constexpr" rather than "const", but that triggered a bug in MSVC
@@ -738,7 +738,7 @@ static bool parse_sigalgs_list(Array<uint16_t> *out, const char *str) {
     hash_name,
   } state = pkey_or_name;
 
-  char buf[kMaxSignatureAlgorithmNameLen];
+  char buf[kMaxSignatureAlgorithmNameLen2];
   // buf_used is always < sizeof(buf). I.e. it's always safe to write
   // buf[buf_used] = 0.
   size_t buf_used = 0;
