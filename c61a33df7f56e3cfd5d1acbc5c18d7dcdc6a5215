@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a03488_11eb4577",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:49:07Z",
+      "side": 1,
+      "message": "Yes, we have a filtering flag. We can link all of these into one executable.",
+      "parentUuid": "bece8ee1_7a2958cb",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3293b9_1369b893",
@@ -86,6 +104,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deca69a4_bc2c8d2f",
+        "filename": "bench/const.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:49:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "076ff452_5f7ac402",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ac59dd_52b2d913",
@@ -120,6 +156,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee3c2c6_65233332",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:49:07Z",
+      "side": 1,
+      "message": "Acknowledged\n\nThere are only two benchmarks that use this. I think we can just define it where it is actually useful.",
+      "parentUuid": "4bc1513f_42421427",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755836c4_c6e243b4",
@@ -139,6 +193,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1488605_812618ce",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:49:07Z",
+      "side": 1,
+      "message": "Eh `google/benchmark` does not seem to support taking arguments from CLI flags to configure the workload.\n\nI can switch it `Arg`, which would allow us to apply a filter at least.",
+      "parentUuid": "755836c4_c6e243b4",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05db0546_8e4fde11",
         "filename": "bench/internal.h",
         "patchSetId": 7
@@ -150,6 +222,24 @@
       "writtenOn": "2025-11-11T22:18:03Z",
       "side": 1,
       "message": "Is this still needed with google/benchmark? *Surely* it has its own machine-readable output + comparison tool?",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ab13d1_a41f3703",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:49:07Z",
+      "side": 1,
+      "message": "Not really. I will drop the rest.",
+      "parentUuid": "05db0546_8e4fde11",
       "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
