@@ -150,15 +150,6 @@ struct evp_cipher_st {
 #endif
 
 #if defined(__cplusplus)
-// Helpers for implementing AEAD using block ciphers. Runs |f| on each section
-// of whole blocks, potentially assembling data together before calling and
-// splitting back up afterwards. The last call to |f| can be partial.
-int CRYPTO_IOVEC_ForEachBlockRange(
-    const CRYPTO_IOVEC *iovec, size_t num_iovec, size_t blocksize,
-    std::function<int(const uint8_t *in, uint8_t *out, size_t len)> f);
-int CRYPTO_IVEC_ForEachBlockRange(
-    const CRYPTO_IVEC *ivec, size_t num_ivec, size_t blocksize,
-    std::function<int(const uint8_t *in, size_t len)> f);
 template <class IOVEC>
 inline size_t CRYPTO_IOVEC_Length(const IOVEC *iovec, size_t num_iovec) {
   size_t total = 0;
@@ -176,6 +167,182 @@ inline size_t CRYPTO_IOVEC_Length(const IOVEC *iovec, size_t num_iovec) {
 inline void CRYPTO_CopyToPrefix(bssl::Span<const uint8_t> from,
                                 bssl::Span<uint8_t> to) {
   OPENSSL_memcpy(to.first(from.size()).data(), from.data(), from.size());
+}
+
+// Helpers for implementing AEAD using block ciphers. Runs |f| on each section
+// of whole blocks, potentially assembling data together before calling and
+// splitting back up afterwards. The last call to |f| can be partial.
+template <
+    size_t BlockSize, bool ZeroPad = false, bool ReadIn = true,
+    bool ReadOut = false, bool WriteOut = true,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */ FWhole,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */
+    FPartialFinal>
+inline int CRYPTO_IOVEC_ForEachBlockRange(const CRYPTO_IOVEC *iovec,
+                                          size_t num_iovec, FWhole f_whole,
+                                          FPartialFinal f_partial_final) {
+  uint8_t assemblebuf[BlockSize];
+  bssl::Span<uint8_t> assemblespan(assemblebuf);
+  uint8_t dissectbuf[BlockSize];
+  bssl::Span<uint8_t> dissectspan(dissectbuf);
+  for (size_t i = 0; i < num_iovec; ++i) {
+    bssl::Span ispan(iovec[i].in, iovec[i].len);
+    bssl::Span ospan(iovec[i].out, iovec[i].len);
+    if (assemblespan.size() != BlockSize) {
+      // Try filling the assemble buffer.
+      size_t fill = std::min(assemblespan.size(), ispan.size());
+      if (ReadIn) {
+        CRYPTO_CopyToPrefix(ispan.first(fill), assemblespan);
+      }
+      if (ReadOut) {
+        CRYPTO_CopyToPrefix(ospan.first(fill), dissectspan);
+      }
+      ispan = ispan.subspan(fill);
+      ospan = ospan.subspan(fill);
+      assemblespan = assemblespan.subspan(fill);
+      dissectspan = dissectspan.subspan(fill);
+      // Got a whole block? Process it and clear.
+      if (assemblespan.empty()) {
+        if (!f_whole(ReadIn ? assemblebuf : nullptr,
+                     (ReadOut || WriteOut) ? dissectbuf : nullptr, BlockSize)) {
+          return 0;
+        }
+        if (WriteOut) {
+          // Distribute data from dissectbuf!
+          // For this we have to walk _backwards_ from (i, fill) by BlockSize
+          // bytes...
+          bssl::Span<uint8_t> outspan(dissectbuf);
+          size_t j = i;
+          bssl::Span<uint8_t> jspan(iovec[j].out, fill);
+          for (;;) {
+            size_t to_copy = std::min(outspan.size(), jspan.size());
+            CRYPTO_CopyToPrefix(outspan.last(to_copy), jspan.last(to_copy));
+            outspan = outspan.first(outspan.size() - to_copy);
+            if (outspan.empty()) {
+              break;
+            }
+            // Otherwise jspan has been fully emptied.
+            --j;
+            jspan = bssl::Span(iovec[j].out, iovec[j].len);
+          }
+        }
+        assemblespan = assemblebuf;
+        dissectspan = dissectbuf;
+      } else {
+        // Otherwise, continue as we did not have enough data for a whole block.
+        continue;
+      }
+    }
+    // Process whole blocks.
+    size_t partial_block_bytes = ispan.size() % BlockSize;
+    size_t whole_block_bytes = ispan.size() - partial_block_bytes;
+    if (whole_block_bytes != 0) {
+      if (!f_whole(ReadIn ? ispan.data() : nullptr,
+                   (ReadOut || WriteOut) ? ospan.data() : nullptr,
+                   whole_block_bytes)) {
+        return 0;
+      }
+      ispan = ispan.subspan(whole_block_bytes);
+      ospan = ospan.subspan(whole_block_bytes);
+    }
+    // Fill the assemble buffer.
+    if (ReadIn) {
+      CRYPTO_CopyToPrefix(ispan, assemblespan);
+    }
+    assemblespan = assemblespan.subspan(partial_block_bytes);
+    if (ReadOut) {
+      CRYPTO_CopyToPrefix(ospan, dissectspan);
+    }
+    dissectspan = dissectspan.subspan(partial_block_bytes);
+  }
+  // Handle final block.
+  if (assemblespan.size() != BlockSize) {
+    size_t partial_block_bytes = BlockSize - assemblespan.size();
+    if (ZeroPad && ReadIn) {
+      OPENSSL_memset(assemblespan.data(), 0, assemblespan.size());
+    }
+    if (ZeroPad && ReadOut) {
+      OPENSSL_memset(dissectspan.data(), 0, dissectspan.size());
+    }
+    if (!f_partial_final(ReadIn ? assemblebuf : nullptr,
+                         (ReadOut || WriteOut) ? dissectbuf : nullptr,
+                         partial_block_bytes)) {
+      return 0;
+    }
+    if (WriteOut) {
+      // Distribute data from dissectbuf!
+      // For this we have to walk _backwards_ from (n-1, len) by
+      // partial_block_bytes...
+      bssl::Span outspan(dissectbuf, partial_block_bytes);
+      size_t j = num_iovec - 1;
+      bssl::Span jspan(bssl::Span(iovec[j].out, iovec[j].len));
+      for (;;) {
+        size_t to_copy = std::min(outspan.size(), jspan.size());
+        CRYPTO_CopyToPrefix(outspan.last(to_copy), jspan.last(to_copy));
+        outspan = outspan.first(outspan.size() - to_copy);
+        if (outspan.empty()) {
+          break;
+        }
+        // Otherwise jspan has been fully emptied.
+        --j;
+        jspan = bssl::Span(iovec[j].out, iovec[j].len);
+      }
+    }
+  }
+  return 1;
+}
+
+template <size_t BlockSize, bool ZeroPad = false,
+          typename /* int(const uint8_t *in, size_t len) */ FWhole,
+          typename /* int(const uint8_t *in, size_t len) */ FPartialFinal>
+inline int CRYPTO_IVEC_ForEachBlockRange(const CRYPTO_IVEC *ivec,
+                                         size_t num_ivec, FWhole f_whole,
+                                         FPartialFinal f_partial_final) {
+  uint8_t assemblebuf[BlockSize];
+  bssl::Span<uint8_t> assemblespan(assemblebuf);
+  for (size_t i = 0; i < num_ivec; ++i) {
+    bssl::Span ispan(ivec[i].in, ivec[i].len);
+    if (assemblespan.size() != BlockSize) {
+      // Try filling the assemble buffer.
+      size_t fill = std::min(assemblespan.size(), ispan.size());
+      CRYPTO_CopyToPrefix(ispan.first(fill), assemblespan);
+      ispan = ispan.subspan(fill);
+      assemblespan = assemblespan.subspan(fill);
+      // Got a whole block? Process it and clear.
+      if (assemblespan.empty()) {
+        if (!f_whole(assemblebuf, BlockSize)) {
+          return 0;
+        }
+        assemblespan = assemblebuf;
+      } else {
+        // Otherwise, continue as we did not have enough data for a whole block.
+        continue;
+      }
+    }
+    // Process whole blocks.
+    size_t partial_block_bytes = ispan.size() % BlockSize;
+    size_t whole_block_bytes = ispan.size() - partial_block_bytes;
+    if (whole_block_bytes != 0) {
+      if (!f_whole(ispan.data(), whole_block_bytes)) {
+        return 0;
+      }
+      ispan = ispan.subspan(whole_block_bytes);
+    }
+    // Fill the assemble buffer.
+    CRYPTO_CopyToPrefix(ispan, assemblespan);
+    assemblespan = assemblespan.subspan(partial_block_bytes);
+  }
+  // Handle final block.
+  if (assemblespan.size() != BlockSize) {
+    size_t partial_block_bytes = BlockSize - assemblespan.size();
+    if (ZeroPad) {
+      OPENSSL_memset(assemblespan.data(), 0, assemblespan.size());
+    }
+    if (!f_partial_final(assemblebuf, partial_block_bytes)) {
+      return 0;
+    }
+  }
+  return 1;
 }
 #endif
 
