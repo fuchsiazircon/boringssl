@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e948a9a4_7491d391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-13T20:48:58Z",
+      "side": 1,
+      "message": "Probably worth an Update-Note since this is technically public API. Although code search xrefs says no one does, so I believe this is fine.",
+      "revId": "58fd9a9017c02ee754182857d74047038cbbb15b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb59186_46d566a6",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-13T20:48:58Z",
+      "side": 1,
+      "message": "Think we can delete this paragraph now.",
+      "revId": "58fd9a9017c02ee754182857d74047038cbbb15b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
