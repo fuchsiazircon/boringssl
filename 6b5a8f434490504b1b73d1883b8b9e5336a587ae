@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fabe2687_0d04268c",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T09:51:58Z",
+      "side": 1,
+      "message": "In the next patch, I will move the sanitized definitions into C++ linkage next to each other. I am not sure about making `AssemblyCall` no-op in release builds because it still makes sense to have sanitizer instrumentation with release build profile. I suppose you meant no-op when no sanitizers are switched on, although the `AssemblyCall` functions would all turn up no-op in that case.\n\nI am still looking for a good way to manage the sanitizing wrappers. It looks like we would get a lot of repetition of function signatures. I don\u0027t mind expanding the definitions. Let me know if expansion is a better idea.",
+      "parentUuid": "c95c704b_8f79f064",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e405cf48_bcd9c31b",
         "filename": "crypto/internal.h",
         "patchSetId": 4
