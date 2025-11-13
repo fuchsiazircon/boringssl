@@ -70,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417a925d_e07b0b87",
+        "filename": "bench/aead.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b3293b9_1369b893",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d85b821_cf879e3b",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-11-11T22:18:03Z",
       "side": 1,
       "message": "Looking at google/benchmark\u0027s internals at least, it seems this tends to be `#include \u003cbenchmark/benchmark.h\u003e`? Although I don\u0027t really understand the logic behind why people use one or the other.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ecadc0_5ea17567",
+        "filename": "bench/base64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Right, I shall switch to system import.",
+      "parentUuid": "8d85b821_cf879e3b",
       "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -135,6 +171,24 @@
       "writtenOn": "2025-11-11T22:18:03Z",
       "side": 1,
       "message": "If it\u0027s in a header, I don\u0027t think we need this because the caller can just write `sizeof(...)` or `std::size(...)`. Ditto for the others.",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046748f8_345c462e",
+        "filename": "bench/const.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "12ac59dd_52b2d913",
       "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -261,6 +315,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da137314_a91b8e0f",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d36cc285_d9452a3a",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c49169d_35bf9198",
@@ -278,6 +350,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43480a10_ed7f971b",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c49169d_35bf9198",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3719334_30ec1f83",
@@ -291,6 +381,30 @@
       "writtenOn": "2025-11-11T22:18:03Z",
       "side": 1,
       "message": "No need to say `struct` in C++.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b6edbb7_1253264d",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f3719334_30ec1f83",
       "range": {
         "startLine": 34,
         "startChar": 17,
@@ -326,6 +440,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ec361d6_540b9a5a",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "Unfortunately not at this location.",
+      "parentUuid": "cc3fa506_7c4e4edf",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db8482d_5779f007",
         "filename": "bench/x509.cc",
         "patchSetId": 7
@@ -337,6 +475,30 @@
       "writtenOn": "2025-11-11T22:18:03Z",
       "side": 1,
       "message": "There\u0027s actually quite a lot of tests where threadedness would be useful. I originally added that for the PRNG and crypto operations, because people generally expected no thread contention, but we had just enough globals to get in the way.\n\nWhat\u0027s google/benchmark\u0027s story here? Is it possible to let the user pass in different thread changes and such? Or do we have to make it ahead of time?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47117e19_d6a605d8",
+        "filename": "bench/x509.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-13T15:56:57Z",
+      "side": 1,
+      "message": "I wonder why this feature is missing. For now it has to be set AOT.",
+      "parentUuid": "9db8482d_5779f007",
       "range": {
         "startLine": 66,
         "startChar": 22,
