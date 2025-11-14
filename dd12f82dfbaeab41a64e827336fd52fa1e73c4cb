@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe5031c_4f3f0f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-14T15:05:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "dd12f82dfbaeab41a64e827336fd52fa1e73c4cb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683e7788_435aaf8c",
+        "filename": "tool/speed.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-14T15:05:19Z",
+      "side": 1,
+      "message": "I see, the time unit here is us.",
+      "fixSuggestions": [
+        {
+          "fixId": "8fe457e8_1bb2878e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "// Returns the current time in microseconds.\n"
+            },
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "// Returns the current time in microseconds.\n"
+            },
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "// Returns the current time in microseconds.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd12f82dfbaeab41a64e827336fd52fa1e73c4cb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11077c46_150933ce",
+        "filename": "tool/speed.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-14T15:05:19Z",
+      "side": 1,
+      "message": "Are we still interested in wall time?",
+      "fixSuggestions": [
+        {
+          "fixId": "9b419c19_d4c0b95f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "#if defined(OPENSSL_TIME_NOW_CPUTIME)\nuint64_t (*time_now)() \u003d time_now_cputime;\n#else\n"
+            },
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "#endif\n"
+            },
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 1782,
+                "startChar": 0,
+                "endLine": 1789,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tool/speed.cc",
+              "range": {
+                "startLine": 1838,
+                "startChar": 0,
+                "endLine": 1844,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "dd12f82dfbaeab41a64e827336fd52fa1e73c4cb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
