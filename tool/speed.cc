@@ -52,10 +52,18 @@
 
 #if defined(OPENSSL_WINDOWS)
 #include <windows.h>
-#elif defined(OPENSSL_APPLE)
-#include <sys/time.h>
 #else
+#include <unistd.h>
+#if defined(_POSIX_MONOTONIC_CLOCK)
 #include <time.h>
+#else
+#include <sys/time.h>
+#endif
+#if defined(_POSIX_THREAD_CPUTIME)
+#include <time.h>
+#else
+#include <sys/resource.h>
+#endif
 #endif
 
 #if defined(OPENSSL_THREADS)
@@ -134,9 +142,34 @@ struct TimeResults {
 bool TimeResults::first_json_printed = false;
 
 #if defined(OPENSSL_WINDOWS)
-static uint64_t time_now() { return GetTickCount64() * 1000; }
-#elif defined(OPENSSL_APPLE)
-static uint64_t time_now() {
+static uint64_t time_now_realtime() { return GetTickCount64() * 1000; }
+static uint64_t time_now_cputime() {
+  FILETIME ft_create, ft_exit, ft_kernel, ft_user;
+  GetThreadTimes(GetCurrentThread(), &ft_create, &ft_exit, &ft_kernel,
+                 &ft_user);
+  uint64_t ret = ft_user.dwHighDateTime;
+  ret += ft_kernel.dwHighDateTime;
+  // NOTE: Technically this can overflow. But only if this thread has been
+  // running for ten thousands of years...
+  ret <<= 32;
+  ret += ft_user.dwLowDateTime;
+  ret += ft_kernel.dwLowDateTime;
+  ret /= 10;
+  return ret;
+}
+#else
+#if defined(_POSIX_MONOTONIC_CLOCK)
+static uint64_t time_now_realtime() {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+
+  uint64_t ret = ts.tv_sec;
+  ret *= 1000000;
+  ret += ts.tv_nsec / 1000;
+  return ret;
+}
+#else
+static uint64_t time_now_realtime() {
   struct timeval tv;
   uint64_t ret;
 
@@ -146,17 +179,35 @@ static uint64_t time_now() {
   ret += tv.tv_usec;
   return ret;
 }
-#else
-static uint64_t time_now() {
+#endif
+#if defined(_POSIX_THREAD_CPUTIME)
+static uint64_t time_now_cputime() {
   struct timespec ts;
-  clock_gettime(CLOCK_MONOTONIC, &ts);
+  clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
 
   uint64_t ret = ts.tv_sec;
   ret *= 1000000;
   ret += ts.tv_nsec / 1000;
   return ret;
 }
+#else
+static uint64_t time_now_cputime() {
+  struct getrusage ru;
+  uint64_t ret;
+
+  getrusage(RUSAGE_SELF, &ru);
+
+  ret = ru.ru_utime.tv_sec;
+  ret += ru.ru_stime.tv_sec;
+  ret *= 1000000;
+  ret += ru.ru_utime.tv_usec;
+  ret += ru.ru_stime.tv_usec;
+  return ret;
+}
 #endif
+#endif
+
+uint64_t (*time_now)() = time_now_realtime;
 
 static uint64_t g_timeout_seconds = 1;
 static std::vector<size_t> g_chunk_lengths = {16, 256, 1350, 8192, 16384};
@@ -1742,6 +1793,11 @@ static const struct argument kArguments[] = {
         "The number of seconds to run each test for (default is 1)",
     },
     {
+        "-cputime",
+        kBooleanArgument,
+        "Measure CPU time, not wall time",
+    },
+    {
         "-chunks",
         kOptionalArgument,
         "A comma-separated list of input sizes to run tests at (default is "
@@ -1789,6 +1845,10 @@ bool Speed(const std::vector<std::string> &args) {
 
   if (args_map.count("-timeout") != 0) {
     g_timeout_seconds = atoi(args_map["-timeout"].c_str());
+  }
+
+  if (args_map.count("-cputime") != 0) {
+    time_now = time_now_cputime;
   }
 
 #if defined(OPENSSL_THREADS)
