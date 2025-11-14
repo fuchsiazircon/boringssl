@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807f4807_eb98d789",
+        "filename": "crypto/fipsmodule/bn/internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-14T20:19:32Z",
+      "side": 1,
+      "message": "\u003e I suppose you meant no-op when no sanitizers are switched on, although the AssemblyCall functions would all turn up no-op in that case.\n\nYes, sorry, that\u0027s what I meant.\n\n\u003e I am still looking for a good way to manage the sanitizing wrappers. It looks like we would get a lot of repetition of function signatures. I don\u0027t mind expanding the definitions. Let me know if expansion is a better idea.\n\nHmm. That\u0027s a good point that this is a lot to write. We somewhat paid this price already when we decided to expand all the CPU variants into separate functions and lift the dispatch from asm into C. But it\u0027s true that doubling those up would 2x the cost of that.\n\nWhen we did that, we usually introduced little wrappers anyway like this one:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/boringssl/src/crypto/fipsmodule/bn/montgomery.cc.inc;drc\u003d8225e190c82404c35a41843d5d24778285135e9e;l\u003d381\n\nSo one possibility is, if there\u0027s a wrapper anyway, we do the memory ACLs there? WDYT?\n\nI don\u0027t have a clear idea in my head of what works best here. Very much just thinking aloud. The main thing I\u0027m juggling in my mind is that this could be used for something like https://boringssl-review.googlesource.com/c/boringssl/+/78207, because right now we don\u0027t have a great way to check that assembly stays within bounds.\n\nThe other half-baked thought is that, if in the long run our assembly is all `bssl_asm_foo`, then it can\u0027t collide with, say, OpenSSL, and it\u0027s also very easy to find out all the symbols we need to `#define` for symbol prefixing. There\u0027s still the wrappers that our code will call through, but if those are C++ linkage, we can wrap them in an `inline namespace`.",
+      "parentUuid": "fabe2687_0d04268c",
+      "revId": "6b5a8f434490504b1b73d1883b8b9e5336a587ae",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e405cf48_bcd9c31b",
         "filename": "crypto/internal.h",
         "patchSetId": 4
