@@ -121,19 +121,22 @@ static void hmac_update_uint64(SHA256_CTX *sha256, uint64_t value) {
 static void hmac_calculate(uint8_t out[SHA256_DIGEST_LENGTH],
                            const SHA256_CTX *inner_init_state,
                            const SHA256_CTX *outer_init_state,
-                           const uint8_t *ad, size_t ad_len,
-                           const uint8_t *nonce, const uint8_t *ciphertext,
-                           size_t ciphertext_len) {
+                           const CRYPTO_IVEC aadvec[], size_t num_aadvec,
+                           const uint8_t *nonce, const CRYPTO_IOVEC iovec[],
+                           size_t num_iovec, bool encrypt) {
+  size_t ad_len = bssl::IOVEC_Length(aadvec, num_aadvec);
   SHA256_CTX sha256;
   OPENSSL_memcpy(&sha256, inner_init_state, sizeof(sha256));
   hmac_update_uint64(&sha256, ad_len);
-  hmac_update_uint64(&sha256, ciphertext_len);
+  hmac_update_uint64(&sha256, bssl::IOVEC_Length(iovec, num_iovec));
   SHA256_Update(&sha256, nonce, EVP_AEAD_AES_CTR_HMAC_SHA256_NONCE_LEN);
-  SHA256_Update(&sha256, ad, ad_len);
+  for (size_t i = 0; i < num_aadvec; ++i) {
+    SHA256_Update(&sha256, aadvec[i].in, aadvec[i].len);
+  }
 
   // Pad with zeros to the end of the SHA-256 block.
   const unsigned num_padding =
-      (SHA256_CBLOCK - ((sizeof(uint64_t)*2 +
+      (SHA256_CBLOCK - ((sizeof(uint64_t) * 2 +
                          EVP_AEAD_AES_CTR_HMAC_SHA256_NONCE_LEN + ad_len) %
                         SHA256_CBLOCK)) %
       SHA256_CBLOCK;
@@ -141,7 +144,9 @@ static void hmac_calculate(uint8_t out[SHA256_DIGEST_LENGTH],
   OPENSSL_memset(padding, 0, num_padding);
   SHA256_Update(&sha256, padding, num_padding);
 
-  SHA256_Update(&sha256, ciphertext, ciphertext_len);
+  for (size_t i = 0; i < num_iovec; ++i) {
+    SHA256_Update(&sha256, encrypt ? iovec[i].out : iovec[i].in, iovec[i].len);
+  }
 
   uint8_t inner_digest[SHA256_DIGEST_LENGTH];
   SHA256_Final(inner_digest, &sha256);
@@ -152,10 +157,8 @@ static void hmac_calculate(uint8_t out[SHA256_DIGEST_LENGTH],
 }
 
 static void aead_aes_ctr_hmac_sha256_crypt(
-    const struct aead_aes_ctr_hmac_sha256_ctx *aes_ctx, uint8_t *out,
-    const uint8_t *in, size_t len, const uint8_t *nonce) {
-  // Since the AEAD operation is one-shot, keeping a buffer of unused keystream
-  // bytes is pointless. However, |CRYPTO_ctr128_encrypt_ctr32| requires it.
+    const struct aead_aes_ctr_hmac_sha256_ctx *aes_ctx,
+    const CRYPTO_IOVEC iovec[], size_t num_iovec, const uint8_t *nonce) {
   uint8_t partial_block_buffer[AES_BLOCK_SIZE];
   unsigned partial_block_offset = 0;
   OPENSSL_memset(partial_block_buffer, 0, sizeof(partial_block_buffer));
@@ -164,22 +167,24 @@ static void aead_aes_ctr_hmac_sha256_crypt(
   OPENSSL_memcpy(counter, nonce, EVP_AEAD_AES_CTR_HMAC_SHA256_NONCE_LEN);
   OPENSSL_memset(counter + EVP_AEAD_AES_CTR_HMAC_SHA256_NONCE_LEN, 0, 4);
 
-  CRYPTO_ctr128_encrypt_ctr32(in, out, len, &aes_ctx->ks.ks, counter,
-                              partial_block_buffer, &partial_block_offset,
-                              aes_ctx->ctr);
+  for (size_t i = 0; i < num_iovec; ++i) {
+    CRYPTO_ctr128_encrypt_ctr32(iovec[i].in, iovec[i].out, iovec[i].len,
+                                &aes_ctx->ks.ks, counter, partial_block_buffer,
+                                &partial_block_offset, aes_ctx->ctr);
+  }
 }
 
-static int aead_aes_ctr_hmac_sha256_seal_scatter(
-    const EVP_AEAD_CTX *ctx, uint8_t *out, uint8_t *out_tag,
-    size_t *out_tag_len, size_t max_out_tag_len, const uint8_t *nonce,
-    size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *extra_in,
-    size_t extra_in_len, const uint8_t *ad, size_t ad_len) {
+static int aead_aes_ctr_hmac_sha256_sealv(
+    const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[], size_t num_iovec,
+    uint8_t *out_tag, size_t *out_tag_len, size_t max_out_tag_len,
+    const uint8_t *nonce, size_t nonce_len, const CRYPTO_IVEC aadvec[],
+    size_t num_aadvec) {
   const struct aead_aes_ctr_hmac_sha256_ctx *aes_ctx =
-      (struct aead_aes_ctr_hmac_sha256_ctx *) &ctx->state;
-  const uint64_t in_len_64 = in_len;
+      (struct aead_aes_ctr_hmac_sha256_ctx *)&ctx->state;
+  const uint64_t in_len_64 = bssl::IOVEC_Length(iovec, num_iovec);
 
   if (in_len_64 >= (UINT64_C(1) << 32) * AES_BLOCK_SIZE) {
-     // This input is so large it would overflow the 32-bit block counter.
+    // This input is so large it would overflow the 32-bit block counter.
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
@@ -194,23 +199,24 @@ static int aead_aes_ctr_hmac_sha256_seal_scatter(
     return 0;
   }
 
-  aead_aes_ctr_hmac_sha256_crypt(aes_ctx, out, in, in_len, nonce);
+  aead_aes_ctr_hmac_sha256_crypt(aes_ctx, iovec, num_iovec, nonce);
 
   uint8_t hmac_result[SHA256_DIGEST_LENGTH];
   hmac_calculate(hmac_result, &aes_ctx->inner_init_state,
-                 &aes_ctx->outer_init_state, ad, ad_len, nonce, out, in_len);
+                 &aes_ctx->outer_init_state, aadvec, num_aadvec, nonce, iovec,
+                 num_iovec, /*encrypt=*/true);
   OPENSSL_memcpy(out_tag, hmac_result, ctx->tag_len);
   *out_tag_len = ctx->tag_len;
 
   return 1;
 }
 
-static int aead_aes_ctr_hmac_sha256_open_gather(
-    const EVP_AEAD_CTX *ctx, uint8_t *out, const uint8_t *nonce,
-    size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *in_tag,
-    size_t in_tag_len, const uint8_t *ad, size_t ad_len) {
+static int aead_aes_ctr_hmac_sha256_openv_detached(
+    const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[], size_t num_iovec,
+    const uint8_t *nonce, size_t nonce_len, const uint8_t *in_tag,
+    size_t in_tag_len, const CRYPTO_IVEC aadvec[], size_t num_aadvec) {
   const struct aead_aes_ctr_hmac_sha256_ctx *aes_ctx =
-      (struct aead_aes_ctr_hmac_sha256_ctx *) &ctx->state;
+      (struct aead_aes_ctr_hmac_sha256_ctx *)&ctx->state;
 
   if (in_tag_len != ctx->tag_len) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
@@ -224,14 +230,14 @@ static int aead_aes_ctr_hmac_sha256_open_gather(
 
   uint8_t hmac_result[SHA256_DIGEST_LENGTH];
   hmac_calculate(hmac_result, &aes_ctx->inner_init_state,
-                 &aes_ctx->outer_init_state, ad, ad_len, nonce, in,
-                 in_len);
+                 &aes_ctx->outer_init_state, aadvec, num_aadvec, nonce, iovec,
+                 num_iovec, /*encrypt=*/false);
   if (CRYPTO_memcmp(hmac_result, in_tag, ctx->tag_len) != 0) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
     return 0;
   }
 
-  aead_aes_ctr_hmac_sha256_crypt(aes_ctx, out, in, in_len, nonce);
+  aead_aes_ctr_hmac_sha256_crypt(aes_ctx, iovec, num_iovec, nonce);
 
   return 1;
 }
@@ -247,11 +253,11 @@ static const EVP_AEAD aead_aes_128_ctr_hmac_sha256 = {
     nullptr /* init_with_direction */,
     aead_aes_ctr_hmac_sha256_cleanup,
     nullptr /* open */,
-    aead_aes_ctr_hmac_sha256_seal_scatter,
-    aead_aes_ctr_hmac_sha256_open_gather,
+    nullptr /* seal_scatter */,
+    nullptr /* open_gather */,
     nullptr /* openv */,
-    nullptr /* sealv */,
-    nullptr /* openv_detached */,
+    aead_aes_ctr_hmac_sha256_sealv,
+    aead_aes_ctr_hmac_sha256_openv_detached,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
@@ -267,11 +273,11 @@ static const EVP_AEAD aead_aes_256_ctr_hmac_sha256 = {
     nullptr /* init_with_direction */,
     aead_aes_ctr_hmac_sha256_cleanup,
     nullptr /* open */,
-    aead_aes_ctr_hmac_sha256_seal_scatter,
-    aead_aes_ctr_hmac_sha256_open_gather,
+    nullptr /* seal_scatter */,
+    nullptr /* open_gather */,
     nullptr /* openv */,
-    nullptr /* sealv */,
-    nullptr /* openv_detached */,
+    aead_aes_ctr_hmac_sha256_sealv,
+    aead_aes_ctr_hmac_sha256_openv_detached,
     nullptr /* get_iv */,
     nullptr /* tag_len */,
 };
