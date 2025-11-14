@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7954b24_9ed0f7c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-14T08:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e948a9a4_7491d391",
+      "revId": "58fd9a9017c02ee754182857d74047038cbbb15b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb59186_46d566a6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-13T20:48:58Z",
       "side": 1,
       "message": "Think we can delete this paragraph now.",
+      "revId": "58fd9a9017c02ee754182857d74047038cbbb15b",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531fb2f0_fc819d99",
+        "filename": "include/openssl/span.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-14T08:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb59186_46d566a6",
       "revId": "58fd9a9017c02ee754182857d74047038cbbb15b",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
