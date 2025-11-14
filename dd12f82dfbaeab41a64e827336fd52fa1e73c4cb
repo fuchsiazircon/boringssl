@@ -136,6 +136,24 @@
       ],
       "revId": "dd12f82dfbaeab41a64e827336fd52fa1e73c4cb",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c277a0b3_b25c7653",
+        "filename": "tool/speed.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-14T15:10:18Z",
+      "side": 1,
+      "message": "I\u0027d say yes.\n\nFirst of all, we can\u0027t get CPU time per thread on all platforms - it\u0027s just an optional POSIX extension and older macOS didn\u0027t have it. So we\u0027d have to keep supporting walltime at least on some platforms anyway.\n\nBut also, with thread count \u003e CPU count, the values differ significantly and I cannot yet exclude that someone may actually be interested in walltime based numbers there.\n\nThird, if we ever add an internally multithreaded cipher, walltime and CPU time numbers will differ and both will be useful to watch.\n\nSo let\u0027s keep it walltime by default for now.",
+      "parentUuid": "11077c46_150933ce",
+      "revId": "dd12f82dfbaeab41a64e827336fd52fa1e73c4cb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
