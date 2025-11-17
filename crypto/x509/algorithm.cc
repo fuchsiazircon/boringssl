@@ -33,6 +33,7 @@ static int x509_digest_nid_ok(const int digest_nid) {
   switch (digest_nid) {
     case NID_md4:
     case NID_md5:
+    case NID_sha1:
       return 0;
   }
   return 1;
