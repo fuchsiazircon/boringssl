@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34268b5d_c0d504db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "LGTM with minor nits",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4d41c0_6c7028d7",
+        "filename": "crypto/bytestring/bytestring_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "Nit: 80 chars",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f28e44f_5a0c9e60",
+        "filename": "crypto/bytestring/cbb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "Nit: 80 chars",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2677cd_35534742",
+        "filename": "crypto/bytestring/cbb.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "Nit: Existing issue with the old code, but let\u0027s use the C++ spelling.\n\n```suggestion\n  CBS_init(\u0026cbs, reinterpret_cast\u003cconst uint8_t *\u003e(text), len);\n```",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541487e8_a423d4db",
+        "filename": "crypto/bytestring/cbs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "`bssl::ScopedCBB` and then all the `goto err` can be just `return nullptr`.",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dd24b5_235c60e1",
+        "filename": "crypto/bytestring/cbs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T22:57:16Z",
+      "side": 1,
+      "message": "We\u0027re still pretty early in C++-ing things, but let\u0027s do...\n\n```suggestion\n  return reinterpret_cast\u003cchar *\u003e(txt);\n```",
+      "revId": "0c6b03fdf05038270613cdfe1b8dff1e0fc133b0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
