@@ -18,6 +18,23 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a1b421_47f142fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-17T09:52:04Z",
+      "side": 1,
+      "message": "Let me resolve the other comments and I will drop RFC with the next patchset.",
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd73354d_0aeb140c",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-11-11T00:17:49Z",
       "side": 1,
       "message": "Should this be `num - 1`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 50,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8723f9_507cf6ec",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-17T09:52:04Z",
+      "side": 1,
+      "message": "Oh yeah! I think there should be one off. But I can\u0027t say for sure for index that you were pointing at in the other comment.\n\nI have a feeling that we should just be better off by restructuring this loop.",
+      "parentUuid": "badf06d6_b05f82f3",
       "range": {
         "startLine": 207,
         "startChar": 50,
