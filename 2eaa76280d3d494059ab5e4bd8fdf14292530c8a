@@ -99,6 +99,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b63f2b_aaa755c8",
+        "filename": "crypto/x509/x509_vfy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-17T23:57:49Z",
+      "side": 1,
+      "message": "Oh yeah, this loop is horrific. I think CVE-2015-1793 directly came out of how bad this loop is. 😞\n\nFun fact, I \"discovered\" CVE-2015-1793 because some random test deep in google3 failed when applying the alt-chains patch. I could not understand what was going on and spent a day trying to piece together what this function was doing.\n\nThis was entirely by luck. The test didn\u0027t have anything to do with the attack scenario. I just noticed something really fishy happened and was able to construct a bad case.",
+      "parentUuid": "4e8723f9_507cf6ec",
+      "range": {
+        "startLine": 207,
+        "startChar": 50,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "2eaa76280d3d494059ab5e4bd8fdf14292530c8a",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ae410a2_b1b9880e",
