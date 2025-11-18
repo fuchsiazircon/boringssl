@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e099ce_5e258a22",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e56384_c2321d8f",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6eb6db9_c7655651",
@@ -52,6 +70,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a33dd78_bae4cb89",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Thanks for catching - done. (If only the compiler could catch this omission in the way that Rust does.)",
+      "parentUuid": "f6eb6db9_c7655651",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c454cd9f_9f21c7e1",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-11-07T23:57:58Z",
       "side": 1,
       "message": "maybe require the TrustedSubtrees to be sorted, and do a binary search?",
+      "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8479067c_ac5caf8c",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Done, as part of a refactor to change how MTCAnchor exposes its trusted subtrees.",
+      "parentUuid": "c454cd9f_9f21c7e1",
       "revId": "ec9f41029701ebcf1465507c285a861139630a1c",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },

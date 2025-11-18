@@ -58,6 +58,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b78a2d6_367f872e",
+        "filename": "pki/trust_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d73276f_73ab0a7b",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e487375_f381cd79",
@@ -75,6 +93,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd84381b_9034fb6e",
+        "filename": "pki/trust_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e487375_f381cd79",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "404edbb0_7d37146a",
@@ -88,6 +124,24 @@
       "writtenOn": "2025-11-06T20:31:14Z",
       "side": 1,
       "message": "holding a raw pointer here feels iffy. The CertificateTrust gets returned as part of the path building results and currently is self-contained. Although it might be weird for the caller to hold on to it longer than it keeps the TrustStore alive, there is nothing preventing it. Should probably make this a shared_ptr as well to avoid the possibility",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d28d9b_96342665",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "We\u0027d have to get rid of all of the `constexpr` functions on this struct if we want a shared_ptr here. When I try to make this a shared_ptr, I get this compiler error (I tried using a smart pointer here first before changing it to a raw pointer):\n\n```\n\u0027CertificateTrust\u0027 is not literal because it has data member \u0027mtc_anchor\u0027 of non-literal type \u0027std::shared_ptr\u003cconst MTCAnchor\u003e\u0027\n```",
+      "parentUuid": "404edbb0_7d37146a",
       "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -155,6 +209,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b41b0f2_6af8ee6b",
+        "filename": "pki/trust_store_in_memory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c0a316_c1f2923f",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d7c071_1563a01e",
@@ -191,6 +269,48 @@
       "writtenOn": "2025-11-06T20:31:14Z",
       "side": 1,
       "message": "More generally though, passing the last_cert_trust here feels a bit odd for the non-mtc cases and the non-length-1 chain cases.\n\nFirst passing in the trust feels a bit odd when we only actually need the MTCAnchor, maybe it should only pass that?\n\nSecondly passing it as a param doesn\u0027t quite fit in with the existing design... although we don\u0027t plan to support different length chains, I feel like it might be cleaner to mirror the existing design and have a `working_mtc_anchor_`that gets set in ProcessRootCertificate?\n\nAnd it could be cleared in PrepareForNextCertificate, or could have PrepareForNextCertificate bet the place where the \"only length 1 chains\" check could be done by adding an error if working_mtc_anchor_ is set there since PrepareForNextCertificate won\u0027t be called if the cert is the target cert in the chain.",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f885508_b9618ce8",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "I think this is moot, given that I\u0027ve replaced it with `working_mtc_anchor_`.",
+      "parentUuid": "28d7c071_1563a01e",
+      "range": {
+        "startLine": 1120,
+        "startChar": 59,
+        "endLine": 1120,
+        "endChar": 64
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886325d9_a2d4c904",
+        "filename": "pki/verify_certificate_chain.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 5440
+      },
+      "writtenOn": "2025-11-18T00:57:17Z",
+      "side": 1,
+      "message": "I removed this param and added `working_mtc_anchor_`. I agree that doing that seems like a cleaner design. The pattern in the code now is `working_mtc_anchor_` mirrors `working_public_key_`, in that the same places in code set them (and only one can be set at a time). This means that PrepareForNextCertificate unconditionally clears `working_mtc_anchor_`.\n\nI don\u0027t have an explicit \"only length 1 chains\" check in PrepareForNextCertificate. The current `is_target_cert \u0026\u0026 working_mtc_anchor_` in BasicCertificateProcessing I think handles the \"only length 1 chains\" check. That check is the next thing I\u0027m writing a test for, and assuming the test passes, I\u0027ll add a comment to that check explaining that it checks for \"only length 1 chains\".",
+      "parentUuid": "0d98cf09_46436def",
       "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
