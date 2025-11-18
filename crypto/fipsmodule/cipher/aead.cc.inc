@@ -454,35 +454,65 @@ int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
                       size_t nonce_len, const uint8_t *in, size_t in_len,
                       const uint8_t *ad, size_t ad_len) {
 #ifdef DO_NOT_SUBMIT_EMULATETOV
-  CRYPTO_IOVEC iovec[2];
-  int num_iovec;
-  iovec[0].in = in;
-  iovec[0].out = out;
-  uint8_t *overflow_buf = nullptr;
-  if (max_out_len >= in_len || in == out) {
-    iovec[0].len = in_len;
-    num_iovec = 1;
+  if (ctx->tag_len) {
+    // If the tag length is known, no need to bother with an overflow buffer.
+    if (in_len < ctx->tag_len) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
+      goto error;
+    }
+    size_t plaintext_len = in_len - ctx->tag_len;
+    if (max_out_len < plaintext_len) {
+      OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
+      goto error;
+    }
+
+    CRYPTO_IOVEC iovec[1];
+    iovec[0].in = in;
+    iovec[0].out = out;
+    iovec[0].len = plaintext_len;
+    CRYPTO_IVEC aadvec[1];
+    aadvec[0].in = ad;
+    aadvec[0].len = ad_len;
+    if (!EVP_AEAD_CTX_openv_detached(ctx, iovec, 1, nonce, nonce_len,
+                                     in + plaintext_len, ctx->tag_len, aadvec,
+                                     1)) {
+      *out_len = 0;
+      return 0;
+    }
+    *out_len = plaintext_len;
+    return 1;
   } else {
-    // This happens only if out is a separate buffer from in, and is shorter.
-    overflow_buf =
-        reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len - max_out_len));
-    iovec[0].len = max_out_len;
-    iovec[1].in = in + max_out_len;
-    iovec[1].out = overflow_buf;
-    iovec[1].len = in_len - max_out_len;
-    num_iovec = 2;
-  }
-  CRYPTO_IVEC aadvec[1];
-  aadvec[0].in = ad;
-  aadvec[0].len = ad_len;
-  if (!EVP_AEAD_CTX_openv(ctx, iovec, num_iovec, nonce, nonce_len, aadvec, 1)) {
+    CRYPTO_IOVEC iovec[2];
+    int num_iovec;
+    iovec[0].in = in;
+    iovec[0].out = out;
+    uint8_t *overflow_buf = nullptr;
+    if (max_out_len >= in_len || in == out) {
+      iovec[0].len = in_len;
+      num_iovec = 1;
+    } else {
+      // This happens only if out is a separate buffer from in, and is shorter.
+      overflow_buf =
+          reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len - max_out_len));
+      iovec[0].len = max_out_len;
+      iovec[1].in = in + max_out_len;
+      iovec[1].out = overflow_buf;
+      iovec[1].len = in_len - max_out_len;
+      num_iovec = 2;
+    }
+    CRYPTO_IVEC aadvec[1];
+    aadvec[0].in = ad;
+    aadvec[0].len = ad_len;
+    if (!EVP_AEAD_CTX_openv(ctx, iovec, num_iovec, nonce, nonce_len, aadvec,
+                            1)) {
+      OPENSSL_free(overflow_buf);
+      *out_len = 0;
+      return 0;
+    }
     OPENSSL_free(overflow_buf);
-    *out_len = 0;
-    return 0;
+    *out_len = iovec[0].len;
+    return 1;
   }
-  OPENSSL_free(overflow_buf);
-  *out_len = iovec[0].len;
-  return 1;
 #else
   if (!check_alias(in, in_len, out, max_out_len)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_OUTPUT_ALIASES_INPUT);
@@ -519,6 +549,7 @@ int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
       return 1;
     }
   }
+#endif
 
 error:
   // In the event of an error, clear the output buffer so that a caller
@@ -527,7 +558,6 @@ error:
   OPENSSL_memset(out, 0, max_out_len);
   *out_len = 0;
   return 0;
-#endif
 }
 
 int EVP_AEAD_CTX_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
