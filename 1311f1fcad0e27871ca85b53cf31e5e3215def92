@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9813d80d_66be282d",
+        "filename": "tool/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-18T20:27:05Z",
+      "side": 1,
+      "message": "nit: TrimSpace",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6b1d713b_b98fb2ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tool/internal.h",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "// TrimSpace returns |s| with leading and trailing spaces removed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1311f1fcad0e27871ca85b53cf31e5e3215def92",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
