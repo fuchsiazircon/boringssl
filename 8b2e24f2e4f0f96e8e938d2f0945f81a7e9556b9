@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981b2871_bf1446d2",
+        "filename": "util/analyze_bssl_speed.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T22:50:26Z",
+      "side": 1,
+      "message": "Nit: copyright header",
+      "revId": "8b2e24f2e4f0f96e8e938d2f0945f81a7e9556b9",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
