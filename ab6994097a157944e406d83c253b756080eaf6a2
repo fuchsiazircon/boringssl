@@ -34,6 +34,24 @@
       "parentUuid": "30843928_1c88c0b9",
       "revId": "ab6994097a157944e406d83c253b756080eaf6a2",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff20a5a_95f5207b",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T21:52:41Z",
+      "side": 0,
+      "message": "Yeah, `d2i` is pretty stuck. I suspect if we were to upgrade it to `size_t`, all hell would break loose. And `i2d` is very stuck on `int` similarly.",
+      "parentUuid": "697ffeff_6a5b18a3",
+      "revId": "ab6994097a157944e406d83c253b756080eaf6a2",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
