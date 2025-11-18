@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e3ca77_fe296081",
+        "filename": "tool/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T20:29:59Z",
+      "side": 1,
+      "message": "It\u0027s not. Stray keystroke. 😊\n\n\n```suggestion\n  if (args_map.count(\"-alpn-protos\") !\u003d 0) {\n```",
+      "parentUuid": "33688589_838e297e",
+      "range": {
+        "startLine": 493,
+        "startChar": 44,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "de9d44eca12413c9e6bf79e8d96e48c10d074b42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5eb30152_dc17b71b",
