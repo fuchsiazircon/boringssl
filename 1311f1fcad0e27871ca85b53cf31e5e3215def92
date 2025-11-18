@@ -40,6 +40,30 @@
       ],
       "revId": "1311f1fcad0e27871ca85b53cf31e5e3215def92",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b9309b_a92db21e",
+        "filename": "tool/internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T21:21:27Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9813d80d_66be282d",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "1311f1fcad0e27871ca85b53cf31e5e3215def92",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
