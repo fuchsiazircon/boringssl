@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9358d4_99cf4a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-18T11:12:36Z",
+      "side": 1,
+      "message": "Acknowledged\n\nI just picked something off the hotlist. It was unfortunate. 😊",
+      "parentUuid": "c3eb7bce_45716e29",
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce80db29_62c8f5c1",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b5bca14_0a5e0757",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-18T11:12:36Z",
+      "side": 1,
+      "message": "Once we have this internal version, can we make `PEM_read_bio` just a wrapper around it?",
+      "parentUuid": "ce80db29_62c8f5c1",
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c67c2c2a_5fabeb80",
         "filename": "crypto/pem/pem_lib.cc",
         "patchSetId": 3
@@ -48,6 +84,30 @@
       "writtenOn": "2025-11-12T21:06:02Z",
       "side": 1,
       "message": "Don\u0027t think this cast is needed. But also I think both `i` and `j` don\u0027t need to be initialized to anything because they\u0027re always written to. (If we do want to initialize them, 0 is probably better.) But I might write all this as:\n\n```\n  size_t out_len1, out_len2;\n  bool ok \u003d\n      EVP_DecryptInit_ex(ctx.get(), cipher-\u003ecipher, nullptr, key, cipher-\u003eiv) \u0026\u0026\n      EVP_DecryptUpdate_ex(ctx.get(), data, \u0026out_len1, in_len, data, in_len) \u0026\u0026\n      EVP_DecryptFinal_ex2(ctx.get(), data + out_len1, \u0026out_len2,\n                           in_len - out_len1);\n  OPENSSL_cleanse(buf, sizeof(buf));\n  OPENSSL_cleanse(key, sizeof(key));\n  if (!ok) {\n    OPENSSL_PUT_ERROR(PEM, PEM_R_BAD_DECRYPT);\n    return 0\n  }\n  *len \u003d out_len1 + out_len2;\n```\n\nOr we could remove the cleanse calls because cleansing secrets on the stack doesn\u0027t really do much (the compiler will happily spill stuff) and we\u0027ve largely stopped bothering. Then this can just all be in an `if`.",
+      "range": {
+        "startLine": 371,
+        "startChar": 20,
+        "endLine": 371,
+        "endChar": 29
+      },
+      "revId": "3396871bf3abe83fdb2568875fee334d3bd121f0",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0af803_862a59e6",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-18T11:12:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c67c2c2a_5fabeb80",
       "range": {
         "startLine": 371,
         "startChar": 20,
