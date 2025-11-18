@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a22263f_c43c7adf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T17:53:33Z",
+      "side": 1,
+      "message": "I filed b/461736992 for this (note that bug is public)\n\nWe can link CLs to bugs by putting `Bug: 461736992` in there.",
+      "revId": "57bfb464cd0de068d1bb00377fac0314e3099d70",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7f0f25_e0ce3ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T17:53:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "57bfb464cd0de068d1bb00377fac0314e3099d70",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5014e068_b2b8e2bd",
+        "filename": "crypto/x509/algorithm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T17:53:33Z",
+      "side": 1,
+      "message": "We\u0027ll definitely want a test for this. 😊 You can look at `crypto/x509/x509_test.cc` for tests.\n\nI also strongly suspect we\u0027ll need an API to toggle this, but we\u0027ll see how the TGP goes!",
+      "revId": "57bfb464cd0de068d1bb00377fac0314e3099d70",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
