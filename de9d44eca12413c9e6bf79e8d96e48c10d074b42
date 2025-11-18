@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb30152_dc17b71b",
+        "filename": "tool/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T20:02:18Z",
+      "side": 1,
+      "message": "This wasn\u0027t previously rejected, but it would have failed at `SSL_CTX_set_alpn_protos` anyway.",
+      "range": {
+        "startLine": 497,
+        "startChar": 10,
+        "endLine": 497,
+        "endChar": 24
+      },
+      "revId": "de9d44eca12413c9e6bf79e8d96e48c10d074b42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
