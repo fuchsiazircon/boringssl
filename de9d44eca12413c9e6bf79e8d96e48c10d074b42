@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42f53dd1_63f2afff",
+        "filename": "tool/client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T20:30:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c3e3ca77_fe296081",
+      "range": {
+        "startLine": 493,
+        "startChar": 44,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "de9d44eca12413c9e6bf79e8d96e48c10d074b42",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5eb30152_dc17b71b",
         "filename": "tool/client.cc",
         "patchSetId": 1
