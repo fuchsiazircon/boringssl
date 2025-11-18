@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d152a0b_6987c128",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T23:05:18Z",
+      "side": 1,
+      "message": "Optional: I suppose this is more accurate, but it might be easier to read if we just rounded up to:\n\n```suggestion\n#include \u003ctime.h\u003e\n#include \u003cunistd.h\u003e\n#if !defined(_POSIX_MONOTONIC_CLOCK)\n#include \u003csys/time.h\u003e\n#endif\n```\n\n(Or maybe we should just unconditionally include both and not think about this, I dunno.)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8af2ee1_1e3fc283",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T23:05:18Z",
+      "side": 1,
+      "message": "So we have some hope of reading unindented ifdef chains, we\u0027ll usually do:\n\n\n```suggestion\n#endif  // _POSIX_MONOTONIC_CLOCK\n```\n\n(Or maybe we should just give up and turn on https://groups.google.com/a/chromium.org/g/cxx/c/9ag6RqbbS_Q )",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829ffb92_28617ae1",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T23:05:18Z",
+      "side": 1,
+      "message": "```suggestion\n#endif  // _POSIX_THREAD_CPUTIME\n```",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2fd5d6_48474a8e",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T23:05:18Z",
+      "side": 1,
+      "message": "```suggestion\n#endif  // OPENSSL_WINDOWS\n```",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd0cfc3_e1b7544f",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-18T23:05:18Z",
+      "side": 1,
+      "message": "Happily, Google benchmark seems to have this too:\nhttps://github.com/google/benchmark/blob/6509ad7e4115bc52947849ec718930bf06602a67/src/timers.cc#L158\n\nIt seems to actually just always record and report both. There\u0027s a setting to switch it from process CPU time instead of thread CPU time, but the defaults match what you did.\nhttps://google.github.io/benchmark/user_guide.html#cpu-timers",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
