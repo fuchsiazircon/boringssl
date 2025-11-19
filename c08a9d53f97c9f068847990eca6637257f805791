@@ -41,6 +41,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9eb762_d5c15dfc",
+        "filename": "crypto/pem/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c0e8f40_1a54749b",
+      "range": {
+        "startLine": 52,
+        "startChar": 43,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bdc12b_b9753a13",
@@ -58,6 +82,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cbad34_cea4b90c",
+        "filename": "crypto/pem/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Ah right. I will drop a ticket as a reminder to work on `libssl`.",
+      "parentUuid": "30bdc12b_b9753a13",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b98a7a_b3887737",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "We usually write this as `name.get()`. Ditto elsewhere in this file. (I guess they\u0027re used in a way that assumes non-null, but `\u0026*` breaks if the pointer is null, while `.get()` is fine.)",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c23ff5_dc33e372",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Got it, I will switch to `get()`.\n\nI am curious. Does `\u0026*` constitute a read into the pointee in C++? From the perspective of Rust abstract machine, it does not trigger a memory read and, therefore, it is considered safe and well-behaving.",
+      "parentUuid": "01b98a7a_b3887737",
       "range": {
         "startLine": 156,
         "startChar": 33,
@@ -115,6 +181,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceffa33_9ab1cb17",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47540fb3_1606f2f9",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b39af01_9dcd48d8",
@@ -132,6 +216,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f643ca7_a0493276",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b39af01_9dcd48d8",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72da8551_528da462",
@@ -145,6 +247,30 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "```suggestion\n      // Safety: we checked that |size| \u003c\u003d |INT_MAX|.\n      info-\u003eenc_len \u003d static_cast\u003cint\u003e(size);\n```\n\n(It implicitly converts, but it would be nice to pass `-Wconversion`...)",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9883ed36_cda1a6de",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "I will go without `-Wconversion` for now. We seem to have too many violations in the code base.",
+      "parentUuid": "72da8551_528da462",
       "range": {
         "startLine": 199,
         "startChar": 0,
@@ -218,6 +344,54 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c48566c_ecb45fe3",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "9289a821_e8ca2097",
+      "range": {
+        "startLine": 185,
+        "startChar": 53,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d4f1de_ac252a20",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "I will drop this.",
+      "parentUuid": "953aa002_0bf48890",
+      "range": {
+        "startLine": 186,
+        "startChar": 24,
+        "endLine": 186,
+        "endChar": 47
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357477f6_5c117bb2",
@@ -231,6 +405,30 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "Ditto about using `.get()` instead. Same throughout the file.",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 192,
+        "endChar": 22
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39dc764_45540858",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "357477f6_5c117bb2",
       "range": {
         "startLine": 192,
         "startChar": 18,
@@ -264,6 +462,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3583dd31_96df5b2d",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eb30adb8_7066c9a2",
+      "range": {
+        "startLine": 200,
+        "startChar": 60,
+        "endLine": 200,
+        "endChar": 76
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8193ce7_13bdcefb",
@@ -281,6 +503,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d92f6e_41639f90",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8193ce7_13bdcefb",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f09441_7c5b5aeb",
@@ -294,6 +534,24 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "This cast doesn\u0027t work alas. It\u0027s both a strict aliasing violation and not all platforms have long and size_t the same size.",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19772ef7_86ce75bf",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97f09441_7c5b5aeb",
       "revId": "c08a9d53f97c9f068847990eca6637257f805791",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -321,6 +579,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5279cec1_1a3b3fd1",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Right I should prefer this style.",
+      "parentUuid": "ca8828de_f45ea7c6",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 12
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eae883f_cddbae7c",
@@ -334,6 +616,24 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "Nit: Thus far we\u0027ve used pointers instead of references for our out-params.",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfe79bf_860045a5",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4eae883f_cddbae7c",
       "revId": "c08a9d53f97c9f068847990eca6637257f805791",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -372,6 +672,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "527dfe57_cd9fcfa8",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd7ec7e2_bddd46cf",
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df489761_18a0aa6a",
@@ -395,6 +713,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b43f01_768a9a4c",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df489761_18a0aa6a",
+      "range": {
+        "startLine": 721,
+        "startChar": 19,
+        "endLine": 721,
+        "endChar": 21
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfd5ac2_164300ac",
@@ -408,6 +750,30 @@
       "writtenOn": "2025-11-18T21:52:41Z",
       "side": 1,
       "message": "This is not only a strict aliasing violation but, more importantly, there\u0027s no guarantee that `long` and `size_t` are the same size. On Win64, they\u0027re not.\n\nProbably need something like:\n\n```\n  size_t len;\n  data.Release(out_data, \u0026len);\n  *out_len \u003d static_cast\u003clong\u003e(len);\n```",
+      "range": {
+        "startLine": 724,
+        "startChar": 24,
+        "endLine": 724,
+        "endChar": 34
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875cca7b_107289c3",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T13:42:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecfd5ac2_164300ac",
       "range": {
         "startLine": 724,
         "startChar": 24,
