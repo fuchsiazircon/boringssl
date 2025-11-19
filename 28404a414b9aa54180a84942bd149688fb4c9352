@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50767bbb_ef5f621d",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Hmm sometimes `clangd` just inserts imports when the symbol is already available from another header.\n\nI have reverted the chunk in the `pem_info.cc` where I switched to C++ style headers.",
+      "parentUuid": "15a16a7d_94a84915",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de2c5fa_07a9a9d4",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-11-19T20:13:39Z",
       "side": 1,
       "message": "Ah sorry, I missed this earlier... so when we fail a function, we need to add something to the error queue. Sometimes we forget, but callers can get a bit confused sometimes. (OpenSSL\u0027s error calling convention is the worst.)\n\nSo this should be:\n\n```\n    if (!PEM_read_bio_inner(bp, \u0026nm, \u0026header, \u0026data)) {\n      if (ERR_equals(ERR_peek_error(), ERR_LIB_PEM, PEM_R_NO_START_LINE)) {\n        ERR_add_error_data(2, \"Expecting: \", name);\n      }\n      return 0;\n    }\n    if (data.size() \u003e LONG_MAX) {\n      OPENSSL_PUT_ERROR(PEM, ERR_R_OVERFLOW);\n      return 0;\n    }\n```\n\n(Or should we be silently skipping ones that are too big? I\u0027ve no idea. *shrug*.)",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ac0601_6a67f33f",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Oh are they the error messages getting dumped to `stderr` from OpenSSL?",
+      "parentUuid": "7de2c5fa_07a9a9d4",
       "range": {
         "startLine": 188,
         "startChar": 8,
@@ -75,6 +117,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a26bc19_1fe45bbf",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9685d925_fe1cd4bd",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa73fd6_82a18e0f",
@@ -92,6 +152,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf4cafe_20cdd73d",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "baa73fd6_82a18e0f",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a920edb_3ace2fb9",
@@ -105,6 +183,30 @@
       "writtenOn": "2025-11-19T20:13:39Z",
       "side": 1,
       "message": "(OK to just land this as-is and do this in a follow-up.)\n\nNow that there\u0027s nothing in the error block, we can replace all the `goto err` bits with `return 0`, and the `ret \u003d 1` line with `return 1`. Then we can delete the `int ret` variable altogether. For them, with the `goto`s gone, we can then push all the variable declarations down to to where they are first used.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 13
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32b068e_2f3a3d29",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a920edb_3ace2fb9",
       "range": {
         "startLine": 218,
         "startChar": 0,
@@ -138,6 +240,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a40db5_16e172bf",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6e720b2_3ace4f2b",
+      "range": {
+        "startLine": 704,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424f8317_e2ac62f1",
@@ -151,6 +277,24 @@
       "writtenOn": "2025-11-19T20:13:39Z",
       "side": 1,
       "message": "Similar issue around making sure we have an error on the error queue. I would probably write this like..\n\n```\nif (!PEM_read_bio_inner(bp, \u0026owned_name, \u0026owned_header, \u0026owned_data)) {\n  return 0;\n}\nif (owned_name.size() \u003e LONG_MAX) {\n  OPENSSL_PUT_ERROR(PEM, ERR_R_OVERFLOW);\n  return 0;\n}\nsize_t ulen \u003d 0;\n*name \u003d owned_name.release();\n*header \u003d owned_header.release();\nowned_data.Release(data, \u0026ulen);\n// Safety: we checked that |ulen| \u003c\u003d |LONG_MAX|.\n*len \u003d static_cast\u003clong\u003e(ulen);\nreturn 1;\n```",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fe7900_640138d6",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T22:02:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "424f8317_e2ac62f1",
       "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
