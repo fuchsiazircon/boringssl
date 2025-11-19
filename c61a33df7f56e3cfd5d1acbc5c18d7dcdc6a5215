@@ -263,6 +263,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c26f39d_0b2f8f5b",
+        "filename": "bench/internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T16:34:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1488605_812618ce",
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05db0546_8e4fde11",
@@ -462,6 +480,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e6f969_eb29eefb",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T16:34:36Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "3ec361d6_540b9a5a",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9db8482d_5779f007",
@@ -499,6 +541,30 @@
       "side": 1,
       "message": "I wonder why this feature is missing. For now it has to be set AOT.",
       "parentUuid": "9db8482d_5779f007",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "c61a33df7f56e3cfd5d1acbc5c18d7dcdc6a5215",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a2d913_5221de48",
+        "filename": "bench/x509.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-19T16:34:36Z",
+      "side": 1,
+      "message": "We are switching to some \"hack\" to make configuration from flag possible. We can improve it later.",
+      "parentUuid": "47117e19_d6a605d8",
       "range": {
         "startLine": 66,
         "startChar": 22,
