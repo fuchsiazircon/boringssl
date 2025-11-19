@@ -148,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4894c552_8f6581be",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-19T20:45:13Z",
+      "side": 1,
+      "message": "I think this still need some sort of consideration. At the minimum the pathbuilder result would need some documentation that you shouldn\u0027t keep it alive longer than the lifetimes of the inputs to the pathbuilder (and auditing existing uses to confirm that is true / fix them if necessary).\n\nOr some thought about alternative designs? Dunno, I\u0027ll see if I can ponder it a bit more too.",
+      "parentUuid": "c1d28d9b_96342665",
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ca10386_e8ed6eb2",
         "filename": "pki/trust_store.h",
         "patchSetId": 3
@@ -176,6 +194,30 @@
       "writtenOn": "2025-11-06T20:31:14Z",
       "side": 1,
       "message": "Although the initial experiment uses the textual log_id in the subject, the draft is that it would use the binary encoding in the actual deployment. And the binary version is already what we are using in other places in the chrome side, so I think it would make sense to take the binary version instead and then convert it to text internally rather than doing the conversion in chrome before calling this.\n\nOtherwise we\u0027ll potentially end up in the future with chrome converting from binary to text to pass in here and then internally converting from text back to binary. (Or having to do a 3-sided change to change the API later to take the binary encoding.)",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "249f2a69089c2af043a32a4c7f0dc4bd276e730f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33df6a91_b08377f2",
+        "filename": "pki/trust_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-19T20:45:13Z",
+      "side": 1,
+      "message": "FYI, I added functions to do relative-OID binary/text conversion in https://boringssl-review.googlesource.com/c/boringssl/+/84207",
+      "parentUuid": "90b418be_60e63a71",
       "range": {
         "startLine": 150,
         "startChar": 13,

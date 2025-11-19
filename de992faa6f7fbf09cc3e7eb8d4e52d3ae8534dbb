@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f002090_e2a311a2",
+        "filename": "pki/trust_store.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 6700
+      },
+      "writtenOn": "2025-11-19T20:45:13Z",
+      "side": 1,
+      "message": "I think it\u0027s possible for there to be multiple subtrees with the same start but different end? Should compare both. \n\n(c++-ism for comparing multiple elemnts: `std::tie(subtree.start, subtree.end) \u003c std::tie(start, end)`\n)",
+      "revId": "de992faa6f7fbf09cc3e7eb8d4e52d3ae8534dbb",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
