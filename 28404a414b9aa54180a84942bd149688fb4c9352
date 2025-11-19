@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de12aaae_cd7b3ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "LGTM with one last round of comments.",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a16a7d_94a84915",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Style nit: best to be consistent with the existing ones and use the C spelling.\nhttps://google.github.io/styleguide/cppguide.html#:~:text\u003dNote%20that%20the%20C%20headers%20such%20as%20stddef.h%20are%20essentially%20interchangeable%20with%20their%20C%2B%2B%20counterparts%20(cstddef).%20Either%20style%20is%20acceptable%2C%20but%20prefer%20consistency%20with%20existing%20code.\n\nThough we just assume that base.h includes stddef.h and stdint.h, otherwise it gets annoying to repeat it every time.",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de2c5fa_07a9a9d4",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Ah sorry, I missed this earlier... so when we fail a function, we need to add something to the error queue. Sometimes we forget, but callers can get a bit confused sometimes. (OpenSSL\u0027s error calling convention is the worst.)\n\nSo this should be:\n\n```\n    if (!PEM_read_bio_inner(bp, \u0026nm, \u0026header, \u0026data)) {\n      if (ERR_equals(ERR_peek_error(), ERR_LIB_PEM, PEM_R_NO_START_LINE)) {\n        ERR_add_error_data(2, \"Expecting: \", name);\n      }\n      return 0;\n    }\n    if (data.size() \u003e LONG_MAX) {\n      OPENSSL_PUT_ERROR(PEM, ERR_R_OVERFLOW);\n      return 0;\n    }\n```\n\n(Or should we be silently skipping ones that are too big? I\u0027ve no idea. *shrug*.)",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9685d925_fe1cd4bd",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Nit: May as well just initialize this at line 183. It\u0027s unused. (Maybe s/dummy_size/unused/?)",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa73fd6_82a18e0f",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Ah good catch.\n\nAlthough this isn\u0027t the header length, but the data length. What happens is `PEM_do_header` evaluates the header part of the PEM block to decrypt the contents in-place, and returns the reduced buffer size (oof).\n\nAlso strictly speaking, we didn\u0027t check ulen against LONG_MAX.\n\nPerhaps:\n\n```\n// Release the buffer to the caller. Note that |PEM_do_header| may have\n// reduced the length after decrypting in-place. This will not overflow\n// because |data.size()| was checked to fit in |long| above.\ndata.Release(pdata, \u0026unused);\n*plen \u003d static_cast\u003clong\u003e(ulen);\n```",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a920edb_3ace2fb9",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "(OK to just land this as-is and do this in a follow-up.)\n\nNow that there\u0027s nothing in the error block, we can replace all the `goto err` bits with `return 0`, and the `ret \u003d 1` line with `return 1`. Then we can delete the `int ret` variable altogether. For them, with the `goto`s gone, we can then push all the variable declarations down to to where they are first used.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 13
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e720b2_3ace4f2b",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Slightly shorter:\n\n```suggestion\n  name-\u003ereset(nameB-\u003edata);\n  header-\u003ereset(headerB-\u003edata);\n```",
+      "range": {
+        "startLine": 704,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 49
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424f8317_e2ac62f1",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Similar issue around making sure we have an error on the error queue. I would probably write this like..\n\n```\nif (!PEM_read_bio_inner(bp, \u0026owned_name, \u0026owned_header, \u0026owned_data)) {\n  return 0;\n}\nif (owned_name.size() \u003e LONG_MAX) {\n  OPENSSL_PUT_ERROR(PEM, ERR_R_OVERFLOW);\n  return 0;\n}\nsize_t ulen \u003d 0;\n*name \u003d owned_name.release();\n*header \u003d owned_header.release();\nowned_data.Release(data, \u0026ulen);\n// Safety: we checked that |ulen| \u003c\u003d |LONG_MAX|.\n*len \u003d static_cast\u003clong\u003e(ulen);\nreturn 1;\n```",
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}

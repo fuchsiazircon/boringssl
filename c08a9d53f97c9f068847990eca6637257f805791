@@ -149,6 +149,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6ace005_3af271d5",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "In C++, it first calls `operator*` on the object and then takes its address. `operator*` for `std::unique_ptr` \"dereferences\" the pointer into a `T\u0026`, and then taking the address turns it into a `T*`.\n\nTurning a pointer into a `T\u0026` does not constitute a read, but it *is* UB if the pointer is null.",
+      "parentUuid": "b9c23ff5_dc33e372",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 39
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "132a7a52_068b1eb5",
         "filename": "crypto/pem/pem_info.cc",
         "patchSetId": 7
@@ -271,6 +295,30 @@
       "side": 1,
       "message": "I will go without `-Wconversion` for now. We seem to have too many violations in the code base.",
       "parentUuid": "72da8551_528da462",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "c08a9d53f97c9f068847990eca6637257f805791",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7597b9ec_5de9d574",
+        "filename": "crypto/pem/pem_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T20:13:39Z",
+      "side": 1,
+      "message": "Oh for sure. That\u0027s a \"yeah, we should clear that at some point\" thing.",
+      "parentUuid": "9883ed36_cda1a6de",
       "range": {
         "startLine": 199,
         "startChar": 0,
