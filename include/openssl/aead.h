@@ -477,9 +477,8 @@ int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
 // This function may be called concurrently with itself or any other seal/open
 // function on the same |EVP_AEAD_CTX|.
 //
-// At most |len| bytes are written to each |out| member of the |iovec|; the
-// |iovec| will be shortened as necessary by reducing |len| members starting
-// from the end.
+// At most |len| bytes are written to each |out| member of the |iovec|; how
+// many had been written will be indicated in |iovec_out_len|.
 //
 // The length of |nonce|, |nonce_len|, must be equal to the result of
 // |EVP_AEAD_nonce_length| for this AEAD.
@@ -493,8 +492,9 @@ int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
 // (in-place operation).
 //
 // |num_iovec| and |num_aadvec| must be <= |CRYPTO_IOVEC_MAX|.
-int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
-                       size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
+                       size_t num_iovec, size_t *iovec_out_len,
+                       const uint8_t *nonce, size_t nonce_len,
                        const CRYPTO_IVEC aadvec[], size_t num_aadvec);
 
 // NOTE: This is a preview API and should not be used yet. Not all AEADs
