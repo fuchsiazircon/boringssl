@@ -16,6 +16,23 @@
       "message": "Just am implementing iovec for that one next, so having this in the benchmark is useful.",
       "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57149594_1731d1f4",
+        "filename": "tool/speed.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T17:36:14Z",
+      "side": 1,
+      "message": "Do open and seal perform differently between these? (I would have guessed not, though no harm in benchmarking I suppose.) The TLS CBC ciphers, and I think GCM-SIV have very different behavior between open and seal.\n\nAlthough I suppose iovec is adding some interesting things, so maybe we should just start benchmarking all AEADs with open and seal? *shrug*",
+      "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
