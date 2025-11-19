@@ -39,6 +39,30 @@
       },
       "revId": "ddc438ef28547ead3b50c4c2cbaa9121fbf65cbd",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a55d92_6cfdc5ac",
+        "filename": "rust/bssl-crypto/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T22:10:24Z",
+      "side": 1,
+      "message": "Done\n\nSome internal teams seem to not always realize that open source docs can be written with more than them in mind, but fair enough! 😊",
+      "parentUuid": "a1a154e1_5c3d2ad3",
+      "range": {
+        "startLine": 13,
+        "startChar": 310,
+        "endLine": 13,
+        "endChar": 384
+      },
+      "revId": "ddc438ef28547ead3b50c4c2cbaa9121fbf65cbd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
