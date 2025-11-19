@@ -100,6 +100,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f54ca1_3a866502",
+        "filename": "crypto/pem/pem_lib.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-19T22:03:43Z",
+      "side": 1,
+      "message": "It\u0027s overengineered janky `errno`. 😊\nhttps://commondatastorage.googleapis.com/chromium-boringssl-docs/err.h.html",
+      "parentUuid": "96ac0601_6a67f33f",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "28404a414b9aa54180a84942bd149688fb4c9352",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9685d925_fe1cd4bd",
