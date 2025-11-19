@@ -18,6 +18,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65ecf4e_9889071f",
+        "filename": "util/analyze_bssl_speed.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:53:48Z",
+      "side": 1,
+      "message": "Right. As we skip nothing, this is indeed correct.\n\nWhich also frees up the name `n` to name the floating point version of it to make the mathematical formulas more readable.",
+      "parentUuid": "0ef7d7e9_28e85a89",
+      "revId": "5eb7764988eb44b60e386ca1f909cbcc92ea2513",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24ad01a_3f9a2d60",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-18T22:50:26Z",
       "side": 1,
       "message": "at least 2?",
+      "range": {
+        "startLine": 79,
+        "startChar": 51,
+        "endLine": 79,
+        "endChar": 57
+      },
+      "revId": "5eb7764988eb44b60e386ca1f909cbcc92ea2513",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e249bb7_9be7e784",
+        "filename": "util/analyze_bssl_speed.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24ad01a_3f9a2d60",
       "range": {
         "startLine": 79,
         "startChar": 51,
