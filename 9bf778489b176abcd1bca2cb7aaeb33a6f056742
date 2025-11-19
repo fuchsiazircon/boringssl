@@ -51,6 +51,24 @@
       "parentUuid": "57149594_1731d1f4",
       "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe0a7c1_68266f9c",
+        "filename": "tool/speed.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T18:20:13Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d374a5f6_243cd97f",
+      "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
