@@ -33,6 +33,24 @@
       "message": "Do open and seal perform differently between these? (I would have guessed not, though no harm in benchmarking I suppose.) The TLS CBC ciphers, and I think GCM-SIV have very different behavior between open and seal.\n\nAlthough I suppose iovec is adding some interesting things, so maybe we should just start benchmarking all AEADs with open and seal? *shrug*",
       "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d374a5f6_243cd97f",
+        "filename": "tool/speed.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T18:19:51Z",
+      "side": 1,
+      "message": "IMHO we definitely should benchmark all AEADs with open and seal, and be it just because the AEAD\u0027s own implementations are separate.\n\nAs an example, in AES-GCM-SIV, open is single-pass but seal is two-pass as the hash computation has to finish to generate the IV for the AES operation.\n\nAnd in AES-CTR-HMAC, in seal the HMAC is independent from the AES and can easily pipeline into each other (or could even run in parallel assuming a super smart compiler), whereas in open we have a barrier between the HMAC and the AES (which maybe should be removed by moving the memcmp of the HMAC against the tag below the AES operation?).",
+      "parentUuid": "57149594_1731d1f4",
+      "revId": "9bf778489b176abcd1bca2cb7aaeb33a6f056742",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
