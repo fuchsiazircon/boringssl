@@ -24,6 +24,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466ac537_33e3850f",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:46:27Z",
+      "side": 1,
+      "message": "Yeah, I was unsure how \"iwyu-safe\" we want to be. I\u0027m all for including them unconditionally, especially as all three headers are in SUSv3 and thus the includes sure aren\u0027t gonna fail.\n\nGiven what you wrote - yeah, let\u0027s just include them all.",
+      "parentUuid": "1d152a0b_6987c128",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 6
+      },
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8af2ee1_1e3fc283",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-11-18T23:05:18Z",
       "side": 1,
       "message": "So we have some hope of reading unindented ifdef chains, we\u0027ll usually do:\n\n\n```suggestion\n#endif  // _POSIX_MONOTONIC_CLOCK\n```\n\n(Or maybe we should just give up and turn on https://groups.google.com/a/chromium.org/g/cxx/c/9ag6RqbbS_Q )",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a33e49f_6b4295ae",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8af2ee1_1e3fc283",
       "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -58,6 +100,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc750e8_bd4b3aeb",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "829ffb92_28617ae1",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2fd5d6_48474a8e",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-11-18T23:05:18Z",
       "side": 1,
       "message": "```suggestion\n#endif  // OPENSSL_WINDOWS\n```",
+      "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61816bb3_96f9f92d",
+        "filename": "tool/speed.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-19T06:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2fd5d6_48474a8e",
       "revId": "9c06917d26a5280414adedc244aa5b509e2759ba",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
