@@ -38,7 +38,7 @@
 //
 // TODO(crbug.com/383343306): Inline this once all ciphers support the openv or
 // openv_detached API.
-#undef EVP_AEAD_ROUTE_ALL_AEAD_THROUGH_IOVEC_APIS
+#define EVP_AEAD_ROUTE_ALL_AEAD_THROUGH_IOVEC_APIS
 
 size_t EVP_AEAD_key_length(const EVP_AEAD *aead) { return aead->key_len; }
 
