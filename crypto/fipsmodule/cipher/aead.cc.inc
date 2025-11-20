@@ -31,7 +31,7 @@
 //
 // TODO(crbug.com/383343306): Remove this emulation mechanism once all ciphers
 // support the openv or openv_detached API.
-constexpr bool kEmulateIOVecAPIsIfNeeded = false;
+constexpr bool kEmulateIOVecAPIsIfNeeded = true;
 
 // Macro to generate early coverage for iovec APIs. Requires
 // |kEmualteIOVecAPIsIfNeeded| unless all AEADs support the iovec APIs already.
