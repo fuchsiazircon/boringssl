@@ -38,7 +38,7 @@ constexpr bool kEmulateIOVecAPIsIfNeeded = true;
 //
 // TODO(crbug.com/383343306): Inline this once all ciphers support the openv or
 // openv_detached API.
-constexpr bool kRouteAllAEADThroughIOVecAPIs = false;
+constexpr bool kRouteAllAEADThroughIOVecAPIs = true;
 
 size_t EVP_AEAD_key_length(const EVP_AEAD *aead) { return aead->key_len; }
 
