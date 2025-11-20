@@ -146,16 +146,19 @@ static void omac_with_tag(const struct aead_aes_eax_ctx *aes_ctx,
 
 // Encrypts/decrypts |in_len| bytes from |in| to |out| using AES-CTR with |n| as
 // the IV.
-static void aes_ctr(const struct aead_aes_eax_ctx *aes_ctx, uint8_t *out,
-                    const uint8_t n[AES_BLOCK_SIZE], const uint8_t *in,
-                    size_t in_len) {
+static void aes_ctr(const struct aead_aes_eax_ctx *aes_ctx,
+                    const CRYPTO_IOVEC *iovec, size_t num_iovec,
+                    const uint8_t n[AES_BLOCK_SIZE]) {
   uint8_t ivec[AES_BLOCK_SIZE];
   OPENSSL_memcpy(ivec, n, AES_BLOCK_SIZE);
 
-  uint8_t unused_ecount_buf[AES_BLOCK_SIZE];
-  unsigned int unused_num = 0;
-  AES_ctr128_encrypt(in, out, in_len, &aes_ctx->ks.ks, ivec, unused_ecount_buf,
-                     &unused_num);
+  uint8_t ecount_buf[AES_BLOCK_SIZE];
+  unsigned int num = 0;
+
+  for (size_t i = 0; i < num_iovec; ++i) {
+    AES_ctr128_encrypt(iovec[i].in, iovec[i].out, iovec[i].len, &aes_ctx->ks.ks,
+                       ivec, ecount_buf, &num);
+  }
 }
 
 static int aead_aes_eax_seal_scatter(
