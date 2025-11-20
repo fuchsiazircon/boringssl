@@ -474,7 +474,7 @@ int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
 #ifndef EVP_AEAD_ROUTE_ALL_AEAD_THROUGH_IOVEC_APIS
   if (!ctx->aead->open && !ctx->aead->open_gather) {
 #endif
-    if (ctx->tag_len) {
+    if (ctx->tag_len && false) {
       // If the tag length is known, no need to bother with an overflow buffer.
       if (in_len < ctx->tag_len) {
         OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
