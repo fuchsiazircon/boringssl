@@ -31,7 +31,7 @@
 //
 // TODO(crbug.com/383343306): Remove this emulation mechanism once all ciphers
 // support the openv or openv_detached API.
-#undef EVP_AEAD_EMULATE_IOVEC_APIS_IF_NEEDED
+#define EVP_AEAD_EMULATE_IOVEC_APIS_IF_NEEDED
 
 // Macro to generate early coverage for iovec APIs. Requires
 // |EVP_AEAD_EMULATE_IOVEC_APIS_IF_NEEDED|.
