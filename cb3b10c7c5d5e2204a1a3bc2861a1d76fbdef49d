@@ -16,6 +16,728 @@
       "message": "By the way, the next step is to get benchmark running as a target in google3.",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841b7ba1_abad5712",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Think we don\u0027t need this anymore.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac885ea2_c801d0f4",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "It has admittedly made this CMake file a bit big, but we\u0027ve ended up flatting the CMakeLists file up to the top. It avoids needing to `list(TRANSFORM)` the source lists, and means all the binaries end up as `build/bench` instead of `build/bench/bench`.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3c33f4_6a82cb39",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "(When flattening, I\u0027d suggest putting it somewhere around here, or maybe next to all the tests, since this is where the other binaries are placed.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6015950a_28727b31",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: copyright header (although see other comment about flattening into one file)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856daf89_df1fa4a2",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "I think this can just be part of `BENCH_SOURCES` now.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a3f94d_0ac17a95",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Rather than have separate source lists for all these things, we usually just wrap the whole file in ifdefs, if it\u0027s benchmarking something that\u0027s only for FIPS builds. (Or Windows or POSIX or whatever.)\n\nThis is because every downstream consumer of BoringSSL at Google has its own build system, so build logic has to get written multiple times. The more our build is \"link all the files together and don\u0027t think about it\", the easier things are for us.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d98fc6_60ae0ad0",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "I am really not sure why we called this \"chunk\" instead of \"input length\" or something.",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87419d90_d7d8e997",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Is `name` even used anymore? Seems we could get rid of it (and thus ChunkLenSuffix) at this point.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfafbac_0ed2779f",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: The files are a bit inconsistent about how to name this unused variable. All the examples in the docs use:\n\n```\nfor (auto _ : state) {\n```\n\nSo by default I\u0027d go with that one. *shrug*",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2a89b7_3bb62945",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Looks like you need to stick an `break` to get it to stop iterator.\nhttps://google.github.io/benchmark/user_guide.html#exiting-with-an-error\n\nDitto throughout.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1205e9a_ca22fa53",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "There seems to be a `SetBytesProcessed`. I think we want to keep that so we can continue to display outputs in how fast bytes are processed. (Didn\u0027t check what it outputs, but I assume it does something useful?)\n\nDitto for other benchmarks that do this.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b93b6a_9a9a3e86",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "An array will avoid needing to allocate this list in a static initializer.\n\n```suggestion\nstatic const int64_t kChunkLengths[] \u003d {16, 256, 1350, 8192, 16384};\n```\n\n(Annoying that they only support int64_t args...)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b375ac0_d159c662",
+        "filename": "bench/base64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Probably also worth a bytes processed, even though it\u0027s constant.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a683bf78_f34f2e7b",
+        "filename": "bench/base64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nit: should be named like a variable. (Though I do wonder if we want to hide this in a macro or something like `BENCHMARK` does? Dunno.",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0440e9_2b29b16e",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: We\u0027ve a habit of calling internal headers `internal.h` as a \"no, seriously, please do not include them from outside\" signal. Don\u0027t think it\u0027ll make a huge difference here, but probably ought to.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674a0115_a5d1329e",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Is this accessed outside of `main.cc`? Seems we can probably make those file-local.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f248428_8ba7d745",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Probably worth describing what this is about. (How to use it, etc.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcb56a1_bb22151f",
+        "filename": "bench/curve25519.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Should we pull the setup stuff out of the loop? We\u0027re really just benchmarking the `X25519` function.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d25ecd_e0774f1c",
+        "filename": "bench/ecdh.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nit: this should go before the OpenSSL ones.\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nDitto for the other files.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafffb9c_8b51e36c",
+        "filename": "bench/ecdh.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Wait, are you actually expected to put an unquoted string here? Should we just call this `ecdh_p224` or `p224` or `P224` to avoid this? (Not sure what the prevailing style is? Code search gives a bunch of things.)",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62117711_3c42cf6e",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Can just inline the expression into the `if`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2af43b_0962c455",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58736eb5_c45195ef",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Ditto re the unquoted strings.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65d1d4d_d3de3adf",
+        "filename": "bench/hash.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Ditto re inlining the expression in.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6b1b13_a5d62a09",
+        "filename": "bench/hash_to_curve.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nit: blank line between these two",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7398cb_255b7511",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "`static` (or anonymous namespace) since this isn\u0027t directly accessed outside this file.\n\nAlso style nit, variables are lowercase with underscores, so `num_threads`, in Google C++ style:\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names\n\n(I\u0027ve sometimes seen globals have a `g_` prefix, as in `g_num_threads`, but I think that might be an old convention? Not sure.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab01bbc_2676aea4",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nit: lowercase with underscores. \n\nBut TBH we can just write `GetBenchmarkRegistry().push_back(handle);`.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd0a249_fad52cfa",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: Printing to `stdout` can just be `printf`. 😊",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5440bc22_2091cd6e",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nits:\n\nLet\u0027s move this down to line 95, where it\u0027s first used.\n\nAlso lowercase with underscores. I\u0027d probably just call this `registry`.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19910626_d97cbdc0",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "I thought `argv[0]` was always the program name. Is there a case where this fails? The sample code doesn\u0027t seem to bother, FWIW:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/google_benchmark/src/include/benchmark/benchmark.h;drc\u003d0c998f7cc4137fcd8da8e0c1887689a19fa19ecf;l\u003d42",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc120341_c9820a77",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: Either\u0027s fine, but it is a little odd to mix both `printf` and `iostream` in one file. (I think we usually use `printf`, but no particular preference.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830f57a1_2ed66b93",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: Period at the end",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c544c6a0_328b0644",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Optional: This works, but since this is a `const char*`, we may as well use `atoi` and avoid having to allocate in a `std::string`. (Not sure why there isn\u0027t a good `string_view` version. There\u0027s `std::from_chars` I guess? Meh.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931b4828_8bae768a",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Nit: Did you mean to stick `argv[0]` in front of this or so?",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b40778_3223b0cf",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "`array\u003cstruct KeyInfo, 3\u003e` can be `array\u003cKeyInfo, 3\u003e`. The `struct` prefix is a C thing.\n\nI played around and I think the `(KeyInfo)` thing is that this should actually be:\n\n```\nconst std::array\u003cKeyInfo, 3\u003e kRSAKeys \u003d {{\n    {\"RSA 2048\", {kDERRSAPrivate2048}},\n    {\"RSA 3072\", {kDERRSAPrivate3072}},\n    {\"RSA 4096\", {kDERRSAPrivate4096}},\n}};\n```\n\nBecause `std::array` wraps the array in a struct. But TBH given that it\u0027s annoying to have to keep the count updated, maybe we should just write this as a plain C array:\n\n```\nconst KeyInfo kRSAKeys[] \u003d {\n    {\"RSA 2048\", {kDERRSAPrivate2048}},\n    {\"RSA 3072\", {kDERRSAPrivate3072}},\n    {\"RSA 4096\", {kDERRSAPrivate4096}},\n}\n```\n\nAlternatively:\n\n```\nconst auto kRSAKeys \u003d std::to_array\u003cKeyInfo\u003e({\n    {\"RSA 2048\", {kDERRSAPrivate2048}},\n    {\"RSA 3072\", {kDERRSAPrivate3072}},\n    {\"RSA 4096\", {kDERRSAPrivate4096}},\n});\n```",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a798b5_fc6d29a1",
+        "filename": "bench/siphash.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Any reason this one is based on templates while the others are based on the parameter system?",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561eb4b3_ab13220f",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Ah this API... haven\u0027t looked at this file carefully yet. I see it was quite a lot.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61c3525_746d0cee",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "Style nit: Members should have an `_` suffix:\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names\n\nWe also usually order things `public`, then `protected`, then `private`, rather than the reverse. 😊\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Format",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42559ce_c0aad05d",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "UniquePtr-that-is-secretly-array / length tuples can be `bssl::Array`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2429b9_d48499bc",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5415
+      },
+      "writtenOn": "2025-11-20T18:08:32Z",
+      "side": 1,
+      "message": "`priv.reset(...)` instead of `priv \u003d UniquePtr\u003cT\u003e(...)`. A bit less typing.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
