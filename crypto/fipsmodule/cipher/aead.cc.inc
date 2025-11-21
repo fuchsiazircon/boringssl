@@ -395,10 +395,12 @@ static int flatten_ivec(const IVEC iovec[], size_t num_iovec, uint8_t **outbuf,
 }
 
 static void separate_into_iovec(const CRYPTO_IOVEC iovec[], size_t num_iovec,
-                                uint8_t *out) {
-  for (size_t i = 0; i < num_iovec; ++i) {
-    OPENSSL_memcpy(iovec[i].out, out, iovec[i].len);
-    out += iovec[i].len;
+                                uint8_t *out, size_t out_len) {
+  for (size_t i = 0; i < num_iovec && out_len > 0; ++i) {
+    size_t len = std::min(out_len, iovec[i].len);
+    OPENSSL_memcpy(iovec[i].out, out, len);
+    out += len;
+    out_len -= len;
   }
 }
 #endif
@@ -441,7 +443,7 @@ int EVP_AEAD_CTX_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
     OPENSSL_free(aad);
     OPENSSL_free(in);
     if (ret) {
-      separate_into_iovec(iovec, num_iovec, out);
+      separate_into_iovec(iovec, num_iovec, out, in_len);
       OPENSSL_free(out);
       return 1;
     }
@@ -524,14 +526,12 @@ int EVP_AEAD_CTX_open(const EVP_AEAD_CTX *ctx, uint8_t *out, size_t *out_len,
       CRYPTO_IVEC aadvec[1];
       aadvec[0].in = ad;
       aadvec[0].len = ad_len;
-      if (!EVP_AEAD_CTX_openv(ctx, iovec, num_iovec, nonce, nonce_len, aadvec,
-                              1)) {
+      if (!EVP_AEAD_CTX_openv(ctx, iovec, num_iovec, out_len, nonce, nonce_len,
+                              aadvec, 1)) {
         OPENSSL_free(overflow_buf);
-        *out_len = 0;
         return 0;
       }
       OPENSSL_free(overflow_buf);
-      *out_len = iovec[0].len;
       return 1;
     }
 #ifndef EVP_AEAD_ROUTE_ALL_AEAD_THROUGH_IOVEC_APIS
@@ -626,8 +626,9 @@ error:
 #endif
 }
 
-int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
-                       size_t num_iovec, const uint8_t *nonce, size_t nonce_len,
+int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
+                       size_t num_iovec, size_t *iovec_out_len,
+                       const uint8_t *nonce, size_t nonce_len,
                        const CRYPTO_IVEC aadvec[], size_t num_aadvec) {
   if (!bssl::IVEC_IsValid(iovec, num_iovec) ||
       !bssl::IVEC_IsValid(aadvec, num_aadvec)) {
@@ -652,13 +653,19 @@ int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
         OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
         goto error;
       }
+      *iovec_out_len = total - ctx->tag_len;
+
+      CRYPTO_IOVEC detached_iovec[CRYPTO_IOVEC_MAX];
+      OPENSSL_memcpy(detached_iovec, iovec, sizeof(*iovec) * num_iovec);
+      BSSL_CHECK(bssl::IVEC_Shrink(detached_iovec, num_iovec, *iovec_out_len));
+
       uint8_t tagbuf[EVP_AEAD_MAX_OVERHEAD];
       bssl::Span<const uint8_t> tag =
-          bssl::IVEC_CopyToOrGet(iovec, num_iovec, total - ctx->tag_len,
+          bssl::IVEC_CopyToOrGet(iovec, num_iovec, *iovec_out_len,
                                  bssl::Span(tagbuf).first(ctx->tag_len));
-      BSSL_CHECK(bssl::IVEC_Shrink(iovec, num_iovec, total - ctx->tag_len));
-      if (ctx->aead->openv_detached(ctx, iovec, num_iovec, nonce, nonce_len,
-                                    tag.data(), tag.size(), aadvec,
+
+      if (ctx->aead->openv_detached(ctx, detached_iovec, num_iovec, nonce,
+                                    nonce_len, tag.data(), tag.size(), aadvec,
                                     num_aadvec)) {
         return 1;
       }
@@ -672,24 +679,23 @@ int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
       if (!flatten_ivec(iovec, num_iovec, &in, &in_len)) {
         goto error;
       }
+
       uint8_t *aad;
       size_t aad_len;
       if (!flatten_ivec(aadvec, num_aadvec, &aad, &aad_len)) {
         OPENSSL_free(in);
         goto error;
       }
+
       uint8_t *out = reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len));
-      size_t out_len;
-      int ret = ctx->aead->open(ctx, out, &out_len, in_len, nonce, nonce_len,
-                                in, in_len, aad, aad_len);
+
+      int ret = ctx->aead->open(ctx, out, iovec_out_len, in_len, nonce,
+                                nonce_len, in, in_len, aad, aad_len);
       OPENSSL_free(aad);
       OPENSSL_free(in);
       if (ret) {
-        separate_into_iovec(iovec, num_iovec, out);
+        separate_into_iovec(iovec, num_iovec, out, *iovec_out_len);
         OPENSSL_free(out);
-        if (!bssl::IVEC_Shrink(iovec, num_iovec, out_len)) {
-          goto error;
-        }
         return 1;
       }
       OPENSSL_free(out);
@@ -709,27 +715,29 @@ int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
         OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
         goto error;
       }
-      size_t plaintext_len = in_len - ctx->tag_len;
+      *iovec_out_len = in_len - ctx->tag_len;
+
       uint8_t *aad;
       size_t aad_len;
       if (!flatten_ivec(aadvec, num_aadvec, &aad, &aad_len)) {
         OPENSSL_free(in);
         goto error;
       }
+
       uint8_t *out = reinterpret_cast<uint8_t *>(OPENSSL_malloc(in_len));
       if (out == nullptr) {
         OPENSSL_free(aad);
         OPENSSL_free(in);
         goto error;
       }
+
       int ret = ctx->aead->open_gather(ctx, out, nonce, nonce_len, in,
-                                       plaintext_len, in + plaintext_len,
+                                       *iovec_out_len, in + *iovec_out_len,
                                        ctx->tag_len, aad, aad_len);
       OPENSSL_free(aad);
       OPENSSL_free(in);
       if (ret) {
-        BSSL_CHECK(bssl::IVEC_Shrink(iovec, num_iovec, plaintext_len));
-        separate_into_iovec(iovec, num_iovec, out);
+        separate_into_iovec(iovec, num_iovec, out, *iovec_out_len);
         OPENSSL_free(out);
         return 1;
       }
@@ -743,8 +751,8 @@ int EVP_AEAD_CTX_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
     goto error;
   }
 
-  if (ctx->aead->openv(ctx, iovec, num_iovec, nonce, nonce_len, aadvec,
-                       num_aadvec)) {
+  if (ctx->aead->openv(ctx, iovec, num_iovec, iovec_out_len, nonce, nonce_len,
+                       aadvec, num_aadvec)) {
     return 1;
   }
 
@@ -753,6 +761,7 @@ error:
   // that doesn't check the return value doesn't try and process bad
   // data.
   clear_iovec(iovec, num_iovec);
+  *iovec_out_len = 0;
   return 0;
 }
 
@@ -789,10 +798,12 @@ int EVP_AEAD_CTX_openv_detached(const EVP_AEAD_CTX *ctx,
       attached_iovec[num_iovec].in = in_tag;
       attached_iovec[num_iovec].out = overflow_buf;
       attached_iovec[num_iovec].len = in_tag_len;
-      if (ctx->aead->openv(ctx, attached_iovec, num_attached_iovec, nonce,
-                           nonce_len, aadvec, num_aadvec)) {
-        if (attached_iovec[num_iovec].len != 0 ||
-            OPENSSL_memcmp(attached_iovec, iovec, sizeof(*iovec) * num_iovec)) {
+      size_t want_plaintext_len = bssl::IVEC_Length(iovec, num_iovec);
+      size_t got_plaintext_len;
+      if (ctx->aead->openv(ctx, attached_iovec, num_attached_iovec,
+                           &got_plaintext_len, nonce, nonce_len, aadvec,
+                           num_aadvec)) {
+        if (got_plaintext_len != want_plaintext_len) {
           // Tag length was apparently not correct.
           OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
           goto error;
@@ -821,7 +832,7 @@ int EVP_AEAD_CTX_openv_detached(const EVP_AEAD_CTX *ctx,
       OPENSSL_free(aad);
       OPENSSL_free(in);
       if (ret) {
-        separate_into_iovec(iovec, num_iovec, out);
+        separate_into_iovec(iovec, num_iovec, out, in_len);
         OPENSSL_free(out);
         return 1;
       }
@@ -861,7 +872,7 @@ int EVP_AEAD_CTX_openv_detached(const EVP_AEAD_CTX *ctx,
           OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BAD_DECRYPT);
           goto error;
         }
-        separate_into_iovec(iovec, num_iovec, out);
+        separate_into_iovec(iovec, num_iovec, out, want_plaintext_len);
         OPENSSL_free(out);
         return 1;
       }
