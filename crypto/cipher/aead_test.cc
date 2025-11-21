@@ -694,13 +694,9 @@ TEST_P(PerAEADTest, TestVectorIOVEC) {
       ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
           ctx.get(), aead(), key.data(), key.size(), tag_len, evp_aead_open));
 
-      int ret = EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
-                                   nonce.size(), advec, 3);
-      size_t plaintext_len = bssl::IVEC_Length(iovec, 3);
-      // Restore lengths.
-      iovec[0].len = iovec0_in.size();
-      iovec[1].len = iovec1_in.size();
-      iovec[2].len = iovec2_in.size();
+      size_t plaintext_len;
+      int ret = EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, &plaintext_len,
+                                   nonce.data(), nonce.size(), advec, 3);
 
       // Skip decryption for AEADs that don't implement openv().
       if (!ret && ERR_equals(ERR_peek_error(), ERR_LIB_CIPHER,
@@ -738,14 +734,10 @@ TEST_P(PerAEADTest, TestVectorIOVEC) {
       iovec[3].in = garbage;
       iovec[3].out = garbage;
       iovec[3].len = 1;
-      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 4, nonce.data(),
-                                      nonce.size(), advec, 3))
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 4, &plaintext_len,
+                                      nonce.data(), nonce.size(), advec, 3))
           << "Decrypted bad data with trailing garbage.";
       ERR_clear_error();
-      // Restore lengths.
-      iovec[0].len = iovec0_in.size();
-      iovec[1].len = iovec1_in.size();
-      iovec[2].len = iovec2_in.size();
 
       // The "stateful" AEADs for implementing pre-AEAD cipher suites need to be
       // reset after each operation.
@@ -759,18 +751,14 @@ TEST_P(PerAEADTest, TestVectorIOVEC) {
                             : iovec0_in)
           .back() ^= 0x80;
       ASSERT_EQ(out2.size(), out.size());
-      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
-                                      nonce.size(), advec, 3))
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, &plaintext_len,
+                                      nonce.data(), nonce.size(), advec, 3))
           << "Decrypted bad data with corrupted byte.";
       ERR_clear_error();
       (!iovec2_in.empty()   ? iovec2_in
        : !iovec1_in.empty() ? iovec1_in
                             : iovec0_in)
           .back() ^= 0x80;
-      // Restore lengths.
-      iovec[0].len = iovec0_in.size();
-      iovec[1].len = iovec1_in.size();
-      iovec[2].len = iovec2_in.size();
 
       ctx.Reset();
       ASSERT_TRUE(EVP_AEAD_CTX_init_with_direction(
@@ -778,8 +766,8 @@ TEST_P(PerAEADTest, TestVectorIOVEC) {
 
       // Check edge case for tag length.
       bssl::IVEC_Shrink(iovec, 3, in.size());
-      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, nonce.data(),
-                                      nonce.size(), advec, 3))
+      EXPECT_FALSE(EVP_AEAD_CTX_openv(ctx.get(), iovec, 3, &plaintext_len,
+                                      nonce.data(), nonce.size(), advec, 3))
           << "Decrypted bad data with corrupted byte.";
       ERR_clear_error();
     }
