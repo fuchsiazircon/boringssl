@@ -35,6 +35,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe51c2be_188d6fe8",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "841b7ba1_abad5712",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac885ea2_c801d0f4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "It has admittedly made this CMake file a bit big, but we\u0027ve ended up flatting the CMakeLists file up to the top. It avoids needing to `list(TRANSFORM)` the source lists, and means all the binaries end up as `build/bench` instead of `build/bench/bench`.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3963da56_56b0f467",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ac885ea2_c801d0f4",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -69,6 +105,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53eb31fc_f2544753",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e3c33f4_6a82cb39",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6015950a_28727b31",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Nit: copyright header (although see other comment about flattening into one file)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31cec0b_1d0650d8",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6015950a_28727b31",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -103,6 +175,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aa90fd_3c67e468",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "856daf89_df1fa4a2",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a3f94d_0ac17a95",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Rather than have separate source lists for all these things, we usually just wrap the whole file in ifdefs, if it\u0027s benchmarking something that\u0027s only for FIPS builds. (Or Windows or POSIX or whatever.)\n\nThis is because every downstream consumer of BoringSSL at Google has its own build system, so build logic has to get written multiple times. The more our build is \"link all the files together and don\u0027t think about it\", the easier things are for us.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da355cbd_366b456c",
+        "filename": "bench/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74a3f94d_0ac17a95",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -143,6 +251,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940a60b8_4d5fc173",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96d98fc6_60ae0ad0",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87419d90_d7d8e997",
@@ -156,6 +288,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Is `name` even used anymore? Seems we could get rid of it (and thus ChunkLenSuffix) at this point.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b146a97_dc628498",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Right. I never figured out how to change the benchmark name after receiving the `state`. I guess I should give up on that idea.",
+      "parentUuid": "87419d90_d7d8e997",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -177,6 +327,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a6ee7c_9f793b77",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cfafbac_0ed2779f",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2a89b7_3bb62945",
@@ -194,6 +362,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b630c5_37c84fe7",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Oh I thought the iteration would stop we we get back to the loop head.\n\nAcknowledged",
+      "parentUuid": "3b2a89b7_3bb62945",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1205e9a_ca22fa53",
@@ -207,6 +393,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "There seems to be a `SetBytesProcessed`. I think we want to keep that so we can continue to display outputs in how fast bytes are processed. (Didn\u0027t check what it outputs, but I assume it does something useful?)\n\nDitto for other benchmarks that do this.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19585050_8a0ef009",
+        "filename": "bench/aead.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b1205e9a_ca22fa53",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -245,6 +449,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7be848_659ca1db",
+        "filename": "bench/base64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b375ac0_d159c662",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a683bf78_f34f2e7b",
@@ -258,6 +480,30 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Style nit: should be named like a variable. (Though I do wonder if we want to hide this in a macro or something like `BENCHMARK` does? Dunno.",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95eae70c_11819e2f",
+        "filename": "bench/base64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Let\u0027s hide it behind a macro then?",
+      "parentUuid": "a683bf78_f34f2e7b",
       "range": {
         "startLine": 64,
         "startChar": 11,
@@ -285,6 +531,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "052467ce_d038c85d",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd0440e9_2b29b16e",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674a0115_a5d1329e",
@@ -298,6 +562,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Is this accessed outside of `main.cc`? Seems we can probably make those file-local.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24092b52_68a4cdba",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "674a0115_a5d1329e",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -319,6 +601,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5010868a_602ccf37",
+        "filename": "bench/bench.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f248428_8ba7d745",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bcb56a1_bb22151f",
@@ -332,6 +632,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Should we pull the setup stuff out of the loop? We\u0027re really just benchmarking the `X25519` function.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01a92b0_342b192e",
+        "filename": "bench/curve25519.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bcb56a1_bb22151f",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -353,6 +671,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f439713_2a13523a",
+        "filename": "bench/ecdh.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "93d25ecd_e0774f1c",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aafffb9c_8b51e36c",
@@ -366,6 +702,30 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Wait, are you actually expected to put an unquoted string here? Should we just call this `ecdh_p224` or `p224` or `P224` to avoid this? (Not sure what the prevailing style is? Code search gives a bunch of things.)",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c90d0b_ed1daa5d",
+        "filename": "bench/ecdh.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "It is one quirk about this `BENCHMARK_CAPTURE` macro, which takes this name argument and stringify into the benchmark name. I think this is a bad idea for us the macro users as I really want to just supply a string literal.\n\nI will switch to the underscores.",
+      "parentUuid": "aafffb9c_8b51e36c",
       "range": {
         "startLine": 79,
         "startChar": 34,
@@ -399,6 +759,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f65875_c4f8eaa1",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62117711_3c42cf6e",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2af43b_0962c455",
@@ -412,6 +796,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa7ff88_90fd97e1",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad2af43b_0962c455",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -433,6 +835,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cb941c_a2062cec",
+        "filename": "bench/ecdsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58736eb5_c45195ef",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65d1d4d_d3de3adf",
@@ -446,6 +866,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Ditto re inlining the expression in.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5312ab_7b33ae7c",
+        "filename": "bench/hash.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e65d1d4d_d3de3adf",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -467,6 +905,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74b9d8d_e0ae4792",
+        "filename": "bench/hash_to_curve.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f6b1b13_a5d62a09",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad7398cb_255b7511",
@@ -484,6 +940,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6afa62_a6eb3538",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged\n\nI will tuck it into an anonymous namespace, since there are at least two of those items now.",
+      "parentUuid": "ad7398cb_255b7511",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab01bbc_2676aea4",
@@ -497,6 +971,30 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Style nit: lowercase with underscores. \n\nBut TBH we can just write `GetBenchmarkRegistry().push_back(handle);`.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de24cc9_6f959201",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ab01bbc_2676aea4",
       "range": {
         "startLine": 42,
         "startChar": 8,
@@ -530,6 +1028,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09dec7a9_39d1fa7b",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6dd0a249_fad52cfa",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5440bc22_2091cd6e",
@@ -543,6 +1065,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Style nits:\n\nLet\u0027s move this down to line 95, where it\u0027s first used.\n\nAlso lowercase with underscores. I\u0027d probably just call this `registry`.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb57fe6_91da3048",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5440bc22_2091cd6e",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -566,6 +1106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0b1ee71_e324d484",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "I had a fun chat with Rudolf who managed to break a bunch of programs by `execv`ing programs with empty `argv` vector.\n\nI also honestly just took it off the `benchmark.h` header. [See here](https://github.com/google/benchmark/blob/c3f86578bb2081b52cee9d51615912ca4aa52fe4/include/benchmark/benchmark.h#L1724). Looking at the blame, it looks like there are OS that can call `main` with empty `argv` for some reason.",
+      "parentUuid": "19910626_d97cbdc0",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc120341_c9820a77",
         "filename": "bench/main.cc",
         "patchSetId": 13
@@ -577,6 +1135,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Nit: Either\u0027s fine, but it is a little odd to mix both `printf` and `iostream` in one file. (I think we usually use `printf`, but no particular preference.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029d62c9_630bec19",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc120341_c9820a77",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -598,6 +1174,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87c7edc_0d95ffbf",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "830f57a1_2ed66b93",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c544c6a0_328b0644",
@@ -611,6 +1205,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Optional: This works, but since this is a `const char*`, we may as well use `atoi` and avoid having to allocate in a `std::string`. (Not sure why there isn\u0027t a good `string_view` version. There\u0027s `std::from_chars` I guess? Meh.)",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95708d1a_6c2bdab5",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "I will give `from_chars` a try.",
+      "parentUuid": "c544c6a0_328b0644",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -632,6 +1244,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ad03e7_07299fe2",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Oh, why not? 😄",
+      "parentUuid": "931b4828_8bae768a",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7b40778_3223b0cf",
@@ -649,6 +1279,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37f7429_2b29ea7a",
+        "filename": "bench/rsa.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Oh `to_array` is C++20 only. I will stick with plain C array.",
+      "parentUuid": "c7b40778_3223b0cf",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a798b5_fc6d29a1",
@@ -662,6 +1310,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "Any reason this one is based on templates while the others are based on the parameter system?",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8567e55d_e94888ff",
+        "filename": "bench/siphash.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Oh it was in an intermediate state and I forgot to switch over to parameter.\n\nI am not proceeding with template based system because I am still interested in configuring the input size from the flags in the future. Template system generates benchmark names that are hard to read: they just appear as-is like `\u003c16\u003e` or `\u003c256\u003e` which is not very descriptive enough.",
+      "parentUuid": "52a798b5_fc6d29a1",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -700,6 +1366,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c8632d_44ddfeeb",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c61c3525_746d0cee",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f42559ce_c0aad05d",
@@ -723,6 +1407,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17af1d32_883e0c1b",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f42559ce_c0aad05d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee2429b9_d48499bc",
@@ -736,6 +1444,24 @@
       "writtenOn": "2025-11-20T18:08:32Z",
       "side": 1,
       "message": "`priv.reset(...)` instead of `priv \u003d UniquePtr\u003cT\u003e(...)`. A bit less typing.",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70180c59_68e2cd25",
+        "filename": "bench/trust_token.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:05:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee2429b9_d48499bc",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
