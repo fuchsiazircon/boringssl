@@ -22,6 +22,7 @@
 #include "../../internal.h"
 #include "../bcm_interface.h"
 #include "../delocate.h"
+#include "../keccak/internal.h"
 #include "internal.h"
 
 #if defined(NDEBUG)
@@ -177,6 +178,60 @@ DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha512_256) {
   out->final = sha512_256_final;
   out->block_size = 128;
   out->ctx_size = sizeof(SHA512_CTX);
+}
+
+
+static void sha3_256_init(EVP_MD_CTX *ctx) {
+  BORINGSSL_keccak_init(reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data),
+                        boringssl_sha3_256);
+}
+
+static void sha3_256_update(EVP_MD_CTX *ctx, const void *data, size_t count) {
+  BORINGSSL_keccak_absorb(reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data),
+                          reinterpret_cast<const uint8_t *>(data), count);
+}
+
+static void sha3_256_final(EVP_MD_CTX *ctx, uint8_t *md) {
+  BORINGSSL_keccak_squeeze(
+      reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data), md, 32);
+}
+
+DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha3_256) {
+  out->type = NID_sha3_256;
+  out->md_size = 32;
+  out->flags = 0;
+  out->init = sha3_256_init;
+  out->update = sha3_256_update;
+  out->final = sha3_256_final;
+  out->block_size = 128;
+  out->ctx_size = sizeof(BORINGSSL_keccak_st);
+}
+
+
+static void sha3_512_init(EVP_MD_CTX *ctx) {
+  BORINGSSL_keccak_init(reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data),
+                        boringssl_sha3_512);
+}
+
+static void sha3_512_update(EVP_MD_CTX *ctx, const void *data, size_t count) {
+  BORINGSSL_keccak_absorb(reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data),
+                          reinterpret_cast<const uint8_t *>(data), count);
+}
+
+static void sha3_512_final(EVP_MD_CTX *ctx, uint8_t *md) {
+  BORINGSSL_keccak_squeeze(
+      reinterpret_cast<BORINGSSL_keccak_st *>(ctx->md_data), md, 64);
+}
+
+DEFINE_METHOD_FUNCTION(EVP_MD, EVP_sha3_512) {
+  out->type = NID_sha3_512;
+  out->md_size = 64;
+  out->flags = 0;
+  out->init = sha3_512_init;
+  out->update = sha3_512_update;
+  out->final = sha3_512_final;
+  out->block_size = 128;
+  out->ctx_size = sizeof(BORINGSSL_keccak_st);
 }
 
 #undef CHECK

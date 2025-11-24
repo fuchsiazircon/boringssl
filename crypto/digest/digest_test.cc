@@ -57,6 +57,8 @@ static const MD sha256 = {"SHA256", &EVP_sha256, &SHA256};
 static const MD sha384 = {"SHA384", &EVP_sha384, &SHA384};
 static const MD sha512 = {"SHA512", &EVP_sha512, &SHA512};
 static const MD sha512_256 = {"SHA512-256", &EVP_sha512_256, &SHA512_256};
+static const MD sha3_256 = {"SHA3-256", &EVP_sha3_256, nullptr};
+static const MD sha3_512 = {"SHA3-512", &EVP_sha3_512, nullptr};
 static const MD md5_sha1 = {"MD5-SHA1", &EVP_md5_sha1, nullptr};
 static const MD blake2b256 = {"BLAKE2b-256", &EVP_blake2b256, nullptr};
 
@@ -136,6 +138,15 @@ static const DigestTestVector kTestVectors[] = {
      1,
      "8e959b75dae313da8cf4f72814fc143f8f7779c6eb9f7fa17299aeadb6889018"
      "501d289e4900f7e4331b99dec4b5433ac7d329eeb6dd26545e96e55b874be909"},
+
+    // SHA3-256 tests, from NIST.
+    {sha3_256, "\xb0\x53\xfa", 1,
+    "9d0ff086cd0ec06a682c51c094dc73abdc492004292344bd41b82a60498ccfdb"},
+    {sha3_256,
+     "\xc1\x78\xce\x0f\x72\x0a\x6d\x73\xc6\xcf\x1c\xaa\x90\x5e\xe7\x24"
+     "\xd5\xba\x94\x1c\x2e\x26\x28\x13\x6e\x3a\xad\x7d\x85\x37\x33\xba",
+     1,
+     "64537b87892835ff0963ef9ad5145ab4cfce5d303a0cb0415b3b03f9d16e7d6b"},
 
     // SHA-512-256 tests, from
     // https://csrc.nist.gov/csrc/media/projects/cryptographic-standards-and-guidelines/documents/examples/sha512_256.pdf

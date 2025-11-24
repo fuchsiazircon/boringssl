@@ -906,6 +906,8 @@ nist_hashalgs 2		: SHA384		: sha384
 nist_hashalgs 3		: SHA512		: sha512
 nist_hashalgs 4		: SHA224		: sha224
 nist_hashalgs 6		: SHA512-256		: sha512-256
+nist_hashalgs 8		: SHA3-256		: sha3-256
+nist_hashalgs 10		: SHA3-512		: sha3-512
 
 !Alias sigAlgs nistAlgorithms 3
 sigAlgs 1		: dsa_with_SHA224
