@@ -16,6 +16,24 @@
       "message": "Which linter option should I enable to check that I am using items from STL but the header is actually imported transitively?",
       "revId": "013c7ff67fafed2e1fff17dc127863dc6e808512",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144d885a_75202ff4",
+        "filename": "ssl/s3_both.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-24T10:27:58Z",
+      "side": 1,
+      "message": "I don\u0027t know; I know it\u0027s detected by g4 presubmit when doing BoringSSL releases.",
+      "parentUuid": "a1c3ab70_92a661a6",
+      "revId": "013c7ff67fafed2e1fff17dc127863dc6e808512",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     }
   ]
 }
