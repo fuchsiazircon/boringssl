@@ -335,12 +335,11 @@ int EVP_tls_cbc_record_digest_supported(const EVP_MD *md) {
   }
 }
 
-static int tls_cbc_digest_record_sha1(uint8_t *md_out, size_t *md_out_size,
-                                      const uint8_t header[13],
-                                      const uint8_t *data, size_t data_size,
-                                      size_t data_plus_mac_plus_padding_size,
-                                      const uint8_t *mac_secret,
-                                      unsigned mac_secret_length) {
+static int tls_cbc_digest_record_sha1(
+    uint8_t *md_out, size_t *md_out_size, const uint8_t len_header[2],
+    const CRYPTO_IVEC aadvec[], size_t num_aadvec, const CRYPTO_IOVEC iovec[],
+    size_t num_iovec, size_t data_size, size_t data_plus_mac_plus_padding_size,
+    const uint8_t *mac_secret, unsigned mac_secret_length) {
   if (mac_secret_length > SHA_CBLOCK) {
     // HMAC pads small keys with zeros and hashes large keys down. This function
     // should never reach the large key case.
@@ -359,7 +358,10 @@ static int tls_cbc_digest_record_sha1(uint8_t *md_out, size_t *md_out_size,
   SHA_CTX ctx;
   SHA1_Init(&ctx);
   SHA1_Update(&ctx, hmac_pad, SHA_CBLOCK);
-  SHA1_Update(&ctx, header, 13);
+  SHA1_Update(&ctx, len_header, 2);
+  for (size_t i = 0; i < num_aadvec; ++i) {
+    SHA1_Update(&ctx, aadvec[i].in, aadvec[i].len);
+  }
 
   // There are at most 256 bytes of padding, so we can compute the public
   // minimum length for |data_size|.
@@ -370,13 +372,22 @@ static int tls_cbc_digest_record_sha1(uint8_t *md_out, size_t *md_out_size,
 
   // Hash the public minimum length directly. This reduces the number of blocks
   // that must be computed in constant-time.
-  SHA1_Update(&ctx, data, min_data_size);
+  size_t remaining = min_data_size;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t to_hash = std::min(remaining, iovec[i].len);
+    SHA1_Update(&ctx, iovec[i].out, to_hash);
+  }
 
   // Hash the remaining data without leaking |data_size|.
+  uint8_t trailer_buf[SHA_DIGEST_LENGTH + 256];
+  bssl::Span<const uint8_t> trailer = bssl::IOVEC_CopyOutToOrGet(
+      iovec, num_iovec, min_data_size,
+      bssl::Span(trailer_buf)
+          .first(data_plus_mac_plus_padding_size - min_data_size));
   uint8_t mac_out[SHA_DIGEST_LENGTH];
-  if (!EVP_sha1_final_with_secret_suffix(
-          &ctx, mac_out, data + min_data_size, data_size - min_data_size,
-          data_plus_mac_plus_padding_size - min_data_size)) {
+  if (!EVP_sha1_final_with_secret_suffix(&ctx, mac_out, trailer.data(),
+                                         data_size - min_data_size,
+                                         trailer.size())) {
     return 0;
   }
 
@@ -393,12 +404,11 @@ static int tls_cbc_digest_record_sha1(uint8_t *md_out, size_t *md_out_size,
   return 1;
 }
 
-static int tls_cbc_digest_record_sha256(uint8_t *md_out, size_t *md_out_size,
-                                        const uint8_t header[13],
-                                        const uint8_t *data, size_t data_size,
-                                        size_t data_plus_mac_plus_padding_size,
-                                        const uint8_t *mac_secret,
-                                        unsigned mac_secret_length) {
+static int tls_cbc_digest_record_sha256(
+    uint8_t *md_out, size_t *md_out_size, const uint8_t len_header[2],
+    const CRYPTO_IVEC aadvec[], size_t num_aadvec, const CRYPTO_IOVEC iovec[],
+    size_t num_iovec, size_t data_size, size_t data_plus_mac_plus_padding_size,
+    const uint8_t *mac_secret, unsigned mac_secret_length) {
   if (mac_secret_length > SHA256_CBLOCK) {
     // HMAC pads small keys with zeros and hashes large keys down. This function
     // should never reach the large key case.
@@ -417,7 +427,10 @@ static int tls_cbc_digest_record_sha256(uint8_t *md_out, size_t *md_out_size,
   SHA256_CTX ctx;
   SHA256_Init(&ctx);
   SHA256_Update(&ctx, hmac_pad, SHA256_CBLOCK);
-  SHA256_Update(&ctx, header, 13);
+  SHA256_Update(&ctx, len_header, 2);
+  for (size_t i = 0; i < num_aadvec; ++i) {
+    SHA256_Update(&ctx, aadvec[i].in, aadvec[i].len);
+  }
 
   // There are at most 256 bytes of padding, so we can compute the public
   // minimum length for |data_size|.
@@ -429,13 +442,22 @@ static int tls_cbc_digest_record_sha256(uint8_t *md_out, size_t *md_out_size,
 
   // Hash the public minimum length directly. This reduces the number of blocks
   // that must be computed in constant-time.
-  SHA256_Update(&ctx, data, min_data_size);
+  size_t remaining = min_data_size;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t to_hash = std::min(remaining, iovec[i].len);
+    SHA256_Update(&ctx, iovec[i].out, to_hash);
+  }
 
   // Hash the remaining data without leaking |data_size|.
+  uint8_t trailer_buf[SHA256_DIGEST_LENGTH + 256];
+  bssl::Span<const uint8_t> trailer = bssl::IOVEC_CopyOutToOrGet(
+      iovec, num_iovec, min_data_size,
+      bssl::Span(trailer_buf)
+          .first(data_plus_mac_plus_padding_size - min_data_size));
   uint8_t mac_out[SHA256_DIGEST_LENGTH];
-  if (!EVP_sha256_final_with_secret_suffix(
-          &ctx, mac_out, data + min_data_size, data_size - min_data_size,
-          data_plus_mac_plus_padding_size - min_data_size)) {
+  if (!EVP_sha256_final_with_secret_suffix(&ctx, mac_out, trailer.data(),
+                                           data_size - min_data_size,
+                                           trailer.size())) {
     return 0;
   }
 
@@ -453,21 +475,25 @@ static int tls_cbc_digest_record_sha256(uint8_t *md_out, size_t *md_out_size,
 }
 
 int EVP_tls_cbc_digest_record(const EVP_MD *md, uint8_t *md_out,
-                              size_t *md_out_size, const uint8_t header[13],
-                              const uint8_t *data, size_t data_size,
+                              size_t *md_out_size, const uint8_t len_header[2],
+                              const CRYPTO_IVEC aadvec[], size_t num_aadvec,
+                              const CRYPTO_IOVEC iovec[], size_t num_iovec,
+                              size_t data_size,
                               size_t data_plus_mac_plus_padding_size,
                               const uint8_t *mac_secret,
                               unsigned mac_secret_length) {
   switch (EVP_MD_type(md)) {
     case NID_sha1:
-      return tls_cbc_digest_record_sha1(
-          md_out, md_out_size, header, data, data_size,
-          data_plus_mac_plus_padding_size, mac_secret, mac_secret_length);
+      return tls_cbc_digest_record_sha1(  //
+          md_out, md_out_size, len_header, aadvec, num_aadvec, iovec, num_iovec,
+          data_size, data_plus_mac_plus_padding_size, mac_secret,
+          mac_secret_length);
 
     case NID_sha256:
-      return tls_cbc_digest_record_sha256(
-          md_out, md_out_size, header, data, data_size,
-          data_plus_mac_plus_padding_size, mac_secret, mac_secret_length);
+      return tls_cbc_digest_record_sha256(  //
+          md_out, md_out_size, len_header, aadvec, num_aadvec, iovec, num_iovec,
+          data_size, data_plus_mac_plus_padding_size, mac_secret,
+          mac_secret_length);
 
     default:
       // EVP_tls_cbc_record_digest_supported should have been called first to

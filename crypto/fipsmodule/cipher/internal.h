@@ -237,6 +237,38 @@ inline Span<const uint8_t> IVEC_CopyToOrGet(const IVEC ivec[], size_t num_ivec,
   abort();
 }
 
+inline Span<const uint8_t> IOVEC_CopyOutToOrGet(const CRYPTO_IOVEC iovec[],
+                                                size_t num_iovec, size_t start,
+                                                Span<uint8_t> out) {
+  size_t pos = 0;
+  for (size_t i = 0; i < num_iovec; ++i) {
+    size_t len = iovec[i].len;
+    size_t startpos_here = pos > start ? 0 : start - pos;
+    size_t startpos_out = pos > start ? pos - start : 0;
+    if (startpos_here >= len) {
+      // It's not in this chunk yet.
+      pos += len;
+      continue;
+    }
+    size_t can_copy_from_here = len - startpos_here;
+    size_t still_fits_in_out = out.size() - startpos_out;
+    if (still_fits_in_out <= can_copy_from_here) {
+      if (startpos_out == 0) {
+        // This is both the first and the last chunk! No need to copy then.
+        return Span(iovec[i].out + startpos_here, still_fits_in_out);
+      }
+      OPENSSL_memcpy(out.data() + startpos_out, iovec[i].out + startpos_here,
+                     still_fits_in_out);
+      return out;  // Thus still_fits_in_out will never be negative.
+    }
+    OPENSSL_memcpy(out.data() + startpos_out, iovec[i].out + startpos_here,
+                   can_copy_from_here);
+    pos += len;
+  }
+  // Can only get here if the requested area is out of range.
+  abort();
+}
+
 // Helpers for implementing AEAD using block ciphers. Runs |f| on each section
 // of whole blocks, potentially assembling data together before calling and
 // splitting back up afterwards. The last call to |f| can be partial.
