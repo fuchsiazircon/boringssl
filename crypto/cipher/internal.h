@@ -95,8 +95,10 @@ OPENSSL_EXPORT int EVP_sha256_final_with_secret_suffix(
 // a padding byte and MAC. (If the padding was invalid, it might contain the
 // padding too. )
 int EVP_tls_cbc_digest_record(const EVP_MD *md, uint8_t *md_out,
-                              size_t *md_out_size, const uint8_t header[13],
-                              const uint8_t *data, size_t data_size,
+                              size_t *md_out_size, const uint8_t len_header[2],
+                              const CRYPTO_IVEC aadvec[], size_t num_aadvec,
+                              const CRYPTO_IOVEC iovec[], size_t num_iovec,
+                              size_t data_size,
                               size_t data_plus_mac_plus_padding_size,
                               const uint8_t *mac_secret,
                               unsigned mac_secret_length);
