@@ -58,7 +58,7 @@ static size_t CRYPTO_ccm128_max_input(const struct ccm128_context *ctx) {
 static int ccm128_init_state(const struct ccm128_context *ctx,
                              struct ccm128_state *state, const AES_KEY *key,
                              const uint8_t *nonce, size_t nonce_len,
-                             const uint8_t *aad, size_t aad_len,
+                             const CRYPTO_IVEC aadvec[], size_t num_aadvec,
                              size_t plaintext_len) {
   const block128_f block = ctx->block;
   const unsigned M = ctx->M;
@@ -73,6 +73,7 @@ static int ccm128_init_state(const struct ccm128_context *ctx,
   // Assemble the first block for computing the MAC.
   OPENSSL_memset(state, 0, sizeof(*state));
   state->nonce[0] = (uint8_t)((L - 1) | ((M - 2) / 2) << 3);
+  size_t aad_len = bssl::IVEC_Length(aadvec, num_aadvec);
   if (aad_len != 0) {
     state->nonce[0] |= 0x40;  // Set AAD Flag
   }
@@ -114,16 +115,25 @@ static int ccm128_init_state(const struct ccm128_context *ctx,
       i = 10;
     }
 
-    do {
-      for (; i < 16 && aad_len != 0; i++) {
-        state->cmac[i] ^= *aad;
-        aad++;
-        aad_len--;
+    size_t j = 0;
+    size_t k = 0;
+    while (k >= aadvec[j].len && j < num_aadvec) {
+      ++j;
+      k = 0;
+    }
+    while (j < num_aadvec) {
+      for (; i < 16 && j < num_aadvec; i++) {
+        state->cmac[i] ^= aadvec[j].in[k];
+        ++k;
+        while (k >= aadvec[j].len && j < num_aadvec) {
+          ++j;
+          k = 0;
+        }
       }
       (*block)(state->cmac, state->cmac, key);
       blocks++;
       i = 0;
-    } while (aad_len != 0);
+    }
   }
 
   // Per RFC 3610, section 2.6, the total number of block cipher operations done
@@ -145,7 +155,7 @@ static int ccm128_init_state(const struct ccm128_context *ctx,
 
 static int ccm128_encrypt(const struct ccm128_context *ctx,
                           struct ccm128_state *state, const AES_KEY *key,
-                          uint8_t *out, const uint8_t *in, size_t len) {
+                          const CRYPTO_IOVEC iovec[], size_t num_iovec) {
   // The counter for encryption begins at one.
   for (unsigned i = 0; i < ctx->L; i++) {
     state->nonce[15 - i] = 0;
@@ -154,32 +164,64 @@ static int ccm128_encrypt(const struct ccm128_context *ctx,
 
   uint8_t partial_buf[16];
   unsigned num = 0;
-  CRYPTO_ctr128_encrypt_ctr32(in, out, len, key, state->nonce, partial_buf,
-                              &num, ctx->ctr);
+  for (size_t i = 0; i < num_iovec; ++i) {
+    CRYPTO_ctr128_encrypt_ctr32(iovec[i].in, iovec[i].out, iovec[i].len, key,
+                                state->nonce, partial_buf, &num, ctx->ctr);
+  }
   return 1;
 }
 
 static int ccm128_compute_mac(const struct ccm128_context *ctx,
                               struct ccm128_state *state, const AES_KEY *key,
                               uint8_t *out_tag, size_t tag_len,
-                              const uint8_t *in, size_t len) {
+                              const CRYPTO_IOVEC iovec[], size_t num_iovec,
+                              bool encrypt) {
   block128_f block = ctx->block;
   if (tag_len != ctx->M) {
     return 0;
   }
 
-  // Incorporate |in| into the MAC.
-  while (len >= 16) {
-    CRYPTO_xor16(state->cmac, state->cmac, in);
-    (*block)(state->cmac, state->cmac, key);
-    in += 16;
-    len -= 16;
-  }
-  if (len > 0) {
-    for (size_t i = 0; i < len; i++) {
-      state->cmac[i] ^= in[i];
-    }
-    (*block)(state->cmac, state->cmac, key);
+  // Incorporate the plaintext into the MAC.
+  if (encrypt) {
+    // Plaintext is in |in|.
+    bssl::IVEC_ForEachBlockRange<16>(
+        iovec, num_iovec,
+        [&](const uint8_t *in, size_t len) {
+          while (len >= 16) {
+            CRYPTO_xor16(state->cmac, state->cmac, in);
+            (*block)(state->cmac, state->cmac, key);
+            in += 16;
+            len -= 16;
+          }
+          return true;
+        },
+        [&](const uint8_t *in, size_t len) {
+          for (size_t i = 0; i < len; i++) {
+            state->cmac[i] ^= in[i];
+          }
+          (*block)(state->cmac, state->cmac, key);
+          return true;
+        });
+  } else {
+    // Plaintext is in |out|.
+    bssl::IVEC_ForEachBlockRange<16>(
+        bssl::IOVEC_ReadOut(iovec), num_iovec,
+        [&](const uint8_t *in, size_t len) {
+          while (len >= 16) {
+            CRYPTO_xor16(state->cmac, state->cmac, in);
+            (*block)(state->cmac, state->cmac, key);
+            in += 16;
+            len -= 16;
+          }
+          return true;
+        },
+        [&](const uint8_t *in, size_t len) {
+          for (size_t i = 0; i < len; i++) {
+            state->cmac[i] ^= in[i];
+          }
+          (*block)(state->cmac, state->cmac, key);
+          return true;
+        });
   }
 
   // Encrypt the MAC with counter zero.
@@ -195,29 +237,31 @@ static int ccm128_compute_mac(const struct ccm128_context *ctx,
 }
 
 static int CRYPTO_ccm128_encrypt(const struct ccm128_context *ctx,
-                                 const AES_KEY *key, uint8_t *out,
-                                 uint8_t *out_tag, size_t tag_len,
-                                 const uint8_t *nonce, size_t nonce_len,
-                                 const uint8_t *in, size_t len,
-                                 const uint8_t *aad, size_t aad_len) {
+                                 const AES_KEY *key, const CRYPTO_IOVEC iovec[],
+                                 size_t num_iovec, uint8_t *out_tag,
+                                 size_t tag_len, const uint8_t *nonce,
+                                 size_t nonce_len, const CRYPTO_IVEC aadvec[],
+                                 size_t num_aadvec) {
   struct ccm128_state state;
-  return ccm128_init_state(ctx, &state, key, nonce, nonce_len, aad, aad_len,
-                           len) &&
-         ccm128_compute_mac(ctx, &state, key, out_tag, tag_len, in, len) &&
-         ccm128_encrypt(ctx, &state, key, out, in, len);
+  return ccm128_init_state(ctx, &state, key, nonce, nonce_len, aadvec,
+                           num_aadvec, bssl::IVEC_Length(iovec, num_iovec)) &&
+         ccm128_compute_mac(ctx, &state, key, out_tag, tag_len, iovec,
+                            num_iovec, /*encrypt=*/true) &&
+         ccm128_encrypt(ctx, &state, key, iovec, num_iovec);
 }
 
 static int CRYPTO_ccm128_decrypt(const struct ccm128_context *ctx,
-                                 const AES_KEY *key, uint8_t *out,
-                                 uint8_t *out_tag, size_t tag_len,
-                                 const uint8_t *nonce, size_t nonce_len,
-                                 const uint8_t *in, size_t len,
-                                 const uint8_t *aad, size_t aad_len) {
+                                 const AES_KEY *key, const CRYPTO_IOVEC iovec[],
+                                 size_t num_iovec, uint8_t *out_tag,
+                                 size_t tag_len, const uint8_t *nonce,
+                                 size_t nonce_len, const CRYPTO_IVEC aadvec[],
+                                 size_t num_aadvec) {
   struct ccm128_state state;
-  return ccm128_init_state(ctx, &state, key, nonce, nonce_len, aad, aad_len,
-                           len) &&
-         ccm128_encrypt(ctx, &state, key, out, in, len) &&
-         ccm128_compute_mac(ctx, &state, key, out_tag, tag_len, out, len);
+  return ccm128_init_state(ctx, &state, key, nonce, nonce_len, aadvec,
+                           num_aadvec, bssl::IVEC_Length(iovec, num_iovec)) &&
+         ccm128_encrypt(ctx, &state, key, iovec, num_iovec) &&
+         ccm128_compute_mac(ctx, &state, key, out_tag, tag_len, iovec,
+                            num_iovec, /*encrypt=*/false);
 }
 
 #define EVP_AEAD_AES_CCM_MAX_TAG_LEN 16
@@ -276,15 +320,17 @@ static int aead_aes_ccm_init(EVP_AEAD_CTX *ctx, const uint8_t *key,
 
 static void aead_aes_ccm_cleanup(EVP_AEAD_CTX *ctx) {}
 
-static int aead_aes_ccm_seal_scatter(
-    const EVP_AEAD_CTX *ctx, uint8_t *out, uint8_t *out_tag,
-    size_t *out_tag_len, size_t max_out_tag_len, const uint8_t *nonce,
-    size_t nonce_len, const uint8_t *in, size_t in_len, const uint8_t *extra_in,
-    size_t extra_in_len, const uint8_t *ad, size_t ad_len) {
+static int aead_aes_ccm_sealv(const EVP_AEAD_CTX *ctx,
+                              const CRYPTO_IOVEC iovec[], size_t num_iovec,
+                              uint8_t *out_tag, size_t *out_tag_len,
+                              size_t max_out_tag_len, const uint8_t *nonce,
+                              size_t nonce_len, const CRYPTO_IVEC aadvec[],
+                              size_t num_aadvec) {
   const struct aead_aes_ccm_ctx *ccm_ctx =
       (struct aead_aes_ccm_ctx *)&ctx->state;
 
-  if (in_len > CRYPTO_ccm128_max_input(&ccm_ctx->ccm)) {
+  if (bssl::IVEC_Length(iovec, num_iovec) >
+      CRYPTO_ccm128_max_input(&ccm_ctx->ccm)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
@@ -299,9 +345,9 @@ static int aead_aes_ccm_seal_scatter(
     return 0;
   }
 
-  if (!CRYPTO_ccm128_encrypt(&ccm_ctx->ccm, &ccm_ctx->ks.ks, out, out_tag,
-                             ctx->tag_len, nonce, nonce_len, in, in_len, ad,
-                             ad_len)) {
+  if (!CRYPTO_ccm128_encrypt(&ccm_ctx->ccm, &ccm_ctx->ks.ks, iovec, num_iovec,
+                             out_tag, ctx->tag_len, nonce, nonce_len, aadvec,
+                             num_aadvec)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
@@ -311,15 +357,15 @@ static int aead_aes_ccm_seal_scatter(
   return 1;
 }
 
-static int aead_aes_ccm_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
-                                    const uint8_t *nonce, size_t nonce_len,
-                                    const uint8_t *in, size_t in_len,
-                                    const uint8_t *in_tag, size_t in_tag_len,
-                                    const uint8_t *ad, size_t ad_len) {
+static int aead_aes_ccm_openv_detached(
+    const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[], size_t num_iovec,
+    const uint8_t *nonce, size_t nonce_len, const uint8_t *in_tag,
+    size_t in_tag_len, const CRYPTO_IVEC aadvec[], size_t num_aadvec) {
   const struct aead_aes_ccm_ctx *ccm_ctx =
       (struct aead_aes_ccm_ctx *)&ctx->state;
 
-  if (in_len > CRYPTO_ccm128_max_input(&ccm_ctx->ccm)) {
+  if (bssl::IVEC_Length(iovec, num_iovec) >
+      CRYPTO_ccm128_max_input(&ccm_ctx->ccm)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
@@ -336,9 +382,9 @@ static int aead_aes_ccm_open_gather(const EVP_AEAD_CTX *ctx, uint8_t *out,
 
   uint8_t tag[EVP_AEAD_AES_CCM_MAX_TAG_LEN];
   assert(ctx->tag_len <= EVP_AEAD_AES_CCM_MAX_TAG_LEN);
-  if (!CRYPTO_ccm128_decrypt(&ccm_ctx->ccm, &ccm_ctx->ks.ks, out, tag,
-                             ctx->tag_len, nonce, nonce_len, in, in_len, ad,
-                             ad_len)) {
+  if (!CRYPTO_ccm128_decrypt(&ccm_ctx->ccm, &ccm_ctx->ks.ks, iovec, num_iovec,
+                             tag, ctx->tag_len, nonce, nonce_len, aadvec,
+                             num_aadvec)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_TOO_LARGE);
     return 0;
   }
@@ -367,8 +413,8 @@ DEFINE_METHOD_FUNCTION(EVP_AEAD, EVP_aead_aes_128_ccm_bluetooth) {
 
   out->init = aead_aes_ccm_bluetooth_init;
   out->cleanup = aead_aes_ccm_cleanup;
-  out->seal_scatter = aead_aes_ccm_seal_scatter;
-  out->open_gather = aead_aes_ccm_open_gather;
+  out->sealv = aead_aes_ccm_sealv;
+  out->openv_detached = aead_aes_ccm_openv_detached;
 }
 
 static int aead_aes_ccm_bluetooth_8_init(EVP_AEAD_CTX *ctx, const uint8_t *key,
@@ -386,8 +432,8 @@ DEFINE_METHOD_FUNCTION(EVP_AEAD, EVP_aead_aes_128_ccm_bluetooth_8) {
 
   out->init = aead_aes_ccm_bluetooth_8_init;
   out->cleanup = aead_aes_ccm_cleanup;
-  out->seal_scatter = aead_aes_ccm_seal_scatter;
-  out->open_gather = aead_aes_ccm_open_gather;
+  out->sealv = aead_aes_ccm_sealv;
+  out->openv_detached = aead_aes_ccm_openv_detached;
 }
 
 static int aead_aes_ccm_matter_init(EVP_AEAD_CTX *ctx, const uint8_t *key,
@@ -405,6 +451,6 @@ DEFINE_METHOD_FUNCTION(EVP_AEAD, EVP_aead_aes_128_ccm_matter) {
 
   out->init = aead_aes_ccm_matter_init;
   out->cleanup = aead_aes_ccm_cleanup;
-  out->seal_scatter = aead_aes_ccm_seal_scatter;
-  out->open_gather = aead_aes_ccm_open_gather;
+  out->sealv = aead_aes_ccm_sealv;
+  out->openv_detached = aead_aes_ccm_openv_detached;
 }
