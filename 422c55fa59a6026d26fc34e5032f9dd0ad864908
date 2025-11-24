@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3db82b_bbc09de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-24T15:30:01Z",
+      "side": 1,
+      "message": "(p.s. we would be pretty grumpy about this and it would need a strong reason to expose it.)",
+      "revId": "422c55fa59a6026d26fc34e5032f9dd0ad864908",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
