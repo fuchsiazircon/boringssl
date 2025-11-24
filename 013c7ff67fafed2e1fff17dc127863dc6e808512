@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c3ab70_92a661a6",
+        "filename": "ssl/s3_both.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-24T10:21:07Z",
+      "side": 1,
+      "message": "Which linter option should I enable to check that I am using items from STL but the header is actually imported transitively?",
+      "revId": "013c7ff67fafed2e1fff17dc127863dc6e808512",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
