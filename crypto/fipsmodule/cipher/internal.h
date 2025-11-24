@@ -362,6 +362,30 @@ inline int IOVEC_ForEachBlockRange(const CRYPTO_IOVEC iovec[], size_t num_iovec,
   return 1;
 }
 
+template <
+    bool ZeroPad = false, bool ReadIn = true, bool ReadOut = false,
+    bool WriteOut = true,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */ FWhole,
+    typename /* int(const uint8_t *in, uint8_t *out, size_t len) */
+    FPartialFinal>
+inline int IOVEC_ForEachBlockRange_Dynamic(size_t block_size,
+                                           const CRYPTO_IOVEC iovec[],
+                                           size_t num_iovec, FWhole f_whole,
+                                           FPartialFinal f_partial_final) {
+  switch (block_size) {
+    case 8:
+      return IOVEC_ForEachBlockRange<8>(iovec, num_iovec, f_whole,
+                                        f_partial_final);
+      break;
+    case 16:
+      return IOVEC_ForEachBlockRange<16>(iovec, num_iovec, f_whole,
+                                         f_partial_final);
+      break;
+    default:
+      return 0;
+  }
+}
+
 template <size_t BlockSize, bool ZeroPad = false,
           typename /* int(const uint8_t *in, size_t len) */ FWhole,
           typename /* int(const uint8_t *in, size_t len) */ FPartialFinal,

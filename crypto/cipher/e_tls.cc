@@ -117,14 +117,11 @@ static size_t aead_tls_tag_len(const EVP_AEAD_CTX *ctx, const size_t in_len,
   return hmac_len + pad_len;
 }
 
-static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
-                                 uint8_t *out_tag, size_t *out_tag_len,
-                                 const size_t max_out_tag_len,
-                                 const uint8_t *nonce, const size_t nonce_len,
-                                 const uint8_t *in, const size_t in_len,
-                                 const uint8_t *extra_in,
-                                 const size_t extra_in_len, const uint8_t *ad,
-                                 const size_t ad_len) {
+static int aead_tls_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
+                          size_t num_iovec, uint8_t *out_tag,
+                          size_t *out_tag_len, const size_t max_out_tag_len,
+                          const uint8_t *nonce, const size_t nonce_len,
+                          const CRYPTO_IVEC aadvec[], size_t num_aadvec) {
   AEAD_TLS_CTX *tls_ctx = (AEAD_TLS_CTX *)&ctx->state;
 
   if (!tls_ctx->cipher_ctx.encrypt) {
@@ -133,7 +130,8 @@ static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
     return 0;
   }
 
-  if (max_out_tag_len < aead_tls_tag_len(ctx, in_len, extra_in_len)) {
+  size_t in_len = bssl::IVEC_Length(iovec, num_iovec);
+  if (max_out_tag_len < aead_tls_tag_len(ctx, in_len, 0)) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_BUFFER_TOO_SMALL);
     return 0;
   }
@@ -143,6 +141,7 @@ static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
     return 0;
   }
 
+  size_t ad_len = bssl::IVEC_Length(aadvec, num_aadvec);
   if (ad_len != 13 - 2 /* length bytes */) {
     OPENSSL_PUT_ERROR(CIPHER, CIPHER_R_INVALID_AD_SIZE);
     return 0;
@@ -158,11 +157,23 @@ static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
   // in-place.
   uint8_t mac[EVP_MAX_MD_SIZE];
   unsigned mac_len;
-  if (!HMAC_Init_ex(tls_ctx->hmac_ctx, nullptr, 0, nullptr, nullptr) ||
-      !HMAC_Update(tls_ctx->hmac_ctx, ad, ad_len) ||
-      !HMAC_Update(tls_ctx->hmac_ctx, ad_extra, sizeof(ad_extra)) ||
-      !HMAC_Update(tls_ctx->hmac_ctx, in, in_len) ||
-      !HMAC_Final(tls_ctx->hmac_ctx, mac, &mac_len)) {
+  if (!HMAC_Init_ex(tls_ctx->hmac_ctx, nullptr, 0, nullptr, nullptr)) {
+    return 0;
+  }
+  for (size_t i = 0; i < num_aadvec; ++i) {
+    if (!HMAC_Update(tls_ctx->hmac_ctx, aadvec[i].in, aadvec[i].len)) {
+      return 0;
+    }
+  }
+  if (!HMAC_Update(tls_ctx->hmac_ctx, ad_extra, sizeof(ad_extra))) {
+    return 0;
+  }
+  for (size_t i = 0; i < num_iovec; ++i) {
+    if (!HMAC_Update(tls_ctx->hmac_ctx, iovec[i].in, iovec[i].len)) {
+      return 0;
+    }
+  }
+  if (!HMAC_Final(tls_ctx->hmac_ctx, mac, &mac_len)) {
     return 0;
   }
 
@@ -174,34 +185,55 @@ static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
     return 0;
   }
 
+  size_t block_size = EVP_CIPHER_CTX_block_size(&tls_ctx->cipher_ctx);
+
   // Encrypt the input.
-  size_t len;
-  if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, out, &len, in_len, in,
-                            in_len)) {
+  size_t len = 0;
+  size_t tag_len = 0;
+  if (!bssl::IOVEC_ForEachBlockRange_Dynamic(
+          block_size, iovec, num_iovec,
+          [&](const uint8_t *in, uint8_t *out, size_t chunk_len) {
+            // Complete block(s).
+            size_t out_len;
+            if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, out, &out_len,
+                                      chunk_len, in, chunk_len)) {
+              return false;
+            }
+            assert(out_len == chunk_len);
+            len += out_len;
+            return true;
+          },
+          [&](const uint8_t *in, uint8_t *out, size_t chunk_len) {
+            // Final partial block.
+            size_t out_len;
+            if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, out, &out_len,
+                                      chunk_len, in, chunk_len)) {
+              return false;
+            }
+            assert(out_len == 0);
+
+            // Feed the MAC into the cipher in two steps. First complete the
+            // final partial block from encrypting the input and split the
+            // result between |out| and |out_tag|. Then feed the rest.
+            const size_t early_mac_len = block_size - chunk_len;
+            if (early_mac_len != 0) {
+              assert(len + block_size - early_mac_len == in_len);
+              uint8_t buf[EVP_MAX_BLOCK_LENGTH];
+              size_t buf_len;
+              if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, buf, &buf_len,
+                                        sizeof(buf), mac, early_mac_len)) {
+                return false;
+              }
+              assert(buf_len == block_size);
+              OPENSSL_memcpy(out, buf, block_size - early_mac_len);
+              OPENSSL_memcpy(out_tag, buf + block_size - early_mac_len,
+                             early_mac_len);
+              tag_len = early_mac_len;
+            }
+            return true;
+          })) {
     return 0;
   }
-
-  unsigned block_size = EVP_CIPHER_CTX_block_size(&tls_ctx->cipher_ctx);
-
-  // Feed the MAC into the cipher in two steps. First complete the final partial
-  // block from encrypting the input and split the result between |out| and
-  // |out_tag|. Then feed the rest.
-
-  const size_t early_mac_len =
-      (block_size - (in_len % block_size)) % block_size;
-  if (early_mac_len != 0) {
-    assert(len + block_size - early_mac_len == in_len);
-    uint8_t buf[EVP_MAX_BLOCK_LENGTH];
-    size_t buf_len;
-    if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, buf, &buf_len, sizeof(buf),
-                              mac, early_mac_len)) {
-      return 0;
-    }
-    assert(buf_len == block_size);
-    OPENSSL_memcpy(out + len, buf, block_size - early_mac_len);
-    OPENSSL_memcpy(out_tag, buf + block_size - early_mac_len, early_mac_len);
-  }
-  size_t tag_len = early_mac_len;
 
   if (!EVP_EncryptUpdate_ex(&tls_ctx->cipher_ctx, out_tag + tag_len, &len,
                             max_out_tag_len - tag_len, mac + tag_len,
@@ -231,7 +263,7 @@ static int aead_tls_seal_scatter(const EVP_AEAD_CTX *ctx, uint8_t *out,
     return 0;
   }
   assert(len == 0);  // Padding is explicit.
-  assert(tag_len == aead_tls_tag_len(ctx, in_len, extra_in_len));
+  assert(tag_len == aead_tls_tag_len(ctx, in_len, 0));
 
   *out_tag_len = tag_len;
   return 1;
@@ -463,10 +495,10 @@ static const EVP_AEAD aead_aes_128_cbc_sha1_tls = {
     aead_aes_128_cbc_sha1_tls_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
+    nullptr,  // seal_scatter,
     nullptr,  // open_gather
     nullptr,  // openv
-    nullptr,  // sealv
+    aead_tls_sealv,
     nullptr,  // openv_detached
     nullptr,  // get_iv
     aead_tls_tag_len,
@@ -483,10 +515,10 @@ static const EVP_AEAD aead_aes_128_cbc_sha1_tls_implicit_iv = {
     aead_aes_128_cbc_sha1_tls_implicit_iv_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
-    nullptr,          // open_gather
-    nullptr,          // openv
-    nullptr,          // sealv
+    nullptr,  // seal_scatter,
+    nullptr,  // open_gather
+    nullptr,  // openv
+    aead_tls_sealv,
     nullptr,          // openv_detached
     aead_tls_get_iv,  // get_iv
     aead_tls_tag_len,
@@ -503,10 +535,10 @@ static const EVP_AEAD aead_aes_128_cbc_sha256_tls = {
     aead_aes_128_cbc_sha256_tls_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
+    nullptr,  // seal_scatter,
     nullptr,  // open_gather
     nullptr,  // openv
-    nullptr,  // sealv
+    aead_tls_sealv,
     nullptr,  // openv_detached
     nullptr,  // get_iv
     aead_tls_tag_len,
@@ -523,10 +555,10 @@ static const EVP_AEAD aead_aes_256_cbc_sha1_tls = {
     aead_aes_256_cbc_sha1_tls_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
+    nullptr,  // seal_scatter,
     nullptr,  // open_gather
     nullptr,  // openv
-    nullptr,  // sealv
+    aead_tls_sealv,
     nullptr,  // openv_detached
     nullptr,  // get_iv
     aead_tls_tag_len,
@@ -543,10 +575,10 @@ static const EVP_AEAD aead_aes_256_cbc_sha1_tls_implicit_iv = {
     aead_aes_256_cbc_sha1_tls_implicit_iv_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
-    nullptr,          // open_gather
-    nullptr,          // openv
-    nullptr,          // sealv
+    nullptr,  // seal_scatter,
+    nullptr,  // open_gather
+    nullptr,  // openv
+    aead_tls_sealv,
     nullptr,          // openv_detached
     aead_tls_get_iv,  // get_iv
     aead_tls_tag_len,
@@ -563,10 +595,10 @@ static const EVP_AEAD aead_des_ede3_cbc_sha1_tls = {
     aead_des_ede3_cbc_sha1_tls_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
+    nullptr,  // seal_scatter
     nullptr,  // open_gather
     nullptr,  // openv
-    nullptr,  // sealv
+    aead_tls_sealv,
     nullptr,  // openv_detached
     nullptr,  // get_iv
     aead_tls_tag_len,
@@ -583,10 +615,10 @@ static const EVP_AEAD aead_des_ede3_cbc_sha1_tls_implicit_iv = {
     aead_des_ede3_cbc_sha1_tls_implicit_iv_init,
     aead_tls_cleanup,
     aead_tls_open,
-    aead_tls_seal_scatter,
-    nullptr,          // open_gather
-    nullptr,          // openv
-    nullptr,          // sealv
+    nullptr,  // seal_scatter
+    nullptr,  // open_gather
+    nullptr,  // openv
+    aead_tls_sealv,
     nullptr,          // openv_detached
     aead_tls_get_iv,  // get_iv
     aead_tls_tag_len,
