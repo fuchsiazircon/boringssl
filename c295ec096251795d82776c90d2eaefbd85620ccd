@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014adc14_7ffc686d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-24T15:14:50Z",
+      "side": 1,
+      "message": "Can you mention in this commit message how one runs the benchmarks now?",
+      "revId": "c295ec096251795d82776c90d2eaefbd85620ccd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f7e6bc_fd8f0c2c",
+        "filename": "bench/ecdh.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-24T15:14:50Z",
+      "side": 1,
+      "message": "#include \u003cvector\u003e",
+      "revId": "c295ec096251795d82776c90d2eaefbd85620ccd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7893cd8_e78ae48a",
+        "filename": "bench/fips/selftest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-24T15:14:50Z",
+      "side": 1,
+      "message": "\"failed\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "c295ec096251795d82776c90d2eaefbd85620ccd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403bfc39_dd98760a",
+        "filename": "bench/siphash.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-24T15:14:50Z",
+      "side": 1,
+      "message": "#include \u003cvector\u003e",
+      "revId": "c295ec096251795d82776c90d2eaefbd85620ccd",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
