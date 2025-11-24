@@ -68,9 +68,9 @@ struct evp_aead_st {
                      size_t in_len, const uint8_t *in_tag, size_t in_tag_len,
                      const uint8_t *ad, size_t ad_len);
 
-  int (*openv)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
-               size_t num_iovec, size_t *iovec_out_len, const uint8_t *nonce,
-               size_t nonce_len, const CRYPTO_IVEC aadvec[], size_t num_aadvec);
+  int (*openv)(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[], size_t num_iovec,
+               const uint8_t *nonce, size_t nonce_len,
+               const CRYPTO_IVEC aadvec[], size_t num_aadvec);
 
   int (*sealv)(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
                size_t num_iovec, uint8_t *out_tag, size_t *out_tag_len,
