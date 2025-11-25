@@ -1142,6 +1142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adc8fcd2_3d9d4f24",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-25T14:14:05Z",
+      "side": 1,
+      "message": "On Linux, empty argv is impossible (the kernel always adds an empty first arg if none at all were provided).\n\nIn any case, it is probably not worth defending against. If at all, I\u0027d just bail out if argv \u003c 1. No need to fill a default.",
+      "parentUuid": "b0b1ee71_e324d484",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc120341_c9820a77",
         "filename": "bench/main.cc",
         "patchSetId": 13
