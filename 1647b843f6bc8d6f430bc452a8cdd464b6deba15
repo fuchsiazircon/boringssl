@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4056f381_233c0704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-25T14:41:15Z",
+      "side": 1,
+      "message": "Note: this will be obsolete if we can get the Benchmark change Xiangfei is working on in. Also, that change will be a sufficient replacement, as it also provides sufficient filtering capabilities.",
+      "revId": "1647b843f6bc8d6f430bc452a8cdd464b6deba15",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
