@@ -459,6 +459,150 @@ static void ecp_nistz256_point_mul_base(const EC_GROUP *group, EC_JACOBIAN *r,
   OPENSSL_memcpy(r->Z.words, p.Z, P256_LIMBS * sizeof(BN_ULONG));
 }
 
+static void ecp_nistz256_points_mul_batch_precomp(const EC_GROUP *group,
+                                                  P256_POINT table[16],
+                                                  const EC_JACOBIAN *p) {
+  assert(group->field.N.width == P256_LIMBS);
+  P256_POINT *row = table;
+  OPENSSL_memcpy(row[0].X, p->X.words, P256_LIMBS * sizeof(BN_ULONG));
+  OPENSSL_memcpy(row[0].Y, p->Y.words, P256_LIMBS * sizeof(BN_ULONG));
+  OPENSSL_memcpy(row[0].Z, p->Z.words, P256_LIMBS * sizeof(BN_ULONG));
+
+  ecp_nistz256_point_double(&row[1], &row[0]);
+  ecp_nistz256_point_add(&row[2], &row[1], &row[0]);
+  ecp_nistz256_point_double(&row[3], &row[1]);
+  ecp_nistz256_point_double(&row[5], &row[2]);
+  ecp_nistz256_point_double(&row[7], &row[3]);
+  ecp_nistz256_point_double(&row[11], &row[5]);
+  ecp_nistz256_point_add(&row[4], &row[3], &row[0]);
+  ecp_nistz256_point_add(&row[6], &row[5], &row[0]);
+  ecp_nistz256_point_add(&row[8], &row[7], &row[0]);
+  ecp_nistz256_point_add(&row[12], &row[11], &row[0]);
+  ecp_nistz256_point_double(&row[13], &row[6]);
+  ecp_nistz256_point_double(&row[9], &row[4]);
+  ecp_nistz256_point_add(&row[14], &row[13], &row[0]);
+  ecp_nistz256_point_add(&row[10], &row[9], &row[0]);
+  ecp_nistz256_point_double(&row[15], &row[7]);
+}
+
+static crypto_word_t ecp_nistz256_points_mul_batch_window(
+            const uint8_t scalar[33], size_t index, crypto_word_t mask) {
+  size_t off = (index - 1) / 8;
+  crypto_word_t wvalue =
+      (crypto_word_t)scalar[off] | (crypto_word_t)scalar[off + 1] << 8;
+  wvalue = (wvalue >> ((index - 1) % 8)) & mask;
+
+  return booth_recode_w5(wvalue);
+}
+
+static void ecp_nistz256_points_mul_batch(const EC_GROUP *group,
+                                          EC_JACOBIAN *r,
+                                          const EC_JACOBIAN *p0,
+                                          const EC_SCALAR *scalar0,
+                                          const EC_JACOBIAN *p1,
+                                          const EC_SCALAR *scalar1,
+                                          const EC_JACOBIAN *p2,
+                                          const EC_SCALAR *scalar2) {
+  assert(p0 != nullptr);
+  assert(scalar0 != nullptr);
+
+  static const size_t kWindowSize = 5;
+  static const crypto_word_t kMask = (1 << (kWindowSize + 1)) - 1;
+
+  alignas(64) P256_POINT table0[16];
+  alignas(64) P256_POINT table1[16];
+  alignas(64) P256_POINT table2[16];
+
+  ecp_nistz256_points_mul_batch_precomp(group, table0, p0);
+  ecp_nistz256_points_mul_batch_precomp(group, table1, p1);
+  if (p2 != nullptr) {
+    ecp_nistz256_points_mul_batch_precomp(group, table2, p2);
+  }
+
+  uint8_t scalar0_bytes[33];
+  uint8_t scalar1_bytes[33];
+  uint8_t scalar2_bytes[33];
+  OPENSSL_memcpy(scalar0_bytes, scalar0->words, 32);
+  OPENSSL_memcpy(scalar1_bytes, scalar1->words, 32);
+  scalar0_bytes[32] = 0;
+  scalar1_bytes[32] = 0;
+  if (p2 != NULL) {
+    OPENSSL_memcpy(scalar2_bytes, scalar2->words, 32);
+    scalar2_bytes[32] = 0;
+  }
+
+  alignas(32) P256_POINT ret;
+  OPENSSL_memset(&ret, 0, sizeof(ret));
+  BN_ULONG tmp[P256_LIMBS];
+  alignas(32) P256_POINT h;
+
+  size_t index = 255;
+  while (index >= kWindowSize) {
+    crypto_word_t wvalue0 =
+        ecp_nistz256_points_mul_batch_window(scalar0_bytes, index, kMask);
+    ecp_nistz256_select_w5(&h, table0, wvalue0 >> 1);
+    ecp_nistz256_neg(tmp, h.Y);
+    copy_conditional(h.Y, tmp, wvalue0 & 1);
+    ecp_nistz256_point_add(&ret, &ret, &h);
+
+    crypto_word_t wvalue1 =
+        ecp_nistz256_points_mul_batch_window(scalar1_bytes, index, kMask);
+    ecp_nistz256_select_w5(&h, table1, wvalue1 >> 1);
+    ecp_nistz256_neg(tmp, h.Y);
+    copy_conditional(h.Y, tmp, wvalue1 & 1);
+    ecp_nistz256_point_add(&ret, &ret, &h);
+
+    if (p2 != nullptr) {
+      crypto_word_t wvalue2 =
+          ecp_nistz256_points_mul_batch_window(scalar2_bytes, index, kMask);
+      ecp_nistz256_select_w5(&h, table2, wvalue2 >> 1);
+      ecp_nistz256_neg(tmp, h.Y);
+      copy_conditional(h.Y, tmp, wvalue2 & 1);
+      ecp_nistz256_point_add(&ret, &ret, &h);
+    }
+
+    index -= kWindowSize;
+
+    ecp_nistz256_point_double(&ret, &ret);
+    ecp_nistz256_point_double(&ret, &ret);
+    ecp_nistz256_point_double(&ret, &ret);
+    ecp_nistz256_point_double(&ret, &ret);
+    ecp_nistz256_point_double(&ret, &ret);
+  }
+
+  // Final window
+  crypto_word_t wvalue0 = scalar0_bytes[0];
+  wvalue0 = (wvalue0 << 1) & kMask;
+  wvalue0 = booth_recode_w5(wvalue0);
+  ecp_nistz256_select_w5(&h, table0, wvalue0 >> 1);
+  ecp_nistz256_neg(tmp, h.Y);
+  copy_conditional(h.Y, tmp, wvalue0 & 1);
+  ecp_nistz256_point_add(&ret, &ret, &h);
+
+  crypto_word_t wvalue1 = scalar1_bytes[0];
+  wvalue1 = (wvalue1 << 1) & kMask;
+  wvalue1 = booth_recode_w5(wvalue1);
+  ecp_nistz256_select_w5(&h, table1, wvalue1 >> 1);
+  ecp_nistz256_neg(tmp, h.Y);
+  copy_conditional(h.Y, tmp, wvalue1 & 1);
+  ecp_nistz256_point_add(&ret, &ret, &h);
+
+  if (p2 != nullptr) {
+    crypto_word_t wvalue2 = scalar2_bytes[0];
+    wvalue2 = (wvalue2 << 1) & kMask;
+    wvalue2 = booth_recode_w5(wvalue2);
+    ecp_nistz256_select_w5(&h, table2, wvalue2 >> 1);
+    ecp_nistz256_neg(tmp, h.Y);
+    copy_conditional(h.Y, tmp, wvalue2 & 1);
+    ecp_nistz256_point_add(&ret, &ret, &h);
+  }
+
+  assert(group->field.N.width == P256_LIMBS);
+  OPENSSL_memcpy(r->X.words, ret.X, P256_LIMBS * sizeof(BN_ULONG));
+  OPENSSL_memcpy(r->Y.words, ret.Y, P256_LIMBS * sizeof(BN_ULONG));
+  OPENSSL_memcpy(r->Z.words, ret.Z, P256_LIMBS * sizeof(BN_ULONG));
+}
+
 static void ecp_nistz256_points_mul_public(const EC_GROUP *group,
                                            EC_JACOBIAN *r,
                                            const EC_SCALAR *g_scalar,
@@ -721,6 +865,7 @@ DEFINE_METHOD_FUNCTION(EC_METHOD, EC_GFp_nistz256_method) {
   out->dbl = ecp_nistz256_dbl;
   out->mul = ecp_nistz256_point_mul;
   out->mul_base = ecp_nistz256_point_mul_base;
+  out->mul_batch = ecp_nistz256_points_mul_batch;
   out->mul_public = ecp_nistz256_points_mul_public;
   out->felem_mul = ec_GFp_mont_felem_mul;
   out->felem_sqr = ec_GFp_mont_felem_sqr;

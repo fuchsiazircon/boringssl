@@ -422,6 +422,99 @@ static void ec_GFp_nistp256_point_mul_base(const EC_GROUP *group,
   fiat_p256_to_generic(&r->Z, nq[2]);
 }
 
+static void ec_GFp_nistp256_batch_precomp(
+          const EC_GROUP *group, fiat_p256_felem out[/*PRE_COMP_SIZE*/][3],
+          size_t size, const EC_JACOBIAN *p) {
+  assert(size > 1);
+  fiat_p256_from_generic(out[0][0], &p->X);
+  fiat_p256_from_generic(out[0][1], &p->Y);
+  fiat_p256_from_generic(out[0][2], &p->Z);
+  fiat_p256_felem p2[3];
+  fiat_p256_point_double(p2[0], p2[1], p2[2],
+                         out[0][0], out[0][1], out[0][2]);
+  for (size_t i = 1; i < size; i++) {
+    fiat_p256_point_add(out[i][0], out[i][1], out[i][2],
+                        out[i-1][0], out[i-1][1], out[i-1][2],
+                        p2[0], p2[1], p2[2]);
+  }
+}
+
+static void ec_GFp_nistp256_point_mul_scalar_batch(const EC_GROUP *group,
+                                                   EC_JACOBIAN *r,
+                                                   const EC_JACOBIAN *p0,
+                                                   const EC_SCALAR *scalar0,
+                                                   const EC_JACOBIAN *p1,
+                                                   const EC_SCALAR *scalar1,
+                                                   const EC_JACOBIAN *p2,
+                                                   const EC_SCALAR *scalar2) {
+#define P256_WSIZE_BATCH 5
+#define PRE_COMP_SIZE (1 << (P256_WSIZE_BATCH - 2))
+  assert(p0 != nullptr);
+  assert(scalar0 != nullptr);
+
+  int has_p2 = 0;
+  if (p2 != nullptr) {
+    has_p2 = 1;
+  }
+
+  // Precompute multiplies of |p|. p_pre_comp[0][i] is (2*i)+1 * |p|.
+  fiat_p256_felem p_pre_comp[3][PRE_COMP_SIZE][3];
+
+  // Set up the coefficients for |scalar|
+  int8_t p_wNAF[3][257];
+  OPENSSL_memset(p_wNAF, 0, sizeof(p_wNAF));
+
+  ec_GFp_nistp256_batch_precomp(group, p_pre_comp[0], PRE_COMP_SIZE, p0);
+  ec_GFp_nistp256_batch_precomp(group, p_pre_comp[1], PRE_COMP_SIZE, p1);
+  ec_compute_wNAF(group, p_wNAF[0], scalar0, 256, P256_WSIZE_BATCH);
+  ec_compute_wNAF(group, p_wNAF[1], scalar1, 256, P256_WSIZE_BATCH);
+  if (has_p2) {
+    ec_GFp_nistp256_batch_precomp(group, p_pre_comp[2], PRE_COMP_SIZE, p2);
+    ec_compute_wNAF(group, p_wNAF[2], scalar2, 256, P256_WSIZE_BATCH);
+  }
+
+  // Set |ret| to the point at infinity.
+  int skip = 1; // Save some point operations.
+  fiat_p256_felem ret[3] = {{0}, {0}, {0}};
+  for (int i = 256; i >= 0; i--) {
+    if (!skip) {
+      fiat_p256_point_double(ret[0], ret[1], ret[2], ret[0], ret[1], ret[2]);
+    }
+
+    for (size_t j = 0; j < 3; j++) {
+      if (j == 2 && !has_p2) {
+        continue;
+      }
+
+      int digit = p_wNAF[j][i];
+      if (digit) {
+        fiat_p256_felem sel[3];
+        size_t idx = (size_t)(digit < 0 ? (-digit) >> 1 : digit >> 1);
+        fiat_p256_select_point((fiat_p256_limb_t)idx, PRE_COMP_SIZE,
+                               (const fiat_p256_felem(*)[3])p_pre_comp[j], sel);
+
+        if (digit < 0) {
+          fiat_p256_opp(sel[1], sel[1]);
+        }
+
+        if (!skip) {
+          fiat_p256_point_add(ret[0], ret[1], ret[2], ret[0], ret[1], ret[2],
+                              sel[0], sel[1], sel[2]);
+        } else {
+          fiat_p256_copy(ret[0], sel[0]);
+          fiat_p256_copy(ret[1], sel[1]);
+          fiat_p256_copy(ret[2], sel[2]);
+          skip = 0;
+        }
+      }
+    }
+  }
+
+  fiat_p256_to_generic(&r->X, ret[0]);
+  fiat_p256_to_generic(&r->Y, ret[1]);
+  fiat_p256_to_generic(&r->Z, ret[2]);
+}
+
 static void ec_GFp_nistp256_point_mul_public(const EC_GROUP *group,
                                              EC_JACOBIAN *r,
                                              const EC_SCALAR *g_scalar,
@@ -563,6 +656,7 @@ DEFINE_METHOD_FUNCTION(EC_METHOD, EC_GFp_nistp256_method) {
   out->dbl = ec_GFp_nistp256_dbl;
   out->mul = ec_GFp_nistp256_point_mul;
   out->mul_base = ec_GFp_nistp256_point_mul_base;
+  out->mul_batch = ec_GFp_nistp256_point_mul_scalar_batch;
   out->mul_public = ec_GFp_nistp256_point_mul_public;
   out->felem_mul = ec_GFp_mont_felem_mul;
   out->felem_sqr = ec_GFp_mont_felem_sqr;
