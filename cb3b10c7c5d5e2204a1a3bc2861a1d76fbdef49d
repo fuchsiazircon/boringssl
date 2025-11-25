@@ -532,6 +532,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ffa24_1f7b5958",
+        "filename": "bench/base64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-25T15:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95eae70c_11819e2f",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0440e9_2b29b16e",
@@ -1154,6 +1178,24 @@
       "side": 1,
       "message": "On Linux, empty argv is impossible (the kernel always adds an empty first arg if none at all were provided).\n\nIn any case, it is probably not worth defending against. If at all, I\u0027d just bail out if argv \u003c 1. No need to fill a default.",
       "parentUuid": "b0b1ee71_e324d484",
+      "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a57f0eb_820dffff",
+        "filename": "bench/main.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4407594
+      },
+      "writtenOn": "2025-11-25T15:04:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "adc8fcd2_3d9d4f24",
       "revId": "cb3b10c7c5d5e2204a1a3bc2861a1d76fbdef49d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
