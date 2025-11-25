@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fc6ba5_86cd3ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-25T08:41:56Z",
+      "side": 1,
+      "message": "Let\u0027s add some more options for `bssl speed`.\n\nFor me this enables e.g. `bssl speed -filter AEAD`, but this is generally more consistent and a nice cleanup.",
+      "revId": "a64b68ce9ca35405b357f83bf8fecfe7e3bcaf47",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
