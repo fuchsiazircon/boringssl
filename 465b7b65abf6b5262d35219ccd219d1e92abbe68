@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6279401_b4bc30f4",
+        "filename": "bench/aead.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-25T14:12:32Z",
+      "side": 1,
+      "message": "This means there can be only one input size.\n\nIt\u0027d be _nice_ if it could also be a set like flag, like in the previous benchmarking system - but I don\u0027t see that as _super_ important, just nice to have, as one may as well just use a shell script to pass all desired input sizes one by one.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "465b7b65abf6b5262d35219ccd219d1e92abbe68",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
