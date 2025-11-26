@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac80ccac_486b8461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-26T12:52:47Z",
+      "side": 1,
+      "message": "Code generally looks good for now. Benchmark numbers also look reasonably similar to what I got before in xfding\u0027s JSON dump.\n\nDefinitely need an Update-Note: in the commit message though (especially about how to list all benchmark names and how to filter now).",
+      "revId": "e1f1d2f6ff8adc75dbb1d3b46b6ecb2dc4982c8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566c5405_a0523ccc",
+        "filename": "bench/main.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-26T12:52:47Z",
+      "side": 1,
+      "message": "Maybe add that it can be specified multiple times to run tests at multiple input sizes?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "62141144_ffad8259",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "bench/main.cc",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "      \"\\t-i \u003cN\u003e (input size), --input-size \u003cN\u003e\\t\\tset the size of input to \"\n      \"process, in bytes\\n\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e1f1d2f6ff8adc75dbb1d3b46b6ecb2dc4982c8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ade55a_46dac98d",
+        "filename": "bench/mlkem.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-26T12:52:47Z",
+      "side": 1,
+      "message": "Here but more importantly in filename and benchmark name: let\u0027s use ML-KEM-768 based naming (like BM_SpeedMLKEM1024KeyGenDecap)?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "e1f1d2f6ff8adc75dbb1d3b46b6ecb2dc4982c8f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
