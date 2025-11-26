@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9aa62b_fb2dbe69",
+        "filename": "bench/spake2.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-26T06:03:59Z",
+      "side": 1,
+      "message": "Can we have this consistent across all benchmarks? What unit will we get if we don\u0027t specify it?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "13d6e00d_ebad7d6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "bench/spake2.cc",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "      -\u003eApply(bssl::bench::SetThreads);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9dcad9e04f5f98f8b401bccab85e2b2c17002751",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
