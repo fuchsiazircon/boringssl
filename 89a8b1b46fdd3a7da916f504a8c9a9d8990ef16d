@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776a344f_ee206be3",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "I guess this is to let ASAN notice if there are any reads off the end of the array?",
+      "range": {
+        "startLine": 477,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 65
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacb9c9b_2368c4f4",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "```\nout.reserve(total_expected_size);\nout.insert(out.end(), iovec0_out.begin(), iovec0_out.end());\nout.insert(out.end(), iovec1_out.begin(), iovec1_out.end());\nout.insert(out.end(), iovec2_out.begin(), iovec2_out.end());\n```\n\n(Easier not to have to think about `iosplit` here.)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0601c8cb_80db6ab5",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "(ditto)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec636e1_91af443d",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "(ditto)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b4b667_26180c0b",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "As a style thing, we often write `#if !defined(...)`, but it\u0027s not a big deal either way. No real need to update here.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da4e62d_bc4804c1",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "Can we tag [[maybe_unused]] rather than have an #ifdef?",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af08a91_59400cf1",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "Rather than use the preprocessor, prefer to make these #undefs constexprs at the top-level:\n\n`constexpr bool kRouteAllAeadThroughIOVecAPIS \u003d false`\n\nthen just a regular `if` here.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5262201_da694bcf",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40557ddb_b753b531",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "probably || between the clauses so that there\u0027s just a single `if`.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5a1c41_4b3ca3fd",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "generally use ||",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e26800_367029ec",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "This is in keeping with much of the style of the code around here since it was all pure C code until quite recently. But these days I suspect that we would use bssl::Array. Not a big deal though.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eba32c_3f0b492f",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b8aa16_5c698224",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "\"in_len\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6dfd92_fe48f7ad",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "Annoyingly, we generally follow the C convention of having output arguments first.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74a62d7_2b3c8474",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "This function could do with a comment explaining what it\u0027s doing.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b7d547_c7af4258",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "Needs more comment explaining the template parameters  :)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349fb947_e44de56d",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "It\u0027s getting kinda late but as far as I can tell this is correct. I feel there\u0027s maybe a simpler articulation of this that has a separate class for walking the iovec, but the cost/benefit of reworking this is questionable.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0558c136_940225a8",
+        "filename": "include/openssl/aead.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "s/in/of/",
+      "range": {
+        "startLine": 429,
+        "startChar": 36,
+        "endLine": 429,
+        "endChar": 38
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0659255b_abeecbae",
+        "filename": "include/openssl/aead.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 5005
+      },
+      "writtenOn": "2025-11-27T02:59:32Z",
+      "side": 1,
+      "message": "s/this so/the resulting/",
+      "range": {
+        "startLine": 432,
+        "startChar": 16,
+        "endLine": 432,
+        "endChar": 23
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
