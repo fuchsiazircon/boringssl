@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95481b7_89901b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-27T00:58:38Z",
+      "side": 1,
+      "message": "(Same as https://boringssl-review.googlesource.com/c/boringssl/+/80647, except off by default.)",
+      "revId": "d814e37443c7274fc4d6cd27031f8760de3a7fa7",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
