@@ -269,10 +269,10 @@ static int aead_tls_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
   return 1;
 }
 
-static int aead_tls_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
-                          size_t num_iovec, const uint8_t *nonce,
-                          size_t nonce_len, const CRYPTO_IVEC aadvec[],
-                          size_t num_aadvec) {
+static int aead_tls_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
+                          size_t num_iovec, size_t *iovec_out_len,
+                          const uint8_t *nonce, size_t nonce_len,
+                          const CRYPTO_IVEC aadvec[], size_t num_aadvec) {
   AEAD_TLS_CTX *tls_ctx = (AEAD_TLS_CTX *)&ctx->state;
 
   if (tls_ctx->cipher_ctx.encrypt) {
@@ -447,7 +447,7 @@ static int aead_tls_openv(const EVP_AEAD_CTX *ctx, CRYPTO_IOVEC iovec[],
 
   // End of timing-sensitive code.
 
-  bssl::IVEC_Shrink(iovec, num_iovec, data_len);
+  *iovec_out_len = data_len;
   return 1;
 }
 
