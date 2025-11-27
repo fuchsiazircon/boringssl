@@ -181,7 +181,7 @@ static int chacha20_poly1305_sealv(const uint8_t *key,
                            num_aadvec >= 1 ? aadvec[0].len : 0, &data);
   } else {
     size_t block = 1;
-    bssl::IOVEC_ForEachBlockRange<64>(
+    bssl::IVEC_ForEachBlockRange<64, /*WriteOut=*/true>(
         iovec, num_iovec,
         [&](const uint8_t *in, uint8_t *out, size_t len) {
           CRYPTO_chacha_20(out, in, len, key, nonce, block);
@@ -280,7 +280,7 @@ static int chacha20_poly1305_openv_detached(
     calc_tag(data.out.tag, key, nonce, aadvec, num_aadvec, iovec, num_iovec,
              /*encrypt=*/false);
     size_t block = 1;
-    bssl::IOVEC_ForEachBlockRange<64>(
+    bssl::IVEC_ForEachBlockRange<64, /*WriteOut=*/true>(
         iovec, num_iovec,
         [&](const uint8_t *in, uint8_t *out, size_t len) {
           CRYPTO_chacha_20(out, in, len, key, nonce, block);

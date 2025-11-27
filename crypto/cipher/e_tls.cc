@@ -190,7 +190,7 @@ static int aead_tls_sealv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
   // Encrypt the input.
   size_t len = 0;
   size_t tag_len = 0;
-  if (!bssl::IOVEC_ForEachBlockRange_Dynamic(
+  if (!bssl::IVEC_ForEachBlockRange_Dynamic</*WriteOut=*/true>(
           block_size, iovec, num_iovec,
           [&](const uint8_t *in, uint8_t *out, size_t chunk_len) {
             // Complete block(s).
@@ -309,7 +309,7 @@ static int aead_tls_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
   // Decrypt to get the plaintext + MAC + padding.
   size_t total = 0;
   size_t block_size = EVP_CIPHER_CTX_block_size(&tls_ctx->cipher_ctx);
-  if (!bssl::IOVEC_ForEachBlockRange_Dynamic(
+  if (!bssl::IVEC_ForEachBlockRange_Dynamic</*WriteOut=*/true>(
           block_size, iovec, num_iovec,
           [&](const uint8_t *in, uint8_t *out, size_t len) {
             // Complete block(s).
@@ -334,11 +334,11 @@ static int aead_tls_openv(const EVP_AEAD_CTX *ctx, const CRYPTO_IOVEC iovec[],
   }
 
   uint8_t trailer_buf[255 + EVP_MAX_MD_SIZE + 1];
-  bssl::Span<const uint8_t> trailer = bssl::IOVEC_CopyOutToOrGet(
-      iovec, num_iovec,
-      in_len < sizeof(trailer_buf) ? 0 : in_len - sizeof(trailer_buf),
+  bssl::Span<const uint8_t> trailer = bssl::IVEC_GetOrCopyTo(
       bssl::Span(trailer_buf)
-          .first(in_len < sizeof(trailer_buf) ? in_len : sizeof(trailer_buf)));
+          .first(in_len < sizeof(trailer_buf) ? in_len : sizeof(trailer_buf)),
+      bssl::IOVEC_ReadOut(iovec), num_iovec,
+      in_len < sizeof(trailer_buf) ? 0 : in_len - sizeof(trailer_buf));
 
   // Remove CBC padding. Code from here on is timing-sensitive with respect to
   // |padding_ok| and |data_plus_mac_len| for CBC ciphers.

@@ -204,21 +204,20 @@ static int ccm128_compute_mac(const struct ccm128_context *ctx,
         });
   } else {
     // Plaintext is in |out|.
-    bssl::IOVEC_ForEachBlockRange<16, /*ZeroPad=*/false, /*ReadIn=*/false,
-                                  /*ReadOut=*/true, /*WriteOut=*/false>(
-        iovec, num_iovec,
-        [&](const uint8_t *unused_in, uint8_t *out, size_t len) {
+    bssl::IVEC_ForEachBlockRange<16>(
+        bssl::IOVEC_ReadOut(iovec), num_iovec,
+        [&](const uint8_t *in, size_t len) {
           while (len >= 16) {
-            CRYPTO_xor16(state->cmac, state->cmac, out);
+            CRYPTO_xor16(state->cmac, state->cmac, in);
             (*block)(state->cmac, state->cmac, key);
-            out += 16;
+            in += 16;
             len -= 16;
           }
           return true;
         },
-        [&](const uint8_t *unused_in, uint8_t *out, size_t len) {
+        [&](const uint8_t *in, size_t len) {
           for (size_t i = 0; i < len; i++) {
-            state->cmac[i] ^= out[i];
+            state->cmac[i] ^= in[i];
           }
           (*block)(state->cmac, state->cmac, key);
           return true;

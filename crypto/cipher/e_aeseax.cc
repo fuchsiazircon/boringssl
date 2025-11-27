@@ -180,11 +180,9 @@ static void omac_with_tag_iovec_out(const struct aead_aes_eax_ctx *aes_ctx,
   // CBK(M1) = Ek(M1 ^ 0^n)
   AES_encrypt(out, out, &aes_ctx->ks.ks);
   size_t pos = 0;
-  bssl::IOVEC_ForEachBlockRange<AES_BLOCK_SIZE, /*ZeroPad=*/false,
-                                /*ReadIn=*/false, /*ReadOut=*/true,
-                                /*WriteOut=*/false>(
-      iovec, num_iovec,
-      [&](const uint8_t *unused, uint8_t *in, size_t len) {
+  bssl::IVEC_ForEachBlockRange<AES_BLOCK_SIZE>(
+      bssl::IOVEC_ReadOut(iovec), num_iovec,
+      [&](const uint8_t *in, size_t len) {
         pos += len;
         if (pos < in_len) {
           while (len >= AES_BLOCK_SIZE) {
@@ -209,7 +207,7 @@ static void omac_with_tag_iovec_out(const struct aead_aes_eax_ctx *aes_ctx,
         }
         return true;
       },
-      [&](const uint8_t *unused, uint8_t *in, size_t len) {
+      [&](const uint8_t *in, size_t len) {
         // Last partial block.
         uint8_t padded_block[AES_BLOCK_SIZE];
         pad(aes_ctx, padded_block, in, len);

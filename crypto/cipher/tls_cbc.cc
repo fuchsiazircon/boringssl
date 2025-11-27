@@ -381,10 +381,10 @@ static int tls_cbc_digest_record_sha1(
 
   // Hash the remaining data without leaking |data_size|.
   uint8_t trailer_buf[SHA_DIGEST_LENGTH + 256];
-  bssl::Span<const uint8_t> trailer = bssl::IOVEC_CopyOutToOrGet(
-      iovec, num_iovec, min_data_size,
+  bssl::Span<const uint8_t> trailer = bssl::IVEC_GetOrCopyTo(
       bssl::Span(trailer_buf)
-          .first(data_plus_mac_plus_padding_size - min_data_size));
+          .first(data_plus_mac_plus_padding_size - min_data_size),
+      bssl::IOVEC_ReadOut(iovec), num_iovec, min_data_size);
   uint8_t mac_out[SHA_DIGEST_LENGTH];
   if (!EVP_sha1_final_with_secret_suffix(&ctx, mac_out, trailer.data(),
                                          data_size - min_data_size,
@@ -452,10 +452,10 @@ static int tls_cbc_digest_record_sha256(
 
   // Hash the remaining data without leaking |data_size|.
   uint8_t trailer_buf[SHA256_DIGEST_LENGTH + 256];
-  bssl::Span<const uint8_t> trailer = bssl::IOVEC_CopyOutToOrGet(
-      iovec, num_iovec, min_data_size,
+  bssl::Span<const uint8_t> trailer = bssl::IVEC_GetOrCopyTo(
       bssl::Span(trailer_buf)
-          .first(data_plus_mac_plus_padding_size - min_data_size));
+          .first(data_plus_mac_plus_padding_size - min_data_size),
+      bssl::IOVEC_ReadOut(iovec), num_iovec, min_data_size);
   uint8_t mac_out[SHA256_DIGEST_LENGTH];
   if (!EVP_sha256_final_with_secret_suffix(&ctx, mac_out, trailer.data(),
                                            data_size - min_data_size,
