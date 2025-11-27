@@ -472,6 +472,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe92c47_47f86870",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T11:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74a62d7_2b3c8474",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b7d547_c7af4258",
@@ -485,6 +503,24 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "Needs more comment explaining the template parameters  :)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65daf949_61804085",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T11:29:54Z",
+      "side": 1,
+      "message": "Yes, done.\n\nAlso merged it with the IVEC function by doing some template magic that allows a CRYPTO_IOVEC masquerade as a CRYPTO_IVEC-ish thing that reads the out field instead.\n\nWhich allowed me to eliminate the ReadOut template arg, as no use cases ever combines all the features, and generally simplified this function a bit.",
+      "parentUuid": "60b7d547_c7af4258",
       "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
