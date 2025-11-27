@@ -41,6 +41,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0cd8b5_24a6f34f",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacb9c9b_2368c4f4",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0601c8cb_80db6ab5",
@@ -58,6 +76,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cc84d1_18ad7bf1",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0601c8cb_80db6ab5",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bec636e1_91af443d",
@@ -71,6 +107,24 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "(ditto)",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f87b2c7_f0dd3c4f",
+        "filename": "crypto/cipher/aead_test.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec636e1_91af443d",
       "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -109,6 +163,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7d3fb7_7f60e3b6",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Yes. I first thought I better want to mark it this way so I will sure remove it later when the ifdef is removed, but this particular ifdef is gonna stay. So may as well appease the compiler this way instead.",
+      "parentUuid": "7da4e62d_bc4804c1",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1af08a91_59400cf1",
@@ -122,6 +194,24 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "Rather than use the preprocessor, prefer to make these #undefs constexprs at the top-level:\n\n`constexpr bool kRouteAllAeadThroughIOVecAPIS \u003d false`\n\nthen just a regular `if` here.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42b3e0a_aaadb5d6",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Also solves the maybe_unused need, and also, makes the compiler always check everything. Thanks!",
+      "parentUuid": "1af08a91_59400cf1",
       "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -143,6 +233,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98db6630_655ba725",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5262201_da694bcf",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40557ddb_b753b531",
@@ -160,6 +268,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a020de_d36e647d",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40557ddb_b753b531",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb5a1c41_4b3ca3fd",
@@ -173,6 +299,24 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "generally use ||",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e816d6d_3d89540f",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Or even \u0026\u0026 in this case, I guess. Done.",
+      "parentUuid": "bb5a1c41_4b3ca3fd",
       "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -211,6 +355,24 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e2b9b9_ecf801cd",
+        "filename": "crypto/fipsmodule/cipher/aead.cc.inc",
+        "patchSetId": 41
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9eba32c_3f0b492f",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b8aa16_5c698224",
@@ -224,6 +386,30 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "\"in_len\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 58
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e27faa8_2cb814ea",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b8aa16_5c698224",
       "range": {
         "startLine": 89,
         "startChar": 52,
@@ -264,6 +450,24 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "This function could do with a comment explaining what it\u0027s doing.",
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce78d17a_49d00b43",
+        "filename": "crypto/fipsmodule/cipher/internal.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "I didn\u0027t quite see out as a real output argument here, more like as a buffer to use - but also, given the naming (\"CopyTo\") using a preposition, it definitely makes sense to put the buffer first.\n\nAlso, renamed to IOVEC_GetOrCopyTo to make it even clearer.",
+      "parentUuid": "4c6dfd92_fe48f7ad",
       "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
@@ -325,6 +529,30 @@
       "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09a762b_13e4fa22",
+        "filename": "include/openssl/aead.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0558c136_940225a8",
+      "range": {
+        "startLine": 429,
+        "startChar": 36,
+        "endLine": 429,
+        "endChar": 38
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0659255b_abeecbae",
@@ -338,6 +566,30 @@
       "writtenOn": "2025-11-27T02:59:32Z",
       "side": 1,
       "message": "s/this so/the resulting/",
+      "range": {
+        "startLine": 432,
+        "startChar": 16,
+        "endLine": 432,
+        "endChar": 23
+      },
+      "revId": "89a8b1b46fdd3a7da916f504a8c9a9d8990ef16d",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93967a55_d647dbd4",
+        "filename": "include/openssl/aead.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 4403738
+      },
+      "writtenOn": "2025-11-27T09:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0659255b_abeecbae",
       "range": {
         "startLine": 432,
         "startChar": 16,
