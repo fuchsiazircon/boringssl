@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa786cf_9cf4c34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3421613
+      },
+      "writtenOn": "2025-11-27T00:55:50Z",
+      "side": 1,
+      "message": "(I think this formatting diff would otherwise produce an error when you do the next google3 roll.)",
+      "revId": "4c57faa53346699da026b2a7735974b07474a34f",
+      "serverId": "66b711a4-aa9b-3dac-9062-916540830212"
+    }
+  ]
+}
